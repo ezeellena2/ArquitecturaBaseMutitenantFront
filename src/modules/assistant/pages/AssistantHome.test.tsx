@@ -79,6 +79,94 @@ beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); a
 afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); vi.unstubAllGlobals(); });
 
 describe("interfaz del asistente", () => {
+  const questionId = "860d69f1-677f-4cc8-9075-bb85bda31091";
+  const companies = [
+    { id: "11dd0c43-472e-42db-a151-640fbcc75a43", label: "Centro · 2A19" },
+    { id: "2507fbac-2db4-4fb3-a4f4-4664178fd1e2", label: "Centro · 9C12" },
+  ];
+  function offeredCompanies() {
+    const app = setup(state, false, { pathname: "/org", state: { assistantConversationId: "chat" } });
+    const chat = detail();
+    const question = { ...message(questionId, "assistant", "¿De cuál?"), choices: companies };
+    app.changeDetail({ ...chat, messages: { ...chat.messages, items: [
+      message("u", "user", "¿Cuántos miembros hay?"), question,
+      message("u2", "user", "¿Y administradores?"), { ...question, id: "cd823591-6cdc-4323-9093-3022c4c8ef0b" },
+    ] } });
+    return app;
+  }
+
+  it.each(companies)("elige la empresa homónima $label para la pregunta tocada y conserva el borrador", async ({ id, label }) => {
+    const app = offeredCompanies();
+    const [first] = await screen.findAllByRole("button", { name: label });
+    app.rerenderAssistant({ ...props, getContext: () => ({ screen: "business.users" }) });
+    const draft = screen.getByRole("textbox", { name: "Tu consulta" });
+    await app.user.type(draft, label);
+    await app.user.click(first!);
+    await waitFor(() => expect(app.requests).toEqual([{ text: null, attachmentIds: [], conversationVersion: 1,
+      choice: { messageId: questionId, choiceId: id } }]));
+    await screen.findByText("real");
+    expect(draft).toHaveValue(label);
+  });
+
+  it("omite el envío cuando la relectura de la pregunta ya no ofrece la empresa", async () => {
+    const app = offeredCompanies();
+    const [first] = await screen.findAllByRole("button", { name: companies[0]!.label });
+    const chat = detail();
+    app.changeDetail({ ...chat, messages: { ...chat.messages, items: [
+      message("u", "user", "¿Cuántos miembros hay?"), message(questionId, "assistant", "¿De cuál?"),
+    ] } });
+    await app.user.click(first!);
+    await waitFor(() => expect(screen.queryByRole("button", { name: companies[0]!.label })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Tu consulta" })).toBeEnabled());
+    expect(app.requests).toHaveLength(0);
+  });
+
+  it("reintenta por red con la misma elección y clave, incluso si repite el nombre en otras preguntas", async () => {
+    const app = offeredCompanies();
+    const attempts: { key: string | null; body: unknown }[] = [];
+    server.use(http.post("/api/organization/assistant/conversations/chat/messages", async ({ request }) => {
+      attempts.push({ key: request.headers.get("Idempotency-Key"), body: await request.json() });
+      if (attempts.length === 1) return HttpResponse.error();
+      const chat = detail();
+      app.changeDetail({ ...chat, messages: { ...chat.messages, items: [
+        message("u", "user", "¿Cuántos miembros hay?"), message(questionId, "assistant", "¿De cuál?"),
+      ] } });
+      return HttpResponse.json({ code: "Assistant.QuickQuery.NotAvailable", detail: "dato reservado" }, { status: 400 });
+    }));
+    const [, last] = await screen.findAllByRole("button", { name: companies[1]!.label });
+    await app.user.click(last!);
+    const assistant = within(screen.getByRole("region", { name: "Asistente" }));
+    await app.user.click(await assistant.findByRole("button", { name: "Reintentar" }));
+    await waitFor(() => expect(attempts).toHaveLength(2));
+    expect(attempts[0]?.key).toBeTruthy();
+    expect(attempts[1]).toEqual(attempts[0]);
+    expect(attempts[1]?.body).toEqual({ text: null, attachmentIds: [], conversationVersion: 1,
+      choice: { messageId: "cd823591-6cdc-4323-9093-3022c4c8ef0b", choiceId: companies[1]!.id } });
+    expect(await screen.findByText("Ya no tenés permiso para ver eso.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: companies[1]!.label })).not.toBeInTheDocument();
+    expect(screen.queryByText("dato reservado")).not.toBeInTheDocument();
+  });
+
+  it("una elección fallida del historial se repite desde las opciones y nunca como texto suelto", async () => {
+    const app = offeredCompanies();
+    const chat = detail();
+    app.changeDetail({ ...chat, messages: { ...chat.messages, items: [
+      message("u", "user", "¿Cuántos miembros hay?"),
+      { ...message(questionId, "assistant", "¿De cuál?"), choices: companies },
+      { ...message("u2", "user", companies[0]!.label), isChoice: true },
+      message("a2", "assistant", "No se pudo terminar", "Failed"),
+    ] } });
+    await screen.findByText("No se pudo terminar");
+    expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: companies[0]!.label })).toBeEnabled();
+  });
+
+  it("F4 ofrece el catálogo de la organización sin iniciar un turno", async () => {
+    const app = setup();
+    expect(await screen.findByRole("link", { name: "Qué podés pedirme" })).toHaveAttribute("href", "/org/asistente/capacidades");
+    expect(app.requests).toHaveLength(0);
+  });
+
   it.each([
     ["Armame un formulario para…", "Form"],
     ["Armame un catálogo con una planilla…", "Catalog"],

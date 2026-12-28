@@ -41,6 +41,12 @@ export const validationConstraints = {
       "maximum": 1000000
     }
   },
+  "AssistantCapabilityItem": {
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
   "AssistantConversationSummaryResponse": {
     "version": {
       "minimum": 0,

@@ -14,9 +14,11 @@ import { CopyIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { toastError } from "@/shared/ui/sonner";
 import type { IntegrationCredentialCreated } from "../api/credentials";
+import { IntegrationProbe } from "./IntegrationProbe";
 
 /** La entrega única, igual en el último paso del alta y en el diálogo. El secreto lo guarda solo quien la muestra. */
-export function IntegrationSecret({ credential, rotated = false, copyRef }: {
+export function IntegrationSecret({ credential, rotated = false, copyRef, platform = false }: {
+  platform?: boolean;
   credential: IntegrationCredentialCreated;
   rotated?: boolean;
   copyRef: Ref<HTMLButtonElement>;
@@ -42,6 +44,7 @@ export function IntegrationSecret({ credential, rotated = false, copyRef }: {
     <CopyableValue label={t("secret.header")} value={header} copyLabel={t("secret.copy")} accessibleLabel={t("secret.copyHeader")}
       help={t("secret.headerHelp")} onCopy={() => { void copy(header, t("secret.headerCopied")); }} />
     {copied ? <p role="status">{copied}</p> : null}
+    {!platform ? <IntegrationProbe secret={credential.secret} /> : null}
     <DetailGrid layout="summary" items={[
       { key: "name", label: t("form.integration"), value: credential.name },
       { key: "expires", label: t("columns.expires"), value: <><DateText value={credential.expiresAtUtc} />{t("secret.inDays", countOf(format, daysUntil(credential.expiresAtUtc)))}</> },

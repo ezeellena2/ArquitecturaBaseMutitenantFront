@@ -263,7 +263,8 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
     homePath: home?.path ?? navigation.breadcrumbRoot?.path ?? null,
     markHome,
     coveredByModulePanel: sidePanelOpen && !sideBySidePanel,
-  }), [isMobile, sidePanelOpen, sideBySidePanel, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t, openAdministration, shownNavigation.administration]);
+    openModuleSidePanel: showSidePanel ? () => setSidePanelSession(sidePanelScopeKey) : undefined,
+  }), [isMobile, sidePanelOpen, sideBySidePanel, showSidePanel, sidePanelScopeKey, setSidePanelSession, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t, openAdministration, shownNavigation.administration]);
   // Tableros M-Campana*: en el teléfono, la campana va en la barra de cada pantalla de primer nivel y lleva a «Avisos».
   const phoneBell = useMemo(() => <PhoneNotificationBell to={scope === "platform" ? platformNotificationsPath : notificationsPath} />, [scope]);
   const desktopPanelTrigger = showSidePanel && sidePanel ? (

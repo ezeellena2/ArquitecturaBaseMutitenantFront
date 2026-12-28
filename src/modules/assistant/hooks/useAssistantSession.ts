@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { MessageNotSentError } from "@assistant-ui/react";
 import { Bookmark, BookmarkMinus, FileDown, FileText } from "lucide-react";
@@ -31,7 +31,7 @@ import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import { assistantLimitRefusal, assistantUploadRefusal, isAssistantGone, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
-import { forgetPanelConversation, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
+import { forgetPanelConversation, panelExampleKey, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
 
 /** Coordina el estado vivo de una conversación del Asistente (turnos, adjuntos, contexto, diálogos y permisos). */
 export function useAssistantSession(props: AssistantHomeProps) {
@@ -141,6 +141,19 @@ export function useAssistantSession(props: AssistantHomeProps) {
     if (aside) latest.current.runtime.thread.composer.setText(readPanelMemory(client, scope).text);
   });
   useEffect(() => { restoreText(); }, []);
+  const example = useQuery<string | null>({ queryKey: panelExampleKey(scope), queryFn: skipToken, enabled: false });
+  const takeExample = useEffectEvent(() => {
+    const key = panelExampleKey(scope);
+    const suggestion = client.getQueryData<string | null>(key);
+    if (!aside || !suggestion) return;
+    client.setQueryData(key, null);
+    const input = latest.current.runtime.thread.composer;
+    const draft = input.getState().text;
+    const text = draft.trim() ? `${draft}\n${suggestion}` : suggestion;
+    input.setText(text);
+    remember({ text });
+  });
+  useEffect(() => { if (aside && example.data) takeExample(); }, [aside, example.data]);
   function select(id: string | null) {
     remember({ conversationId: id, text: "" });
     operations.lifetime.close();
@@ -291,10 +304,13 @@ export function useAssistantSession(props: AssistantHomeProps) {
       await read(id, context);
     }, id);
   }
+  // Reintentar una elección por texto perdería la pregunta que la ofreció. Se puede volver a tocar el botón.
+  const lastUserMessage = runtime.messages.findLast((message) => message.role === "user");
+  const failedChoice = !!(lastUserMessage?.isChoice || runtime.turn?.request.choice);
   function retryFailed() {
-    const original = runtime.messages.findLast((message) => message.role === "user");
+    const original = lastUserMessage;
     const authoringKind = canAuthor ? runtime.turn?.request.authoringKind ?? undefined : undefined;
-    if (!selectedId || !original?.text || !runtime.canSend || operations.pending) return;
+    if (!selectedId || !original?.text || failedChoice || !runtime.canSend || operations.pending) return;
     const id = selectedId;
     const copies = original.attachments.map((attachment) => ({ attachment, key: crypto.randomUUID(), version: undefined as number | undefined, uploadedId: undefined as string | undefined }));
     fire(async (context) => {
@@ -456,6 +472,22 @@ export function useAssistantSession(props: AssistantHomeProps) {
     });
   }
 
+  function selectChoice(messageId: string, choiceId: string) {
+    if (access !== "business" || !selectedId || !operations.lifetime.getSnapshot() || operations.pending || !runtime.canSend) return;
+    const choice = { messageId, choiceId };
+    fire(async (context) => {
+      const conversationVersion = await runtime.refreshChoice(choice);
+      context.assertActive();
+      if (conversationVersion === null) { toastError(t("streamErrors.accessRevoked")); return; }
+      // Una elección no lleva ni consume el texto, los archivos o el contexto del borrador.
+      // Una API anterior que no reconoce choice recibe un mensaje vacío y no puede elegir por nombre.
+      try { await latest.current.send({ choice, text: null, attachmentIds: [], conversationVersion }); }
+      catch { context.assertActive(); return; }
+      context.assertActive();
+      await invalidateHistory(context);
+    }, selectedId);
+  }
+
   function sendText(text: string): Promise<boolean> {
     const trimmed = text.trim();
     const current = latest.current;
@@ -468,5 +500,5 @@ export function useAssistantSession(props: AssistantHomeProps) {
   }
 
   return { scope, t, format, phone, selectedId, blockedCode, configured, openConversation, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio, sendText,
-    rememberText: (text: string) => remember({ text }) };
+    selectChoice, failedChoice, rememberText: (text: string) => remember({ text }) };
 }

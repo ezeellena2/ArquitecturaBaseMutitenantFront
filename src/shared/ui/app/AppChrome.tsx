@@ -26,6 +26,8 @@ export interface AppChrome {
   /** El panel de un módulo (el Asistente) está encima de la pantalla, no al lado: lo que ella abre al costado queda atrás y le
    *  deja el Esc. */
   coveredByModulePanel?: boolean;
+  /** Abre el panel del módulo sin alternarlo, solo cuando su ruta y el acceso actual lo admiten. */
+  openModuleSidePanel?: () => void;
 }
 
 const AppChromeContext = createContext<AppChrome>({ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} });

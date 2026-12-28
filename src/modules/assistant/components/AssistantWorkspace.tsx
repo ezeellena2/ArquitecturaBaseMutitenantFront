@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AssistantAuthoringKind } from "@/modules/assistant/api/types";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -15,7 +15,7 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import { cn } from "@/shared/lib/utils";
 import { AppIconButton } from "@/shared/ui/app/AppBar";
 import { RowActions } from "@/shared/ui/RowActions";
-import { Mic, PanelLeft, PanelLeftClose, Sparkles, SquarePen } from "lucide-react";
+import { Info, Mic, PanelLeft, PanelLeftClose, Sparkles, SquarePen } from "lucide-react";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { AssistantNotice } from "./AssistantNotice";
 import { AssistantThread } from "./AssistantThread";
@@ -36,6 +36,7 @@ import type { AssistantStateResponse } from "../api/types";
 import type { useAssistantSession } from "../hooks/useAssistantSession";
 
 export interface AssistantWorkspacePanel {
+  readonly onClose: () => void;
   readonly topSlot?: ReactNode;
   readonly emptyState: (disabled: boolean) => ReactNode;
 }
@@ -55,6 +56,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const [recordingGeneration, setRecordingGeneration] = useState<number>();
   const audio = scope.access === "business" && state.audioRecording && recorded?.generation === generation ? recorded.audio : undefined;
   const personal = scope.access === "consumer";
+  const capabilitiesPath = personal ? "/asistente/capacidades" : scope.access === "platform" ? "/plataforma/asistente/capacidades" : "/org/asistente/capacidades";
   const monthlyResetFromError = [operations.error, runtime.error]
     .find((item): item is ApiError => item instanceof ApiError && item.code === "Assistant.Limit.PersonalMonthlyReached")
     ?.problem.monthlyResetAtUtc;
@@ -87,7 +89,9 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const limit = useRetryAfterOf(rateLimit);
   const limitNotice = limit.isRunning ? <FormError tone="warning" message={t("rateLimited", { time: formatWait(limit.seconds, t) })} /> : null;
   const runtimeError = runtime.error && "code" in runtime.error && !runtime.blockedCode && !isRateLimitError(runtime.error)
-    ? runtime.error instanceof ApiError ? apiErrorMessage(runtime.error, t)
+    ? runtime.error.code === "Assistant.QuickQuery.NotAvailable" && runtime.turn?.request.choice
+      ? t("streamErrors.accessRevoked")
+      : runtime.error instanceof ApiError ? apiErrorMessage(runtime.error, t)
       : runtime.turn?.start ? null : assistantStreamErrorMessage(runtime.error, t, state.canConfigure) : null;
   const canViewUsage = scope.access === "business" ? props.hasPermission("assistant.configure") : scope.access === "platform" && props.hasPermission("platform.assistant.read");
   const restoreToggle = useRef(false);
@@ -199,7 +203,9 @@ export function AssistantWorkspace({ props, session, state, panel }: {
     : selectedId ? <>
       {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-4 pt-4 md:px-5"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
       <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
-        onDownload={download} onSelectChoice={(choice) => { void session.sendText(choice.label); }} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+        onDownload={download} onSelectChoice={scope.access === "business" && !readOnlyDeleted ? session.selectChoice : undefined}
+        retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && !session.failedChoice && canRetryAssistantFailure(runtime.turn?.error)
+          ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
     </>
     : panel ? <>
       {limitReached ?? (remaining ? <div className="px-4 pt-3"><Banner tone="info">{remaining}</Banner></div> : null)}
@@ -213,13 +219,16 @@ export function AssistantWorkspace({ props, session, state, panel }: {
     {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" className="self-start" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
     {writable && !limited ? <>{limitNotice}{composer}{attachmentError}{selectedId && remaining ? <p className="text-center text-sm text-[var(--t2)]">{remaining}</p> : null}</> : null}
     {writable && selectedId ? limitReached : null}
+    {!notice && location.pathname !== capabilitiesPath ? <Button asChild variant="link" className="self-center">
+      <Link to={capabilitiesPath} onClick={panel?.onClose}><Info aria-hidden="true" />{t("capabilities.title")}</Link>
+    </Button> : null}
   </div>;
   if (panel) {
     return <AssistantRuntimeProvider runtime={runtime.runtime}>
       {configured && !notice ? panel.topSlot : null}
       {body}
       {footer}
-      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} /> : null}
+      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} onClose={panel.onClose} /> : null}
       {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} audio={scope.access === "business"} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
     </AssistantRuntimeProvider>;
   }

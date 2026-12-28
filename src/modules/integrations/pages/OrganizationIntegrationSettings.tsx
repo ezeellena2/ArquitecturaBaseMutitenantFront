@@ -24,7 +24,7 @@ import { IntegrationList } from "../components/IntegrationList";
 import { IntegrationSecretDialog } from "../components/IntegrationSecretDialog";
 import { integrationStatuses, toIntegrationListQuery } from "../lib/listQuery";
 import { useCredentialRowActions, type CredentialAction } from "../lib/useCredentialRowActions";
-import { integrationListPath, integrationSettingsPath, newCredentialPath } from "../paths";
+import { integrationConnectPath, integrationListPath, integrationSettingsPath, newCredentialPath } from "../paths";
 
 const filterKeys = ["status"] as const;
 const all = "all";
@@ -68,6 +68,9 @@ export function OrganizationIntegrationListPage() {
     <Link to={newCredentialPath} state={origin("")} aria-label={t("create")}>{t("createShort")}</Link>
   </Button>;
   const content = <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+    <div className="px-4 pt-3">
+      <Button asChild variant="outline" className="max-md:w-full"><Link to={integrationConnectPath} state={origin("")}>{t("connect.title")}</Link></Button>
+    </div>
     <FilterBar className="rounded-none border-0 md:p-4" phoneTools="inline" label={t("search")} searchLabel={t("search")}
       searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} filters={[]}
       clearLabel={t("common:actions.clear")} onClear={() => pagination.setSearch("")} />

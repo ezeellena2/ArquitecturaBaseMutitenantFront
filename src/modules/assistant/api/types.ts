@@ -2,6 +2,9 @@ import type { components as ApiComponents, paths as ApiPaths } from "@/shared/ap
 
 type ApiSchemas = ApiComponents["schemas"];
 
+export type AssistantCapabilitiesResponse = ApiSchemas["AssistantCapabilitiesResponse"];
+export type AssistantCapabilityItem = ApiSchemas["AssistantCapabilityItem"];
+export type AssistantCapabilityChannel = ApiSchemas["AssistantCapabilityChannel"];
 export type AssistantAttachmentSummaryResponse = ApiSchemas["AssistantAttachmentSummaryResponse"];
 export type AssistantAuditRowResponse = ApiSchemas["AssistantAuditRowResponse"];
 export type AssistantConversationResponse = ApiSchemas["AssistantConversationResponse"];

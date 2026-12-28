@@ -24,6 +24,11 @@ const Home = lazy(() => import("./pages/RegisteredAssistant").then((module) => (
 const Phone = lazy(() => import("./pages/RegisteredAssistant").then((module) => ({ default: module.RegisteredAssistantPhone })));
 const Panel = lazy(() => import("./panel/AssistantPanel").then((module) => ({ default: module.AssistantPanel })));
 const chat = (me: MeResponse) => assistantAccess(me, "chat");
+const Capabilities = lazy(() => import("./pages/AssistantCapabilitiesPage").then((module) => ({ default: module.AssistantCapabilitiesPage })));
+const Catalog = lazy(() => import("./pages/AssistantCapabilitiesPage").then((module) => ({ default: module.PlatformAssistantCatalogPage })));
+const catalog = (me: MeResponse): ModuleAccess => me.access !== "platform" ? "forbidden"
+  : !me.moduleCapabilities?.some((item) => item.key === "assistant") ? "unavailable"
+  : me.effectivePermissions.platform.includes("platform.assistant.read") ? "allowed" : "forbidden";
 export const assistantPolicyAccess = (me: MeResponse): ModuleAccess => me.access !== "platform" ? "forbidden"
   : !me.moduleCapabilities?.some((item) => item.key === "assistant") ? "unavailable"
   : me.effectivePermissions.platform.includes("platform.tenants.read") ? "allowed" : "forbidden";
@@ -70,6 +75,10 @@ export const assistantRegistration: ModuleRegistration = {
     { access: "platform", path: "/plataforma/asistente/configuracion", guard: configure, Page: PlatformSettings, navigation: settingsNavigation },
     { access: "business", path: "/org/asistente/uso", guard: usage, Page: OrganizationUsage, navigation: { ...settingsNavigation, labelKey: "assistant:usage.title" } },
     { access: "platform", path: "/plataforma/asistente/uso", guard: usage, Page: PlatformUsage, navigation: { ...settingsNavigation, labelKey: "assistant:usage.title" } },
+    { access: "consumer", path: "/asistente/capacidades", guard: chat, Page: Capabilities },
+    { access: "business", path: "/org/asistente/capacidades", guard: chat, Page: Capabilities },
+    { access: "platform", path: "/plataforma/asistente/capacidades", guard: chat, Page: Capabilities },
+    { access: "platform", path: "/plataforma/asistente/catalogo", guard: catalog, Page: Catalog, navigation: { ...settingsNavigation, labelKey: "assistant:capabilities.navigation" } },
     { access: "consumer", path: "/asistente", guard: chat, Page: Phone, navigation: { labelKey: "assistant:title", icon: Sparkles, placement: "phone" } },
     { access: "business", path: "/org/asistente", guard: chat, Page: Phone, navigation: { labelKey: "assistant:title", icon: Sparkles, placement: "phone" } },
     { access: "platform", path: "/plataforma/asistente", guard: chat, Page: Phone, navigation: { labelKey: "assistant:title", icon: Sparkles, placement: "phone" } },
