@@ -11,6 +11,8 @@ import { useCountLabel } from "./useCountLabel";
 export function RunOutcome({ run }: { run: JobExecutionResponse }) {
   const { t } = useTranslation("platformJobs");
   const label = useCountLabel();
+  // La explicación ya incluye los motivos, las cantidades y sus topes. La versión anterior los enviaba por separado.
+  if (run.resultText) return <div>{run.resultText}</div>;
   const { reason, reasonText, affected, failedScopes, unit } = run;
   const handOver = reason === "handOverFailed" || reason === "processingDisabled" || reason === "keyRingMismatch";
   const total = affected == null ? null : label(affected, run.limitReached).n;
@@ -43,17 +45,23 @@ export function JobDetails({ job }: { job: ScheduledJobDetailResponse }) {
   useAssistantContext({ screen: "platform.jobs.detail", record: { type: "job", id: job.id } });
   const { t } = useTranslation("platformJobs");
   const { formatInteger } = useFormat();
-  const { lastRun, work, failuresLast30Days: failures } = job;
+  const { lastRun, work, failuresLast30Days: failures, partialLast30Days: partial = 0 } = job;
   const lastExecution = job.lastExecutionAtUtc ?? lastRun?.startedAtUtc;
-  return <DetailGrid layout="summary" items={[
+  const delayed = job.state === "late";
+  const execution = lastRun ? <>
+    <RunOutcome run={lastRun} />
+    <span className="block text-[var(--t2)]">{t("run", { number: formatInteger(lastRun.number) })}</span>
+  </> : t("noRecord");
+  return <DetailGrid items={[
     { key: "result", label: t("state"), value: <>
       <JobState state={job.state} needsAttention={job.needsAttention} />
-      {lastExecution && <>{" · "}<DateText kind="dateTime" value={lastExecution} /></>}
+      {!delayed && lastExecution && <>{" · "}<DateText kind="dateTime" value={lastExecution} /></>}
     </> },
-    { key: "happened", label: t("happened"), value: lastRun ? <>
-      <RunOutcome run={lastRun} />
-      <span className="text-[var(--t2)]">{t("run", { number: formatInteger(lastRun.number) })}</span>
-    </> : t("noRecord") },
+    { key: "happened", label: t("happened"), value: delayed ? job.reasonText ?? t("notStarted") : execution },
+    ...(delayed && (lastExecution || lastRun) ? [{ key: "previous", label: t("previous"), value: <>
+      {lastExecution && <DateText className="block" kind="dateTime" value={lastExecution} />}
+      {execution}
+    </> }] : []),
     ...(job.needsAttention ? [
       { key: "meanwhile", label: t("meanwhile"), value: job.meanwhile },
       { key: "nextStep", label: t("nextStep"), value: job.nextStep },
@@ -62,8 +70,10 @@ export function JobDetails({ job }: { job: ScheduledJobDetailResponse }) {
       <DateText kind="dateTime" value={job.nextRunAtUtc} />
       <span className="block text-[var(--t2)]"><Frequency job={job} /></span>
     </> },
-    ...(job.needsAttention ? [{ key: "complete", label: t("completedAt"), value: <>
-      <DateText kind="dateTime" value={job.lastCompletedAtUtc} />{" · "}{t("failures", { count: failures, total: formatInteger(failures) })}
+    ...(job.needsAttention || failures > 0 || partial > 0 ? [{ key: "complete", label: t("completedAt"), value: <>
+      <DateText kind="dateTime" value={job.lastCompletedAtUtc} />
+      {failures > 0 && <span className="block">{t("failures", { count: failures, total: formatInteger(failures) })}</span>}
+      {partial > 0 && <span className="block">{t("partial", { count: partial, total: formatInteger(partial) })}</span>}
     </> }] : []),
     { key: "purpose", label: t("purpose"), value: job.purpose },
     { key: "function", label: t("function"), value: <>{job.function.name}{work && <>{" · "}<JobState state={work.state} /></>}</> },

@@ -62909,6 +62909,7 @@ export interface components {
             hasPendingWork: boolean;
             limitReached: boolean;
             failedScopesLimitReached: boolean;
+            resultText?: null | string;
         };
         JobFunctionResponse: {
             key: string;
@@ -65594,6 +65595,9 @@ export interface components {
             notEditableReason?: null | string;
             purpose: string;
             work?: null | components["schemas"]["WorkFunctionResponse"];
+            /** Format: int32 */
+            partialLast30Days?: number;
+            reasonText?: null | string;
         };
         ScheduledJobResponse: {
             id: string;
@@ -65616,6 +65620,9 @@ export interface components {
             nextRunAtUtc?: null | string;
             editable: boolean;
             notEditableReason?: null | string;
+            /** Format: int32 */
+            partialLast30Days?: number;
+            reasonText?: null | string;
         };
         ScheduledJobRunResponse: {
             jobId: string;
@@ -65638,6 +65645,7 @@ export interface components {
             hasPendingWork: boolean;
             limitReached: boolean;
             failedScopesLimitReached: boolean;
+            resultText?: null | string;
         };
         ScheduledJobsResponse: {
             /** Format: date-time */

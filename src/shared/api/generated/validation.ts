@@ -4555,10 +4555,18 @@ export const validationConstraints = {
     "failuresLast30Days": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "partialLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "ScheduledJobResponse": {
     "failuresLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "partialLast30Days": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }

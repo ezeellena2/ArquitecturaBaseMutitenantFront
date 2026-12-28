@@ -53,8 +53,8 @@ export function TechnicalWorkPage() {
     {unattended.map(({ queue }) => <Banner key={queue} tone="danger">
       <strong className="block wrap-anywhere">{t("technical.unattended", { queue })}</strong>{t("technical.another")}
     </Banner>)}
-    <OlderWork older={data.older} limitReached={data.limitReached} />
     <ProblemMessages messages={data.messages} refreshing={query.isFetching} />
+    <OlderWork older={data.older} limitReached={data.limitReached} />
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
       <RespondingInstance data={data} />
       <Listeners queues={data.queues} />

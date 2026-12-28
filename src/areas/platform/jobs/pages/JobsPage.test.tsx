@@ -58,8 +58,10 @@ describe("Horarios de Plataforma", () => {
     expect(screen.queryByText(templates)).toBeNull();
     await user.click(screen.getByText(counter));
     const dialog = within(await screen.findByRole("dialog"));
-    expect(await dialog.findByText("Falló una organización.")).toBeVisible();
-    expect(dialog.getByText(/más de 1.000 contadores/i)).toBeVisible();
+    expect(await dialog.findByText("Falló en 1 organización. En las demás borró más de 1.000 contadores.")).toBeVisible();
+    expect(dialog.queryByText(/Cantidad procesada|destino/)).toBeNull();
+    expect(dialog.getByText("2 veces a medias en 30 días")).toBeVisible();
+    expect(dialog.queryByText(/fallas? en 30 días/)).toBeNull();
     const context = { screen: "platform.jobs.detail", record: { type: "job", id: "rate-limit.counter-cleanup" } };
     expect(currentAssistantContextOverride()).toEqual(context);
     await user.click(dialog.getByRole("link", { name: "Ver historial" }));
@@ -72,6 +74,75 @@ describe("Horarios de Plataforma", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("limites");
     expect(router.state.location.search).toContain("estado=attention");
     await waitFor(() => expect(screen.getByRole("button", { name: counter })).toHaveFocus());
+  });
+
+  it("separa las fallas de las ejecuciones parciales, aunque la última haya salido bien", async () => {
+    const user = userEvent.setup();
+    const job = scheduledJobsFixture.jobs.find(row => row.state === "completed")!;
+    server.use(http.get("/api/platform/scheduled-jobs/" + job.id, () => HttpResponse.json({
+      ...job, failuresLast30Days: 2, partialLast30Days: 1, work: null,
+    })));
+    renderRouteWithProviders(path, baseline);
+    await user.click(await screen.findByRole("button", { name: job.name }));
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("1 vez a medias en 30 días")).toBeVisible();
+    expect(dialog.getByText("2 fallas en 30 días")).toBeVisible();
+  });
+
+  it.each([true, false])("explica la demora antes de la ejecución anterior, con turno previsto %s", async scheduled => {
+    const user = userEvent.setup();
+    const job = scheduledJobsFixture.jobs.find(row => row.state === "late")!;
+    const reasonText = scheduled ? "Tenía que correr a las 00:40 y no corrió." : "El trabajo no tiene un próximo turno.";
+    server.use(http.get("/api/platform/scheduled-jobs/" + job.id, () => HttpResponse.json({
+      ...job, reasonText, nextRunAtUtc: scheduled ? job.nextRunAtUtc : null, work: null,
+    })));
+    renderRouteWithProviders(path, baseline);
+    await user.click(await screen.findByRole("button", { name: job.name }));
+    const dialog = within(await screen.findByRole("dialog"));
+    const reason = await dialog.findByText(reasonText);
+    expect(reason.compareDocumentPosition(dialog.getByText("Ejecución anterior"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(dialog.getByText("Ejecución 469")).toBeVisible();
+    expect(dialog.queryByText(/0 (fallas|veces a medias)/)).toBeNull();
+  });
+
+  it("cuenta los trabajos sin datos hasta que se conocen los resultados", async () => {
+    const unknown = scheduledJobsFixture.jobs.find(row => row.state === "noData")!;
+    const jobs = Array.from({ length: 14 }, (_, i) => ({ ...unknown, id: "job-" + i, name: "Trabajo " + i }));
+    server.use(...platformJobsHandlers({ upToDate: true }));
+    server.use(http.get("/api/platform/scheduled-jobs", () => HttpResponse.json({
+      ...scheduledJobsFixture, jobs, attention: 0, firstPriority: null,
+    }), { once: true }));
+    renderRouteWithProviders(path, baseline);
+    expect(await screen.findByText("14 trabajos sin datos todavía")).toBeVisible();
+    expect(screen.queryByText("Nada requiere atención")).toBeNull();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Actualizar" }));
+    expect(await screen.findByText("Nada requiere atención")).toBeVisible();
+  });
+
+  it("muestra el texto del trabajo cuando no había nada para revisar", async () => {
+    const user = userEvent.setup();
+    const job = scheduledJobsFixture.jobs.find(row => row.id === "files.safety-net")!;
+    const lastRun = { ...job.lastRun, outcome: "completed", reason: null, reasonText: null,
+      affected: 0, unit: "archivos", resultText: "No encontró nada para borrar." };
+    server.use(http.get("/api/platform/scheduled-jobs/" + job.id, () => HttpResponse.json({
+      ...job, state: "completed", lastRun, work: null, needsAttention: false,
+    })));
+    renderRouteWithProviders(path, baseline);
+    await user.click(await screen.findByRole("button", { name: job.name }));
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("No encontró nada para borrar.")).toBeVisible();
+    expect(dialog.queryByText(/0 archivos|Cantidad procesada/)).toBeNull();
+  });
+
+  it("identifica el trabajo confirmado en las migas del historial y lo retira al volver", async () => {
+    const user = userEvent.setup();
+    renderRouteWithProviders(path + "?trabajo=whatsapp.template-sync", baseline);
+    await screen.findByText("Historial de ejecuciones");
+    const crumbs = screen.getByRole("navigation", { name: "Migas de pan" });
+    expect(crumbs).toHaveTextContent(templates);
+    await user.click(within(crumbs).getByRole("link", { name: "Trabajos" }));
+    await screen.findByText(counter);
+    expect(screen.getByRole("navigation", { name: "Migas de pan" })).not.toHaveTextContent(templates);
   });
 
   it("muestra la fecha conocida por el calendario sin inventar un número para una versión anterior", async () => {
@@ -90,6 +161,7 @@ describe("Horarios de Plataforma", () => {
     await within(dialog).findByText("Sin datos");
     expect(dialog.querySelector('time[datetime="' + lastExecutionAtUtc + '"]')).toBeVisible();
     expect(within(dialog).queryByText(/Ejecución [0-9]/)).toBeNull();
+    expect(within(dialog).getByText("No hay datos de esta ejecución.")).toBeVisible();
   });
 
   it("busca por propósito sin abrir las fichas y distingue una búsqueda sin resultados", async () => {
@@ -142,25 +214,24 @@ describe("Horarios de Plataforma", () => {
     await user.click(await screen.findByRole("button", { name: "Cargar más" }));
     await screen.findByRole("button", { name: "Ejecución 470" });
     expect(screen.queryByText("Cargar más")).toBeNull();
-    for (const [number, state, note, quantity] of [
-      ["487", "Omitida", "Las claves de esta copia no coinciden.", "3 cuentas"],
-      ["486", "Omitida", "El proceso de WhatsApp está apagado en esta copia.", "0 cuentas"],
-      ["484", "Parcial", "Una cuenta no se pudo pasar a la cola.", "2 cuentas"],
+    for (const [number, state, note] of [
+      ["487", "Omitida", "Las claves de esta copia no coinciden con las que usa el servicio. Pasó 3 cuentas a la cola."],
+      ["486", "Omitida", "El proceso de WhatsApp está apagado en esta copia. No había cuentas para pasar a la cola."],
+      ["484", "Parcial", "No pudo pasar 1 cuenta a la cola. Pasó 2 cuentas a la cola."],
     ]) {
       await user.click(screen.getByRole("button", { name: "Ejecución " + number }));
       const dialog = within(await screen.findByRole("dialog"));
       await dialog.findByText(note);
       expect(dialog.getByText(state)).toBeVisible();
-      expect(dialog.getByText(quantity)).toBeVisible();
-      if (state === "Parcial") expect(dialog.getByText("1 traspaso fallido")).toBeVisible();
+      expect(dialog.queryByText(/traspaso fallido|Derivadas a otra copia/)).toBeNull();
       await user.keyboard("{Escape}");
     }
   });
 
-  it.each([false, true])("aplica el tope por separado a los traspasos fallidos en la ficha y el historial (%s)", async exceeded => {
+  it.each([false, true])("conserva el tope de traspasos de la versión anterior sin frase de resultado (%s)", async exceeded => {
     const user = userEvent.setup();
     const job = scheduledJobsFixture.jobs.find(item => item.name === templates)!;
-    const lastRun = { ...job.lastRun!, number: 484, outcome: "partial", reason: "handOverFailed", reasonText: null,
+    const lastRun = { ...job.lastRun!, number: 484, outcome: "partial", reason: "handOverFailed", reasonText: null, resultText: undefined,
       affected: 0, unit: "cuentas", limitReached: false, failedScopes: 1000, failedScopesLimitReached: exceeded };
     const run = { ...lastRun, jobId: job.id, jobName: job.name, origin: "scheduled" };
     server.use(
@@ -184,7 +255,7 @@ describe("Horarios de Plataforma", () => {
     const user = userEvent.setup();
     const view = renderRouteWithProviders(path, baseline);
     await user.click(await screen.findByText(counter));
-    await screen.findByText("Falló una organización.");
+    await screen.findByText(/Falló en 1 organización/);
     await act(async () => { view.queryClient.setQueryData(currentUserQueryKey, platformOperatorReader); });
     await screen.findByText("No tenés permiso.");
     expect(screen.queryByRole("dialog")).toBeNull();

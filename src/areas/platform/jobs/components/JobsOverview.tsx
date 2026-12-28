@@ -33,12 +33,18 @@ export function JobsOverview({ view, children }: {
   if (error) return <LoadErrorPage screen={t("title")} onRetry={refresh} />;
   if (!jobs || !work) return <PageLoading />;
 
-  const jobsLabel = t("jobCount", { count: jobs.attention, total: formatInteger(jobs.attention) });
-  const workLabel = t("functionCount", { count: work.attention, total: formatInteger(work.attention) });
-  const subjects = jobs.attention && work.attention
-    ? t("bothCounts", { jobs: jobsLabel, work: workLabel }) : jobs.attention ? jobsLabel : workLabel;
+  function subjects(jobCount: number, functionCount: number) {
+    const jobsLabel = t("jobCount", { count: jobCount, total: formatInteger(jobCount) });
+    const workLabel = t("functionCount", { count: functionCount, total: formatInteger(functionCount) });
+    return jobCount && functionCount
+      ? t("bothCounts", { jobs: jobsLabel, work: workLabel }) : jobCount ? jobsLabel : workLabel;
+  }
   const count = jobs.attention + work.attention;
-  const summary = count ? t("attention", { count, subjects }) : t("nothingUrgent");
+  const unknownJobs = jobs.jobs.filter(job => job.state === "noData").length;
+  const unknownFunctions = work.functions.filter(row => row.state === "noData").length;
+  const summary = count ? t("attention", { count, subjects: subjects(jobs.attention, work.attention) })
+    : unknownJobs || unknownFunctions ? t("notMeasured", { subjects: subjects(unknownJobs, unknownFunctions) })
+    : t("nothingUrgent");
   return <Page title={t("title")} summary={summary} phoneBody="flush"
     cover={{
       leading: <ClockIcon className="size-5" />,

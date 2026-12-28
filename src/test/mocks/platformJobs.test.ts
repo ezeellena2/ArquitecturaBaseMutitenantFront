@@ -30,6 +30,19 @@ describe("contrato de lectura de Trabajos de Plataforma", () => {
     await expect(api.get(schedules + "/quitado")).rejects.toMatchObject({ status: 404, code: "Platform.ScheduledJob.NotFound" });
   });
 
+  it("al consultar el historial de límites coinciden los dos resultados parciales y el último completo", async () => {
+    server.use(...platformJobsHandlers());
+    const job = await api.get<ScheduledJobDetailResponse>(schedules + "/rate-limit.counter-cleanup");
+    const { items } = await api.get<ScheduledJobRunsCursorResponse>(schedules + "/runs?jobId=" + job.id);
+    expect(items.map(row => row.outcome)).toEqual(["partial", "completed", "partial"]);
+    expect(items[0].number).toBe(job.lastRun?.number);
+    expect(items[1].finishedAtUtc).toBe(job.lastCompletedAtUtc);
+    expect(job.partialLast30Days).toBe(items.filter(row => row.outcome === "partial").length);
+    expect(items.map(row => row.startedAtUtc)).toEqual([
+      "2026-12-26T03:35:00Z", "2026-12-25T03:35:00Z", "2026-12-24T03:35:00Z",
+    ]);
+  });
+
   it("pagina de a diez, sigue con el cursor y combina los filtros antes de paginar", async () => {
     server.use(...platformJobsHandlers());
     const path = schedules + "/runs?jobId=whatsapp.template-sync";

@@ -5,6 +5,7 @@ import { isNotFoundError } from "@/shared/api/errorMessage";
 import type { ScheduledJobRunResponse } from "@/shared/api/types";
 import { useAssistantContext } from "@/shared/assistant-context";
 import { useFormat } from "@/shared/format/useFormat";
+import { useBreadcrumbLeaf, useBreadcrumbTrail } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
@@ -26,7 +27,7 @@ import { RunOutcome } from "./JobDetails";
 const meta = { silent: true, blocksView: true };
 
 export function JobHistory({ id }: { id: string }) {
-  const { t } = useTranslation("platformJobs");
+  const { t } = useTranslation(["platformJobs", "common"]);
   const { scope, allowed } = useJobAccess();
   const backTo = { ...useListReturn("/plataforma/trabajos"), label: t("schedules") };
   // Evita confundir un segmento de navegación o la ruta del historial con un identificador.
@@ -37,6 +38,12 @@ export function JobHistory({ id }: { id: string }) {
   });
   // La dirección por sí sola no confirma que esta clave exista ni que siga instalada.
   const confirmed = allowed && valid && detail.isSuccess && detail.isFetchedAfterMount && detail.data.id === id;
+  // El historial cambia la consulta, no la ruta. La navegación automática se queda en Trabajos.
+  useBreadcrumbTrail(confirmed ? [
+    { label: t("common:navigation.administration") },
+    { label: t("title"), to: backTo.to },
+  ] : undefined);
+  useBreadcrumbLeaf(confirmed ? detail.data.name : undefined);
   useAssistantContext(confirmed
     ? { screen: "platform.jobs.detail", record: { type: "job", id } }
     : { screen: "platform.jobs", record: null });
@@ -78,7 +85,7 @@ function Runs({ id, scope }: { id: string; scope: string }) {
       title={number(current)} queryKey={jobsKey(scope, "run", id, current.number)}
       load={async signal => (await fetchRuns({ jobId: id, number: current.number }, null, signal)).items[0]}
       matches={run => run.jobId === id && run.number === current.number} onMissing={() => history.refetch()}>
-      {run => <DetailGrid layout="summary" items={[
+      {run => <DetailGrid items={[
         { key: "start", label: t("started"), value: <DateText kind="dateTime" value={run.startedAtUtc} /> },
         { key: "end", label: t("finished"), value: <DateText kind="dateTime" value={run.finishedAtUtc} /> },
         { key: "origin", label: t("origin"), value: t(`origins.${run.origin}`) },

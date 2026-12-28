@@ -95,7 +95,6 @@ function WorkList({ work, scope, refreshing, refresh }: {
     {allHealthy && <Banner tone="success">
       <strong className="block">{t("stuck.healthy")}</strong><span>{t("stuck.coverage")}</span>
     </Banner>}
-    <OlderWork older={work.older} limitReached={work.limitReached} />
     <Surface phoneFlush className="overflow-hidden">
       <DataTable preferList={narrow} rows={rows} columns={columns} sort={sort} onSortChange={setSort}
         rowKey={row => row.key} isFetching={refreshing} openRowKey={detail?.id}
@@ -116,6 +115,7 @@ function WorkList({ work, scope, refreshing, refresh }: {
         </Button>
       </div>
     </Surface>
+    <OlderWork older={work.older} limitReached={work.limitReached} />
     {detail && <QuickDetail<WorkFunctionResponse> selection={detail} onClose={linked ? () => setFilter("funcion", undefined) : close}
       title={work.functions.find(row => row.key === detail.id)?.name ?? t("stuck.name")}
       queryKey={jobsKey(scope, "function", detail.id)} matches={row => row.key === detail.id}

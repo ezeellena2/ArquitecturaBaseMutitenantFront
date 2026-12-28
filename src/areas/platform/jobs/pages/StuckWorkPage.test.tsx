@@ -148,6 +148,14 @@ describe("Qué está trabado", () => {
     await screen.findByText("Difusiones");
   });
 
+  it.each([path, technical])("al consultar %s deja el aviso de más de treinta días al pie de la tabla", async url => {
+    renderRouteWithProviders(url, operator);
+    const older = await screen.findByText("Hay 1 pedido más viejo sin resolver");
+    const footer = url === path ? screen.getByRole("link", { name: "Detalle técnico" })
+      : screen.getByText("El motivo de cada falla está en los registros del servidor.");
+    expect(footer.compareDocumentPosition(older)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("distingue los pedidos viejos, las colas apagadas y las que nadie escucha en esta copia", async () => {
     const user = userEvent.setup();
     const { container } = renderRouteWithProviders(path, operator);
