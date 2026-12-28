@@ -640,7 +640,7 @@ function LoadedFormEditor({
   }, [deactivated]);
 
   useBreadcrumbLeaf(saved.name);
-  useFolderBreadcrumb();
+  const folder = useFolderBreadcrumb();
 
   // El pedido de abrir «Reactivar» vale una vez: se saca de la dirección para que volver o recargar no lo repita.
   useEffect(() => {
@@ -882,7 +882,7 @@ function LoadedFormEditor({
       setTab("design");
       return;
     }
-    void navigate(formTabPath(saved.id, next));
+    void navigate(formTabPath(saved.id, next), { state: folder });
   };
 
   return (

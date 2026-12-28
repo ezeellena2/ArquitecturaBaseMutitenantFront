@@ -39,6 +39,7 @@ import {
   buildRecordFilterDimensions,
   selectedFilterLabel,
 } from "../lib/recordFilterChips";
+import { useFolderBreadcrumb, type FolderRouteState } from "../lib/folderNavigation";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
 import { isFileQuestion } from "../lib/values";
 import { canCreateFormRecords, canDecideFormApprovals, canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
@@ -49,12 +50,14 @@ export function FormRecordsPage(props: Omit<FormRecordsShellProps, "activeTab">)
 
 /** «Tablero» (`/org/formularios/:id/tablero`, F8): la misma pantalla, con los filtros de la planilla y su tablero. */
 export function FormDashboardPage({ me }: ModuleContentProps) {
-  return <FormRecordsShell me={me} activeTab="dashboard" />;
+  const folder = useFolderBreadcrumb();
+  return <FormRecordsShell me={me} activeTab="dashboard" folder={folder} />;
 }
 
 interface FormRecordsShellProps {
   me: ModuleContentProps["me"];
   activeTab: "records" | "dashboard";
+  folder?: FolderRouteState;
   entryPanelOpen?: boolean;
   onOpenEntryPanel?: () => void;
   savedRecordId?: string | null;
@@ -152,7 +155,7 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
     recordColumns={canRead ? columns.data : undefined}
     onSelect={(next) => update({ vista: "por-aprobar", respuesta: next ?? undefined, abrir: undefined })}
     tabs={(content) => canBrowse || canDesign || canManageFormRules(me)
-      ? createFormTabs(t, "records", (next) => void navigate(formTabPath(formId, next)), { records: content }, {
+      ? createFormTabs(t, "records", (next) => void navigate(formTabPath(formId, next), { state: props.folder }), { records: content }, {
         canReadForms: canDesign, canReadRecords: true, canReadDashboard: canRead, hasPublishedVersion: true,
         canManageRules: canManageFormRules(me), canManageSuggestions: canManageFormSuggestions(me), recordCount,
       })
@@ -165,7 +168,7 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
  * barra de filtros (estado del módulo por formulario). Los datos salen de `useFormRecordsData`; la planilla la arma
  * `FormRecordsSheet` y el tablero, `FormDashboard`.
  */
-function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, savedRecordId, onSavedRecordHandled, views, unresolvedOnly = false }: FormRecordsShellProps & {
+function FormRecordsView({ me, activeTab, folder, entryPanelOpen, onOpenEntryPanel, savedRecordId, onSavedRecordHandled, views, unresolvedOnly = false }: FormRecordsShellProps & {
   views?: ReactNode;
   unresolvedOnly?: boolean;
 }) {
@@ -262,7 +265,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
 
   const handleTabChange = (next: FormTabKey) => {
     if (next === activeTab) return;
-    void navigate(`${formTabPath(id, next)}${next === "records" || next === "dashboard" ? view.publicSearch : ""}`);
+    void navigate(`${formTabPath(id, next)}${next === "records" || next === "dashboard" ? view.publicSearch : ""}`, { state: folder });
   };
 
   const companyOptions = data.companyOptions;

@@ -171,6 +171,15 @@ describe("las migas de la carpeta desde la que se entró (CM1)", () => {
     return mounted;
   }
 
+  it("lleva la carpeta al pasar de Respuestas a Diseño", async () => {
+    setupRecords();
+    setupRecords(`${api}/records`);
+    const { user, router } = await enter(["forms.read", "formrecords.read"], `${path}/respuestas`);
+    await user.click(await screen.findByRole("tab", { name: /Diseño/ }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(path));
+    expect(router.state.location.state).toMatchObject({ fromFolder: fromVisitas });
+  });
+
   it.each([
     ["solo ve respuestas", ["formrecords.read"], `${path}/respuestas`],
     ["ve respuestas y administra reglas", ["formrecords.read", "formrules.manage"], `${path}/respuestas`],
