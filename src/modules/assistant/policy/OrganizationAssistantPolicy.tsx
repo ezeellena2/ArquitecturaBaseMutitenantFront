@@ -1,3 +1,4 @@
+import { featureOn } from "@/shared/modules/featureOn";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { KeyRound } from "lucide-react";
@@ -55,7 +56,7 @@ function PolicyReasonDialog(props: ModuleOrganizationUiProps & { confirmation: C
   function eligible(expectedOwner: AbortController | null = controller.current) {
     const me = client.getQueryData<MeResponse>(currentUserQueryKey);
     return expectedOwner !== null && controller.current === expectedOwner && !expectedOwner.signal.aborted && live.current.isCurrent() && live.current.dialogOpen && live.current.organization.id === organizationId
-      && live.current.organization.status !== "Closed" && live.current.feature.enabled && !!me && me.id === scope.id && me.access === scope.access
+      && live.current.organization.status !== "Closed" && featureOn(live.current.feature) && !!me && me.id === scope.id && me.access === scope.access
       && (me.activeTenantId ?? null) === (scope.activeTenantId ?? null) && assistantPolicyAccess(me) === "allowed"
       && me.effectivePermissions.platform.includes("platform.tenants.manage");
   }

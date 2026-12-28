@@ -21,6 +21,11 @@ export const validationConstraints = {
       "maxLength": 4096
     }
   },
+  "ApproveModuleHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "AssistantAttachmentSummaryResponse": {
     "version": {
       "minimum": 0,
@@ -2498,6 +2503,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "ModuleRequestFilterCounts": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ModuleRequestKeyCount": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ModuleRequestStatusCount": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "Money": {
     "currency": {
       "minLength": 3,
@@ -3712,6 +3735,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfPlatformModuleRequestResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfPlatformRecoveryResponse": {
     "page": {
       "minimum": -2147483648,
@@ -4273,6 +4314,16 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PlatformModuleResponse": {
+    "organizationsOn": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pendingRequests": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PlatformReauthenticationHttpRequest": {
     "code": {
       "minLength": 6,
@@ -4480,6 +4531,11 @@ export const validationConstraints = {
     "windowSeconds": {
       "minimum": 1,
       "maximum": 86400
+    }
+  },
+  "RejectModuleHttpRequest": {
+    "publicReason": {
+      "maxLength": 500
     }
   },
   "RequestAccountDeletionHttpRequest": {
@@ -4902,6 +4958,11 @@ export const validationConstraints = {
     },
     "lastName": {
       "maxLength": 100
+    }
+  },
+  "UpdateModuleOfferHttpRequest": {
+    "reason": {
+      "maxLength": 500
     }
   },
   "UpdateOrganizationAssistantSettingsHttpRequest": {
@@ -6617,6 +6678,28 @@ export const schemaEnums = {
     "Active",
     "Inactive",
     "Removed"
+  ],
+  "ModuleEndReason": [
+    "Date",
+    "Platform",
+    null
+  ],
+  "ModuleRequestState": [
+    "Pending",
+    "Approved",
+    "Rejected",
+    "Canceled"
+  ],
+  "ModuleSource": [
+    "Platform",
+    "Courtesy",
+    "Request"
+  ],
+  "OrganizationModuleState": [
+    "Off",
+    "Requested",
+    "Rejected",
+    "On"
   ],
   "OrganizationUserState": [
     "Active",

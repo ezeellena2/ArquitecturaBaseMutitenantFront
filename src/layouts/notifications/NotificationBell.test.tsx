@@ -117,6 +117,15 @@ describe("la campana en la compu", () => {
     expect(await screen.findByRole("button", { name: "Avisos: 1" })).toBeVisible();
   });
 
+  it("el pedido identifica a la organización y lleva a los pendientes", async () => {
+    const link = "/plataforma/modulos/pedidos?status=Pending";
+    serveNotifications({ ...organization, kind: "moduleRequested", id: "moduleRequested:p1", link,
+      params: { organization: "Gamma", slug: "gamma", module: "Formularios" } });
+    renderFrame("platform-operator", "/plataforma");
+    await userEvent.click(await screen.findByRole("button", { name: "Avisos: 1" }));
+    expect(await screen.findByRole("link", { name: /Gamma.*gamma.*Formularios/ })).toHaveAttribute("href", link);
+  });
+
   it("tocar un aviso sin leer lo marca leído, lleva a su link y baja el número; uno leído solo lleva", async () => {
     const marked = serveNotifications(organization, { ...recovery, read: true });
     const user = userEvent.setup();

@@ -50,6 +50,7 @@ const loadFixtures = async () => {
 
 export const assistantRegistration: ModuleRegistration = {
   id: "assistant",
+  catalogIcon: Sparkles,
   // Los textos llegan al pedirlos (KAN-91): con import() quedan fuera de la carga pública.
   resources: {
     es: { assistant: () => import("./locales/es/assistant.json").then((texts) => texts.default), enums: () => import("./locales/es/enums.json").then((texts) => texts.default) },

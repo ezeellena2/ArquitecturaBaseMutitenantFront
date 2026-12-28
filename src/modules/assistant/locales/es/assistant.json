@@ -968,6 +968,28 @@
           "noTarget": "El catálogo ya no está en la organización."
         }
       },
+      "modules": {
+        "request": {
+          "name": "Pedido de módulo",
+          "open": "Revisar y pedir",
+          "applied": "Pedido enviado",
+          "appliedLink": "Ver en Módulos",
+          "reviewLink": "Revisar en Módulos",
+          "noPermission": "Ya no tenés el permiso «Administrar módulos».",
+          "fields": {
+            "module": "Módulo"
+          }
+        },
+        "withdraw": {
+          "name": "Cancelación de pedido",
+          "open": "Revisar y cancelar",
+          "applied": "Pedido cancelado",
+          "appliedLink": "Ver en Módulos",
+          "target": "Módulo",
+          "noPermission": "Ya no tenés el permiso «Administrar módulos».",
+          "noTarget": "El pedido cambió o ya no está pendiente."
+        }
+      },
       "users": {
         "invite": {
           "name": "Invitación de usuario",

@@ -29,6 +29,10 @@
     "SelfService": "Self service",
     "Platform": "Platform"
   },
+  "OrganizationModuleState": { "Off": "Off", "Requested": "Request sent", "Rejected": "Request rejected", "On": "On" },
+  "ModuleRequestState": { "Pending": "Pending", "Approved": "Approved", "Rejected": "Rejected", "Canceled": "Canceled" },
+  "ModuleSource": { "Platform": "Platform", "Courtesy": "Courtesy", "Request": "Approved request" },
+  "ModuleEndReason": { "Date": "Ended", "Platform": "Turned off by Platform" },
   "TenantFeatureSource": {
     "Plan": "Plan",
     "Manual": "Manual",

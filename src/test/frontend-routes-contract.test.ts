@@ -53,11 +53,14 @@ it("el inventario del backend coincide con las rutas reales del router, sus acce
   };
   for (const entry of collectRoutes(routesForHost(mainSiteHost))) add(entry.path, entry.accesses);
   add("/silent-renew.html", []);
+  expect(byPath.get("/plataforma/modulos/pedidos")).toEqual(new Set(["platform"]));
   // K1 publica estas rutas antes de registrar sus pantallas en E21 F2 y F3.
   if (!isStageClosed(21)) {
     add("/org/formularios/:id/pdf", ["business"]);
     add("/org/formularios/:id/reglas", ["business"]);
   }
+  expect(byPath.get("/plataforma/modulos")).toEqual(new Set(["platform"]));
+  expect(byPath.get("/org/modulos")).toEqual(new Set(["business"]));
   expect(byPath.has("/org/roles/:roleId")).toBe(true);
   expect(byPath.has("/plataforma/cuentas/:id")).toBe(true);
   expect(byPath.has("/org/formularios/:id/cargar")).toBe(true);

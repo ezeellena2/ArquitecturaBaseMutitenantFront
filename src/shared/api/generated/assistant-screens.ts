@@ -918,6 +918,35 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.modules",
+    "access": "business",
+    "route": "/org/modulos",
+    "permissions": [
+      "modules.read"
+    ],
+    "helpTopics": [
+      "modules.organization"
+    ],
+    "texts": {
+      "es": {
+        "name": "Módulos",
+        "asks": [
+          "¿Qué módulos tenemos y hasta cuándo?",
+          "¿En qué quedó nuestro último pedido?",
+          "¿Qué más podemos sumar?"
+        ]
+      },
+      "en": {
+        "name": "Modules",
+        "asks": [
+          "What modules do we have and when do they expire?",
+          "What happened to our latest request?",
+          "What else can we add?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.more",
     "access": "business",
     "route": "/mas",
@@ -2249,6 +2278,60 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "platform.modules",
+    "access": "platform",
+    "route": "/plataforma/modulos",
+    "permissions": [
+      "platform.modules.read"
+    ],
+    "helpTopics": [
+      "modules.platform"
+    ],
+    "texts": {
+      "es": {
+        "name": "Catálogo de módulos",
+        "asks": [
+          "¿Qué módulos se ofrecen?",
+          "¿Cuántas organizaciones usan cada módulo?"
+        ]
+      },
+      "en": {
+        "name": "Module catalog",
+        "asks": [
+          "Which modules are on offer?",
+          "How many organizations use each module?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.modules.requests",
+    "access": "platform",
+    "route": "/plataforma/modulos/pedidos",
+    "permissions": [
+      "platform.modules.read"
+    ],
+    "helpTopics": [
+      "modules.platform"
+    ],
+    "texts": {
+      "es": {
+        "name": "Pedidos de módulos",
+        "asks": [
+          "¿Qué pedidos siguen esperando?",
+          "¿Qué módulos pidió Grupo Delta?"
+        ]
+      },
+      "en": {
+        "name": "Module requests",
+        "asks": [
+          "Which requests are still pending?",
+          "Which modules did Grupo Delta request?"
+        ]
+      }
+    }
+  },
+  {
     "key": "platform.more",
     "access": "platform",
     "route": "/plataforma/mas",
@@ -2592,6 +2675,7 @@ export const assistantScreenKeys = [
   "business.integrations",
   "business.integrations.detail",
   "business.integrations.new",
+  "business.modules",
   "business.more",
   "business.notices",
   "business.public-page",
@@ -2641,6 +2725,8 @@ export const assistantScreenKeys = [
   "platform.jobs.technical",
   "platform.legal",
   "platform.legal.new",
+  "platform.modules",
+  "platform.modules.requests",
   "platform.more",
   "platform.notices",
   "platform.organizations",

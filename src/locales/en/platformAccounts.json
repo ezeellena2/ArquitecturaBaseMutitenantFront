@@ -74,6 +74,14 @@
     "permissionsRequired": "Select at least one platform permission."
   },
   "permissions": {
+    "platform.modules.read": {
+      "name": "View modules",
+      "description": "View the catalog and module requests from organizations."
+    },
+    "platform.modules.manage": {
+      "name": "Manage modules",
+      "description": "Change module availability and approve or reject requests."
+    },
     "platform.tenants.read": {
       "name": "View organizations",
       "description": "The list and details of each organization."
@@ -120,6 +128,7 @@
     }
   },
   "permissionAreas": {
+    "platform.modules": "Modules",
     "platform.tenants": "Organizations",
     "platform.accounts": "Accounts",
     "platform.recoveries": "Recoveries",

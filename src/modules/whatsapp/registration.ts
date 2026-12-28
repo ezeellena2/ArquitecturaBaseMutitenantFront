@@ -1,3 +1,4 @@
+import { MessagesSquare } from "lucide-react";
 import { lazy } from "react";
 import { WhatsAppIcon } from "@/shared/ui/icons";
 import type { ModuleGuard, ModuleRegistration, ModuleTexts, ModuleTextsLoader } from "@/shared/modules/types";
@@ -61,6 +62,7 @@ const enums = (language: string): ModuleTextsLoader => async () =>
 
 export const whatsappRegistration: ModuleRegistration = {
   id: "whatsapp",
+  catalogIcon: MessagesSquare,
   nameKey: "whatsapp:title",
   resources: {
     es: { whatsapp: texts("es"), enums: enums("es"), notifications: () => readLocale("./locales/es/notifications.json") },

@@ -25,6 +25,9 @@ export function defineStatusTones<TEnum extends keyof ContractEnums>(enumName: T
   return { enum: enumName, tones };
 }
 
+/// La bandeja y «Para resolver» usan los mismos estados del pedido.
+export const moduleRequestTones = defineStatusTones("ModuleRequestState", { Pending: "pending", Approved: "success", Rejected: "danger", Canceled: "neutral" });
+
 /// El estado de la Página pública lo muestran dos features, su ficha (tableros Pagina-Org y M-Pagina-Org, `.w-est`) y su
 /// tarjeta del Inicio (Inicio-Org): se registra una sola vez, acá (estructura-y-features.md). Publicada en verde, borrador
 /// en gris y despublicada por la plataforma en rojo, con la palabra también en rojo (tema.md); la palabra sale de

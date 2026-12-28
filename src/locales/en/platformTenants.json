@@ -31,13 +31,13 @@
   "messages": { "created": "We created {{name}} and invited {{email}} as Owner.", "approve": "We approved {{name}}. We notified {{email}}.", "approveOwners": "We approved {{name}}. We notified its Owners.", "reject": "We rejected {{name}}.", "suspend": "We suspended {{name}}.", "reactivate": "We reactivated {{name}}.", "close": "We closed {{name}}.", "retried": "We finished setting up {{name}}." },
   "modules": {
     "title": "Modules", "module": "Module", "detail": "Detail", "source": "Source", "trialUntil": "Trial until {{date}}",
-    "actions": { "enable": "Turn on", "extend": "Extend trial", "disable": "Turn off" },
+    "actions": { "enable": "Turn on", "changeDate": "Change date", "disable": "Turn off" },
     "confirm": {
       "enable": { "title": "Turn on {{module}}?", "description": "{{name}} can use it from now on, with no end date.", "pending": "Turning on…" },
-      "extend": { "title": "Extend the trial of {{module}}?", "description": "{{name}} can keep using it until the date you choose.", "pending": "Extending…" },
+      "changeDate": { "title": "Change the date for {{module}}?", "description": "{{name}} keeps access through the end of the day you choose. Leave it blank for ongoing access.", "pending": "Saving…" },
       "disable": { "title": "Turn off {{module}}?", "description": "Its screens will no longer appear for {{name}}. The data is preserved.", "pending": "Turning off…" }
     },
-    "messages": { "enable": "We turned on {{module}}.", "extend": "We extended the trial of {{module}}.", "disable": "We turned off {{module}}." }
+    "messages": { "enable": "We turned on {{module}}.", "changeDate": "We changed the date for {{module}}.", "disable": "We turned off {{module}}." }
   },
   "domains": {
     "title": "Verified domain", "domain": "Domain", "txt": "TXT record", "verify": "Verify", "remove": "Remove", "empty": "No email domain",
