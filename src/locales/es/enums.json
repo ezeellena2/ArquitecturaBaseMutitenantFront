@@ -29,6 +29,10 @@
     "SelfService": "Autoservicio",
     "Platform": "Plataforma"
   },
+  "OrganizationModuleState": { "Off": "Apagado", "Requested": "Pedido enviado", "Rejected": "Pedido rechazado", "On": "Prendido" },
+  "ModuleRequestState": { "Pending": "Pendiente", "Approved": "Aprobado", "Rejected": "Rechazado", "Canceled": "Cancelado" },
+  "ModuleSource": { "Platform": "Plataforma", "Courtesy": "Cortesía", "Request": "Pedido aprobado" },
+  "ModuleEndReason": { "Date": "Terminó", "Platform": "Lo apagó Plataforma" },
   "TenantFeatureSource": {
     "Plan": "Plan",
     "Manual": "Manual",

@@ -1,16 +1,21 @@
-import type { PagedResultOfPlatformRecoveryResponse } from "@/shared/api/types";
-import { toSearch } from "@/shared/api/toSearch";
-import { api } from "@/shared/api/httpClient";
-import type { AccountRecoveryStatus, PagedRequest, PlatformAccountActionRequest, PlatformRecoveryFilterCounts, VersionResponse } from "@/shared/api/types";
+// Conserva las claves de consulta y el cuerpo de decisión de Recuperaciones en la bandeja común.
+import { platformInbox, type InboxAction, type InboxFilters } from "@/shared/api/platformInbox";
+import type {
+  AccountRecoveryStatus, PagedRequest, PagedResultOfPlatformRecoveryResponse, PlatformAccountActionRequest, PlatformRecoveryFilterCounts,
+} from "@/shared/api/types";
 
 export interface RecoveriesQuery extends PagedRequest { status?: AccountRecoveryStatus }
-export type RecoveryCountsQuery = Pick<RecoveriesQuery, "search" | "status">;
-export type RecoveryAction = "approve" | "reject";
+export type RecoveryCountsQuery = InboxFilters<RecoveriesQuery>;
+export type RecoveryAction = InboxAction;
+
 export const recoveriesQueryRoot = ["platform-recoveries"] as const;
-export const recoveriesQueryKey = (query: RecoveriesQuery) => [...recoveriesQueryRoot, "paged", query] as const;
-export const recoveryCountsQueryKey = (query: RecoveryCountsQuery) => [...recoveriesQueryRoot, "counts", query] as const;
-export function fetchRecoveries(query: RecoveriesQuery): Promise<PagedResultOfPlatformRecoveryResponse> { return api.get(`/api/platform/recoveries/paged${toSearch(query, true)}`); }
-export function fetchRecoveryCounts(query: RecoveryCountsQuery): Promise<PlatformRecoveryFilterCounts> { return api.get(`/api/platform/recoveries/filter-counts${toSearch(query, true)}`); }
-export function changeRecovery(id: string, action: RecoveryAction, request: PlatformAccountActionRequest, key: string): Promise<VersionResponse> {
-  return api.post(`/api/platform/recoveries/${encodeURIComponent(id)}/${action}`, request, { headers: { "Idempotency-Key": key } });
+const inbox = platformInbox<RecoveriesQuery, PagedResultOfPlatformRecoveryResponse, PlatformRecoveryFilterCounts>(
+  "/api/platform/recoveries", recoveriesQueryRoot,
+);
+export const recoveriesQueryKey = inbox.pageKey;
+export const recoveryCountsQueryKey = inbox.countsKey;
+export const fetchRecoveries = inbox.page;
+export const fetchRecoveryCounts = inbox.counts;
+export function changeRecovery(id: string, action: RecoveryAction, request: PlatformAccountActionRequest, key: string) {
+  return inbox.decide(id, action, request, key);
 }

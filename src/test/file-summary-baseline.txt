@@ -47,7 +47,6 @@ src/areas/platform/legal/lib/legalPublication.ts
 src/areas/platform/legal/lib/legalVersions.ts
 src/areas/platform/legal/pages/LegalDocumentsPage.tsx
 src/areas/platform/legal/pages/PublishLegalVersionPage.tsx
-src/areas/platform/recoveries/api/recoveries.ts
 src/areas/platform/recoveries/columns.tsx
 src/areas/platform/recoveries/components/ReviewRecoveryDialog.tsx
 src/areas/platform/recoveries/errors.ts

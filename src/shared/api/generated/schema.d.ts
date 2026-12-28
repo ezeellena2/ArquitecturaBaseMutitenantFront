@@ -65578,6 +65578,7 @@ export interface components {
         PlatformModuleResponse: {
             key: string;
             name: string;
+            description: string;
             offered: boolean;
             /** Format: int32 */
             organizationsOn: number;
