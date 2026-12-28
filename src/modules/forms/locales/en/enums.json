@@ -19,7 +19,7 @@
   "FormCatalogUnusableReason": {
     "NoActiveOptions": "It has no active options.",
     "SourceOutdated": "The filters are out of date: review them.",
-    "ChannelUnavailable": "WhatsApp isn't available.",
+    "ChannelUnavailable": "The organization doesn't have WhatsApp.",
     "RoleMissing": "A role in the filters no longer exists.",
     "CompanyMissing": "A company in the filters no longer exists."
   },
