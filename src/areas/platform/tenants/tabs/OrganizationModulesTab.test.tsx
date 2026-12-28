@@ -13,6 +13,42 @@ import { menuAction, openTab, problem, renderTabs, setupTabs, submitReason, Test
 
 beforeEach(async () => { vi.unstubAllGlobals(); await setupTabs(); });
 describe("Módulos de Organización", () => {
+  it.each(["Apagar", "Cambiar la fecha", "Sin fecha"])("VP-04 · %s con solo una aprobación vigente", async (mode) => {
+    const user = userEvent.setup(); let body: unknown;
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([{
+      key: "forms", name: "Formularios", enabled: false, source: "Manual", version: 0, on: true,
+      endsOn: "2027-03-31", approvedVersion: 19, can: ["changeDate", "disable"],
+      rows: [{ source: "Request", active: true, since: "2026-12-10", endsOn: "2027-03-31" }],
+    }])), http.put("/api/platform/tenants/delta/features/forms", async ({ request }) => {
+      body = await request.json(); return HttpResponse.json({ version: 20 });
+    }));
+    renderTabs(); await openTab(user, "Módulos");
+    expect(await screen.findByText(/Pedido aprobado/)).toBeVisible();
+    expect(screen.getByText(/Desde el 10\/12\/2026/)).toBeVisible();
+    const action = mode === "Apagar" ? mode : "Cambiar la fecha";
+    await menuAction(user, "Formularios", action);
+    if (mode !== "Apagar") {
+      const date = screen.getByRole("textbox", { name: "Hasta" });
+      expect(date).toHaveValue("31/03/2027");
+      await user.clear(date);
+      if (mode !== "Sin fecha") await user.type(date, "31/01/2027");
+    }
+    await submitReason(user, action);
+    await waitFor(() => expect(body).toEqual({ version: 0, enabled: mode !== "Apagar",
+      reason: "Revisión", source: mode === "Cambiar la fecha" ? "Trial" : "Manual",
+      expiresOn: mode === "Cambiar la fecha" ? "2027-01-31" : null, ...(mode === "Sin fecha" ? {} : { approvedVersion: 19 }) }));
+  });
+
+  it("ante un 429 espera el plazo del servidor para reintentar el listado", async () => {
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json({
+      status: 429, code: "Http.TooManyRequests", detail: "Esperá antes de volver a intentar.", retryAfter: 120,
+    }, { status: 429, headers: { "Retry-After": "120" } })));
+    const user = userEvent.setup();
+    renderTabs(); await openTab(user, "Módulos");
+    expect(await screen.findByRole("button", { name: /^Reintentá en/ })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
+  });
+
   it("V7C descarta el apagado al perder gestión y vuelve al nombre del módulo", async () => {
     const user = userEvent.setup();
     const update = vi.fn();
@@ -45,12 +81,12 @@ describe("Módulos de Organización", () => {
     expect(await screen.findByText("Prendimos Módulo B.")).toBeVisible(); expect(body).toEqual({ enabled: true, source: "Manual", expiresOn: null, reason: "Revisión", version: 0 }); expect(key).toBeNull();
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
-  it("Extender conserva Trial y manda Hasta civil con motivo", async () => {
+  it("Cambiar la fecha conserva Trial y manda Hasta civil con motivo", async () => {
     const user = userEvent.setup(); let body: unknown;
     server.use(http.put("/api/platform/tenants/delta/features/:feature", async ({ request }) => { body = await request.json(); return HttpResponse.json({ version: 9 }); }));
-    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Extender prueba");
-    const until = screen.getByRole("textbox", { name: "Hasta" }); await user.clear(until); await user.type(until, "30/10/2026"); await submitReason(user, "Extender prueba");
-    expect(await screen.findByText("Extendimos la prueba de Módulo B.")).toBeVisible(); expect(body).toEqual({ enabled: true, source: "Trial", expiresOn: "2026-10-30", reason: "Revisión", version: 0 });
+    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Cambiar la fecha");
+    const until = screen.getByRole("textbox", { name: "Hasta" }); await user.clear(until); await user.type(until, "30/10/2026"); await submitReason(user, "Cambiar la fecha");
+    expect(await screen.findByText("Cambiamos la fecha de Módulo B.")).toBeVisible(); expect(body).toEqual({ enabled: true, source: "Trial", expiresOn: "2026-10-30", reason: "Revisión", version: 0 });
   });
   it("Apagar manda Manual sin fin y exige motivo", async () => {
     const user = userEvent.setup(); let body: unknown;
@@ -70,11 +106,11 @@ describe("Módulos de Organización", () => {
     if (mode === "foreign") { await act(async () => { await page.queryClient.invalidateQueries({ queryKey: tenantFeaturesQueryKey("delta") }); }); await openTab(user, "Dueños"); await openTab(user, "Módulos"); }
     await menuAction(user, "Módulo B", "Apagar"); await submitReason(user, "Apagar"); expect(await screen.findByText("Apagamos Módulo B.")).toBeVisible(); expect(bodies[1]).toEqual({ enabled: false, source: "Manual", expiresOn: null, reason: "Revisión", version: 20 }); page.unmount(); releases.forEach((release) => release());
   });
-  it("Extender conserva versión respondida para otro Extender y no pisa otro módulo", async () => {
+  it("Cambiar la fecha conserva la versión respondida para otro cambio y no pisa otro módulo", async () => {
     const user = userEvent.setup(); const bodies: unknown[] = [];
     server.use(http.put("/api/platform/tenants/delta/features/:feature", async ({ request }) => { bodies.push(await request.json()); return HttpResponse.json({ version: 20 + bodies.length }); }));
-    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Extender prueba"); await submitReason(user, "Extender prueba"); await screen.findByText("Extendimos la prueba de Módulo B."); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    await menuAction(user, "Módulo B", "Extender prueba"); await submitReason(user, "Extender prueba"); await waitFor(() => expect(bodies).toHaveLength(2)); expect(bodies[1]).toMatchObject({ version: 21, expiresOn: "2026-10-27" }); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Cambiar la fecha"); await submitReason(user, "Cambiar la fecha"); await screen.findByText("Cambiamos la fecha de Módulo B."); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await menuAction(user, "Módulo B", "Cambiar la fecha"); await submitReason(user, "Cambiar la fecha"); await waitFor(() => expect(bodies).toHaveLength(2)); expect(bodies[1]).toMatchObject({ version: 21, expiresOn: "2026-10-27" }); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await menuAction(user, "WhatsApp", "Apagar"); await submitReason(user, "Apagar"); await waitFor(() => expect(bodies).toHaveLength(3)); expect(bodies[2]).toMatchObject({ version: 3 });
   });
   it("sin módulos oculta la pestaña, catálogo sólo de prueba", async () => {
@@ -87,7 +123,17 @@ describe("Módulos de Organización", () => {
     const page = renderTabs(); await openTab(user, "Módulos"); await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.tenants.read"] } }); });
     expect(await screen.findByText("WhatsApp")).toBeVisible(); expect(screen.queryByRole("button", { name: /Acciones de WhatsApp/ })).not.toBeInTheDocument(); expect(screen.queryByRole("tab", { name: /Dominio verificado|Página pública/ })).not.toBeInTheDocument(); expect(privateReads).toBe(0);
   });
-  it("organización Closed no tiene ⋮", async () => {
+  it.each(["Closed", "Suspended"])("con organización %s solo deja apagar cuando está autorizado", async (status) => {
+    server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ ...testOrganization, status })),
+      http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([{ ...TestFeatures[0], on: true, can: ["disable"] }])));
+    const user = userEvent.setup();
+    renderTabs(); await openTab(user, "Módulos");
+    await user.click(await screen.findByRole("button", { name: "Acciones de WhatsApp" }));
+    expect(await screen.findByRole("menuitem", { name: "Apagar" })).toBeVisible();
+    expect(screen.queryByRole("menuitem", { name: "Cambiar la fecha" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Prender" })).not.toBeInTheDocument();
+  });
+  it("con el contrato anterior una organización cerrada no tiene ⋮", async () => {
     server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ ...testOrganization, status: "Closed" }))); const user = userEvent.setup(); renderTabs(); await openTab(user, "Módulos"); await screen.findByText("WhatsApp"); expect(screen.queryByRole("button", { name: /Acciones de/ })).not.toBeInTheDocument();
   });
   it("390 consulta estado, vigencia y origen sin activar el módulo; axe", async () => {
@@ -100,7 +146,7 @@ describe("Módulos de Organización", () => {
     expect(detail.queryByRole("button", { name: "Apagar" })).not.toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.getByText("Módulo B").closest("li")).toHaveTextContent("Prueba hasta 27/10/2026");
-    await menuAction(user, "Módulo B", "Extender prueba"); expect(screen.getByRole("textbox", { name: "Hasta" })).toBeRequired(); expect(await axe(container)).toHaveNoViolations();
+    await menuAction(user, "Módulo B", "Cambiar la fecha"); expect(screen.getByRole("textbox", { name: "Hasta" })).toBeRequired(); expect(await axe(container)).toHaveNoViolations();
   });
   // A 768 con el menú abierto, la tabla medía 434 px en 358 y partía «Integraciones» en cuatro renglones.
   it("por debajo de 1280 usa la fila compacta, con el nombre, el estado y las acciones; axe", async () => {
@@ -138,8 +184,8 @@ describe("Módulos de Organización", () => {
   });
   it("Until requerido, fecha inválida y ExpiryRequired del back debajo de Hasta", async () => {
     const user = userEvent.setup(); server.use(http.put("/api/platform/tenants/delta/features/:feature", () => problem("Features.Module.ExpiryRequired", "Escribí cuándo termina la prueba.", 400)));
-    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Extender prueba"); const date = screen.getByRole("textbox", { name: "Hasta" }); fireEvent.change(date, { target: { value: "31/02/2026" } }); fireEvent.blur(date); await submitReason(user, "Extender prueba");
-    expect(date).toHaveAccessibleDescription(expect.stringContaining("Escribí la fecha como dd/mm/aaaa.")); fireEvent.change(date, { target: { value: "30/10/2026" } }); await user.click(screen.getByRole("button", { name: "Extender prueba" }));
+    renderTabs(); await openTab(user, "Módulos"); await menuAction(user, "Módulo B", "Cambiar la fecha"); const date = screen.getByRole("textbox", { name: "Hasta" }); fireEvent.change(date, { target: { value: "31/02/2026" } }); fireEvent.blur(date); await submitReason(user, "Cambiar la fecha");
+    expect(date).toHaveAccessibleDescription(expect.stringContaining("Escribí la fecha como dd/mm/aaaa.")); fireEvent.change(date, { target: { value: "30/10/2026" } }); await user.click(screen.getByRole("button", { name: "Cambiar la fecha" }));
     await waitFor(() => expect(date).toHaveAccessibleDescription("Escribí cuándo termina la prueba.")); expect(screen.getByRole("textbox", { name: "Motivo" })).toHaveValue("Revisión");
   });
   it("409 conserva motivo/franja, cerrar descarta base y relee", async () => {
