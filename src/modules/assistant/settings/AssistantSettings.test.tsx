@@ -47,7 +47,7 @@ describe("configuración real de gestión", () => {
     expect(limits).toHaveTextContent(/Tope del mes\s*USD\s*100,00/u);
     expect(limits).toHaveTextContent("Los topes los fija Plataforma.");
     const cost = screen.getByRole("region", { name: "Costo del modelo" });
-    expect(cost).toHaveTextContent(/Precio de entrada por millón\s*USD\s*0,13/u);
+    expect(cost).toHaveTextContent(/Precio de entrada por millón\s*USD\s*0,125/u);
     expect(cost).toHaveTextContent(/Precio de salida por millón\s*USD\s*1,00/u);
     expect(screen.queryByRole("textbox", { name: "Tope del mes" })).not.toBeInTheDocument();
     expect(await axe(app.container)).toHaveNoViolations();

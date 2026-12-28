@@ -1,10 +1,12 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { CreateWhatsAppBroadcastRequest } from "../../api/types";
 import { server } from "@/test/mocks/server";
 import { asPhone, cardData } from "@/test/utils/phone";
+import { rateLimited, waitForManualRetry } from "@/test/utils/retryAfter";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
 import { sendFailures } from "../../test/sendFailures";
 import { frameHandlers, paged, recipients, scheduled, sent } from "../test/fixtures";
@@ -15,6 +17,18 @@ beforeEach(() => frameHandlers());
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Resultados de una difusión", () => {
+  it.each([false, true])("un 429 al abrir la difusión espera y solo reintenta a pedido (teléfono: %s)", async (phone) => {
+    if (phone) asPhone();
+    let reads = 0;
+    server.use(http.get("/api/organization/whatsapp/broadcasts/broadcast-sent", () =>
+      ++reads === 1 ? rateLimited() : HttpResponse.json({ broadcast: sent, recipients: paged(recipients) })));
+    const retry = await waitForManualRetry(() => { mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-sent"); });
+    expect(reads).toBe(1);
+    await userEvent.click(retry);
+    expect(await screen.findByText("Laura Méndez")).toBeVisible();
+    expect(reads).toBe(2);
+  });
+
   it("reprograma solo pendientes, conserva las horas ante un conflicto y pide confirmar la revisión nueva", async () => {
     const api = "/api/organization/whatsapp/broadcasts/broadcast-sent";
     const bodies: unknown[] = [];

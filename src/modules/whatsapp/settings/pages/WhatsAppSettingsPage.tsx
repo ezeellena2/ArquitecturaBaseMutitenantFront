@@ -124,7 +124,7 @@ function SettingsEditor({ settings, reload }: { settings: WhatsAppOrganizationSe
   const fields = <>
     <Section headingIcon={<History className="size-4" />} title={t("settings.chatsTitle")} phone="inset"><SectionFields className={rowClass}>
       <FormField label={t("settings.fields.chatRetentionDays")} error={form.formState.errors.chatRetentionDays?.message}
-        help={t("settings.help.chatRetentionDays", { min: format.formatInteger(bounds.minimum), max: format.formatInteger(bounds.maximum), platformMax: format.formatInteger(maximum) })}>
+        helpSide="bottom" help={t("settings.help.chatRetentionDays", { min: format.formatInteger(bounds.minimum), max: format.formatInteger(bounds.maximum), platformMax: format.formatInteger(maximum) })}>
         <NumberField name={days.field.name} value={value} unit={t("settings.units.days", { count: value ?? 2 })}
           disabled={!canManage} disabledReason={canManage ? undefined : t("settings.readOnly")}
           onChange={(next) => { form.clearErrors("chatRetentionDays"); setFailure(undefined); days.field.onChange(next); }} />

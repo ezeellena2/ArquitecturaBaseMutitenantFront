@@ -44,7 +44,8 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
   const keys: Record<LiveNoticeTopic, readonly QueryKey[]> = {
     whatsapp: [["whatsapp", "chats"], ["whatsapp", "personal"], ["whatsapp", "untaken"], ["whatsapp", "platform", "untaken"]],
     assistant: ["state", "conversations", "detail"].map((part) => [...assistant, part]),
-    forms: [["forms", "definitions"], ["forms", "folders"]],
+    forms: [["forms", "definitions"], ["forms", "folders"], ["forms", "entry", "list"],
+      ["forms", "approvals", "pending"], ["forms", "catalogs", "list"]],
     "form-documents": [["forms", "documents"]],
     // Una respuesta para aprobar llega como aviso personal y puede sumar su carpeta al menú de quien decide.
     notifications: [notificationsQueryKey, ["forms", "folders"]],

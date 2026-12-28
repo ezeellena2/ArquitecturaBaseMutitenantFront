@@ -109,7 +109,7 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
             sort={conversations.pagination.sort} onSortChange={conversations.pagination.setSort}
             mobileRow={(row) => contactConversationPhoneRow(row, t, phone ? undefined : conversationActions(row))}
             isLoading={conversations.result.isPending} isFetching={conversations.result.isFetching}
-            error={conversations.result.error ? apiErrorMessage(conversations.result.error, t) : undefined} onRetry={() => { void conversations.result.refetch(); }}
+            error={conversations.result.error ? apiErrorMessage(conversations.result.error, t) : undefined} failure={conversations.result.error} onRetry={() => { void conversations.result.refetch(); }}
             emptyTitle={t("whatsapp:contacts.conversations.empty")} />
           {conversations.paginationProps ? <Pagination {...conversations.paginationProps} /> : null}
         </Surface> },
@@ -120,7 +120,7 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
             sort={broadcasts.pagination.sort} onSortChange={broadcasts.pagination.setSort}
             mobileRow={contactBroadcastPhoneRow}
             isLoading={broadcasts.result.isPending} isFetching={broadcasts.result.isFetching}
-            error={broadcasts.result.error ? apiErrorMessage(broadcasts.result.error, t) : undefined} onRetry={() => { void broadcasts.result.refetch(); }}
+            error={broadcasts.result.error ? apiErrorMessage(broadcasts.result.error, t) : undefined} failure={broadcasts.result.error} onRetry={() => { void broadcasts.result.refetch(); }}
             emptyTitle={t("whatsapp:contacts.broadcasts.empty")} />
           {broadcasts.paginationProps ? <Pagination {...broadcasts.paginationProps} /> : null}
         </Surface> },

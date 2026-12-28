@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
-import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { sameRequestBody, useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import {
   AssistantProposalChangesSection, AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation,
 } from "@/shared/assistant-actions";
@@ -570,7 +570,7 @@ function NewCatalogEditor() {
   // Una clave por formulario (idempotencia): la red y un 5xx la conservan, así un reintento no crea otro catálogo; un 4xx o
   // un pedido corregido salen con otra (datos-y-api).
   const create = useIdempotentMutation((request: CreateFormCatalogRequest, key: string) => createCatalog(request, key),
-    { sameOperation: (previous, next) => JSON.stringify(previous) === JSON.stringify(next) });
+    { sameOperation: sameRequestBody });
   const edit = useEditPage({
     isDirty: editor.name.trim() !== "" || editor.description.trim() !== "" || editor.rows.length > 0 || filters.draft.conditions.length > 0
       || editor.fieldsDirty || editor.presentationDirty,

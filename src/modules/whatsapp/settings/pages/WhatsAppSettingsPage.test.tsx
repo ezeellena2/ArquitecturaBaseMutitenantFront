@@ -54,6 +54,9 @@ describe("Configuración de WhatsApp de la organización (WA-Config-Base2)", () 
     expect(screen.getByRole("heading", { level: 1, name: "Configuración" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Chats" })).toBeVisible();
     expect(screen.getByText("días")).toBeVisible();
+    await page.user.click(screen.getByRole("button", { name: /Más información sobre Guardar los mensajes de los chats/ }));
+    expect((await screen.findByRole("tooltip")).closest("[data-side]")).toHaveAttribute("data-side", "bottom");
+    await page.user.keyboard("{Escape}");
     expect(await field()).toHaveAccessibleDescription(/De 1 a 3.650 días, y hasta el máximo de la plataforma \(3.650\)\. Pasado el plazo se borra el texto de los mensajes, también lo que recibió el asistente\. La política de privacidad tiene que prometer este mismo plazo\./);
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
     expect(await axe(page.container)).toHaveNoViolations();

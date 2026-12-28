@@ -108,7 +108,7 @@ export function ContactsPage({ me }: ModuleContentProps) {
                 {contact.name && <span className="whitespace-nowrap">{maskPhone(contact.displayNumber)}</span>}
               </span>} />}
             isLoading={contacts.isPending} isFetching={contacts.isFetching}
-            error={contacts.error ? apiErrorMessage(contacts.error, t) : undefined} onRetry={() => { void contacts.refetch(); }}
+            error={contacts.error ? apiErrorMessage(contacts.error, t) : undefined} failure={contacts.error} onRetry={() => { void contacts.refetch(); }}
             emptyTitle={filtered ? t("whatsapp:contacts.empty.filtered") : t("whatsapp:contacts.empty.all")}
             emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}

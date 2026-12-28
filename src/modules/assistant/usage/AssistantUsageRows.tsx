@@ -37,10 +37,10 @@ const titles = { day: "usage.dayTitle", person: "usage.personTitle", organizatio
 const icons = { day: Calendar, person: Users, organization: Building2 } as const;
 const openClass = "text-left font-semibold wrap-anywhere focus-visible:outline-2 focus-visible:outline-[var(--foco)]";
 
-export function AssistantUsageRows({ rows, view, onViewChange, loading, fetching, error, retry, footer }: {
+export function AssistantUsageRows({ rows, view, onViewChange, loading, fetching, error, failure, retry, footer }: {
   rows: readonly AssistantUsageRowResponse[]; view: UsageView; onViewChange: (view: "day" | "person") => void;
   /** La primera lectura de la otra vista: el selector y el resumen quedan. */
-  loading: boolean; fetching: boolean; error?: string; retry: () => void; footer?: ReactNode;
+  loading: boolean; fetching: boolean; error?: string; failure: unknown; retry: () => void; footer?: ReactNode;
 }) {
   const { t } = useTranslation("assistant"); const { phone } = useAppChrome();
   // Con el menú y su panel al lado, en una tableta la tabla no entra: van las mismas tarjetas del teléfono.
@@ -88,7 +88,7 @@ export function AssistantUsageRows({ rows, view, onViewChange, loading, fetching
     {cards && selector ? <div className="border-b border-[var(--borde)] p-3">{selector}</div> : null}
     <div className="[&_tbody_tr]:h-16 [&_tr:not([data-open])_td]:shadow-none! [&_th]:shadow-none! [&_th]:bg-[var(--s2)]!">
       <DataTable columns={columns} rows={loading ? [] : rows} rowKey={usageRowKey} isLoading={loading} isFetching={fetching && !loading} openRowKey={openKey} preferList={narrow}
-        emptyTitle={t(view === "person" ? "usage.noPeople" : "usage.empty")} error={error} onRetry={retry}
+        emptyTitle={t(view === "person" ? "usage.noPeople" : "usage.empty")} error={error} failure={failure} onRetry={retry}
         mobileRow={(row) => <ListCard title={name(row)} layout="stacked" fields={fields(row)}
           className={`last:border-none [&_dl>div:nth-child(even)]:text-right ${view === "organization" ? "" : "min-[22.5rem]:[&_dl]:grid-cols-3 min-[22.5rem]:[&_dl>div:nth-child(3)]:text-right"}`} />} />
     </div>

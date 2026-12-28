@@ -117,7 +117,7 @@ function TemplatesPage({ scope }: { scope: TemplateScope }) {
         <DataTable preferList={narrow} columns={columns} rows={shown?.items ?? []} rowKey={(template) => template.id} sort={pagination.sort} onSortChange={pagination.setSort}
           mobileRow={(template) => templatePhoneRow(template, t, setRejected, rowActions(template), inspect)}
           isLoading={list.isPending || list.isPlaceholderData} isFetching={list.isFetching}
-          error={list.error ? apiErrorMessage(list.error, t) : undefined} onRetry={() => { void list.refetch(); }}
+          error={list.error ? apiErrorMessage(list.error, t) : undefined} failure={list.error} onRetry={() => { void list.refetch(); }}
           emptyTitle={t(pagination.search ? "whatsapp:templates.noMatches" : "whatsapp:templates.empty")} />
         {listPagination ? <Pagination {...listPagination} /> : null}
       </Surface>

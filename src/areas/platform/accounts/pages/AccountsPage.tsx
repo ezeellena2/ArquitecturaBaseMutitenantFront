@@ -150,7 +150,7 @@ export function AccountsPage() {
           ]} />
         <div className="md:px-4 md:pb-3 [&_tbody_tr]:h-14 [&_td]:shadow-none! [&_th]:shadow-none! [&_th]:bg-[var(--s2)]!">
           <DataTable preferList={narrow} columns={columns} rows={accounts.data?.items ?? []} rowKey={(account) => account.id} mobileRow={(account) => accountPhoneRow(account, t, rowActions(account), view)}
-          isLoading={accounts.isPending} isFetching={accounts.isFetching} error={accounts.error ? apiErrorMessage(accounts.error, t) : undefined} onRetry={() => { void accounts.refetch(); void globalCounts.refetch(); }}
+          isLoading={accounts.isPending} isFetching={accounts.isFetching} error={accounts.error ? apiErrorMessage(accounts.error, t) : undefined} failure={accounts.error} onRetry={() => { void accounts.refetch(); void globalCounts.refetch(); }}
           emptyTitle={t("platformAccounts:empty.filtered")} emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformAccounts:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}
         </div>

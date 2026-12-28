@@ -73,7 +73,7 @@ export type Column<TRow> =
   | NumberColumn<TRow>
   | StringColumn<TRow>
   | (ValueColumn<TRow, "decimal", number> & { digits: number })
-  | ValueColumn<TRow, "money", MoneyValue>
+  | (ValueColumn<TRow, "money", MoneyValue> & { precision?: "currency" | "technical-tariff" })
   | ValueColumn<TRow, "dateRange", DateRangeValue>
   | ValueColumn<TRow, "taxId", { country?: string; type: string; number: string }>
   | ValueColumn<TRow, "boolean", boolean>
@@ -163,7 +163,7 @@ function columnCell<TRow>(column: Column<TRow>, row: TRow): ReactNode {
     case "decimal":
       return <NumberText value={column.value(row)} kind="decimal" digits={column.digits} />;
     case "money":
-      return <MoneyText value={column.value(row)} />;
+      return <MoneyText precision={column.precision} value={column.value(row)} />;
     case "percent":
       return <PercentText value={column.value(row)} />;
     case "fileSize":

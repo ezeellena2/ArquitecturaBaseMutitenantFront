@@ -175,7 +175,7 @@ describe("catálogo y configuración de plataforma", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(firstModel.name));
     screen.getByRole("button", { name: pickerName("Modelos") }).focus(); await app.user.keyboard("{Enter}");
     const option = await screen.findByRole("option", { name: firstModel.name });
-    expect(option).toHaveAccessibleDescription("Entrada USD 0,13 · salida USD 1,00 por millón de tokens");
+    expect(option).toHaveAccessibleDescription("Entrada USD 0,125 · salida USD 1,00 por millón de tokens");
     await app.user.keyboard("{Escape}");
   });
   it("sin clave muestra Sin configurar y da prioridad al aviso de cambios", async () => {
@@ -283,7 +283,7 @@ describe("catálogo y configuración de plataforma", () => {
     expect(wire[0].body).not.toHaveProperty("technicalRevision");
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument()); expect(add).toHaveFocus();
   });
-  it("editar usa versión de apertura y cerrar abandona Retry; catálogo conserva presentación MinorUnits", async () => {
+  it("editar usa versión de apertura y cerrar abandona Retry; catálogo conserva la precisión de la tarifa", async () => {
     const wire: UpdateAssistantModelRequest[] = [];
     server.use(http.put(`/api/platform/assistant/models/${firstModel.id}`, async ({ request }) => { wire.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.error(); }));
     const app = mountSettings(platformManager, catalogPath);
@@ -296,7 +296,7 @@ describe("catálogo y configuración de plataforma", () => {
     await waitFor(() => expect(app.client.getMutationCache().getAll().at(-1)?.state.status).toBe("error")); const mutation = app.client.getMutationCache().getAll().at(-1)!;
     await app.user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
     await act(async () => { await expect(mutation.execute(mutation.state.variables)).rejects.toMatchObject({ name: "AbortError" }); }); expect(wire).toHaveLength(1);
-    expect(screen.getAllByText("USD 0,13")).not.toHaveLength(0);
+    expect(screen.getAllByText("USD 0,125")).not.toHaveLength(0);
   });
   it("cambiar de grupo cancela el Retry del diálogo de modelos con la señal del editor", async () => {
     let requests = 0;

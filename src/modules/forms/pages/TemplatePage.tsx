@@ -75,7 +75,7 @@ function TemplateCatalogs({ catalogs }: { readonly catalogs: FormLibraryDetail["
     { id: "name", header: t("templateLibrary.catalog"), type: "text", mobile: "primary", value: (row) => row.name, sortable: true },
     { id: "source", header: sourceLabel, type: "text", value: source },
     { id: "type", header: typeLabel, type: "text", value: valueType },
-    { id: "options", header: optionsLabel, type: "integer", value: options },
+    { id: "options", header: optionsLabel, type: "integer", value: options, sortable: true },
   ];
   return <Section title={t("templateLibrary.includedCatalogs")} headingIcon={<FileText className="size-4" />}>
     {narrow && catalogs.length > 1 ? <FilterBar label={t("templateLibrary.includedCatalogs")} filters={[]} phoneTools="none" onClear={() => setSort("name")}

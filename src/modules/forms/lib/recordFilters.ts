@@ -13,7 +13,7 @@ import type {
   FormRespondentKind,
   SearchFormRecordsRequest,
 } from "../api/types";
-import { formRecordFullPath, formRecordsPath } from "../registration";
+import { formApprovalQueuePath, formRecordFullPath, formRecordsPath } from "../registration";
 import { formatRespondentName, isFileQuestion } from "./values";
 
 /**
@@ -66,8 +66,23 @@ export function recordFullHref(formId: string, recordId: string, currentSearch: 
   return `${formRecordFullPath(formId, recordId)}${clean}`;
 }
 
-export function approvalFullHref(formId: string, recordId: string, taskId: string): string {
-  return `${formRecordFullPath(formId, recordId)}?vista=por-aprobar&respuesta=${encodeURIComponent(taskId)}`;
+// La ficha de aprobación solo necesita la página de origen, sin filtros ni la orden de abrir la primera tarea.
+function approvalPaging(search: string): string {
+  const params = new URLSearchParams(search);
+  const paging = new URLSearchParams();
+  for (const key of ["aprobaciones-page", "aprobaciones-pageSize"]) {
+    const value = params.get(key);
+    if (value && /^[1-9]\d*$/.test(value)) paging.set(key, value);
+  }
+  return paging.size ? "&" + paging.toString() : "";
+}
+
+export function approvalFullHref(formId: string, recordId: string, taskId: string, search: string): string {
+  return `${formRecordFullPath(formId, recordId)}?vista=por-aprobar&respuesta=${encodeURIComponent(taskId)}${approvalPaging(search)}`;
+}
+
+export function approvalReturnHref(formId: string, search: string): string {
+  return formApprovalQueuePath(formId) + approvalPaging(search);
 }
 
 /** «Volver a las respuestas» desde la pantalla completa: la planilla con el orden, las versiones y las columnas de la dirección. */

@@ -7,7 +7,7 @@ import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { formRecordsByFormQueryRoot } from "../api/records";
-import { formApprovalsQueryRoot } from "../api/workflow";
+import { formApprovalsQueryRoot, formRecordWorkflowQueryKey } from "../api/workflow";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, FormRecordDetailResponse, FormRecordWorkflow, SearchFormRecordsRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
@@ -937,4 +937,32 @@ it("si falla la conexión al comprobar la versión actual tras 409 al abrir Corr
   expect(notice).toBeVisible();
   expect(notice.closest("[role=status]")).not.toBeNull();
   expect(router.state.location.search).toBe("?vista=todas&respuesta=record-9");
+});
+
+it("al perder solo aprobación mantiene lo escrito en la corrección de la planilla y al salir ya no permite decidir", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))));
+  const { user, client } = mountForms(corrector, `${planilla}?vista=todas&respuesta=record-1`);
+  expect(await screen.findByRole("button", { name: "Aprobar" })).toBeVisible();
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  const reason = { name: "Motivo de la corrección" };
+  await user.type(await screen.findByRole("textbox", reason), "Dato revisado");
+  const without = formsMember(["formrecords.read", "formrecords.correct"], ["forms"]);
+  server.use(
+    http.get("/api/me", () => HttpResponse.json(without)),
+    http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json({ activity: [], approval: {
+      taskId: "task-1", state: "Open", roleName: "Supervisión de visitas", canDecide: false,
+      reasonRequired: true, requestedAtUtc: tasks[0].submittedAtUtc,
+    } } satisfies FormRecordWorkflow)),
+  );
+  await settle(() => client.setQueryData(currentUserQueryKey, without));
+  await client.invalidateQueries({ queryKey: formRecordWorkflowQueryKey(formId, "record-1") });
+  expect(screen.getByRole("textbox", reason)).toHaveValue("Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  // El nombre actualizado demuestra que volvimos al circuito abierto y ya se releyó.
+  expect(await screen.findByText("Supervisión de visitas")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Corregir" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Aprobar" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Rechazar" })).not.toBeInTheDocument();
 });

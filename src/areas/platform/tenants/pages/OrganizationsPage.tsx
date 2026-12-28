@@ -118,7 +118,7 @@ export function OrganizationsPage() {
         <DataTable columns={columns} preferList={narrow} rows={rows} rowKey={(row) => row.id}
           mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={organizationException(row)} trailing={rowActions(row)} />}
             isLoading={organizations.isPending} isFetching={organizations.isFetching} error={organizations.error ? apiErrorMessage(organizations.error, t) : undefined}
-            onRetry={() => { void organizations.refetch(); void globalCounts.refetch(); }} emptyTitle={t(filtered ? "platformTenants:empty.filtered" : "platformTenants:empty.all")}
+            failure={organizations.error} onRetry={() => { void organizations.refetch(); void globalCounts.refetch(); }} emptyTitle={t(filtered ? "platformTenants:empty.filtered" : "platformTenants:empty.all")}
             emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformTenants:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
