@@ -74,6 +74,14 @@
     "permissionsRequired": "Elegí al menos un permiso de plataforma."
   },
   "permissions": {
+    "platform.modules.read": {
+      "name": "Ver módulos",
+      "description": "Consultar el catálogo y los pedidos de las organizaciones."
+    },
+    "platform.modules.manage": {
+      "name": "Administrar módulos",
+      "description": "Cambiar la oferta de módulos y aprobar o rechazar pedidos."
+    },
     "platform.tenants.read": {
       "name": "Ver organizaciones",
       "description": "El listado y la ficha de cada organización."
@@ -116,6 +124,7 @@
     }
   },
   "permissionAreas": {
+    "platform.modules": "Módulos",
     "platform.tenants": "Organizaciones",
     "platform.accounts": "Cuentas",
     "platform.recoveries": "Recuperaciones",

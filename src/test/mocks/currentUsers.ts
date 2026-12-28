@@ -48,7 +48,7 @@ export const businessWithoutPermissions: MeResponse = withPermissions(businessUs
 export const businessRoleManager: MeResponse = withPermissions(businessUser, ["roles.read", "roles.manage"]);
 
 /// La Dueña: el rol de toda la organización trae también los permisos de miembros de cada empresa.
-const ownerPermissions: readonly Permission[] = ["users.read", "users.invite", "users.manage", "roles.read", "roles.manage", "companies.read", "companies.manage", "company.members.read", "company.members.manage", "settings.read", "settings.manage", "publicpage.manage", "audit.read"];
+const ownerPermissions: readonly Permission[] = ["modules.read", "modules.manage", "users.read", "users.invite", "users.manage", "roles.read", "roles.manage", "companies.read", "companies.manage", "company.members.read", "company.members.manage", "settings.read", "settings.manage", "publicpage.manage", "audit.read"];
 
 export const businessE6Admin: MeResponse = withPermissions(businessUser, ownerPermissions);
 
@@ -69,6 +69,7 @@ export const businessSettingsReader: MeResponse = withPermissions(businessUser, 
 const operatorPermissions: readonly PlatformPermission[] = [
   "platform.tenants.read", "platform.tenants.manage", "platform.accounts.read", "platform.accounts.manage",
   "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage", "platform.audit.read",
+  "platform.modules.read", "platform.modules.manage",
   "platform.settings.read", "platform.settings.manage",
 ];
 

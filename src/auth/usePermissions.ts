@@ -5,6 +5,7 @@ import { useCurrentUser } from "./useCurrentUser";
 /// Los permisos del catálogo del back (`Domain/Authorization/Permissions.cs`) que valen en toda la organización.
 export const organizationPermissions = [
   "users.read", "users.invite", "users.manage",
+  "modules.read", "modules.manage",
   "roles.read", "roles.manage", "roles.assign",
   "companies.read", "companies.manage",
   "settings.read", "settings.manage",
@@ -20,7 +21,7 @@ export const platformPermissions = [
   "platform.tenants.read", "platform.tenants.manage",
   "platform.accounts.read", "platform.accounts.manage",
   "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage",
-  "platform.audit.read", "platform.settings.read", "platform.settings.manage",
+  "platform.audit.read", "platform.modules.read", "platform.modules.manage", "platform.settings.read", "platform.settings.manage",
 ] as const;
 
 export type OrganizationPermission = (typeof organizationPermissions)[number];
