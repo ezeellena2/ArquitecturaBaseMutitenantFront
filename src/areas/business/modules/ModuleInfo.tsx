@@ -4,26 +4,17 @@ import { useTranslation } from "react-i18next";
 import type { OrganizationModuleResponse } from "@/shared/api/types";
 import { defineStatusTones } from "@/shared/format/statusTones";
 import { useFormat } from "@/shared/format/useFormat";
-import { useModuleRegistry } from "@/shared/modules/useModules";
+import { ModuleIcon } from "@/shared/modules/ModuleIcon";
 import { CompactIdentity } from "@/shared/ui/app/ListRow";
 import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
-import { GridIcon, type IconComponent } from "@/shared/ui/icons";
+import type { IconComponent } from "@/shared/ui/icons";
 import { StatusDot } from "@/shared/ui/StatusDot";
 
 type Module = OrganizationModuleResponse;
 const tones = defineStatusTones("OrganizationModuleState", {
   On: "success", Off: "neutral", Requested: "pending", Rejected: "warning",
 });
-
-export function ModuleIcon({ id, large }: { id: string; large?: boolean }) {
-  const Icon = useModuleRegistry().find((entry) => entry.id === id)?.catalogIcon ?? GridIcon;
-  return <span aria-hidden="true" className={large
-    ? "grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--marca-t)] text-[var(--marca-tx)]"
-    : "grid size-8 shrink-0 place-items-center rounded-xl bg-[var(--marca-t)] text-[var(--marca-tx)]"}>
-    <Icon className={large ? "size-5" : "size-4.5"} />
-  </span>;
-}
 
 function State({ row, compact }: { row: Module; compact?: boolean }) {
   const { t } = useTranslation("modules");

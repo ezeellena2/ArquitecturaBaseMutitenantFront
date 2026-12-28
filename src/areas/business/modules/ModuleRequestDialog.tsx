@@ -17,7 +17,7 @@ import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormError } from "@/shared/ui/FormError";
 import { cancelModuleRequest, organizationModulesQueryRoot, requestModule } from "./api/modules";
-import { ModuleIcon } from "./ModuleInfo";
+import { ModuleIcon } from "@/shared/modules/ModuleIcon";
 
 type Proposal = Extract<AssistantProposal<unknown>, { status: "ready" }>;
 export interface ModuleIntent {
