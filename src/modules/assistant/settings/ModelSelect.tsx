@@ -11,7 +11,7 @@ export function ModelSelect({ models, selected, nameless, remote, value, onChang
   const { t } = useTranslation("assistant"); const format = useFormat();
   const saved = selected ?? models.find((model) => model.id === value);
   const optionFor = (model: AssistantModelPriceResponse): PickerOption => ({ value: model.id, label: model.name,
-    description: t("settings.modelPrices", { input: format.formatMoney(model.inputPricePerMillion), output: format.formatMoney(model.outputPricePerMillion) }) });
+    description: t("settings.modelPrices", { input: format.formatTariff(model.inputPricePerMillion), output: format.formatTariff(model.outputPricePerMillion) }) });
   // Lo guardado que ya no se ofrece va primero, apagado con su motivo: se ve qué hay, pero no se vuelve a elegir.
   return <Picker id={id} {...aria} remote={remote} value={value || null} placeholder={t("settings.selectModel")}
     onChange={(next) => { if (next !== value) onChange(next); }}

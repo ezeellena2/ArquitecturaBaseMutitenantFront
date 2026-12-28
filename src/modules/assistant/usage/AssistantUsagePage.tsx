@@ -52,7 +52,7 @@ export function AssistantUsagePage({ me }: ModuleContentProps) {
   useEffect(() => {
     if (!query.isPlaceholderData && rows?.items.length === 0 && rows.totalCount > 0 && rows.totalPages && rows.totalPages !== currentPage) setPage(rows.totalPages);
   }, [query.isPlaceholderData, rows, currentPage, setPage]);
-  if (!data && query.isError && month !== null) return <LoadErrorPage screen={t("usage.heading")} onRetry={retry} />;
+  if (!data && query.isError && month !== null) return <LoadErrorPage screen={t("usage.heading")} failure={query.error} onRetry={retry} />;
 
   // Una cuenta eliminada no tiene fila por persona: con consumo en el mes, el resumen y «Por día» siguen a mano.
   const empty = data !== undefined && !hasRows && data.totalQueries === 0 && !query.isError;
@@ -82,7 +82,7 @@ export function AssistantUsagePage({ me }: ModuleContentProps) {
         </> : <>
           <AssistantUsageSummary data={data} platform={platform} />
           {usageOnly}
-          <AssistantUsageRows rows={data.rows.items} view={platform ? "organization" : group} loading={previousGroup} fetching={query.isFetching} error={error} retry={retry}
+          <AssistantUsageRows rows={data.rows.items} view={platform ? "organization" : group} loading={previousGroup} fetching={query.isFetching} error={error} failure={query.error} retry={retry}
             onViewChange={(view) => filters.setFilter("groupBy", view === "person" ? "person" : undefined)} footer={footer} />
         </>}
     </div>

@@ -53,7 +53,7 @@ export function useFolderRouteState(): (folder: Omit<FolderBreadcrumbContext, "o
  * pantalla dueña de la ruta y las recuerda mientras siga montada: filtrar, abrir una respuesta o pasar a la carga cambia la
  * dirección sin repetir de dónde se vino.
  */
-export function useFolderBreadcrumb(): void {
+export function useFolderBreadcrumb(): FolderRouteState | undefined {
   const { state } = useLocation();
   const { data: user } = useCurrentUser();
   const arrived = (state as FolderRouteState | null | undefined)?.fromFolder;
@@ -69,6 +69,7 @@ export function useFolderBreadcrumb(): void {
     ? [{ label: root }, ...(subfolder ? [{ label: subfolder }] : [])]
     : undefined;
   useBreadcrumbTrail(items);
+  return context && root ? { fromFolder: context } : undefined;
 }
 
 /** Invalida menú, paneles, selectores y badges de carpetas en formularios y catálogos. */

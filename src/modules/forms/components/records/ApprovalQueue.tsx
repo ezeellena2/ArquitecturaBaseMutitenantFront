@@ -146,7 +146,7 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   const showRecord = canRead && task !== undefined && !phone;
   useRecordArrowKeys(!showRecord && !phone, previousId, nextId, onSelect);
   if (phone && canRead && task) {
-    return <Navigate replace to={approvalFullHref(formId, task.recordId, taskId)} state={recordLinkState(task.displayNumber)} />;
+    return <Navigate replace to={approvalFullHref(formId, task.recordId, taskId, location.search)} state={recordLinkState(task.displayNumber)} />;
   }
   if (showRecord) {
     return <QuickView scopeKey={scopeKey} formId={formId} recordId={task.recordId} knownNumber={task.displayNumber}

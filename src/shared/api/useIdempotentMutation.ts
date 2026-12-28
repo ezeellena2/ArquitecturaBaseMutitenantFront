@@ -91,3 +91,15 @@ export function useIdempotentMutation<TData, TVariables>(
     },
   });
 }
+
+/** Compara cuerpos de datos planos de la API. Respeta el orden de las listas, no el de las propiedades. */
+export function sameRequestBody(previous: unknown, next: unknown): boolean {
+  if (previous === next) return true;
+  if (Array.isArray(previous)) return Array.isArray(next) && previous.length === next.length
+    && previous.every((value, index) => sameRequestBody(value, next[index]));
+  if (!previous || typeof previous !== "object" || !next || typeof next !== "object" || Array.isArray(next)) return false;
+  const entries = Object.entries(previous);
+  const other = next as Record<string, unknown>;
+  return entries.length === Object.keys(other).length && entries.every(([key, value]) =>
+    Object.hasOwn(other, key) && sameRequestBody(value, other[key]));
+}

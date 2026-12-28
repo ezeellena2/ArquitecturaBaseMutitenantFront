@@ -11,6 +11,7 @@ import { businessE6Admin, businessWithoutPermissions } from "@/test/mocks/curren
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { asPhone } from "@/test/utils/phone";
+import { rateLimited, waitForManualRetry } from "@/test/utils/retryAfter";
 
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures);
@@ -204,6 +205,36 @@ describe("AuditPage", () => {
     expect(within(detail).getByText("Sin roles")).toHaveClass("line-through");
     await user.click(within(detail).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it.each([false, true])("un 429 en la segunda tanda impide adelantarla con Cargar más (teléfono: %s)", async (phone) => {
+    const restore = phone ? asPhone() : undefined;
+    const user = userEvent.setup();
+    const cursors: (string | null)[] = [];
+    const event = { occurredAtUtc: "2026-10-02T12:00:00Z", actorKind: "System", actorText: "Sistema", changes: [] };
+    server.use(http.get("/api/organization/audit", ({ request }) => {
+      const after = new URL(request.url).searchParams.get("after");
+      cursors.push(after);
+      if (cursors.length === 2) return rateLimited();
+      return HttpResponse.json(after === "cursor-1"
+        ? { items: [{ ...event, id: "b", actionText: "Creó un rol" }], hasMore: false }
+        : { items: [{ ...event, id: "a", actionText: "Modificó un rol" }], nextCursor: "cursor-1", hasMore: true });
+    }));
+    try {
+      renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
+      const more = await screen.findByRole("button", { name: "Cargar más" });
+      const retry = await waitForManualRetry(async () => {
+        await user.click(more);
+        await screen.findByRole("button", { name: /Reintentá en/ });
+        expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+      });
+      expect(cursors).toEqual([null, "cursor-1"]);
+      await user.click(retry);
+      await user.click(await screen.findByRole("button", { name: "Cargar más" }));
+      expect(await screen.findByText("Creó un rol")).toBeVisible();
+      expect(screen.getByText("Modificó un rol")).toBeVisible();
+      expect(cursors).toEqual([null, "cursor-1", null, "cursor-1"]);
+    } finally { restore?.(); }
   });
 
   // Por cursor (paginado-y-listados.md, `useCursorList`): la primera tanda va sin cursor; «Cargar más» pide la siguiente

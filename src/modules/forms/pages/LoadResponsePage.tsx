@@ -55,7 +55,7 @@ export function LoadResponsePage({ me }: ModuleContentProps) {
 
 /** Las rutas de carga y planilla tienen el mismo dueño montado: «Pantalla completa» conserva hasta el intento de subida. */
 function EntryWorkspace({ formId, me }: ModuleContentProps & { readonly formId: string }) {
-  useFolderBreadcrumb();
+  const folder = useFolderBreadcrumb();
   const location = useLocation();
   const navigate = useNavigate();
   const page = useMatch({ path: `${formsPath}/:id/cargar`, end: true }) !== null;
@@ -68,7 +68,7 @@ function EntryWorkspace({ formId, me }: ModuleContentProps & { readonly formId: 
     if (close) setPanelSession(null);
   }
   return <>
-    {!page && <FormRecordsPage me={me} entryPanelOpen={panel}
+    {!page && <FormRecordsPage me={me} folder={folder} entryPanelOpen={panel}
       onOpenEntryPanel={() => setPanelSession({ returnHref: recordsReturnHref(formId, location.search), open: true })}
       savedRecordId={savedRecordId} onSavedRecordHandled={(recordId) => setSavedRecordId((current) => current === recordId ? null : current)} />}
     {(page || panel) && <EntryOpening formId={formId} page={page} returnHref={panelSession?.returnHref ?? formsPath}

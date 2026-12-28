@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { ErrorPageFrame } from "./ErrorPageFrame";
 import { ErrorIcon } from "./icons";
 
@@ -6,8 +7,10 @@ import { ErrorIcon } from "./icons";
 /// la pantalla porque no cargó lo que la arma (la ficha, la configuración, /api/me). Al centro, el ícono de alerta en
 /// su círculo, «No pudimos abrir esta pantalla» y «Reintentar», que lo vuelve a pedir. Sin el texto del error: lo que
 /// pasó se dice en el título.
-export function LoadErrorPage({ onRetry, back, screen, standalone }: {
+export function LoadErrorPage({ onRetry, failure, back, screen, standalone }: {
   onRetry: () => void;
+  /** La causa de la consulta, para respetar la espera de un 429 al abrir la pantalla. */
+  failure?: unknown;
   /** En el teléfono, a dónde vuelve ‹ (una ficha, a su lista). */
   back?: { to: string; label: string };
   /** En el teléfono, el nombre de la pantalla en la barra («Usuario»). */
@@ -16,10 +19,12 @@ export function LoadErrorPage({ onRetry, back, screen, standalone }: {
   standalone?: boolean;
 }) {
   const { t } = useTranslation("errors");
+  const limit = useRetryAfterOf(failure);
   return <ErrorPageFrame
     icon={<ErrorIcon className="size-5 text-[var(--peligro)]" />}
     title={t("loadFailed")}
     onRetry={onRetry}
+    retryIn={limit.label}
     back={back}
     screen={screen}
     standalone={standalone}

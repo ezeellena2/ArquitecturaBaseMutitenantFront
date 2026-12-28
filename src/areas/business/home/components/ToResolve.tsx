@@ -20,13 +20,13 @@ export function ToResolve({ groups, onOpen }: { groups: readonly PendingRowGroup
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const rows = groups.flatMap((group) => group.rows);
   const columns: Column<PendingRow>[] = [
-    { id: "title", header: t("toResolve.pending"), type: "custom", mobile: "primary", className: "w-[48%]",
+    { id: "title", header: t("toResolve.pending"), type: "custom", mobile: "primary",
       // Tablero Inicio-Org (base de la 12): un dato por celda, el pendiente entero.
       cell: (row) => <PendingIdentity row={row} onOpen={onOpen} /> },
-    { id: "state", header: t("toResolve.state"), type: "custom", cell: (row) =>
+    { id: "state", header: t("toResolve.state"), type: "custom", className: "w-32", cell: (row) =>
       <StatusDot tone={row.tone} label={row.state} /> },
     { id: "since", header: t("toResolve.since"), type: "date", className: "w-30.5", value: (row) => row.since },
-    // Columnas del tablero: 1.6fr, 1fr, 110px y 96px, más los márgenes de cada celda. DataTable fija la de
+    // Estado reserva el ancho de «Borrador» y el título aprovecha el resto. DataTable fija la de
     // acciones en 50 px; el ! la deja en la del tablero.
     { id: "action", header: t("toResolve.action"), type: "actions", className: "w-29.5!", cell: (row) =>
       <Link to={row.to} className="text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">{row.action}</Link> },

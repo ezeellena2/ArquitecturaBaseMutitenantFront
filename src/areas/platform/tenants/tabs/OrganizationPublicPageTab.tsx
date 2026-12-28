@@ -60,7 +60,7 @@ export function OrganizationPublicPageTab({ organization, query, write, onWrite,
         ...(state(page) === "Published" ? [{ label: t("platformTenants:publicPage.publishedOn"), value: <DateText value={page.publishedAtUtc} /> }] : []),
         ...(state(page) === "Blocked" ? [{ label: t("platformTenants:detail.historyColumns.reason"), value: reason(page) || <EmptyValue />, wide: true }] : []),
       ]} trailing={rowActions(page)} />}
-      error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} /></Surface>
+      error={query.error ? apiErrorMessage(query.error, t) : undefined} failure={query.error} onRetry={() => { void query.refetch(); }} /></Surface>
     {confirmation ? <PublicPageReasonDialog organization={organization} confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) onConflict(); setConfirmation((current) => current === confirmation ? null : current);
     }} onSuccess={(response) => {

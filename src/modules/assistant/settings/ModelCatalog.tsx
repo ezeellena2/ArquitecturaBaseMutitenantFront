@@ -55,14 +55,14 @@ export function ModelCatalog({ scope, onEdit, onAdd, addInBand = false }: {
   const columns: Column<AssistantModelPriceResponse>[] = [
     { id: "name", header: t("assistant:settings.name"), type: "custom", cell: identity, mobile: "primary" },
     { id: "providerModelId", header: t("assistant:settings.catalogId"), type: "text", value: (row) => row.providerModelId },
-    { id: "inputPricePerMillion", header: t("assistant:settings.catalogInputPrice"), type: "money", value: (row) => row.inputPricePerMillion },
-    { id: "outputPricePerMillion", header: t("assistant:settings.catalogOutputPrice"), type: "money", value: (row) => row.outputPricePerMillion },
+    { id: "inputPricePerMillion", header: t("assistant:settings.catalogInputPrice"), type: "money", precision: "technical-tariff", value: (row) => row.inputPricePerMillion },
+    { id: "outputPricePerMillion", header: t("assistant:settings.catalogOutputPrice"), type: "money", precision: "technical-tariff", value: (row) => row.outputPricePerMillion },
     { id: "isActive", header: t("assistant:settings.state"), type: "custom", cell: state },
   ];
   const card = (model: AssistantModelPriceResponse) => <ListCard layout="stacked" title={identity(model)} fields={[
     { label: t("assistant:settings.catalogId"), value: model.providerModelId },
-    { label: t("assistant:settings.catalogInputPrice"), value: <MoneyText value={model.inputPricePerMillion} /> },
-    { label: t("assistant:settings.catalogOutputPrice"), value: <MoneyText value={model.outputPricePerMillion} /> },
+    { label: t("assistant:settings.catalogInputPrice"), value: <MoneyText precision="technical-tariff" value={model.inputPricePerMillion} /> },
+    { label: t("assistant:settings.catalogOutputPrice"), value: <MoneyText precision="technical-tariff" value={model.outputPricePerMillion} /> },
     { label: t("assistant:settings.state"), value: state(model) },
   ]} />;
   const empty = filtered ? {

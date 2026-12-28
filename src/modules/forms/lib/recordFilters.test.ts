@@ -3,6 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FormRecordColumnResponse } from "../api/types";
 import {
+  approvalFullHref,
+  approvalReturnHref,
   buildFormRecordFilters,
   compareCanonicalDecimals,
   defaultRecordSort,
@@ -102,4 +104,13 @@ it("lleva el canal App al filtro de las respuestas como web", () => {
   expect(buildFormRecordFilters({
     debouncedSearch: "", companies: [], respondents: [], channels: ["web"], versions: [], received: null, conditions: [],
   })).toEqual({ channel: ["web"] });
+});
+
+it("solo conserva la página y el tamaño de Por aprobar al abrir, avanzar y volver", () => {
+  const paging = "&aprobaciones-page=3&aprobaciones-pageSize=20";
+  const first = approvalFullHref("f", "r", "t", "?privado=x&abrir=primera" + paging);
+  const second = approvalFullHref("f", "s", "u", new URL(first, "https://example.test").search);
+  expect(second).toBe("/org/formularios/f/respuestas/s/completa?vista=por-aprobar&respuesta=u" + paging);
+  expect(approvalReturnHref("f", new URL(second, "https://example.test").search))
+    .toBe("/org/formularios/f/respuestas?vista=por-aprobar" + paging);
 });

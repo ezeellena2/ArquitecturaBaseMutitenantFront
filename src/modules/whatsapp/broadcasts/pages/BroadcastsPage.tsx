@@ -113,7 +113,7 @@ export function BroadcastsPage({ me }: ModuleContentProps) {
                 {broadcastDateCell(broadcast)}
               </span>} />}
             isLoading={broadcasts.isPending} isFetching={broadcasts.isFetching}
-            error={broadcasts.error ? apiErrorMessage(broadcasts.error, t) : undefined} onRetry={() => { void broadcasts.refetch(); }}
+            error={broadcasts.error ? apiErrorMessage(broadcasts.error, t) : undefined} failure={broadcasts.error} onRetry={() => { void broadcasts.refetch(); }}
             emptyTitle={filtered ? t("whatsapp:broadcasts.empty.filtered") : t("whatsapp:broadcasts.empty.all")}
             emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}

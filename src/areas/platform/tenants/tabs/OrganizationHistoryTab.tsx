@@ -29,7 +29,7 @@ export function OrganizationHistoryTab({ id }: { id: string }) {
     <DataTable columns={createOrganizationHistoryColumns(t, show)} rows={history.items} rowKey={(row) => row.id}
       mobileRow={(row) => <CompactPhoneRow identity={historyIdentity(row, show)} summary={<DateText value={row.occurredAtUtc} kind="dateTime" />} />}
       isLoading={history.isPending} isFetching={history.isFetching} error={history.error ? apiErrorMessage(history.error, t) : undefined}
-      onRetry={() => { void history.refetch(); }} emptyTitle={t("platformTenants:detail.historyEmpty")} />
+      failure={history.error} onRetry={() => { void history.refetch(); }} emptyTitle={t("platformTenants:detail.historyEmpty")} />
     <LoadMore hasMore={history.hasNextPage} isLoading={history.isFetchingNextPage} onLoadMore={() => { void history.fetchNextPage(); }} />
     {selection && read && (after === null || typeof after === "string") ? <QuickDetail selection={selection} onClose={close}
       title={t("platformTenants:quick.history")} queryKey={tenantHistoryQueryKey(id)}
