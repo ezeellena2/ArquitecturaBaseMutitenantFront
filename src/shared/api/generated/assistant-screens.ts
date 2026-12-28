@@ -29,7 +29,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [],
     "helpTopics": [
       "personal.account",
-      "identity.signin"
+      "identity.signin",
+      "business.dataExport"
     ],
     "texts": {
       "es": {
@@ -1647,7 +1648,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [],
     "helpTopics": [
       "personal.account",
-      "identity.signin"
+      "identity.signin",
+      "personal.dataExport"
     ],
     "texts": {
       "es": {

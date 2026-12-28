@@ -112,6 +112,7 @@ export type AcceptLegalRequest = ApiSchemas["AcceptLegalHttpRequest"];
 export type PendingLegalDocument = ApiSchemas["PendingLegalDocumentResponse"];
 export type RequestAccountDeletionRequest = ApiSchemas["RequestAccountDeletionHttpRequest"];
 export type AccountDeletionResponse = ApiSchemas["AccountDeletionResponse"];
+export type DataExportResponse = ApiSchemas["DataExportResponse"];
 export type CancelAccountDeletionRequest = ApiSchemas["CancelAccountDeletionHttpRequest"];
 export type CancelAccountDeletionResponse = ApiSchemas["CancelAccountDeletionHttpResponse"];
 export type PendingDeletionState = ApiSchemas["PendingDeletionState"];

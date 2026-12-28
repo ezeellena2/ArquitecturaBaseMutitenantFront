@@ -26,10 +26,12 @@ import { useAuth } from "react-oidc-context";
 import { showDeletionRequested } from "@/auth/deletionRequestStatus";
 import { useFormat } from "@/shared/format/useFormat";
 import { AccountDeletionDialog } from "../components/AccountDeletionDialog";
+import { DataExportItem } from "../components/DataExportItem";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { InfoButton } from "@/shared/ui/InfoButton";
 import { ModuleAccount } from "@/shared/modules/ModuleRegistry";
 
+/** Reúne perfil, ingreso y privacidad de la cuenta actual en los dos accesos de la persona. */
 export function AccountPage() {
   const { t } = useTranslation(["common", "account"]);
   const { data, isPending, refetch } = useCurrentUser();
@@ -58,14 +60,21 @@ export function AccountPage() {
     queryClient.clear();
   }
   useEffect(() => {
-    if (handledGoogle.current || (!params.has("google") && !params.has("error"))) return;
-    handledGoogle.current = true;
-    if (params.get("google") === "linked") { toastSuccess(t("account:googleLinked")); refresh(); }
-    else if (params.has("error")) {
-      const key = params.get("error") === "Identity.Google.AlreadyUsed" ? "googleAlreadyUsed" : params.get("error") === "Auth.ExternalLogin.EmailNotVerified" ? "googleEmailNotVerified" : "googleFailed";
-      toastError(t(`account:${key}`));
+    const google = !handledGoogle.current && (params.has("google") || params.has("error"));
+    const id = params.get("dataExport");
+    if (!google && (id === null || !data)) return;
+    const clean = new URLSearchParams(params);
+    if (google) {
+      handledGoogle.current = true;
+      if (params.get("google") === "linked") { toastSuccess(t("account:googleLinked")); refresh(); }
+      else if (params.has("error")) {
+        const key = params.get("error") === "Identity.Google.AlreadyUsed" ? "googleAlreadyUsed" : params.get("error") === "Auth.ExternalLogin.EmailNotVerified" ? "googleEmailNotVerified" : "googleFailed";
+        toastError(t(`account:${key}`));
+      }
+      clean.delete("google"); clean.delete("error");
     }
-    const clean = new URLSearchParams(params); clean.delete("google"); clean.delete("error"); setParams(clean, { replace: true });
+    if (id !== null && data) clean.delete("dataExport");
+    setParams(clean, { replace: true });
   });
   if (isPending) return <p role="status" className="p-4 text-[0.8125rem] lg:px-6 lg:py-5">{t("states.loading")}</p>;
   // «Criterio · Avisos» (Pantalla de error): sin /api/me no hay nada que mostrar (LegalAcceptanceGate lo ve primero).
@@ -81,6 +90,9 @@ export function AccountPage() {
     <ModuleAccount />
     <Section title={t("account:privacy")} headingIcon={<LockKeyhole className="size-4" />}>
       <List label={t("account:privacy")}>
+        {data.access === "consumer" || data.access === "business" ? <DataExportItem accountId={data.id}
+          email={methods.data?.dataExportEmail ?? null} loading={!methods.data || methods.isError}
+          initialDownloadId={params.get("dataExport")} onAddEmail={() => setAddOpen(true)} onRefresh={refresh} /> : null}
         <ListItem icon={<Trash2 aria-hidden="true" />} title={<span className="inline-flex items-center gap-1.5">{t("account:deletion")}
           {deletionBlocked ? <InfoButton label={t("account:deletionBlockedInfo")} onClick={() => setDeletionBlockedOpen(true)} /> : null}
         </span>}>
