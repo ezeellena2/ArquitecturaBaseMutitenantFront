@@ -10,6 +10,20 @@ import { useResolvedAssistantContext } from "./assistantContextStore";
 import { matchAssistantScreen } from "./matchScreen";
 
 describe("matchAssistantScreen", () => {
+  it("distingue las vistas de Trabajos y conserva la clave completa solo en la ficha", () => {
+    const route = "/plataforma/trabajos";
+    const id = "rate-limit.counter-cleanup";
+    expect(matchAssistantScreen("platform", route)?.screen.key).toBe("platform.jobs");
+    expect(matchAssistantScreen("platform", route + "/trabados")?.screen.key).toBe("platform.jobs.stuck");
+    expect(matchAssistantScreen("platform", route + "/tecnico")?.screen.key).toBe("platform.jobs.technical");
+    expect(matchAssistantScreen("platform", route, "?trabajo=" + id)).toMatchObject({
+      screen: { key: "platform.jobs.detail" }, record: { type: "job", id },
+    });
+    for (const access of ["business", "consumer"] as const) {
+      expect(matchAssistantScreen(access, route, "?trabajo=" + id)).toBeNull();
+    }
+  });
+
   it("prefiere segmentos estáticos sobre dinámicos", () => {
     expect(matchAssistantScreen("business", "/org/roles/nuevo")?.screen.key).toBe("business.roles.new");
     const detail = matchAssistantScreen("business", "/org/roles/01900000-0000-7000-8000-000000000001");

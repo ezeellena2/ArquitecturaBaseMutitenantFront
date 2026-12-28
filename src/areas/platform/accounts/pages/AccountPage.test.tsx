@@ -248,7 +248,10 @@ describe("Ficha de Cuenta de Plataforma", () => {
     const user = userEvent.setup(); open(); await user.click(await screen.findByRole("button", { name: "Cambiar permisos" }));
     const table = await screen.findByRole("table", { name: "Permisos de plataforma" });
     const areas = within(table).getAllByRole("button", { name: /^Abrir o cerrar / }).map((area) => area.getAttribute("aria-label"));
-    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"].map((name) => "Abrir o cerrar " + name));
+    await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Trabajos" }));
+    expect(within(table).getByRole("checkbox", { name: "Ver trabajos" })).toBeVisible();
+    await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Trabajos" }));
+    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "Trabajos", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"].map((name) => "Abrir o cerrar " + name));
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Organizaciones" })).toHaveAttribute("aria-expanded", "true");
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" })).toHaveAttribute("aria-expanded", "false");
     await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" }));

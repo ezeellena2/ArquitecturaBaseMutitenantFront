@@ -112,7 +112,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   const { profiles, status } = useProfiles();
   const [detached, setDetached] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const resolved = useResolvedAssistantContext(me.access, i18n.language);
+  const current = useResolvedAssistantContext(me.access, i18n.language);
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -123,6 +123,10 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   const configurationPath = me.access === "platform" ? "/plataforma/asistente/configuracion" : "/org/asistente/configuracion";
   const usagePath = me.access === "platform" ? "/plataforma/asistente/uso" : "/org/asistente/uso";
   const permissions = me.access === "platform" ? me.effectivePermissions.platform : me.effectivePermissions.organization;
+  // El marco sigue montado cuando el contenido pierde permiso. La dirección sola ya no habilita el contexto.
+  const hasPermission = (permission: string) => permissions.includes(permission);
+  const resolved = current && current.screen.permissions.every(hasPermission)
+    && (!current.screen.anyOfPermissions?.length || current.screen.anyOfPermissions.some(hasPermission)) ? current : null;
 
   const stateRef = useRef<AssistantStateResponse | undefined>(undefined);
   const resolvedRef = useRef(resolved);
@@ -146,7 +150,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
       onUnavailable();
     },
     organizationName: activeOrganization(me)?.name,
-    hasPermission: (permission) => permissions.includes(permission),
+    hasPermission,
     canOpenLink: (routeKey) => { const path = moduleLinkPath(routeKey); return path === null || routeAllowed(path); },
     organizationIds: me.access === "consumer" ? me.organizations.map((organization) => organization.id) : undefined,
     organizationNames: me.access === "consumer" ? Object.fromEntries(me.organizations.map((organization) => [organization.id, organization.name])) : undefined,

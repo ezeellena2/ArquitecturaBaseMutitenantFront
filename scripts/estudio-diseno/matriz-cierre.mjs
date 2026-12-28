@@ -6,6 +6,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 import { currentUsers } from "../../src/test/mocks/currentUsers.ts";
+import { scheduledJobsFixture, scheduledRunsFixture, stuckWorkFixture, technicalWorkFixture } from "../../src/test/mocks/platformJobFixtures.ts";
 import { buildVersion, prepare, sample, sampleContext } from "./prueba-usuarios.mjs";
 import { resources, visualFindings } from "./controles-visuales.mjs";
 import { themes } from "./catalogo.mjs";
@@ -56,6 +57,28 @@ export function entryOf(screen, width) {
   }
   entry ??= sample(stage, id);
   const { app } = entry;
+  if (stage === "paneles-trabajos" || screen.id === "trabajos-inicio") {
+    app.now = scheduledJobsFixture.observedAtUtc;
+    const account = accountOf(app);
+    account.firstName = "Martín";
+    if (stage === "paneles-trabajos") {
+      const assistant = sample("8b", "asistente-plat-bienvenida").app;
+      account.moduleCapabilities = accountOf(assistant).moduleCapabilities;
+    }
+    account.effectivePermissions.platform = [...new Set([...account.effectivePermissions.platform, "platform.assistant.use", "platform.jobs.read"])];
+    const job = scheduledJobsFixture.jobs.find(row => row.id === "rate-limit.counter-cleanup");
+    const runs = scheduledRunsFixture.filter(run => run.jobId === job.id);
+    const responses = {
+      "scheduled-jobs": scheduledJobsFixture,
+      ["scheduled-jobs/" + job.id]: { ...job, work: stuckWorkFixture.functions.find(row => row.key === job.function.key) ?? null },
+      "scheduled-jobs/runs": { items: runs, hasMore: false, nextCursor: null },
+      "stuck-work": stuckWorkFixture,
+      "stuck-work/technical": technicalWorkFixture,
+    };
+    for (const [path, body] of Object.entries(responses)) {
+      app.responses.push({ method: "GET", path: "/api/platform/" + path, status: 200, body: structuredClone(body) });
+    }
+  }
   if (screen.omitir) app.actions = app.actions.slice(0, -screen.omitir);
   // Los contadores del menú y los datos del Inicio se piden en muchas pantallas y hay casos anteriores a ellos.
   for (const { caso, rutas } of list.contadores) app.responses.push(...sample(...reference(caso)).app.responses.filter(r => rutas.includes(r.path)));

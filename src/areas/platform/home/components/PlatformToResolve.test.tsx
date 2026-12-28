@@ -13,6 +13,8 @@ import { fixtureAuth } from "@/test/mocks/authContext";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { platformTenantRows, platformTenantsPage } from "@/test/mocks/platformTenants";
 import { platformRecoveries } from "@/test/mocks/platformRecoveries";
+import { platformJobsHandlers } from "@/test/mocks/platformJobs";
+import { scheduledJobsFixture, upToDateWorkFixture } from "@/test/mocks/platformJobFixtures";
 import { PlatformToResolve } from "./PlatformToResolve";
 
 function mount(permissions = platformOperator.effectivePermissions.platform) {
@@ -42,6 +44,7 @@ describe("Para resolver del núcleo de Plataforma", () => {
 
   it.each([{ permissions: [] }, { permissions: ["platform.tenants.read"] }, { permissions: ["platform.recoveries.manage"] }])("$permissions consulta sólo las áreas permitidas", async ({ permissions }) => {
     const requests: string[] = [];
+    server.use(http.get("/api/platform/scheduled-jobs", () => { requests.push("jobs"); return HttpResponse.error(); }), http.get("/api/platform/stuck-work", () => { requests.push("work"); return HttpResponse.error(); }));
     server.use(http.get("/api/platform/tenants/paged", ({ request }) => { requests.push("organizations"); expect(new URL(request.url).searchParams.get("status")).toBe("PendingApproval"); return HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100)); }),
       http.get("/api/platform/recoveries/paged", ({ request }) => { requests.push("recoveries"); expect(new URL(request.url).searchParams.get("status")).toBe("Pending"); return HttpResponse.json(recoveryPage([platformRecoveries[0]!])); }));
     const app = mount(permissions);
@@ -49,6 +52,37 @@ describe("Para resolver del núcleo de Plataforma", () => {
     expect(await screen.findByRole("link", { name: "Revisar" })).toBeVisible();
     expect(requests).toEqual([permissions[0] === "platform.tenants.read" ? "organizations" : "recoveries"]);
     expect(screen.queryByText(permissions[0] === "platform.tenants.read" ? "Pablo Ortiz" : "Gamma S.A.")).not.toBeInTheDocument();
+  });
+
+  it("muestra primero un único aviso con el total y la prioridad del servidor y lo retira al perder el permiso", async () => {
+    server.use(...platformJobsHandlers(), http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100))));
+    const { client } = mount(["platform.jobs.read", "platform.tenants.read"]);
+    const link = await screen.findByRole("link", { name: /Difusiones/ });
+    expect(link).toHaveAttribute("href", "/plataforma/trabajos/trabados");
+    expect(link).toHaveTextContent("y 6 más requieren atención");
+    expect(screen.getAllByRole("row")[2]).toContainElement(link);
+    act(() => { client.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { platform: ["platform.tenants.read"], organization: [], companies: {} } }); });
+    await waitFor(() => expect(link).not.toBeInTheDocument());
+    expect(await screen.findByText("Gamma S.A.")).toBeVisible();
+  });
+
+  it("un error de Trabajos no oculta las altas y su reintento abre el horario si es lo más urgente", async () => {
+    let attempts = 0;
+    server.use(...platformJobsHandlers(), http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100))));
+    server.use(http.get("/api/platform/stuck-work", () => ++attempts === 1 ? HttpResponse.error() : HttpResponse.json(upToDateWorkFixture)));
+    mount(["platform.jobs.read", "platform.tenants.read"]);
+    expect(await screen.findByText("No se pudo consultar.")).toBeVisible();
+    expect(await screen.findByText("Gamma S.A.")).toBeVisible();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByRole("link", { name: new RegExp(scheduledJobsFixture.jobs[0]!.name) })).toHaveAttribute("href", "/plataforma/trabajos");
+    expect(attempts).toBe(2);
+  });
+
+  it("sin trabajos pendientes omite el grupo", async () => {
+    server.use(...platformJobsHandlers({ upToDate: true }));
+    mount(["platform.jobs.read"]);
+    expect(await screen.findByText("Nada para resolver")).toBeVisible();
+    expect(screen.queryByText("Trabajos")).toBeNull();
   });
 
   it("lee una sola página de diez, muestra el total real y conserva la máscara del teléfono", async () => {
@@ -65,7 +99,7 @@ describe("Para resolver del núcleo de Plataforma", () => {
       expect(query.get("sort")).toBe("-createdAt"); expect(query.get("page")).toBe("1"); expect(query.get("pageSize")).toBe("10");
       return HttpResponse.json(recoveryPage(Array.from({ length: 10 }, (_, index) => ({ ...platformRecoveries[0]!, id: `recovery-${index}`, previousMethodType: "Phone", previousMethod: "+54 •••• 1234" }))));
     }));
-    mount();
+    mount(["platform.tenants.read", "platform.recoveries.manage"]);
     expect(await screen.findByText("Pendiente 9")).toBeVisible();
     expect(pages).toEqual([1]);
     expect(screen.getAllByText("+54 •••• 1234")).toHaveLength(10);

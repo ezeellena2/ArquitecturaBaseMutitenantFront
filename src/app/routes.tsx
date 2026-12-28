@@ -88,6 +88,9 @@ export const platformPages: PlatformPages = {
   newLegal: lazyFramedPage(() => import("@/areas/platform/legal/pages/PublishLegalVersionPage"), (page) => page.PublishLegalVersionPage),
   audit: lazyFramedPage(() => import("@/areas/platform/audit/pages/SecurityAuditPage"), (page) => page.SecurityAuditPage),
   settings: lazyFramedPage(() => import("@/areas/platform/settings/pages/PlatformSettingsPage"), (page) => page.PlatformSettingsPage),
+  jobs: lazyFramedPage(() => import("@/areas/platform/jobs/pages/JobsPage"), (page) => page.JobsPage),
+  stuckWork: lazyFramedPage(() => import("@/areas/platform/jobs/pages/StuckWorkPage"), (page) => page.StuckWorkPage),
+  technicalWork: lazyFramedPage(() => import("@/areas/platform/jobs/pages/TechnicalWorkPage"), (page) => page.TechnicalWorkPage),
 };
 
 /// Monta sólo las páginas disponibles, con el permiso del manifiesto. El inicio elige Gestión y luego Administración.

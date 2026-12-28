@@ -1,4 +1,4 @@
-import { AppAccountsIcon, AppOrganizationsIcon, AppRecoveriesIcon, BuildingIcon, ClipboardIcon, DocumentIcon, GridIcon, HomeIcon, KeyIcon, ShieldCheckIcon, SlidersHorizontalIcon, UsersIcon } from "@/shared/ui/icons";
+import { AppAccountsIcon, AppOrganizationsIcon, AppRecoveriesIcon, BuildingIcon, ClipboardIcon, ClockIcon, DocumentIcon, GridIcon, HomeIcon, KeyIcon, ShieldCheckIcon, SlidersHorizontalIcon, UsersIcon } from "@/shared/ui/icons";
 import { homeOf } from "@/tenancy/access";
 import type { AppRoute, NavigationConfig } from "./types";
 
@@ -13,6 +13,9 @@ export const platformRoutes = {
   newLegal: { path: "/plataforma/legales/nueva", platformPermission: "platform.legal.manage" },
   audit: { path: "/plataforma/auditoria", platformPermission: "platform.audit.read", labelKey: "navigation.audit", icon: ClipboardIcon },
   settings: { path: "/plataforma/configuracion", platformPermission: "platform.settings.read", labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
+  jobs: { path: "/plataforma/trabajos", platformPermission: "platform.jobs.read", labelKey: "navigation.jobs", icon: ClockIcon },
+  stuckWork: { path: "/plataforma/trabajos/trabados", platformPermission: "platform.jobs.read" },
+  technicalWork: { path: "/plataforma/trabajos/tecnico", platformPermission: "platform.jobs.read" },
 } as const satisfies Record<string, AppRoute>;
 
 /** El alias funciona también sin módulos, sin cambiar el inicio histórico. */
@@ -33,7 +36,7 @@ export const platformNavigation: NavigationConfig = {
   },
   administration: {
     labelKey: "navigation.administration", icon: ShieldCheckIcon,
-    links: [platformRoutes.audit, platformRoutes.legal, platformRoutes.settings],
+    links: [platformRoutes.audit, platformRoutes.jobs, platformRoutes.legal, platformRoutes.settings],
   },
 };
 

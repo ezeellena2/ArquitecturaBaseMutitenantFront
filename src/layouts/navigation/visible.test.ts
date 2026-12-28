@@ -38,7 +38,7 @@ describe("visibleNavigation", () => {
 
   it("los dos paneles de Plataforma usan el manifiesto y cada enlace exige sólo su permiso", () => {
     const links = [...(platformNavigation.management?.links ?? []), ...(platformNavigation.administration?.links ?? [])];
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(7);
     expect(links.every((link) => Object.values<AppRoute>(platformRoutes).includes(link))).toBe(true);
     for (const permission of platformPermissions) {
       const shown = visibleNavigation(platformNavigation, permissionsOf({ features: [], effectivePermissions: {
