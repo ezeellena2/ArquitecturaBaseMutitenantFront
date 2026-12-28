@@ -5,6 +5,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentAssistantContextOverride } from "@/shared/assistant-context/assistantContextState";
 import { JobState } from "@/shared/platform/JobState";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { platformOperator, platformOperatorReader } from "@/test/mocks/currentUsers";
@@ -59,11 +60,15 @@ describe("Horarios de Plataforma", () => {
     const dialog = within(await screen.findByRole("dialog"));
     expect(await dialog.findByText("Falló una organización.")).toBeVisible();
     expect(dialog.getByText(/más de 1.000 contadores/i)).toBeVisible();
+    const context = { screen: "platform.jobs.detail", record: { type: "job", id: "rate-limit.counter-cleanup" } };
+    expect(currentAssistantContextOverride()).toEqual(context);
     await user.click(dialog.getByRole("link", { name: "Ver historial" }));
     await screen.findByText("Historial de ejecuciones");
+    expect(currentAssistantContextOverride()).toEqual(context);
     expect(router.state.location.search).toBe("?trabajo=rate-limit.counter-cleanup");
     await user.click(screen.getByRole("link", { name: "Horarios" }));
     await screen.findByText(counter);
+    expect(currentAssistantContextOverride()).toBeUndefined();
     expect(screen.getByRole("searchbox")).toHaveValue("limites");
     expect(router.state.location.search).toContain("estado=attention");
     await waitFor(() => expect(screen.getByRole("button", { name: counter })).toHaveFocus());
@@ -184,6 +189,7 @@ describe("Horarios de Plataforma", () => {
     await screen.findByText("No tenés permiso.");
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryByText(counter)).toBeNull();
+    expect(currentAssistantContextOverride()).toBeUndefined();
     view.unmount();
     const read = vi.fn(() => HttpResponse.error());
     server.use(http.get("/api/platform/scheduled-jobs/*", read), http.get("/api/platform/scheduled-jobs", read));
@@ -199,6 +205,7 @@ describe("Horarios de Plataforma", () => {
     server.use(http.get("/api/platform/scheduled-jobs/runs", read));
     renderRouteWithProviders(path + "?trabajo=modulo.quitado", baseline);
     await screen.findByText("Este trabajo no está instalado.");
+    expect(currentAssistantContextOverride()).toEqual({ screen: "platform.jobs", record: null });
     expect(read).not.toHaveBeenCalled();
   });
 

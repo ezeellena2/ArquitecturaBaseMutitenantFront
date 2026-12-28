@@ -9,6 +9,7 @@ import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { PrivateLayoutFrame } from "@/layouts/PrivateLayoutFrame";
 import { businessNavigation } from "@/layouts/navigation/business";
+import { platformNavigationWithHome } from "@/layouts/navigation/platform";
 import type { AssistantMessageResponse, AssistantStateResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { clearAccessError, getAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
@@ -19,7 +20,7 @@ import { SidePanel } from "@/shared/ui/SidePanel";
 import { mainSiteHost } from "@/tenancy/publicSite";
 import { PublicSiteHostContext } from "@/tenancy/usePublicSite";
 import { fixtureAuth } from "@/test/mocks/authContext";
-import { businessE6Admin } from "@/test/mocks/currentUsers";
+import { businessE6Admin, platformOperator } from "@/test/mocks/currentUsers";
 import { meHandlerFor } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { asPhone, atWidth } from "@/test/utils/phone";
@@ -81,15 +82,18 @@ function AnswersStub() {
 function mountPanel(path: string, me: MeResponse = businessWithAssistant, client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } })) {
   server.use(meHandlerFor(me));
   client.setQueryData(currentUserQueryKey, me);
-  const auth = fixtureAuth("business-e6-admin");
+  const platform = me.access === "platform";
+  if (platform) serveAssistant("/api/platform/assistant");
+  const auth = fixtureAuth(platform ? "platform-operator" : "business-e6-admin");
   const router = createMemoryRouter(
     [
       {
-        element: <PrivateLayoutFrame navigation={businessNavigation} scope="business" />,
+        element: <PrivateLayoutFrame navigation={platform ? platformNavigationWithHome : businessNavigation} scope={platform ? "platform" : "business"} />,
         children: [
           { path: "/org", element: <Page title="Inicio"><p>{"Inicio"}</p></Page> },
           { path: "/org/roles/:id", element: <RoleDetailStub /> },
           { path: "/org/usuarios", element: <Page title="Usuarios"><p>{"Listado"}</p></Page> },
+          { path: "/plataforma/trabajos", element: <Page title="Trabajos"><p>{"Listado"}</p></Page> },
           { path: "/org/formularios/:id/respuestas", element: <AnswersStub /> },
         ],
       },
@@ -169,19 +173,23 @@ beforeEach(() => {
   sentBodies = [];
   stored = [];
   Element.prototype.scrollTo = vi.fn();
+  serveAssistant("/api/organization/assistant");
+});
+
+function serveAssistant(root: string) {
   server.use(
-    http.get("/api/organization/assistant", () => {
+    http.get(root, () => {
       stateCalls++;
       return HttpResponse.json(baseState);
     }),
-    http.get("/api/organization/assistant/conversations", () => HttpResponse.json({ items: [], hasMore: false })),
-    http.post("/api/organization/assistant/conversations", () => {
+    http.get(root + "/conversations", () => HttpResponse.json({ items: [], hasMore: false })),
+    http.post(root + "/conversations", () => {
       created++;
       return HttpResponse.json({ ...conversation, title: null }, { status: 201 });
     }),
-    http.get("/api/organization/assistant/conversations/conv-1", () =>
+    http.get(root + "/conversations/conv-1", () =>
       HttpResponse.json({ conversation, messages: { items: stored, hasMore: false }, activeTurnId: null })),
-    http.post("/api/organization/assistant/conversations/conv-1/messages", async ({ request }) => {
+    http.post(root + "/conversations/conv-1/messages", async ({ request }) => {
       const body = (await request.json()) as SendAssistantMessageRequest;
       sentBodies.push(body);
       stored = [{ ...answer, id: "u1", role: "user", text: body.text ?? "", createdAtUtc: "2026-12-26T12:00:00Z", sources: [] }, answer];
@@ -203,7 +211,7 @@ beforeEach(() => {
       return new HttpResponse(sse, { headers: { "content-type": "text/event-stream" } });
     }),
   );
-});
+}
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -213,6 +221,44 @@ afterEach(() => {
 describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
   beforeAll(async () => {
     await import("./AssistantPanel");
+  });
+
+  it("retira la referencia, las preguntas y el registro al revocar Ver trabajos mientras sigue abierto el panel", async () => {
+    const me: MeResponse = {
+      ...platformOperator,
+      effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.assistant.use", "platform.jobs.read"] },
+      moduleCapabilities: [{ key: "assistant", available: true, canConfigure: false, canReadUsage: false }],
+    };
+    const app = mountPanel("/plataforma/trabajos?trabajo=rate-limit.counter-cleanup", me);
+    const panel = within(await openPanel(app));
+    const box = await panel.findByRole("textbox", { name: "Tu consulta" });
+    expect(panel.getByRole("button", { name: "¿Qué borra?" })).toBeVisible();
+    expect(panel.getByText("Horarios")).toBeVisible();
+    const revoked = { ...me, effectivePermissions: { ...me.effectivePermissions, platform: ["platform.assistant.use"] } };
+    server.use(meHandlerFor(revoked));
+    await act(async () => { app.client.setQueryData(currentUserQueryKey, revoked); });
+    await waitFor(() => expect(panel.queryByText("Horarios")).toBeNull());
+    expect(panel.queryByRole("button", { name: "¿Qué borra?" })).toBeNull();
+    expect(panel.getByText("Contesto con tus permisos.")).toBeVisible();
+    await app.user.type(box, "Hola{Enter}");
+    await waitFor(() => expect(sentBodies).toHaveLength(1));
+    expect(sentBodies[0]?.context).toBeUndefined();
+  });
+
+  it("mantiene el contexto con uno de los permisos alternativos y lo retira al perder el último", async () => {
+    const me: MeResponse = {
+      ...businessWithAssistant, features: ["assistant", "forms"],
+      effectivePermissions: { ...businessWithAssistant.effectivePermissions, organization: ["assistant.use", "formapprovals.decide"] },
+    };
+    const app = mountPanel("/org/formularios/form-1/respuestas", me);
+    const panel = within(await openPanel(app));
+    const ask = { name: "¿Cómo apruebo o corrijo una respuesta?" };
+    expect(await panel.findByRole("button", ask)).toBeVisible();
+    const revoked = { ...me, effectivePermissions: { ...me.effectivePermissions, organization: ["assistant.use"] } };
+    server.use(meHandlerFor(revoked));
+    await act(async () => { app.client.setQueryData(currentUserQueryKey, revoked); });
+    await waitFor(() => expect(panel.queryByRole("button", ask)).toBeNull());
+    expect(panel.getByText("Contesto con tus permisos.")).toBeVisible();
   });
 
   it("no muestra el ícono en Inicio ni cuando el módulo está apagado, y no pide State antes de abrirlo", () => {

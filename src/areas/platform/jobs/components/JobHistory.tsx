@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import type { ScheduledJobRunResponse } from "@/shared/api/types";
+import { useAssistantContext } from "@/shared/assistant-context";
 import { useFormat } from "@/shared/format/useFormat";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { useListReturn } from "@/shared/hooks/useListReturn";
@@ -34,6 +35,11 @@ export function JobHistory({ id }: { id: string }) {
     queryKey: jobsKey(scope, "detail", id), queryFn: ({ signal }) => fetchJob(id, signal),
     enabled: allowed && valid, meta, retry: false, refetchOnMount: "always", refetchOnWindowFocus: false, refetchOnReconnect: false,
   });
+  // La dirección por sí sola no confirma que esta clave exista ni que siga instalada.
+  const confirmed = allowed && valid && detail.isSuccess && detail.isFetchedAfterMount && detail.data.id === id;
+  useAssistantContext(confirmed
+    ? { screen: "platform.jobs.detail", record: { type: "job", id } }
+    : { screen: "platform.jobs", record: null });
   if (!allowed) return null;
   if (!valid || isNotFoundError(detail.error) || (detail.data && detail.data.id !== id)) {
     return <Page title={t("title")} backTo={backTo}><EmptyState title={t("missing")} /></Page>;

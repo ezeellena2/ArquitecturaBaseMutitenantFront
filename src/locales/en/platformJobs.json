@@ -101,12 +101,7 @@
     "types": "By status",
     "includes": "Includes",
     "measurement": "What we check",
-    "home": {
-    "moreJobs_one": "and <amount/> more need attention",
-    "moreJobs_other": "and <amount/> more need attention",
-    "jobsError": "Could not check jobs."
-  },
-  "schedules": "In Schedules",
+    "schedules": "In Schedules",
     "unscheduled": "No schedule. Runs as soon as needed.",
     "window": "Last 30 days",
     "older_one": "{{n}} older request is still unresolved",

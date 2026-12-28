@@ -101,12 +101,7 @@
     "types": "Por estado",
     "includes": "Incluye",
     "measurement": "Qué miramos",
-    "home": {
-    "moreJobs_one": "y <amount/> más requieren atención",
-    "moreJobs_other": "y <amount/> más requieren atención",
-    "jobsError": "No se pudo consultar."
-  },
-  "schedules": "En Horarios",
+    "schedules": "En Horarios",
     "unscheduled": "No tiene. Se hace apenas hace falta.",
     "window": "Últimos 30 días",
     "older_one": "Hay {{n}} pedido más viejo sin resolver",

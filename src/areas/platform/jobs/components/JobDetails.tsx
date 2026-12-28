@@ -1,6 +1,7 @@
 /// El servidor explica cada resultado y la próxima ejecución fija la hora en la zona del operador.
 import { useTranslation } from "react-i18next";
 import type { JobExecutionResponse, ScheduledJobDetailResponse } from "@/shared/api/types";
+import { useAssistantContext } from "@/shared/assistant-context";
 import { useFormat } from "@/shared/format/useFormat";
 import { JobState } from "@/shared/platform/JobState";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -39,6 +40,7 @@ function Frequency({ job }: { job: ScheduledJobDetailResponse }) {
 }
 
 export function JobDetails({ job }: { job: ScheduledJobDetailResponse }) {
+  useAssistantContext({ screen: "platform.jobs.detail", record: { type: "job", id: job.id } });
   const { t } = useTranslation("platformJobs");
   const { formatInteger } = useFormat();
   const { lastRun, work, failuresLast30Days: failures } = job;
