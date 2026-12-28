@@ -81,7 +81,7 @@ function IntegrationTabContent({ organization, feature, manage }: ModulePlatform
     {manage && !disabled && action ? <IntegrationCredentialActions action={action} scope={scope} onClose={() => setAction(null)}
       onSecret={(credential) => { setSecret({ credential, rotated: true, trigger: action.trigger }); refresh(); }}
       onRevoked={() => { toastSuccess(t("revoke.removed", { name: action.row.name })); refresh(); }} /> : null}
-    {manage && !disabled && secret ? <IntegrationSecretDialog credential={secret.credential} rotated={secret.rotated} returnFocusTo={secret.trigger}
+    {manage && !disabled && secret ? <IntegrationSecretDialog platform credential={secret.credential} rotated={secret.rotated} returnFocusTo={secret.trigger}
       onClose={() => setSecret(undefined)} /> : null}
   </>;
 }

@@ -62956,6 +62956,7 @@ export interface components {
             permission?: null | string;
             example: string;
             visible?: null | boolean;
+            readsThirdPartyText: boolean;
         };
         /** @description Datos para conectar un cliente. La vista previa nunca contiene una credencial ni sus secretos. */
         IntegrationToolsResponse: {

@@ -7,7 +7,8 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import type { IntegrationCredentialCreated } from "../api/credentials";
 import { IntegrationSecret } from "./IntegrationSecret";
 
-export function IntegrationSecretDialog({ credential, rotated = false, onClose, returnFocusTo }: {
+export function IntegrationSecretDialog({ credential, rotated = false, onClose, returnFocusTo, platform }: {
+  platform?: boolean;
   credential: IntegrationCredentialCreated;
   rotated?: boolean;
   onClose: () => void;
@@ -24,7 +25,7 @@ export function IntegrationSecretDialog({ credential, rotated = false, onClose, 
       <DialogHeader><DialogTitle>{t(title, { name: credential.name })}</DialogTitle></DialogHeader>
       <DialogBody>
         <DialogDescription className="sr-only">{t(rotated ? "secret.rotatedNotice" : "secret.createdNotice")}</DialogDescription>
-        <IntegrationSecret credential={credential} rotated={rotated} copyRef={copyButton} />
+        <IntegrationSecret credential={credential} rotated={rotated} copyRef={copyButton} platform={platform} />
       </DialogBody>
       <DialogFooter><Button type="button" onClick={onClose}>{t("common:actions.done")}</Button></DialogFooter>
     </DialogContent>
