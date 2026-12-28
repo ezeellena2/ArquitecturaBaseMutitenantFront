@@ -114,6 +114,10 @@
       "name": "View the audit",
       "description": "Security events across the service."
     },
+    "platform.jobs.read": {
+      "name": "View jobs",
+      "description": "View schedules, run history, stuck work and technical queue details."
+    },
     "platform.settings.read": {
       "name": "View settings",
       "description": "View the current Platform settings."
@@ -130,6 +134,7 @@
     "platform.recoveries": "Recoveries",
     "platform.legal": "Legal documents",
     "platform.operators": "Operators",
+    "platform.jobs": "Jobs",
     "platform.audit": "Audit",
     "platform.settings": "Settings"
   },

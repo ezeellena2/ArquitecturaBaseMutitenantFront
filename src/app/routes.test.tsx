@@ -180,11 +180,11 @@ function platformRouter(path: string, pages: PlatformPages = testPages, account:
 }
 
 describe("las rutas del marco de Plataforma", () => {
-  it("T23d monta Configuración junto a Organizaciones, Cuentas, Recuperaciones, Legales y Auditoría lazy", async () => {
-    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "moduleCatalog", "moduleRequests", "legal", "newLegal", "audit", "settings"]);
+  it("T23d monta Configuración junto a Organizaciones, Cuentas, Recuperaciones, Módulos, Legales, Auditoría y Trabajos lazy", async () => {
+    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "moduleCatalog", "moduleRequests", "legal", "newLegal", "audit", "settings", "jobs", "stuckWork", "technicalWork"]);
     const available = createPlatformPageRoutes(platformPages);
-    expect(available).toHaveLength(12);
-    expect(available[11].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
+    expect(available).toHaveLength(15);
+    expect(available[14].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
     expect(available[0].children?.[0]).toMatchObject({ index: true, lazy: platformPages.organizations });
     const page = platformPages.organizations;
     expect(typeof page).toBe("function");
@@ -205,7 +205,7 @@ describe("las rutas del marco de Plataforma", () => {
     const recoveries = platformPages.recoveries;
     expect(typeof recoveries).toBe("function");
     if (typeof recoveries === "function") expect(await recoveries()).toHaveProperty("Component");
-    for (const [index, name] of [[5, "moduleCatalog"], [6, "moduleRequests"], [7, "legal"], [8, "newLegal"], [9, "audit"], [10, "settings"]] as const) {
+    for (const [index, name] of [[5, "moduleCatalog"], [6, "moduleRequests"], [7, "legal"], [8, "newLegal"], [9, "audit"], [10, "settings"], [11, "jobs"], [12, "stuckWork"], [13, "technicalWork"]] as const) {
       expect(available[index].children?.[0]).toMatchObject({ path: platformRoutes[name].path, lazy: platformPages[name] });
       const page = platformPages[name];
       expect(typeof page).toBe("function");
@@ -224,6 +224,9 @@ describe("las rutas del marco de Plataforma", () => {
       "/plataforma/legales": "platform.legal.manage",
       "/plataforma/legales/nueva": "platform.legal.manage",
       "/plataforma/auditoria": "platform.audit.read",
+      "/plataforma/trabajos": "platform.jobs.read",
+      "/plataforma/trabajos/trabados": "platform.jobs.read",
+      "/plataforma/trabajos/tecnico": "platform.jobs.read",
       "/plataforma/configuracion": "platform.settings.read",
     });
   });

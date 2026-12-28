@@ -68,7 +68,7 @@ export const businessSettingsReader: MeResponse = withPermissions(businessUser, 
 /// Operador exclusivo de Plataforma: sin perfiles, con los permisos individuales del núcleo.
 const operatorPermissions: readonly PlatformPermission[] = [
   "platform.tenants.read", "platform.tenants.manage", "platform.accounts.read", "platform.accounts.manage",
-  "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage", "platform.audit.read",
+  "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage", "platform.audit.read", "platform.jobs.read",
   "platform.modules.read", "platform.modules.manage",
   "platform.settings.read", "platform.settings.manage",
 ];

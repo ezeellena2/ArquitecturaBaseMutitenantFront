@@ -22,12 +22,13 @@ beforeEach(async () => {
 
 // R03 (ADR 0048): los permisos de un operador son los del núcleo y los de los módulos instalados, con los textos del módulo.
 describe("catálogo de permisos de un operador", () => {
-  it("con los módulos instalados son veinte, en el orden de Cuenta-Plat", () => {
+  it("con los módulos instalados son veintiuno, en el orden de Cuenta-Plat", () => {
     const codes = platformPermissionCatalog(moduleComposition).map((permission) => permission.code);
-    expect(codes).toHaveLength(20);
-    expect(codes.slice(0, 10)).toEqual(platformPermissions.filter((code) => !code.startsWith("platform.settings.")));
+    expect(codes).toHaveLength(21);
+    expect(codes.slice(0, 11)).toEqual(platformPermissions.filter((code) => !code.startsWith("platform.settings.")));
     expect(codes.slice(-2)).toEqual(["platform.settings.read", "platform.settings.manage"]);
     expect(codes).toEqual(expect.arrayContaining(["platform.whatsapp.manage", "platform.whatsapp.attend", "platform.assistant.use", "platform.assistant.configure", "platform.assistant.read"]));
+    expect(codes).toContain("platform.jobs.read");
     expect(codes).toContain("platform.formtemplates.manage");
   });
 
@@ -52,7 +53,7 @@ describe("catálogo de permisos de un operador", () => {
   // lo que incluye cada permiso y si quien pide lo puede dar.
   it("arma las áreas de un operador con lo incluido y lo que se puede dar", () => {
     const groups = platformPermissionGroups(platformPermissionCatalog(moduleComposition), platformPermissionsFixture(["platform.settings.manage"]), i18n.t);
-    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "Módulos", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"]);
+    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "Trabajos", "Módulos", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"]);
     expect(groups.find((group) => group.area === "platform.formtemplates")?.permissions).toMatchObject([
       { code: "platform.formtemplates.manage", name: "Administrar la biblioteca de formularios", includes: [] },
     ]);

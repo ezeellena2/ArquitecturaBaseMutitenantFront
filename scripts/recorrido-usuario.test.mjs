@@ -30,6 +30,15 @@ test("la selección de ancho conserva el recorrido completo por defecto y permit
   for (const args of [["--width=800"], ["--width=390", "--width=1440"], ["--width=390", "--width=390"], ["--skip=all"]]) assert.throws(() => parseJourneyArguments(args));
 });
 
+test("Trabajos recorre las dos vistas y la pregunta del historial en el servidor aislado", () => {
+  const key = "10-tareas-de-plataforma";
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--etapa=" + key]), { build: false, widths: [1440, 390], stage: key });
+  const jobs = stageJourneyOf(key);
+  assert.equal(stageJourneyOf("paneles-trabajos"), jobs);
+  assert.deepEqual(jobs.definitions.map(({ id }) => id), ["TR-01", "TR-02", "TR-03", "TR-04", "TR-05", "TR-06"]);
+  assert.ok(jobs.definitions.every(({ title, expected }) => title && expected));
+});
+
 test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commits", async () => {
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=13-campos"]), { build: false, widths: [390], stage: "13-campos" });
   assert.deepEqual(parseJourneyArguments(["--etapa=12-catalogos"]), { build: true, widths: [1440, 390], stage: "12-catalogos" });
@@ -1107,8 +1116,9 @@ test("sin las órdenes del entorno o sin las sesiones del recorrido, la segunda 
 
 test("Plataforma exige acceso de operador y las claves delegables, no sólo la cantidad", () => {
   const platform = Object.keys(operatorChoices);
-  assert.equal(platform.length, 18);
-  assert.equal(operatorAreaCount, 11);
+  assert.equal(platform.length, 19);
+  assert.equal(operatorAreaCount, 12);
+  assert.equal(operatorChoices["platform.jobs.read"], "Ver trabajos");
   assert.ok(platform.includes("platform.formtemplates.manage"));
   const me = { access: "platform", effectivePermissions: { platform } };
   const catalog = platform.map(code => ({ code, grantable: true })).reverse();

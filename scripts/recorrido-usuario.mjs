@@ -18,6 +18,7 @@ import { e9Definitions, e9ManualChecks, factorSecretMasks, runE9Journey } from "
 import { base12Definitions, base12ManualChecks, runBase12Journey } from "./recorrido-usuario-base12.mjs";
 import { usersJourney } from "./recorrido-usuario-v7b.mjs";
 import { accessJourney } from "./recorrido-usuario-v7c.mjs";
+import { jobsJourney } from "./recorrido-usuario-trabajos.mjs";
 import { base12bDefinitions, base12bManualChecks, runBase12bJourney } from "./recorrido-usuario-base12b.mjs";
 import { accionesDefinitions, accionesManualChecks, runAccionesJourney } from "./recorrido-usuario-acciones.mjs";
 import { formsDefinitions, formsManualChecks, runFormsJourney } from "./recorrido-usuario-forms.mjs";
@@ -202,6 +203,7 @@ const definitions = [
 export const stageJourneys = Object.freeze([
   usersJourney,
   accessJourney,
+  jobsJourney,
   // Solo la transición que comparte las dos pestañas del Asistente con E11-01. El resto de E11 sigue en 11-whatsapp.
   Object.freeze({ claves: Object.freeze(["8b-11-accesos"]), title: "8b y 11 · Volver a Empresa tras consultar el Asistente",
     definitions: [e11Definitions[0]], manual: e11ManualChecks,

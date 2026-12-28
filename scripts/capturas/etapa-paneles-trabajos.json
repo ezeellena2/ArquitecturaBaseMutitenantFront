@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "stage": "paneles-trabajos",
+  "issuer": "http://localtest.me:5192",
+  "evidence": "Manual de Trabajos de Plataforma con el ejemplo de las dos vistas de consulta.",
+  "cases": [
+    {
+      "id": "trabajos-horarios",
+      "group": "trabajos",
+      "board": "ARQ-Horarios",
+      "state": "Todas las palabras",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Todas las palabras"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Todas las palabras",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Ftrabajos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-26T12:40:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyText": "Limpieza de límites de uso",
+        "responses": []
+      }
+    },
+    {
+      "id": "trabajos-trabados",
+      "group": "trabajos",
+      "board": "ARQ-Resumen",
+      "state": "Con problemas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con problemas"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Con problemas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Ftrabajos%2Ftrabados",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-26T12:40:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyText": "Difusiones",
+        "responses": []
+      }
+    }
+  ],
+  "pending": []
+}

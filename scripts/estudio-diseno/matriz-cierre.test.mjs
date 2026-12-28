@@ -103,6 +103,26 @@ test("reconoce la pantalla de error en los dos idiomas", () => {
   assert.equal(isErrorScreen(["Usuarios"]), undefined);
 });
 
+test("las muestras de Trabajos incluyen las respuestas de la pantalla elegida en los cuatro anchos", () => {
+  const home = entryOf(list.pantallas.find(s => s.id === "trabajos-inicio"), 1440).app;
+  assert.ok(home.responses.find(r => r.path === "/api/me").body.effectivePermissions.platform.includes("platform.jobs.read"));
+  assert.ok(home.responses.some(r => r.path === "/api/platform/stuck-work"));
+  for (const [id, route] of [["horarios", "scheduled-jobs"], ["historial", "scheduled-jobs/runs"],
+    ["ficha", "scheduled-jobs/rate-limit.counter-cleanup"], ["funcion", "stuck-work"],
+    ["trabados", "stuck-work"], ["tecnico", "stuck-work/technical"]]) {
+    const screen = list.pantallas.find(s => s.id === "trabajos-" + id);
+    assert.ok(screen, id);
+    assert.equal(plan([screen]).length, 18);
+    for (const width of [1440, 768, 390, 320]) {
+      const { app } = entryOf(screen, width);
+      assert.ok(app.responses.some(r => r.path === "/api/platform/" + route && r.status === 200), id);
+      const me = app.responses.find(r => r.path === "/api/me").body;
+      assert.ok(me.effectivePermissions.platform.includes("platform.assistant.use"));
+      assert.ok(me.moduleCapabilities.some(c => c.key === "assistant" && c.available));
+    }
+  }
+});
+
 test("la lista no repite ids y cada pantalla apunta a un caso que existe", () => {
   const ids = [...list.pantallas, ...list.pendientes].map(s => s.id);
   assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);

@@ -2464,6 +2464,22 @@ export const validationConstraints = {
       "maxLength": 254
     }
   },
+  "JobExecutionResponse": {
+    "failedScopes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "JobScheduleResponse": {
+    "intervalMinutes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "minuteOfHour": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "LegalAcceptanceItem": {
     "version": {
       "minimum": -2147483648,
@@ -4591,6 +4607,42 @@ export const validationConstraints = {
       "maxItems": 51
     }
   },
+  "ScheduledJobDetailResponse": {
+    "failuresLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "partialLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ScheduledJobResponse": {
+    "failuresLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "partialLast30Days": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ScheduledJobRunResponse": {
+    "failedScopes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ScheduledJobsResponse": {
+    "attention": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "firstPriority": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "SearchFormRecordsHttpRequest": {
     "page": {
       "minimum": 1,
@@ -4637,6 +4689,20 @@ export const validationConstraints = {
       "maxLength": 254
     }
   },
+  "StuckWorkResponse": {
+    "attention": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "firstPriority": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "older": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "SubmitAccountRecoveryHttpRequest": {
     "email": {
       "maxLength": 254
@@ -4647,6 +4713,12 @@ export const validationConstraints = {
   },
   "TaxIdTypeReferenceHttpResponse": {
     "sortOrder": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "TechnicalWorkResponse": {
+    "older": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -5618,6 +5690,32 @@ export const validationConstraints = {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
+  },
+  "WorkBreakdownResponse": {
+    "items": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "WorkFunctionResponse": {
+    "items": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "organizations": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "people": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "WorkMessageResponse": {
+    "items": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
   }
 } as const;
 
@@ -6531,6 +6629,28 @@ export const schemaEnums = {
     "OrganizationSuspended",
     "Accepted"
   ],
+  "JobRunOrigin": [
+    "scheduled",
+    "manual"
+  ],
+  "JobRunReason": [
+    "alreadyRunning",
+    "processingDisabled",
+    "keyRingMismatch",
+    "handOverFailed",
+    "scopesFailed",
+    "timeBudgetExhausted",
+    "interrupted",
+    "executionFailed",
+    "notStarted",
+    null
+  ],
+  "JobScheduleKind": [
+    "interval",
+    "hourly",
+    "daily",
+    "custom"
+  ],
   "LegalDocumentKind": [
     "Terms",
     "Privacy"
@@ -6880,6 +7000,19 @@ export const schemaEnums = {
     "Approved",
     "Rejected",
     "Paused"
+  ],
+  "WorkState": [
+    "completed",
+    "upToDate",
+    "requested",
+    "running",
+    "retrying",
+    "partial",
+    "skipped",
+    "late",
+    "failed",
+    "review",
+    "noData"
   ]
 } as const;
 

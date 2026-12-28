@@ -14,6 +14,8 @@ interface CursorListOptions {
   readonly enabled?: boolean;
   /** Una lista privada de otro dueño nunca se usa como placeholder. Los filtros conservan el valor habitual. */
   readonly retainPreviousData?: boolean;
+  /** Relee al abrir y a pedido, incluso con datos recientes. Retomar la pestaña o la conexión no pide nada. */
+  readonly explicitRefresh?: boolean;
 }
 
 /// La única forma de listar por cursor (paginado-y-listados.md): lo que solo crece, como la auditoría, de a tandas con el
@@ -24,7 +26,7 @@ interface CursorListOptions {
 export function useCursorList<TPage extends CursorPage<unknown>>(
   queryKey: QueryKey,
   fetchPage: (after: string | null, signal: AbortSignal) => Promise<TPage>,
-  { meta, enabled, retainPreviousData = true }: CursorListOptions = {},
+  { meta, enabled, retainPreviousData = true, explicitRefresh }: CursorListOptions = {},
 ) {
   const query = useInfiniteQuery({
     queryKey,
@@ -33,6 +35,11 @@ export function useCursorList<TPage extends CursorPage<unknown>>(
     getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextCursor ?? undefined : undefined,
     placeholderData: retainPreviousData ? keepPreviousData : undefined,
     enabled,
+    ...(explicitRefresh ? {
+      refetchOnMount: "always" as const,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    } : {}),
     meta,
   });
   const items = useMemo((): TPage["items"][number][] => query.data?.pages.flatMap((page) => page.items) ?? [], [query.data]);

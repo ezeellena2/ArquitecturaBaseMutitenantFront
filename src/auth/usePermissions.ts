@@ -21,7 +21,7 @@ export const platformPermissions = [
   "platform.tenants.read", "platform.tenants.manage",
   "platform.accounts.read", "platform.accounts.manage",
   "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage",
-  "platform.audit.read", "platform.modules.read", "platform.modules.manage", "platform.settings.read", "platform.settings.manage",
+  "platform.audit.read", "platform.jobs.read", "platform.modules.read", "platform.modules.manage", "platform.settings.read", "platform.settings.manage",
 ] as const;
 
 export type OrganizationPermission = (typeof organizationPermissions)[number];

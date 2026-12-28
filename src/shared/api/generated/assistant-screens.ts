@@ -2109,6 +2109,121 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "platform.jobs",
+    "access": "platform",
+    "route": "/plataforma/trabajos",
+    "permissions": [
+      "platform.jobs.read"
+    ],
+    "helpTopics": [
+      "platform.jobs"
+    ],
+    "texts": {
+      "es": {
+        "name": "Horarios",
+        "asks": [
+          "¿Salió todo bien anoche?",
+          "¿Tengo que hacer algo?",
+          "¿Cuándo corre la próxima?"
+        ]
+      },
+      "en": {
+        "name": "Schedules",
+        "asks": [
+          "Did everything go well last night?",
+          "Do I need to do anything?",
+          "When is the next run?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.jobs.detail",
+    "access": "platform",
+    "route": "/plataforma/trabajos?trabajo={id}",
+    "permissions": [
+      "platform.jobs.read"
+    ],
+    "record": {
+      "type": "job"
+    },
+    "helpTopics": [
+      "platform.jobs"
+    ],
+    "texts": {
+      "es": {
+        "name": "Historial del trabajo",
+        "asks": [
+          "¿Qué borra?",
+          "¿Cuándo anduvo bien por última vez?",
+          "¿Qué pasa si no corre?"
+        ]
+      },
+      "en": {
+        "name": "Job history",
+        "asks": [
+          "What does it delete?",
+          "When did it last succeed?",
+          "What happens if it does not run?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.jobs.stuck",
+    "access": "platform",
+    "route": "/plataforma/trabajos/trabados",
+    "permissions": [
+      "platform.jobs.read"
+    ],
+    "helpTopics": [
+      "platform.jobs"
+    ],
+    "texts": {
+      "es": {
+        "name": "Qué está trabado",
+        "asks": [
+          "¿Hay algo trabado?",
+          "¿A cuánta gente le pega?",
+          "¿Se arregla solo?"
+        ]
+      },
+      "en": {
+        "name": "Stuck work",
+        "asks": [
+          "Is anything stuck?",
+          "How many people are affected?",
+          "Will it recover on its own?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.jobs.technical",
+    "access": "platform",
+    "route": "/plataforma/trabajos/tecnico",
+    "permissions": [
+      "platform.jobs.read"
+    ],
+    "helpTopics": [
+      "platform.jobs"
+    ],
+    "texts": {
+      "es": {
+        "name": "Detalle técnico",
+        "asks": [
+          "¿Hay alguna cola sin atender?"
+        ]
+      },
+      "en": {
+        "name": "Technical details",
+        "asks": [
+          "Are there any queues without a listener?"
+        ]
+      }
+    }
+  },
+  {
     "key": "platform.legal",
     "access": "platform",
     "route": "/plataforma/legales",
@@ -2604,6 +2719,10 @@ export const assistantScreenKeys = [
   "platform.forms.templates.categories",
   "platform.forms.templates.detail",
   "platform.forms.templates.pdf",
+  "platform.jobs",
+  "platform.jobs.detail",
+  "platform.jobs.stuck",
+  "platform.jobs.technical",
   "platform.legal",
   "platform.legal.new",
   "platform.modules",

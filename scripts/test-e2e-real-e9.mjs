@@ -81,6 +81,7 @@ export const operatorChoices = {
   "platform.accounts.read": "Ver cuentas", "platform.accounts.manage": "Administrar cuentas",
   "platform.recoveries.manage": "Recuperaciones", "platform.legal.manage": "Documentos legales",
   "platform.operators.manage": "Administrar operadores", "platform.audit.read": "Ver la auditoría",
+  "platform.jobs.read": "Ver trabajos",
   "platform.settings.read": "Ver la configuración", "platform.settings.manage": "Cambiar la configuración",
   "platform.assistant.use": "Usar el asistente de Plataforma", "platform.assistant.configure": "Configurar el asistente de Plataforma",
   "platform.assistant.read": "Ver el uso del asistente", "platform.whatsapp.manage": "Administrar el WhatsApp de Plataforma",

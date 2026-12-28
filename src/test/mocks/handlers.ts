@@ -2,6 +2,7 @@ import { http, HttpResponse, type RequestHandler } from "msw";
 import type { ReferenceData } from "@/shared/referenceData/referenceData";
 import type { MeResponse } from "@/shared/api/types";
 import { liveNoticePaths } from "./liveNotices.ts";
+import { platformJobsHandlers } from "./platformJobs.ts";
 import { platformPermissionsFixture } from "./platformPermissions.ts";
 import { platformWhatsAppSettingsFixture } from "./platformSettings.ts";
 
@@ -68,6 +69,8 @@ export const handlers: RequestHandler[] = [
   // El menú y el selector de carpetas de Formularios (E26): vacíos por defecto; cada test con carpetas los reemplaza.
   http.get("/api/organization/forms/folders/menu", () => HttpResponse.json({ canManageFolders: false, folders: [] })),
   http.get("/api/organization/forms/folders/options", () => HttpResponse.json({ items: [], page: 1, pageSize: 20, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
+  // En Inicio el operador no tiene trabajos pendientes salvo que la prueba prepare un incidente.
+  ...platformJobsHandlers({ upToDate: true }),
   // Los permisos de un operador con lo que incluye cada uno (260); quien pide los tiene todos.
   http.get("/api/platform/modules/requests/paged", () => HttpResponse.json({ page: 1, items: [], totalCount: 0 })),
   http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture())),
