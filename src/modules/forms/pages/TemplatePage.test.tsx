@@ -70,6 +70,19 @@ describe("Plantilla de la biblioteca (V4A-Plantilla)", () => {
     } finally { vi.unstubAllGlobals(); }
   });
 
+  it("ordena los catálogos manuales por cantidad de opciones", async () => {
+    const base = detail.catalogs[0];
+    serve({ ...detail, catalogs: [base, { ...base, catalogRef: "zonas", name: "Zonas", items: [{ code: "N", text: "Norte" }] }] });
+    const { user } = mountForms(designer, path);
+    const sort = await screen.findByRole("button", { name: /Opciones/ });
+    const names = () => screen.getAllByText(/^(Motivos de visita|Zonas)$/).map((node) => node.textContent);
+    await user.click(sort);
+    const ordered = names();
+    await user.click(sort);
+    expect(ordered).toHaveLength(2);
+    expect(names()).toEqual(ordered.reverse());
+  });
+
   it("abre en la pestaña de la dirección y en la ficha si no existe", async () => {
     serve();
     const rules = mountForms(designer, `${path}?tab=rules`);
