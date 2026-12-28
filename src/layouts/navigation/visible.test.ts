@@ -4,7 +4,7 @@ import { permissionsOf } from "@/auth/usePermissions";
 import { businessNavigation, businessRoutes } from "./business";
 import { platformNavigation, platformRoutes } from "./platform";
 import { platformPermissions } from "@/auth/usePermissions";
-import type { AppRoute, NavigationConfig } from "./types";
+import type { AppRoute, NavigationConfig, NavigationPanel } from "./types";
 import { visibleNavigation } from "./visible";
 
 const reports = { path: "/org/reportes", permission: "audit.read", feature: "reportes", labelKey: "navigation.audit", icon: BarChart3 } as const;
@@ -37,8 +37,13 @@ describe("visibleNavigation", () => {
   });
 
   it("los dos paneles de Plataforma usan el manifiesto y cada enlace exige sólo su permiso", () => {
-    const links = [...(platformNavigation.management?.links ?? []), ...(platformNavigation.administration?.links ?? [])];
-    expect(links).toHaveLength(7);
+    const panelLinks = (panel?: NavigationPanel | null) =>
+      [...(panel?.links ?? []), ...(panel?.sections?.flatMap((section) => section.links) ?? [])];
+    const management = panelLinks(platformNavigation.management);
+    const administration = panelLinks(platformNavigation.administration);
+    const links = [...management, ...administration];
+    expect(links).toHaveLength(9);
+    expect(management).toEqual(expect.arrayContaining([platformRoutes.moduleCatalog, platformRoutes.moduleRequests]));
     expect(links.every((link) => Object.values<AppRoute>(platformRoutes).includes(link))).toBe(true);
     for (const permission of platformPermissions) {
       const shown = visibleNavigation(platformNavigation, permissionsOf({ features: [], effectivePermissions: {
@@ -46,10 +51,10 @@ describe("visibleNavigation", () => {
       } }));
       const allowed = (link: AppRoute) => link.platformPermission === permission
         || (link === platformRoutes.settings && permission === "platform.settings.manage");
-      const visible = [...(shown.management?.links ?? []), ...(shown.administration?.links ?? [])];
+      const visible = [...panelLinks(shown.management), ...panelLinks(shown.administration)];
       expect(visible).toEqual(links.filter(allowed));
-      expect(Boolean(shown.management)).toBe(links.some((link) => platformNavigation.management?.links.includes(link) && allowed(link)));
-      expect(Boolean(shown.administration)).toBe(links.some((link) => platformNavigation.administration?.links.includes(link) && allowed(link)));
+      expect(Boolean(shown.management)).toBe(management.some(allowed));
+      expect(Boolean(shown.administration)).toBe(administration.some(allowed));
     }
     const empty = visibleNavigation(platformNavigation, session(["audit.read", "settings.manage"]));
     expect(empty.management).toBeNull();

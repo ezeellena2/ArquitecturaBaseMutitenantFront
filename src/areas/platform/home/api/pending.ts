@@ -1,4 +1,5 @@
-import { fetchModuleRequests } from "../../modules/api/modules";
+// Vistas previas de los grupos de Plataforma que el operador puede resolver.
+import { moduleInbox } from "@/shared/api/moduleRequests";
 import { api } from "@/shared/api/httpClient";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { ApiSchemas } from "@/shared/api/types";
@@ -23,7 +24,7 @@ export async function fetchPendingRecoveries(signal: AbortSignal): Promise<ApiSc
 }
 
 export async function fetchPendingModules(signal: AbortSignal) {
-    const result = await fetchModuleRequests({ status: "Pending", page: 1, pageSize: validationConstraints.PendingGroup.items.maxItems }, signal);
+    const result = await moduleInbox.page({ status: "Pending", page: 1, pageSize: validationConstraints.PendingGroup.items.maxItems }, signal);
     signal.throwIfAborted();
     if (result.page !== 1 || result.hasNext && (result.totalPages ?? 0) <= 1) throw new Error("Invalid pending modules pagination");
     return result;

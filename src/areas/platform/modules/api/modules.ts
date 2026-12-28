@@ -1,13 +1,13 @@
 // El catálogo y los pedidos comparten la raíz para invalidarse juntos al cambiar una oferta o resolver un pedido.
 import { api } from "@/shared/api/httpClient";
-import { platformInbox, type InboxFilters } from "@/shared/api/platformInbox";
+import type { InboxFilters } from "@/shared/api/platformInbox";
+import { moduleInbox as inbox, platformModulesPath as path, platformModulesQueryRoot, type ModuleRequestsQuery } from "@/shared/api/moduleRequests";
 import type {
-  ApproveModuleRequest, ModuleRequestFilterCounts, ModuleRequestState, PagedRequest, PagedResultOfPlatformModuleRequestResponse,
+  ApproveModuleRequest,
   PlatformModuleResponse, RejectModuleRequest, UpdateModuleOfferRequest, VersionResponse,
 } from "@/shared/api/types";
 
-const path = "/api/platform/modules";
-export const platformModulesQueryRoot = ["platform-modules"] as const;
+export { platformModulesQueryRoot, moduleRequestsQueryRoot, type ModuleRequestsQuery } from "@/shared/api/moduleRequests";
 export const moduleCatalogQueryKey = [...platformModulesQueryRoot, "catalog"] as const;
 
 export function fetchPlatformModules(signal?: AbortSignal): Promise<PlatformModuleResponse[]> {
@@ -18,12 +18,7 @@ export function updateModuleOffer(key: string, { offered, reason, version }: Upd
   return api.put(`${path}/${encodeURIComponent(key)}`, { offered, reason, version });
 }
 
-export interface ModuleRequestsQuery extends PagedRequest { key?: string; status?: ModuleRequestState }
 export type ModuleRequestCountsQuery = InboxFilters<ModuleRequestsQuery>;
-export const moduleRequestsQueryRoot = [...platformModulesQueryRoot, "requests"] as const;
-const inbox = platformInbox<ModuleRequestsQuery, PagedResultOfPlatformModuleRequestResponse, ModuleRequestFilterCounts>(
-  `${path}/requests`, moduleRequestsQueryRoot,
-);
 export const moduleRequestsQueryKey = inbox.pageKey;
 export const moduleRequestCountsQueryKey = inbox.countsKey;
 export const fetchModuleRequests = inbox.page;
