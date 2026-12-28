@@ -9,6 +9,7 @@ import { Section } from "@/shared/ui/Section";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { connectionRecipe, programs, type Program } from "../lib/connectionRecipe";
 
+/** Permite copiar la dirección y la configuración de cada cliente sin incluir el secreto de la credencial. */
 export function ConnectionRecipe({ address, empty }: { address: string; empty: boolean }) {
   const { t } = useTranslation(["integrations", "common"]);
   const [program, setProgram] = useState<Program>("code");

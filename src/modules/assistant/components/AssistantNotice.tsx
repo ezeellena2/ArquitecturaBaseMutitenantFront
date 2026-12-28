@@ -3,6 +3,7 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import { Button } from "@/shared/ui/button";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 
+/** Explica el uso de la IA antes de la primera consulta y permite cerrar el aviso sin aceptar. */
 export function AssistantNotice({ pending, error, onAccept, onPrivacy, onClose }: {
   pending: boolean;
   error: string | null;

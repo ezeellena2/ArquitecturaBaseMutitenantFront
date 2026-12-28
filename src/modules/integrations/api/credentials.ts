@@ -1,3 +1,4 @@
+/** Reúne las consultas y cambios de las credenciales para que las pantallas usen el mismo contrato. */
 import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@/shared/api/httpClient";
 import { toSearch } from "@/shared/api/toSearch";

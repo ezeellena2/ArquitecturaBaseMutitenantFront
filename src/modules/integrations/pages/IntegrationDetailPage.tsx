@@ -38,6 +38,7 @@ function useIntegrationBack() {
   return { ...useListReturn(integrationListPath), label: t("title") };
 }
 
+/** Muestra una integración de la organización, sus roles y comentarios para administrar su acceso. */
 export function IntegrationDetailPage() {
   const { id = "" } = useParams();
   const { t } = useTranslation("integrations");
