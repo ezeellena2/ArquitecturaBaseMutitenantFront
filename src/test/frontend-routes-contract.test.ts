@@ -53,9 +53,8 @@ it("el inventario del backend coincide con las rutas reales del router, sus acce
   };
   for (const entry of collectRoutes(routesForHost(mainSiteHost))) add(entry.path, entry.accesses);
   add("/silent-renew.html", []);
-  // K1 publica los destinos de Módulos. Cada alta real en F2, F4 y F5 obliga a retirar su reserva.
+  // K1 publica los destinos de Módulos. Cada alta real en F4 y F5 obliga a retirar su reserva.
   for (const [path, access] of [
-    ["/org/modulos", "business"],
     ["/plataforma/modulos", "platform"],
     ["/plataforma/modulos/pedidos", "platform"],
   ] as const) {
@@ -67,6 +66,7 @@ it("el inventario del backend coincide con las rutas reales del router, sus acce
     add("/org/formularios/:id/pdf", ["business"]);
     add("/org/formularios/:id/reglas", ["business"]);
   }
+  expect(byPath.get("/org/modulos")).toEqual(new Set(["business"]));
   expect(byPath.has("/org/roles/:roleId")).toBe(true);
   expect(byPath.has("/plataforma/cuentas/:id")).toBe(true);
   expect(byPath.has("/org/formularios/:id/cargar")).toBe(true);

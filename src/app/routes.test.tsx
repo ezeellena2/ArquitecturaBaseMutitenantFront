@@ -95,6 +95,16 @@ describe("rutas de ingreso 3a", () => {
     legal.unmount();
   });
 
+  it("Módulos abre con solo lectura y sin ningún módulo habilitado", async () => {
+    const me = { ...currentUsers["business-no-permissions"], permissions: ["modules.read"],
+      effectivePermissions: { platform: [], organization: ["modules.read"], companies: {} } };
+    server.use(http.get("/api/organization/modules", () => HttpResponse.json([])));
+    renderRouteWithProviders("/org/modulos", { as: "business-admin", me });
+    expect(await screen.findByRole("heading", { level: 1, name: "Módulos" })).toBeVisible();
+    expect(await screen.findByText("Todavía no hay módulos para sumar")).toBeVisible();
+    expect(screen.getByText("Cuando Plataforma ofrezca uno, lo vas a ver acá.")).toBeVisible();
+  });
+
   // F5 y 290: el permiso de cada ruta se declara una vez, en el manifiesto, y lo aplica la ruta: sin él, «No tenés permiso.»
   // en su misma URL dentro de la organización, con el nombre de su opción en la banda.
   it.each(Object.entries<AppRoute>(businessRoutes).filter(([, route]) => route.permission !== undefined))(
