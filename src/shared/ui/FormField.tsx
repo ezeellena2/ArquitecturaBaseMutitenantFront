@@ -10,6 +10,7 @@ interface FormFieldProps {
   /// La ayuda que sirve para decidir (116): va en una (i) junto al rótulo, con su tooltip, y es la descripción del
   /// campo. Sin leyendas debajo: el renglón de abajo es solo para el error.
   help?: string;
+  helpSide?: "top" | "bottom";
   error?: string;
   /// Error presentado fuera del control, por ejemplo bajo un ítem de una tabla.
   invalid?: boolean;
@@ -25,7 +26,7 @@ interface FormFieldProps {
 }
 
 /// Etiqueta, control y mensaje de error, atados entre sí para lectores de pantalla (sección 7.4).
-export function FormField({ label, htmlFor, help, error, invalid, describedBy: externalDescription, warning, required, aside, variant = "default", children }: FormFieldProps): ReactNode {
+export function FormField({ label, htmlFor, help, helpSide, error, invalid, describedBy: externalDescription, warning, required, aside, variant = "default", children }: FormFieldProps): ReactNode {
   const generatedId = useId();
   const controlId = htmlFor ?? children.props.id ?? generatedId;
   const messageId = `${controlId}-message`;
@@ -43,7 +44,7 @@ export function FormField({ label, htmlFor, help, error, invalid, describedBy: e
   </Label>;
   // «Criterio · Formularios» (.i-ay): la (i), después del asterisco, a la misma distancia. Va fuera del rótulo: es un botón
   // (211), y adentro se sumaría al nombre del campo y tocarla le pasaría el foco.
-  const labelElement = help ? <span className="flex items-center gap-1">{labelText}<InfoTip id={helpId} text={help} title={label} /></span> : labelText;
+  const labelElement = help ? <span className="flex items-center gap-1">{labelText}<InfoTip side={helpSide} id={helpId} text={help} title={label} /></span> : labelText;
 
   return (
     <div className="flex flex-col gap-1.5">
