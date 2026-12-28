@@ -2482,6 +2482,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "ModuleRequestFilterCounts": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ModuleRequestKeyCount": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ModuleRequestStatusCount": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "Money": {
     "currency": {
       "minLength": 3,
@@ -3696,6 +3714,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfPlatformModuleRequestResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfPlatformRecoveryResponse": {
     "page": {
       "minimum": -2147483648,
@@ -4253,6 +4289,16 @@ export const validationConstraints = {
   },
   "PlatformLegalVersionResponse": {
     "version": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PlatformModuleResponse": {
+    "organizationsOn": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pendingRequests": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -6497,6 +6543,28 @@ export const schemaEnums = {
     "Active",
     "Inactive",
     "Removed"
+  ],
+  "ModuleEndReason": [
+    "Date",
+    "Platform",
+    null
+  ],
+  "ModuleRequestState": [
+    "Pending",
+    "Approved",
+    "Rejected",
+    "Canceled"
+  ],
+  "ModuleSource": [
+    "Platform",
+    "Courtesy",
+    "Request"
+  ],
+  "OrganizationModuleState": [
+    "Off",
+    "Requested",
+    "Rejected",
+    "On"
   ],
   "OrganizationUserState": [
     "Active",
