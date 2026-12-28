@@ -31,7 +31,7 @@ export function AccountHistoryTab({ id }: { id: string }) {
         ...(row.reason ? [{ label: t("platformAccounts:detail.historyColumns.reason"), value: row.reason, wide: true }] : []),
       ]} />}
       isLoading={history.isPending} isFetching={history.isFetching} error={history.error ? apiErrorMessage(history.error, t) : undefined}
-      onRetry={() => { void history.refetch(); }} emptyTitle={t("platformAccounts:detail.historyEmpty")} />
+      failure={history.error} onRetry={() => { void history.refetch(); }} emptyTitle={t("platformAccounts:detail.historyEmpty")} />
     <LoadMore hasMore={history.hasNextPage} isLoading={history.isFetchingNextPage} onLoadMore={() => { void history.fetchNextPage(); }} />
   </Surface>;
 }

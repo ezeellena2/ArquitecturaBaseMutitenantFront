@@ -82,7 +82,7 @@ export function AssistantUsagePage({ me }: ModuleContentProps) {
         </> : <>
           <AssistantUsageSummary data={data} platform={platform} />
           {usageOnly}
-          <AssistantUsageRows rows={data.rows.items} view={platform ? "organization" : group} loading={previousGroup} fetching={query.isFetching} error={error} retry={retry}
+          <AssistantUsageRows rows={data.rows.items} view={platform ? "organization" : group} loading={previousGroup} fetching={query.isFetching} error={error} failure={query.error} retry={retry}
             onViewChange={(view) => filters.setFilter("groupBy", view === "person" ? "person" : undefined)} footer={footer} />
         </>}
     </div>

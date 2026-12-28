@@ -28,7 +28,7 @@ export function CursorTable<TRow>({ list, ...table }: CursorTableProps<TRow>) {
   const { t } = useTranslation();
   return <Surface className="overflow-hidden" phoneFlush>
     <DataTable {...table} rows={list.items} isLoading={list.isPending} isFetching={list.isFetching}
-      error={list.error ? apiErrorMessage(list.error, t) : undefined} onRetry={() => { void list.refetch(); }} />
+      error={list.error ? apiErrorMessage(list.error, t) : undefined} failure={list.error} onRetry={() => { void list.refetch(); }} />
     <LoadMore hasMore={list.hasNextPage} isLoading={list.isFetchingNextPage} onLoadMore={() => { void list.fetchNextPage(); }} />
   </Surface>;
 }

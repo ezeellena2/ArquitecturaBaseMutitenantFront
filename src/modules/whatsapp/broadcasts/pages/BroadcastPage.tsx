@@ -142,7 +142,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
               { label: t("whatsapp:broadcasts.recipients.columns.status"), value: status(recipient) },
               { label: t("whatsapp:broadcasts.recipients.columns.changed"), value: <DateText value={recipient.changedAtUtc} kind="dateTime" />, wide: true },
             ]} trailing={canSeeContacts ? recipientActions(recipient) : undefined} />}
-            isFetching={detail.isFetching} error={detail.error ? apiErrorMessage(detail.error, t) : undefined} onRetry={() => { void detail.refetch(); }}
+            isFetching={detail.isFetching} error={detail.error ? apiErrorMessage(detail.error, t) : undefined} failure={detail.error} onRetry={() => { void detail.refetch(); }}
             emptyTitle={filtered ? t("whatsapp:broadcasts.recipients.empty.filtered") : t("whatsapp:broadcasts.recipients.empty.all")}
             emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}

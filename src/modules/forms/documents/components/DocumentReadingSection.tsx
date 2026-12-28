@@ -126,7 +126,7 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
         { label: t("forms:documents.precision"), value: row.read > 0 ? format.formatPercent(row.confirmed / row.read) : <EmptyValue /> },
       ]} />}
       isLoading={query.isPending} error={query.isError ? apiErrorMessage(query.error, t) : undefined}
-      onRetry={() => void query.refetch()} sort={sort} onSortChange={setSort} emptyTitle={t("forms:documents.noExamples")} />
+      failure={query.error} onRetry={() => void query.refetch()} sort={sort} onSortChange={setSort} emptyTitle={t("forms:documents.noExamples")} />
     {form.canReadExamples && <Button type="button" variant="outline" onClick={() => setExamples(true)} className="justify-self-start">
       {t("forms:documents.examples")}</Button>}
     {form.canReadExamples && examples && <ReadingExamples form={form} questions={questions} onClose={() => setExamples(false)} />}

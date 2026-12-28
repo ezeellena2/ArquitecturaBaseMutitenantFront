@@ -88,7 +88,7 @@ function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTe
         <DataTable preferList={narrow} columns={columns} rows={teams.data?.items ?? []} rowKey={(team) => team.id} sort={pagination.sort} onSortChange={pagination.setSort}
           mobileRow={(team) => teamPhoneRow(team, scope, t, rowActions(team), showTeam)}
           isLoading={teams.isPending} isFetching={teams.isFetching}
-          error={teams.error ? apiErrorMessage(teams.error, t) : undefined} onRetry={() => { void teams.refetch(); }}
+          error={teams.error ? apiErrorMessage(teams.error, t) : undefined} failure={teams.error} onRetry={() => { void teams.refetch(); }}
           emptyTitle={t(pagination.search ? "whatsapp:teams.noMatches" : "whatsapp:teams.empty")} />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>

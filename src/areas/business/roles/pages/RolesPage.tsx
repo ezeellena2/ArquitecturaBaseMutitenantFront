@@ -196,7 +196,7 @@ export function RolesPage() {
             isLoading={roles.isPending}
             isFetching={roles.isFetching}
             error={roles.error ? apiErrorMessage(roles.error, t) : undefined}
-            onRetry={() => { void roles.refetch(); }}
+            failure={roles.error} onRetry={() => { void roles.refetch(); }}
             emptyTitle={vale || pagination.search ? t("roles:emptyFiltered") : t("roles:empty")}
             emptyAction={vale || pagination.search ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined}
             sort={pagination.sort}
