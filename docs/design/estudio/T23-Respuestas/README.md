@@ -1,8 +1,12 @@
-# Traspaso 23 · diseños aprobados
+# Traspaso 23 · propuestas visuales
 
-**Aprobación visual de Ezequiel · 28/12/2026.** Aprobados los 24 tableros de la tabla, 12 de escritorio y sus 12 pares de teléfono, en Genérico, Nexobyte, Tower Travel y Del Sud. Cada pareja es la referencia para el cambio indicado. Se conserva el diseño anterior fuera de ese alcance. La implementación sigue pendiente. En el Estudio, abrir el ID y usar Estados. Cada enlace parte de Genérico. Cambiar la marca sin cambiar de estado.
+**Alcance del 28/12/2026.** Los 24 tableros son propuestas pendientes de confirmación, 12 parejas de escritorio y teléfono para Genérico, Nexobyte, Tower Travel y Del Sud. Solo avanzan los errores KAN-875 a 878 en las pantallas vigentes. Usar Atención para contrastar 876 y 877 y Código para 878, sin incorporar cambios visuales.
 
-| Pareja | Acceso y ticket | Base y capítulo V1E | Cambio aprobado |
+El 29/12 se comprueban KAN-885, 879, 886 y 888 a 892. KAN-880 a 884 y 887 esperan elección individual. P3 conserva su propio turno. La presencia de una propuesta en el lienzo no habilita su implementación.
+
+En el Estudio, abrir el ID y usar Estados. Cada enlace parte de Genérico. Cambiar la marca sin cambiar de estado.
+
+| Pareja | Acceso y ticket | Base y capítulo V1E | Cambio propuesto |
 |---|---|---|---|
 | [Respuestas](http://127.0.0.1:4179/?marca=generico&tablero=T23-Respuestas) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Respuestas) | 881 · Organización con formrecords.read o lectura propia | LC4 y V4D Resultados · 03 | RecordFacetControl y Picker. Abrir Estado, tildar dos, volver y retirar una opción |
 | [Documentos recibidos](http://127.0.0.1:4179/?marca=generico&tablero=T23-Documentos) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Documentos) | 881 · Organización con formrecords.read | LC4-V4D-Documentos · 03 | DocumentsPage y Picker. Formulario múltiple, chip por valor y reintento conservando la selección |
@@ -18,6 +22,9 @@
 | [Roles](http://127.0.0.1:4179/?marca=generico&tablero=T23-Roles) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Roles) | 887 · Organización con lectura o gestión de roles | V2A y Usuarios-Compacta · 02 | RowActions. Ver o editar como vínculo, detalle como panel |
 
 ## Alcance y pruebas pendientes
+
+- En Atención y Canal, las tildes del ejemplo no indican una entrega real. Con la ventana vencida, derivar internamente sin mensaje ni plantilla automáticos. «Escribiendo…» es transitorio, sin entrada en el historial ni cambio del visto manual. KAN-880 queda aparte.
+- En Código verificar el contraste del logo de Nexobyte en el ingreso real. Los enlaces de Roles ilustran la apariencia. Si se elige KAN-887, probar las rutas reales por rol y revalidar permisos al abrir.
 
 Datos de ejemplo, en español. Navegación y densidad de Tinta compacta, marco de la decisión 328, controles de 144 y 262. Se mantienen los nombres y el permiso de las fichas reales. Origen de datos al implementar en las specs de [atención](../../../../../ArquitecturaBaseMutitenant/docs/plans/traspasos/23/spec.md), [filtros](../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/filtros-multiples/spec.md) y [emoji](../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/emoji/spec.md).
 
