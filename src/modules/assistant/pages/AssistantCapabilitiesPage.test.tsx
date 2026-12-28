@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { server } from "@/test/mocks/server";
 import { consumerWithoutOrganizations } from "@/test/mocks/currentUsers";
@@ -54,6 +55,7 @@ describe("F4 · Qué podés pedirme", () => {
       ? [{ ...area, items: [action] }] : [area] })));
     const app = mountSettings(manager, route);
     await screen.findByText(question.description);
+    expect(await axe(app.container)).toHaveNoViolations();
     await app.user.click(screen.getByRole("button", { name: "Toda la organización" }));
     expect(await screen.findByText(/Falta calificar el modelo/)).toBeVisible();
     expect(screen.getByText("Hace, con un botón")).toBeVisible();
