@@ -128,6 +128,16 @@ const card = (name: string) => waitFor(() => {
 afterEach(() => resetHttpClient());
 
 describe("AssistantActionCard", () => {
+  it.each(["request", "withdraw"] as const)("para modules.%s vuelve a Módulos tras confirmar", async (intent) => {
+    const action = `modules.${intent}` as const;
+    const proposal = invite({ action, state: "applied", values: intent === "request" ? [{ field: "module", label: "Formularios", value: "forms" }] : [],
+      target: intent === "withdraw" ? { id: "pedido-1", label: "Formularios", version: 3 } : null });
+    await mount(proposal, { registry: [{ action: `${action}@1`, href: () => "/org/modulos", appliedHref: () => "/org/modulos" }] });
+    const found = await card(intent === "request" ? "Pedido de módulo" : "Cancelación de pedido");
+    expect(within(found).getByRole("link", { name: "Ver en Módulos" })).toHaveAttribute("href", "/org/modulos");
+    expect(found.textContent).not.toContain("actionCard.actions");
+  });
+
   it("nueva: el sujeto arriba, los demás datos en DetailGrid y el botón al pie, sin ids", async () => {
     const app = await mount(invite());
     const found = await card("Invitación de usuario");

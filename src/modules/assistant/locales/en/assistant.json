@@ -968,6 +968,28 @@
           "noTarget": "The catalog is no longer in the organization."
         }
       },
+      "modules": {
+        "request": {
+          "name": "Module request",
+          "open": "Review and request",
+          "applied": "Request submitted",
+          "appliedLink": "View in Modules",
+          "reviewLink": "Review in Modules",
+          "noPermission": "You no longer have the “Manage modules” permission.",
+          "fields": {
+            "module": "Module"
+          }
+        },
+        "withdraw": {
+          "name": "Request cancellation",
+          "open": "Review and cancel",
+          "applied": "Request canceled",
+          "appliedLink": "View in Modules",
+          "target": "Module",
+          "noPermission": "You no longer have the “Manage modules” permission.",
+          "noTarget": "The request has changed or is no longer pending."
+        }
+      },
       "users": {
         "invite": {
           "name": "User invitation",
