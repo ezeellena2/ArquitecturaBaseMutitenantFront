@@ -272,23 +272,41 @@ describe("tema aprobado", () => {
       .toEqual(["#000002", "#000001", "#000002", "#000000"]);
   });
 
-  // E1a, corrección 10. Entre 768 y 1180, con un segundo menú abierto, a la barra le quedan de 350 a 690 px, y el Asistente, la
-  // campana y tu menú se apretaban hasta partir tu nombre letra por letra. Esta es la cuenta de flexbox con los números de
-  // index.css; los renglones de verdad se miran en un navegador.
-  it.each([[768, 3], [820, 3], [900, 2], [1100, 2], [1180, 2]])("a %i con el segundo menú, la barra de arriba no pasa de %i renglones y deja lugar para tu nombre", (viewport, rows) => {
+  // E1a, corrección 10. Entre 768 y 1231, con un segundo menú abierto, a la barra le quedan de 350 a 840 px, y el Asistente, la
+  // campana y tu menú se apretaban hasta partir tu nombre letra por letra, o la ficha de un rol, con migas de dos renglones,
+  // sumaba un cuarto. Esta es la cuenta de flexbox con los números de index.css; los renglones de verdad se miran en un navegador.
+  const narrow = (rule: string) => new RegExp(String.raw`@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*` + rule);
+  it.each([
+    [768, true, 3], [820, true, 3], [899, true, 3], [900, true, 2], [1024, false, 2], [1100, true, 2], [1180, true, 2], [1231, true, 2],
+  ])("a %i (mouse: %s) con el segundo menú, la barra de arriba no pasa de %i renglones y deja lugar para tu nombre", (viewport, mouse, rows) => {
     const rem = (pattern: RegExp) => Number(pattern.exec(css)?.[1]);
-    const ownRowForCrumbs = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.app-topbar > :first-child/);
-    const accountBasis = rem(/\.app-topbar > :last-child \{ max-width: none; flex: 1 1 ([\d.]+)(?:rem)?;/);
-    const tightBrands = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.compact\.brand-selector/);
+    const ownRowForCrumbs = rem(narrow(String.raw`\.app-topbar > :first-child \{ flex-basis: 100%`));
+    const iconOnly = rem(narrow(String.raw`\.app-topbar > :last-child \{ flex-basis`));
+    const sharedCrumbs = rem(narrow(String.raw`\.app-topbar > :first-child \{ flex: 1 1 0`));
+    const tightBrands = rem(narrow(String.raw`\.compact\.brand-selector`));
+    const wideBasis = rem(/\.app-topbar > :last-child \{ max-width: none; flex: 1 1 ([\d.]+)rem;/);
+    const iconBasis = rem(/\.app-topbar > :last-child \{ flex-basis: ([\d.]+)rem; \}/);
     // Los menús, de Sidebar y AdminPanel; el relleno y la separación, de Topbar. Desde 1024 con mouse, 1 rem son 14.
     const desktop = viewport >= 1024;
-    const width = viewport / (desktop ? 14 : 16) - (desktop ? 15.875 + 16.4375 : 11.5 + 12) - 2 * 1.375;
+    const width = viewport / (desktop && mouse ? 14 : 16) - (desktop ? 15.875 + 16.4375 : 11.5 + 12) - 2 * 1.375;
     const brandsWidth = 0.5 + (width <= tightBrands ? 4 * 1.95 : 4 * 2.35 + 3 * 0.2);
-    const beside = brandsWidth + 0.75 + accountBasis <= width;
+    const basis = width <= iconOnly ? iconBasis : wideBasis;
+    const shared = width <= sharedCrumbs;
+    const beside = !shared && brandsWidth + 0.75 + basis <= width;
+    // La ficha de un rol suma un renglón de migas cuando no tienen el renglón entero de una barra ancha.
+    const roleCrumbs = width < 25 || shared ? 2 : 1;
 
     expect(width).toBeLessThanOrEqual(ownRowForCrumbs);
-    expect(beside ? 2 : 3).toBeLessThanOrEqual(rows);
-    expect(beside ? width - brandsWidth - 0.75 : width).toBeGreaterThanOrEqual(20);
+    expect(roleCrumbs + (beside || shared ? 1 : 2)).toBeLessThanOrEqual(rows);
+    expect(beside ? width - brandsWidth - 0.75 : width).toBeGreaterThanOrEqual(basis);
+  });
+
+  // Angosta, el botón del Asistente queda en su ícono: su palabra se esconde y el nombre sale de `aria-label`; el alto no cambia.
+  it("angosta, el botón del Asistente muestra solo su ícono sin perder alto", () => {
+    const block = /@container app-topbar \(max-width: 34rem\) \{[\s\S]*?\r?\n\}/.exec(css)?.[0] ?? "";
+
+    expect(block).toContain('.app-topbar [data-slot="panel-trigger"] > span { display: none; }');
+    expect(block).not.toMatch(/panel-trigger"\] \{[^}]*height/);
   });
 
   it("mantiene el contraste del menú grafito, la selección, el foco y la tabla", () => {
