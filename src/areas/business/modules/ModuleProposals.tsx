@@ -38,20 +38,30 @@ export function RequestProposalDialog({ onClose, onSaved }: { onClose: () => voi
   const navigate = useNavigate();
   const organization = activeOrganization(me);
   const proposed = useAssistantProposal("modules.request@1", toModule);
-  const [selected, select] = useState<string>();
+  const [choice, select] = useState<{ key: string; scope: string }>();
+  const [sent, setSent] = useState<Module>();
+  const scope = JSON.stringify([me?.id, organization?.id]);
+  const selected = choice?.scope === scope ? choice.key : undefined;
   const authorized = !!organization && can("modules.manage") && can("modules.read");
-  const modules = useQuery({ queryKey: [...organizationModulesQueryKey(), "proposal", organization?.id, me?.id, me?.culture],
-    queryFn: ({ signal }) => fetchOrganizationModules(undefined, signal), gcTime: 0, staleTime: 0,
-    enabled: authorized && proposed.status === "ready", meta: { silent: true } });
+  // Un destino retirado no cambia la propuesta. La alternativa se ofrece como pedido independiente, previa relectura.
+  const restart = proposed.status === "unavailable" && proposed.proposal.state === "unavailable"
+    && proposed.proposal.unavailableReason === "target" ? selected : undefined;
+  const modules = useQuery({ queryKey: [...organizationModulesQueryKey(restart), "proposal", scope, me?.culture],
+    queryFn: ({ signal }) => fetchOrganizationModules(restart, signal), gcTime: 0, staleTime: 0,
+    enabled: authorized && (proposed.status === "ready" || !!restart), meta: { silent: true } });
   if (!me || !organization || !authorized) return null;
   if (proposed.status === "applied") return <ProposalNotice reason={t("common:assistantProposal.alreadySaved")} close={onClose} />;
-  if (proposed.status !== "ready") return <ProposalNotice reason={t("request.expired")} close={onClose} />;
+  if (proposed.status !== "ready" && !restart) return <ProposalNotice reason={t("request.expired")} close={onClose} />;
   if (!modules.isFetchedAfterMount && modules.isFetching) return null;
   const choices = modules.isSuccess ? modules.data.filter((row) => row.offered && row.can.includes("request")) : [];
-  const row = choices.find((item) => item.key === (selected ?? proposed.formValues));
+  const original = proposed.status === "ready" ? proposed.formValues : undefined;
+  const row = restart && sent ? sent : choices.find((item) => item.key === (selected ?? original));
   if (!row) return <ProposalNotice reason={t(modules.isError ? "loadError" : "request.unavailable")} close={onClose} />;
-  return <ModuleRequestDialog key={row.key} row={row} proposal={proposed} organization={organization.name} hasEmail={!!me.email}
-    picker={{ choices, select, proposed: proposed.formValues }} onClose={onClose} onSaved={onSaved} onView={() => navigate("/org/modulos")} />;
+  const props = { row, organization: organization.name, hasEmail: !!me.email, onClose, onView: () => navigate("/org/modulos") };
+  if (proposed.status !== "ready") return <ModuleRequestDialog key={"restart-" + row.key} {...props} restart
+    onSaved={async () => { setSent(row); await onSaved?.(); }} />;
+  return <ModuleRequestDialog key={row.key} {...props} proposal={proposed} onSaved={onSaved}
+    picker={{ choices, select: (key) => select(key === proposed.formValues ? undefined : { key, scope }), proposed: proposed.formValues }} />;
 }
 
 const withdraw = () => true;

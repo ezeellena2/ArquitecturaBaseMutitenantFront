@@ -189,7 +189,7 @@ describe("Módulos de la organización", () => {
     const button = await screen.findByRole("button", { name: "Acciones de Agenda" });
     const send = await confirm();
     expect(screen.getByText(/sin cargo/)).toBeVisible();
-    expect(screen.getByText(/te llega por correo/)).toBeVisible();
+    expect(screen.getByText(/te llega por correo si tenés uno confirmado que puedas usar en esta organización/)).toBeVisible();
     expect(await axe(screen.getByRole("dialog"))).toHaveNoViolations();
     act(() => { send.click(); send.click(); });
     const retry = await screen.findByRole("button", { name: "Reintentar" });

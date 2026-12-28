@@ -8,7 +8,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { OrganizationModuleResponse as Module } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
-import { AssistantProposalMark, AssistantProposalReturn, assistantProposalAlreadySaved, type AssistantProposal, useAssistantProposalFieldReview } from "@/shared/assistant-actions";
+import { AssistantProposalMark, AssistantProposalReturn, assistantProposalAlreadySaved, assistantProposalQueryKey, type AssistantProposal, useAssistantProposalFieldReview } from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useSingleSend } from "@/shared/hooks/useSingleSend";
@@ -31,6 +31,7 @@ export interface ModuleIntent {
 interface Props extends ModuleIntent {
   readonly organization: string;
   readonly hasEmail: boolean;
+  readonly restart?: boolean;
   readonly picker?: { choices: readonly Module[]; proposed: string; select: (key: string) => void };
   readonly latest?: Module;
   readonly onClose: () => void;
@@ -38,7 +39,7 @@ interface Props extends ModuleIntent {
   readonly onSaved?: () => Promise<unknown>;
 }
 
-export function ModuleRequestDialog({ row, trigger, organization, hasEmail, latest, proposal, picker, onClose, onView, onSaved }: Props) {
+export function ModuleRequestDialog({ row, trigger, organization, hasEmail, restart, latest, proposal, picker, onClose, onView, onSaved }: Props) {
   const { t } = useTranslation(["modules", "common", "errors"]);
   const format = useFormat();
   const client = useQueryClient();
@@ -84,8 +85,12 @@ export function ModuleRequestDialog({ row, trigger, organization, hasEmail, late
         }
         void refresh();
         void onSaved?.();
-      } catch {
-        // La mutación conserva el error y la clave para un reintento de la misma intención.
+      } catch (failure) {
+        // Solo la pérdida del destino original permite volver a evaluar una elección corregida.
+        if (proposal && picker && picker.proposed !== row.key && failure instanceof ApiError
+          && failure.code === "Assistant.Proposal.Unavailable" && failure.problem.state === "unavailable" && failure.problem.reason === "target") {
+          await client.invalidateQueries({ queryKey: assistantProposalQueryKey(proposal.proposalId) });
+        }
       }
     });
   }
@@ -108,6 +113,7 @@ export function ModuleRequestDialog({ row, trigger, organization, hasEmail, late
       <DialogHeader><DialogTitle className="wrap-anywhere">{title}</DialogTitle></DialogHeader>
       <DialogBody className="wrap-anywhere">
         {proposal ? <AssistantProposalMark /> : null}
+        {restart && !message ? <Banner tone="warning">{t("request.restart", details)}</Banner> : null}
         {message ? <Banner tone={completed ? "success" : "warning"}>{message}</Banner> :
           cancel ? <p>{t("request.cancelHint", details)}</p> : <>
             {picker ? <>
