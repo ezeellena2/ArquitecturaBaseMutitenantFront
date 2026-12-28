@@ -89,7 +89,9 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const limit = useRetryAfterOf(rateLimit);
   const limitNotice = limit.isRunning ? <FormError tone="warning" message={t("rateLimited", { time: formatWait(limit.seconds, t) })} /> : null;
   const runtimeError = runtime.error && "code" in runtime.error && !runtime.blockedCode && !isRateLimitError(runtime.error)
-    ? runtime.error instanceof ApiError ? apiErrorMessage(runtime.error, t)
+    ? runtime.error.code === "Assistant.QuickQuery.NotAvailable" && runtime.turn?.request.choice
+      ? t("streamErrors.accessRevoked")
+      : runtime.error instanceof ApiError ? apiErrorMessage(runtime.error, t)
       : runtime.turn?.start ? null : assistantStreamErrorMessage(runtime.error, t, state.canConfigure) : null;
   const canViewUsage = scope.access === "business" ? props.hasPermission("assistant.configure") : scope.access === "platform" && props.hasPermission("platform.assistant.read");
   const restoreToggle = useRef(false);
@@ -201,7 +203,9 @@ export function AssistantWorkspace({ props, session, state, panel }: {
     : selectedId ? <>
       {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-4 pt-4 md:px-5"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
       <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
-        onDownload={download} onSelectChoice={(choice) => { void session.sendText(choice.label); }} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+        onDownload={download} onSelectChoice={scope.access === "business" && !readOnlyDeleted ? session.selectChoice : undefined}
+        retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && !session.failedChoice && canRetryAssistantFailure(runtime.turn?.error)
+          ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
     </>
     : panel ? <>
       {limitReached ?? (remaining ? <div className="px-4 pt-3"><Banner tone="info">{remaining}</Banner></div> : null)}

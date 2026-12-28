@@ -59733,6 +59733,13 @@ export interface components {
             requestId: string;
             transcript: string;
         };
+        /** @description Elección de una opción ofrecida por el servidor en un mensaje concreto de la conversación. */
+        AssistantMessageChoiceInput: {
+            /** Format: uuid */
+            messageId: string;
+            /** Format: uuid */
+            choiceId: string;
+        };
         /** @description Opción tocable propuesta por el Asistente para desambiguar o elegir una empresa o registro. */
         AssistantMessageChoiceResponse: {
             id: string;
@@ -59828,6 +59835,8 @@ export interface components {
             sources?: null | components["schemas"]["AssistantMessageSourceResponse"][];
             /** @description Hasta diez opciones tocables devueltas por el Asistente para continuar la conversación. */
             choices?: null | components["schemas"]["AssistantMessageChoiceResponse"][];
+            /** @description El historial no debe reintentar una elección como texto libre. */
+            isChoice?: boolean;
         };
         /** @enum {string} */
         AssistantMessageRole: "user" | "assistant";
@@ -67307,6 +67316,7 @@ export interface components {
             attachmentIds?: null | string[];
             /** Format: uint32 */
             conversationVersion?: null | number;
+            choice?: null | components["schemas"]["AssistantMessageChoiceInput"];
             /** Format: uuid */
             audioRequestId?: null | string;
             /** @description Intención explícita de armar un formulario (Form) o catálogo (Catalog). Sólo en Empresa, con Formularios habilitado y el permiso correspondiente. Se aplica únicamente a este turno, también si lleva audio. */

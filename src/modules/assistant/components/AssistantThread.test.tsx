@@ -7,7 +7,7 @@ import { I18nextProvider } from "react-i18next";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import es from "@/modules/assistant/locales/es/assistant.json";
-import type { AssistantMessageChoiceResponse, AssistantMessageResponse } from "@/modules/assistant/api/types";
+import type { AssistantMessageResponse } from "@/modules/assistant/api/types";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { AssistantThread } from "./AssistantThread";
 
@@ -15,7 +15,7 @@ beforeEach(() => { Element.prototype.scrollTo = vi.fn(); });
 
 function ThreadHarness({ messages, onSelectChoice }: {
   messages: readonly AssistantMessageResponse[];
-  onSelectChoice?: (choice: AssistantMessageChoiceResponse) => void;
+  onSelectChoice?: (messageId: string, choiceId: string) => void;
 }) {
   const client = createQueryClient({ queries: { retry: false } });
   const runtime = useExternalStoreRuntime<AssistantMessageResponse>({
@@ -93,6 +93,6 @@ describe("AssistantThread · fuentes Ver… y opciones", () => {
 
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Delta Norte S.A." }));
-    expect(onSelectChoice).toHaveBeenCalledWith({ id: "norte", label: "Delta Norte S.A." });
+    expect(onSelectChoice).toHaveBeenCalledWith("m1", "norte");
   });
 });

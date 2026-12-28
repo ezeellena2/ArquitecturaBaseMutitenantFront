@@ -304,10 +304,13 @@ export function useAssistantSession(props: AssistantHomeProps) {
       await read(id, context);
     }, id);
   }
+  // Reintentar una elección por texto perdería la pregunta que la ofreció. Se puede volver a tocar el botón.
+  const lastUserMessage = runtime.messages.findLast((message) => message.role === "user");
+  const failedChoice = !!(lastUserMessage?.isChoice || runtime.turn?.request.choice);
   function retryFailed() {
-    const original = runtime.messages.findLast((message) => message.role === "user");
+    const original = lastUserMessage;
     const authoringKind = canAuthor ? runtime.turn?.request.authoringKind ?? undefined : undefined;
-    if (!selectedId || !original?.text || !runtime.canSend || operations.pending) return;
+    if (!selectedId || !original?.text || failedChoice || !runtime.canSend || operations.pending) return;
     const id = selectedId;
     const copies = original.attachments.map((attachment) => ({ attachment, key: crypto.randomUUID(), version: undefined as number | undefined, uploadedId: undefined as string | undefined }));
     fire(async (context) => {
@@ -469,6 +472,22 @@ export function useAssistantSession(props: AssistantHomeProps) {
     });
   }
 
+  function selectChoice(messageId: string, choiceId: string) {
+    if (access !== "business" || !selectedId || !operations.lifetime.getSnapshot() || operations.pending || !runtime.canSend) return;
+    const choice = { messageId, choiceId };
+    fire(async (context) => {
+      const conversationVersion = await runtime.refreshChoice(choice);
+      context.assertActive();
+      if (conversationVersion === null) { toastError(t("streamErrors.accessRevoked")); return; }
+      // Una elección no lleva ni consume el texto, los archivos o el contexto del borrador.
+      // Una API anterior que no reconoce choice recibe un mensaje vacío y no puede elegir por nombre.
+      try { await latest.current.send({ choice, text: null, attachmentIds: [], conversationVersion }); }
+      catch { context.assertActive(); return; }
+      context.assertActive();
+      await invalidateHistory(context);
+    }, selectedId);
+  }
+
   function sendText(text: string): Promise<boolean> {
     const trimmed = text.trim();
     const current = latest.current;
@@ -481,5 +500,5 @@ export function useAssistantSession(props: AssistantHomeProps) {
   }
 
   return { scope, t, format, phone, selectedId, blockedCode, configured, openConversation, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio, sendText,
-    rememberText: (text: string) => remember({ text }) };
+    selectChoice, failedChoice, rememberText: (text: string) => remember({ text }) };
 }

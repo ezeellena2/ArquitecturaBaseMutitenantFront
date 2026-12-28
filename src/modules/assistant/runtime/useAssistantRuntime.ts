@@ -20,6 +20,12 @@ interface ClosedAssistantPages {
 
 const emptyMessages: AssistantMessageResponse[] = [];
 
+/** En el historial hay preguntas iguales. La etiqueta sólo se usa para mostrar la opción del mensaje original. */
+function offeredLabel(messages: readonly AssistantMessageResponse[], choice: NonNullable<SendAssistantMessageRequest["choice"]>) {
+  const question = messages.find((item) => item.id === choice.messageId && item.role === "assistant" && item.status === "Complete");
+  return question?.choices?.find((item) => item.id === choice.choiceId)?.label;
+}
+
 /** El turno, los mensajes y las páginas cerradas se escriben a mano y ninguna consulta los observa: con el `gcTime` de
  *  siempre, Query los borraría a los 5 minutos de crearlos aunque se sigan escribiendo, y el hilo volvería a la primera
  *  página. Como el centinela de `AssistantLifetime`, viven sin plazo: los borra la limpieza del efecto al cerrar o cambiar
@@ -440,6 +446,10 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
         if (flightRef.current === operation) flightRef.current = null;
         stopBeforeStart.current?.reject(error);
         stopBeforeStart.current = null;
+        if (operation.request.choice && error instanceof ApiError && error.code === "Assistant.QuickQuery.NotAvailable") {
+          // El permiso pudo cambiar entre la lectura y el POST, incluso durante un reintento de red.
+          await detail.refetch();
+        }
         throw error;
       }
       // EOF, protocolo, red o cancelación del lector después de admitir: sólo releer, nunca reenviar.
@@ -498,6 +508,15 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
       return Promise.reject(ApiError.client(409, "Assistant.Runtime.NoNetworkRetry"));
     }
     return sendMutation.mutateAsync(operation);
+  };
+  const refreshChoice = async (choice: NonNullable<SendAssistantMessageRequest["choice"]>) => {
+    // Al volver a leer sin un turno activo se revalidan también las preguntas de las páginas anteriores.
+    lifetime.assertActive();
+    const { data } = await detail.refetch({ throwOnError: true });
+    lifetime.assertActive();
+    if (!data || data.conversation.id !== conversationId || data.conversation.hasDeletedAccount || data.activeTurnId
+      || !offeredLabel(readMessages() ?? data.messages.items, choice)) return null;
+    return data.conversation.version;
   };
   const stop = (): Promise<void> => {
     lifetime.assertActive();
@@ -560,7 +579,10 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
       metadata: { custom: { durable: message } } };
   });
   if (active && turn?.start) {
-    if (!messages.some((message) => message.id === turn.start?.userMessageId)) messages.push({ id: turn.start.userMessageId, role: "user", content: turn.request.text ?? "" });
+    if (!messages.some((message) => message.id === turn.start?.userMessageId)) {
+      const text = turn.request.choice ? offeredLabel(durableMessages, turn.request.choice) : turn.request.text;
+      messages.push({ id: turn.start.userMessageId, role: "user", content: text ?? "" });
+    }
     if (!messages.some((message) => message.id === turn.start?.assistantMessageId)) messages.push(turn.result?.message ?? {
       id: turn.start.assistantMessageId, role: "assistant", content: turn.text,
       status: sdkStatus(isAssistantTurnPending(turn) ? "Generating" : turn.phase === "Stopped" ? "Stopped" : turn.phase === "Failed" ? "Failed" : "Complete"),
@@ -599,5 +621,5 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
     canStop: active && (!!activeTurnId || isAssistantTurnPending(turn) && (!!turn?.start || turn?.phase === "sending")),
     isPending: active && (pendingMutations > 0 || isAssistantTurnPending(turn) || durablePending),
     error: active ? stopError ?? sendError ?? turn?.error ?? null : null,
-    blockedCode, send, retryNetwork, retryFailed, stop, refreshState };
+    blockedCode, send, retryNetwork, retryFailed, stop, refreshState, refreshChoice };
 }

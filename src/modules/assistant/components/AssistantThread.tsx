@@ -2,7 +2,7 @@ import { createContext, Suspense, useContext, type ComponentType } from "react";
 import { MessagePrimitive, ThreadPrimitive, useAuiState } from "@assistant-ui/react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { AssistantAttachmentSummaryResponse, AssistantMessageChoiceResponse, AssistantMessageResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
+import type { AssistantAttachmentSummaryResponse, AssistantMessageResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
 import { useModuleAssistantProposal } from "@/shared/modules/useModules";
 import type { ModuleAssistantProposalProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
@@ -30,8 +30,8 @@ interface MessageContextValue {
   /// Si quien mira puede configurar el asistente: decide el texto de lo que arregla quien paga (0064 §7).
   canConfigure: boolean;
   onDownload: (attachment: AssistantAttachmentSummaryResponse) => void;
-  /** Envía una opción tocable devuelta por el Asistente como próximo mensaje de la conversación. */
-  onSelectChoice?: (choice: AssistantMessageChoiceResponse) => void;
+  /** Identifica la pregunta y la opción elegida aunque se repitan las etiquetas. */
+  onSelectChoice?: (messageId: string, choiceId: string) => void;
   retry?: { messageId: string; retryAfter?: number | null; onRetry: () => void };
 }
 const MessageContext = createContext<(MessageContextValue & { AuthoredProposal?: ComponentType<ModuleAssistantProposalProps> }) | null>(null);
@@ -91,7 +91,7 @@ function Message() {
       <div className="mt-1 flex flex-wrap gap-2">
         {durable.choices.map((item) => (
           <Button key={item.id} type="button" variant="outline" size="sm" disabled={context.pending}
-            className="min-h-9.5 max-md:min-h-11" onClick={() => context.onSelectChoice?.(item)}>
+            className="h-auto min-h-9.5 max-w-full whitespace-normal wrap-anywhere max-md:min-h-11" onClick={() => context.onSelectChoice?.(durable.id, item.id)}>
             {item.label}
           </Button>
         ))}
