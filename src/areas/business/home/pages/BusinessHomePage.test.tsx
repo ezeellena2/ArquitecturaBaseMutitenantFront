@@ -129,6 +129,7 @@ describe("BusinessHomePage", () => {
     renderRouteWithProviders("/org", { as: "visual-owner" });
     const region = await screen.findByRole("region", { name: "Para resolver" });
     expect(within(region).getByText("Urgente").closest(mobile ? "li" : "tr")).toHaveTextContent("Despublicada por la plataforma");
+    if (!mobile) expect(within(region).getByText("Borrador").closest("td")).toHaveClass("w-32");
     expect(within(region).getByText("Borrador").closest(mobile ? "li" : "tr")).not.toHaveTextContent("Urgente");
   });
   it("al cambiar de acceso cancela la lectura tardía y retira grupos de la sesión anterior", async () => {
