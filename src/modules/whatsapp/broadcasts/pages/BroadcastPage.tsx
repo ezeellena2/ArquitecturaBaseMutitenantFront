@@ -72,7 +72,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   if (detail.isPending) return <Page title={t("whatsapp:broadcasts.detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!broadcast) return isNotFoundError(detail.error)
     ? <NotFoundPage homePath={homeOf("business")} back={back} />
-    : <LoadErrorPage onRetry={() => { void detail.refetch(); }} screen={t("whatsapp:broadcasts.detail.title")} back={back} />;
+    : <LoadErrorPage failure={detail.error} onRetry={() => { void detail.refetch(); }} screen={t("whatsapp:broadcasts.detail.title")} back={back} />;
 
   const name = (recipient: WhatsAppRecipientResponse) => recipient.contactName ?? (format.isLoading ? "" : format.formatPhone(recipient.displayNumber));
   // «No llegó» con su ⓘ: el motivo que informó Meta y qué hacer (tablero WA-Difusion-Resultados, «Por qué no llegó»).

@@ -1,4 +1,5 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -7,6 +8,7 @@ import type { AssistantUsagePageResponse, AssistantUsageRowResponse } from "@/mo
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { rateLimited, waitForManualRetry } from "@/test/utils/retryAfter";
 import { businessManager, mountSettings, platformManager, settingsHandlers } from "../settings/settingsTestSupport";
 
 beforeAll(async () => { await import("./OrganizationAssistantUsagePage"); await import("./PlatformAssistantUsagePage"); });
@@ -196,6 +198,16 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
       expect(screen.getByRole("group", { name: "Resumen de uso" })).toBeVisible(); expect(screen.getByRole("button", { name: "Por persona" })).toHaveFocus();
     } finally { release(); }
     expect(await screen.findByText("Lucía Test")).toBeVisible();
+  });
+  it.each([false, true])("un 429 al abrir el mes espera y solo reintenta a pedido (teléfono: %s)", async (phone) => {
+    if (phone) asPhone();
+    let reads = 0;
+    server.use(http.get("/api/organization/assistant/usage", () => ++reads === 1 ? rateLimited() : HttpResponse.json(page())));
+    const retry = await waitForManualRetry(() => { mountSettings(businessManager, orgPath); });
+    expect(reads).toBe(1);
+    await userEvent.click(retry);
+    expect(await screen.findByRole("group", { name: "Resumen de uso" })).toBeVisible();
+    expect(reads).toBe(2);
   });
   it("501 muestra error reintentable; una respuesta válida posterior reemplaza el error", async () => {
     let reads = 0;

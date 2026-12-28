@@ -52,7 +52,7 @@ export function AssistantUsagePage({ me }: ModuleContentProps) {
   useEffect(() => {
     if (!query.isPlaceholderData && rows?.items.length === 0 && rows.totalCount > 0 && rows.totalPages && rows.totalPages !== currentPage) setPage(rows.totalPages);
   }, [query.isPlaceholderData, rows, currentPage, setPage]);
-  if (!data && query.isError && month !== null) return <LoadErrorPage screen={t("usage.heading")} onRetry={retry} />;
+  if (!data && query.isError && month !== null) return <LoadErrorPage screen={t("usage.heading")} failure={query.error} onRetry={retry} />;
 
   // Una cuenta eliminada no tiene fila por persona: con consumo en el mes, el resumen y «Por día» siguen a mano.
   const empty = data !== undefined && !hasRows && data.totalQueries === 0 && !query.isError;

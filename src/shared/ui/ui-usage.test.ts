@@ -42,15 +42,9 @@ function violations(relative: string, rawSource: string): string[] {
   const inSharedUi = normalized.startsWith("shared/ui/");
   const found: string[] = [];
 
-  // La pestaña de Módulos tiene un único uso anterior al control en su entrega paralela.
-  let pendingModuleTab = normalized === "areas/platform/tenants/tabs/OrganizationModulesTab.tsx";
   for (const match of source.matchAll(/<DataTable\b/g)) {
     const tag = source.slice(match.index, componentTagEnd(source, match.index));
     if (/\sonRetry\s*=/.test(tag) && !/\sfailure\s*=/.test(tag)) {
-      if (pendingModuleTab && tag.includes("rows={visibleRows}") && tag.includes("query.refetch()")) {
-        pendingModuleTab = false;
-        continue;
-      }
       found.push("DataTable con reintento necesita failure para respetar el plazo del 429");
     }
   }
@@ -157,6 +151,12 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     const bad = '<DataTable error={message} onRetry={() => refetch()} />';
     expect(violations("pages/list.tsx", good + bad)).toEqual([expect.stringContaining("429")]);
     expect(violations("pages/list.tsx", good + '<DataTable rows={local} />')).toEqual([]);
+  });
+
+  it("exige la causa también en la tabla de Módulos de la organización", () => {
+    const tab = "areas/platform/tenants/tabs/OrganizationModulesTab.tsx";
+    const table = "<DataTable rows={visibleRows} onRetry={() => { void query.refetch(); }} />";
+    expect(violations(tab, table)).toEqual([expect.stringContaining("429")]);
   });
 
   it("mantiene las reglas en el código de producción", () => {
