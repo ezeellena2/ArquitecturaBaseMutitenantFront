@@ -9,6 +9,8 @@
   "unreadMark": ", unread",
   "newVersion": "A new version of the system is available",
   "kinds": {
+    "moduleRequested": "{{organization}} ({{slug}}) requested {{module}}",
+    "moduleRequestedUnnamed": "An organization requested a module",
     "personalLoginMethod": "Add a personal email or your WhatsApp so you don't lose your account if you leave the company",
     "organizationPending": "{{name}} is waiting for approval",
     "organizationPendingUnnamed": "An organization is waiting for approval",

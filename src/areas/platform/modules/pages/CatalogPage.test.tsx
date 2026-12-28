@@ -51,6 +51,7 @@ describe("Catálogo de Plataforma", () => {
     }));
     show();
     const reason = await change();
+    expect(reason).toHaveAttribute("maxlength", "500");
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveTextContent(/5 organizaciones.*1 pedido/);
     const save = within(dialog).getByRole("button", { name: "Guardar" });

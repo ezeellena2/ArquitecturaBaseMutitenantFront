@@ -25,6 +25,30 @@ function mount(permissions = platformOperator.effectivePermissions.platform) {
 const recoveryPage = (items: ApiSchemas["PlatformRecoveryResponse"][]): ApiSchemas["PagedResultOfPlatformRecoveryResponse"] => ({ items, page: 1, pageSize: 100, totalCount: items.length, totalPages: items.length ? 1 : 0, hasPrevious: false, hasNext: false });
 
 describe("Para resolver del núcleo de Plataforma", () => {
+  it("revisa el grupo de módulos solo con permiso de gestión", async () => {
+    server.use(http.get("/api/platform/modules/requests/paged", ({ request }) => {
+      const query = new URL(request.url).searchParams;
+      expect(query.get("status")).toBe("Pending");
+      expect(query.get("pageSize")).toBe("10");
+      return HttpResponse.json({ items: [{ id: "p1", organizationName: "Delta", organizationSlug: "delta",
+        key: "forms", moduleName: "Formularios", state: "Pending", requestedAtUtc: "2026-12-27T12:00:00Z" }], page: 1, totalCount: 1 });
+    }));
+    const { client } = mount(["platform.modules.read", "platform.modules.manage"]);
+    expect(await screen.findByText("Delta · delta · Formularios")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Revisar" })).toHaveAttribute("href", "/plataforma/modulos/pedidos?status=Pending&key=forms");
+    act(() => { client.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: {
+      platform: ["platform.modules.read"], organization: [], companies: {} } }); });
+    await waitFor(() => expect(screen.queryByText(/Delta/)).not.toBeInTheDocument());
+  });
+
+  it("mantiene las organizaciones aunque falle la lectura de módulos", async () => {
+    server.use(http.get("/api/platform/modules/requests/paged", () => HttpResponse.json({}, { status: 500 })),
+      http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 10))));
+    mount(["platform.tenants.read", "platform.modules.read", "platform.modules.manage"]);
+    expect(await screen.findByText(platformTenantRows[0]!.name)).toBeVisible();
+    expect(await screen.findByText(/Pedidos de módulos/)).toBeVisible();
+  });
+
   it("en pantalla angosta conserva la fecha y la acción de cada pendiente en una lista", async () => {
     const original = globalThis.matchMedia;
     const media = vi.spyOn(globalThis, "matchMedia").mockImplementation((query) =>

@@ -86,6 +86,7 @@ export const platformPages: PlatformPages = {
   account: lazyFramedPage(() => import("@/areas/platform/accounts/pages/AccountPage"), (page) => page.AccountPage),
   recoveries: lazyFramedPage(() => import("@/areas/platform/recoveries/pages/RecoveriesPage"), (page) => page.RecoveriesPage),
   moduleCatalog: lazyFramedPage(() => import("@/areas/platform/modules/pages/CatalogPage"), (page) => page.CatalogPage),
+  moduleRequests: lazyFramedPage(() => import("@/areas/platform/modules/pages/RequestsPage"), (page) => page.RequestsPage),
   legal: lazyFramedPage(() => import("@/areas/platform/legal/pages/LegalDocumentsPage"), (page) => page.LegalDocumentsPage),
   newLegal: lazyFramedPage(() => import("@/areas/platform/legal/pages/PublishLegalVersionPage"), (page) => page.PublishLegalVersionPage),
   audit: lazyFramedPage(() => import("@/areas/platform/audit/pages/SecurityAuditPage"), (page) => page.SecurityAuditPage),

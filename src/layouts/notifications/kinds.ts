@@ -14,8 +14,8 @@ function named(item: NotificationItem, t: TFunction, kind: NamedKind): string {
 }
 
 /**
- * Los avisos del núcleo (B2), en el idioma de quien mira: los tres esperan a alguien (el reloj de los tableros Campana,
- * Campana-Plat y M-Campana-Personal). Las claves de `params` las fija el back en la B2; hasta entonces el front lee:
+ * Los avisos del núcleo se leen en el idioma de quien mira.
+ * - `moduleRequested`: organización, dirección y módulo.
  * - `personalLoginMethod`: ninguna;
  * - `organizationPending`: `name`, la organización que espera aprobación («Gamma S.A. espera aprobación»);
  * - `recoveryRequested`: `name`, la persona que pidió recuperar su cuenta («Pablo Ortiz pidió recuperar su cuenta»).
@@ -26,6 +26,12 @@ export const coreNotificationKinds: readonly ModuleNotificationKind[] = [
   { kind: "organizationPending",
     guard: (me) => me.access === "platform" && permissionsOf(me).canPlatform("platform.tenants.read") ? "allowed" : "forbidden",
     describe: (item, t) => ({ text: named(item, t, "organizationPending"), tone: "waiting" }) },
+  { kind: "moduleRequested",
+    guard: (me) => me.access === "platform" && permissionsOf(me).canPlatform("platform.modules.manage") ? "allowed" : "forbidden",
+    describe: ({ params: { organization, slug, module } }, t) => ({
+      text: organization && slug && module ? t("notifications:kinds.moduleRequested", { organization, slug, module })
+        : t("notifications:kinds.moduleRequestedUnnamed"), tone: "waiting",
+    }) },
   { kind: "recoveryRequested",
     guard: (me) => me.access === "platform" && permissionsOf(me).canPlatform("platform.recoveries.manage") ? "allowed" : "forbidden",
     describe: (item, t) => ({ text: named(item, t, "recoveryRequested"), tone: "waiting" }) },

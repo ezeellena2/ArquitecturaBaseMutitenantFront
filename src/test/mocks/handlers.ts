@@ -69,6 +69,7 @@ export const handlers: RequestHandler[] = [
   http.get("/api/organization/forms/folders/menu", () => HttpResponse.json({ canManageFolders: false, folders: [] })),
   http.get("/api/organization/forms/folders/options", () => HttpResponse.json({ items: [], page: 1, pageSize: 20, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
   // Los permisos de un operador con lo que incluye cada uno (260); quien pide los tiene todos.
+  http.get("/api/platform/modules/requests/paged", () => HttpResponse.json({ page: 1, items: [], totalCount: 0 })),
   http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture())),
   // La sección «WhatsApp» de Plataforma › Configuración, que el módulo suma a la pantalla del núcleo.
   http.get("/api/platform/whatsapp/settings", () => HttpResponse.json(platformWhatsAppSettingsFixture)),

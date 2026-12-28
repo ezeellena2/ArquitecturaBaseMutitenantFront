@@ -21,6 +21,11 @@ export const validationConstraints = {
       "maxLength": 4096
     }
   },
+  "ApproveModuleHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "AssistantAttachmentSummaryResponse": {
     "version": {
       "minimum": 0,
@@ -4512,6 +4517,11 @@ export const validationConstraints = {
       "maximum": 86400
     }
   },
+  "RejectModuleHttpRequest": {
+    "publicReason": {
+      "maxLength": 500
+    }
+  },
   "RequestAccountDeletionHttpRequest": {
     "reason": {
       "maxLength": 500
@@ -4876,6 +4886,11 @@ export const validationConstraints = {
     },
     "lastName": {
       "maxLength": 100
+    }
+  },
+  "UpdateModuleOfferHttpRequest": {
+    "reason": {
+      "maxLength": 500
     }
   },
   "UpdateOrganizationAssistantSettingsHttpRequest": {

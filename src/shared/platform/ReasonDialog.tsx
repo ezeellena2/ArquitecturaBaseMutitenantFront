@@ -38,7 +38,9 @@ export interface ReasonDialogProps<TData> {
   blockedReason?: ReactNode;
   meta?: MutationMeta;
   checkbox?: { label: string; initial: boolean; help: string; notice: (checked: boolean) => ReactNode };
-  date?: { initialValue?: string | null };
+  reasonLabel?: string;
+  reasonMaxLength?: number;
+  date?: { initialValue?: string | null; optional?: boolean; label?: string };
   /** La ✕ en la hoja del teléfono, como las de operador de M-Cuenta-Plat; en la compu ninguna lleva ✕. */
   phoneCloseButton?: boolean;
   mutationFn: (values: ReasonDialogValues) => Promise<TData>;
@@ -53,19 +55,20 @@ function reasonFormSchema(t: TFunction, withDate: boolean) {
 }
 
 type ReasonForm = z.infer<ReturnType<typeof reasonFormSchema>>;
-const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", expiresOn: "expiresOn" };
+const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", publicReason: "reason", expiresOn: "expiresOn" };
 
 /** Confirmación con motivo de Plataforma (§11). Se monta sólo abierta. El caller recibe la respuesta original antes
  * del cierre: la versión de esa respuesta es la base siguiente, aunque la relectura de fondo tenga otra. */
 export function ReasonDialog<TData>({ title, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
-  queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, checkbox, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
+  queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, checkbox, reasonLabel, reasonMaxLength, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
   const { t } = useTranslation("common");
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const { failure, clear, fail, close, closeSucceeded } = useDialogFailure(onClose, queryRoot, stateConflictCodes);
   const form = useForm<ReasonForm>({
-    resolver: zodResolver(reasonFormSchema(t, date !== undefined)),
+    resolver: zodResolver(reasonFormSchema(t, !!date && !date.optional)),
     defaultValues: { reason: "", expiresOn: date?.initialValue ?? null },
   });
+  const [dateValid, setDateValid] = useState(true);
   const until = useController({ control: form.control, name: "expiresOn" });
   const [checked, setChecked] = useState(checkbox?.initial ?? false);
   const blocked = Boolean(blockedReason);
@@ -87,6 +90,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
   const submit = form.handleSubmit((values) => {
     if (blocked || action.isPending) return;
     clear();
+    if (!dateValid) { form.setError("expiresOn", { message: t("reasonDialog.dateInvalid") }); return; }
     action.mutate({ reason: values.reason, ...(checkbox ? { checked } : {}), ...(date && values.expiresOn ? { expiresOn: values.expiresOn } : {}) });
   });
 
@@ -101,14 +105,14 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
           {!blocked ? <>
             {checkbox ? <CheckboxField label={checkbox.label} checked={checked} disabled={action.isPending} help={checkbox.help}
               onCheckedChange={(value) => { setChecked(value); clear(); }} /> : null}
-            {date ? <FormField label={t("reasonDialog.until")} required error={form.formState.errors.expiresOn?.message}>
-              <DateField required name={until.field.name} value={until.field.value} disabled={action.isPending}
+            {date ? <FormField label={date.label ?? t("reasonDialog.until")} required={!date.optional} error={form.formState.errors.expiresOn?.message}>
+              <DateField required={!date.optional} onValidityChange={setDateValid} name={until.field.name} value={until.field.value} disabled={action.isPending}
                 invalidMessage={form.formState.errors.expiresOn ? null : t("reasonDialog.dateInvalid")} onChange={(value) => {
                 until.field.onChange(value); form.clearErrors("expiresOn"); clear();
               }} />
             </FormField> : null}
-            <FormField label={t("reasonDialog.reason")} required error={form.formState.errors.reason?.message}>
-              <Textarea {...form.register("reason", { onChange: clear })} disabled={action.isPending} />
+            <FormField label={reasonLabel ?? t("reasonDialog.reason")} required error={form.formState.errors.reason?.message}>
+              <Textarea maxLength={reasonMaxLength} {...form.register("reason", { onChange: clear })} disabled={action.isPending} />
             </FormField>
           </> : null}
           {!blocked && checkbox ? checkbox.notice(checked) : null}

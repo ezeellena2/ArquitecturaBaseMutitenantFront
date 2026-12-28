@@ -1,7 +1,9 @@
 // Catálogo de módulos instalados. Cambiar la oferta no edita las habilitaciones de las organizaciones.
+import { validationConstraints } from "@/shared/api/generated/validation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Building2, Clock, Contact, FileText, Inbox, Library, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { usePermissions } from "@/auth/usePermissions";
 import { actionErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
@@ -39,7 +41,7 @@ function EditOffer({ row, trigger, close }: Edit & { close: () => void }) {
   const usage = useUsage();
   const module = row.name;
   useRecentAuthenticationPurpose(t("catalog.proof", { module }));
-  return <ReasonDialog title={t("catalog.offer", { module })} description={t("catalog.used", { usage: usage(row.organizationsOn) })}
+  return <ReasonDialog reasonMaxLength={validationConstraints.UpdateModuleOfferHttpRequest.reason.maxLength} title={t("catalog.offer", { module })} description={t("catalog.used", { usage: usage(row.organizationsOn) })}
     checkbox={{ label: t("catalog.offered"), initial: row.offered, help: t("catalog.help"), notice: (checked) =>
       !checked && row.offered ? <Banner tone="warning">
         {t("catalog.retire", { usage: usage(row.organizationsOn) })} {row.pendingRequests ?
@@ -82,6 +84,7 @@ export function CatalogPage() {
   const format = useFormat();
   const usage = useUsage();
   const { canPlatform } = usePermissions();
+  const navigate = useNavigate();
   const manage = canPlatform("platform.modules.manage");
   const catalog = useQuery({ queryKey: moduleCatalogQueryKey, queryFn: ({ signal }) => fetchPlatformModules(signal),
     meta: { silent: true, blocksView: true } });
@@ -100,6 +103,8 @@ export function CatalogPage() {
   const actions = (row: Offer) => manage ? <RowActions label={t("actions.menu", { module: row.name })} title={row.name} actions={[
     { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Contact,
       onSelect: (trigger) => open(row.key, trigger, rows.indexOf(row)) },
+    { label: t("inbox.view"), accessibleName: t("inbox.view"), icon: Inbox, hidden: !row.pendingRequests,
+      onSelect: () => navigate("/plataforma/modulos/pedidos?status=Pending&key=" + encodeURIComponent(row.key)) },
     { label: t("catalog.edit"), accessibleName: t("catalog.edit"), icon: SlidersHorizontal,
       onSelect: (trigger) => setEdit({ row, trigger }) },
   ]} /> : null;
