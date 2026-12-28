@@ -277,6 +277,24 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     expect(stateCalls).toBe(0);
   });
 
+  it.each(["Cerrar", "Escape"])("permite salir del aviso con %s sin aceptar ni perder el borrador", async (exit) => {
+    server.use(http.get("/api/organization/assistant", () => HttpResponse.json({ ...baseState, noticeAccepted: false })));
+    const app = mountPanel("/org/roles/role-1");
+    const input = screen.getByLabelText("Descripción del rol");
+    await app.user.type(input, "Borrador");
+    const trigger = screen.getByRole("button", { name: "Preguntarle al Asistente" });
+    await app.user.click(trigger);
+    const notice = await screen.findByRole("dialog", { name: "Antes de tu primera consulta" });
+    if (exit === "Escape") await app.user.keyboard("{Escape}");
+    else await app.user.click(within(notice).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
+    expect(input).toHaveValue("Borrador");
+    await app.user.click(trigger);
+    expect(await screen.findByRole("dialog", { name: "Antes de tu primera consulta" })).toBeVisible();
+  });
+
   it("abre el panel con chip y sugerencias, conserva lo escrito atrás, envía context y Esc devuelve el foco", async () => {
     const app = mountPanel("/org/roles/role-1");
     const input = screen.getByLabelText("Descripción del rol");

@@ -36,6 +36,7 @@ import type { AssistantStateResponse } from "../api/types";
 import type { useAssistantSession } from "../hooks/useAssistantSession";
 
 export interface AssistantWorkspacePanel {
+  readonly onClose: () => void;
   readonly topSlot?: ReactNode;
   readonly emptyState: (disabled: boolean) => ReactNode;
 }
@@ -219,7 +220,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
       {configured && !notice ? panel.topSlot : null}
       {body}
       {footer}
-      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} /> : null}
+      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} onClose={panel.onClose} /> : null}
       {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} audio={scope.access === "business"} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
     </AssistantRuntimeProvider>;
   }
