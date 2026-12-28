@@ -1,0 +1,303 @@
+{
+  "v": 3,
+  "title": "Traspaso 23 · Por aprobar",
+  "launch": {
+    "view": "canvas",
+    "page": "t230"
+  },
+  "pages": [
+    {
+      "id": "t230",
+      "name": "Filtros · Respuestas"
+    },
+    {
+      "id": "t231",
+      "name": "Filtros · Documentos recibidos"
+    },
+    {
+      "id": "t232",
+      "name": "Emoji · Formularios"
+    },
+    {
+      "id": "t233",
+      "name": "Emoji · Catálogos"
+    },
+    {
+      "id": "t234",
+      "name": "Emoji · Gastos de viaje"
+    },
+    {
+      "id": "t235",
+      "name": "Atención · Chats"
+    },
+    {
+      "id": "t236",
+      "name": "Atención · Chats"
+    },
+    {
+      "id": "t237",
+      "name": "Cambios comunes · Chats"
+    },
+    {
+      "id": "t238",
+      "name": "Cambios comunes · Asistente"
+    },
+    {
+      "id": "t239",
+      "name": "Cambios comunes · Chats"
+    },
+    {
+      "id": "t2310",
+      "name": "Cambios comunes · Ingresá el código"
+    },
+    {
+      "id": "t2311",
+      "name": "Cambios comunes · Roles"
+    }
+  ],
+  "boards": {
+    "T23-Respuestas.dc.html": {
+      "page": "t230",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Respuestas · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Respuestas.dc.html": {
+      "page": "t230",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Respuestas · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Documentos.dc.html": {
+      "page": "t231",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Documentos recibidos · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Documentos.dc.html": {
+      "page": "t231",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Documentos recibidos · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Formulario.dc.html": {
+      "page": "t232",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Formulario.dc.html": {
+      "page": "t232",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Formularios · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Catalogo.dc.html": {
+      "page": "t233",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Catálogos · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Catalogo.dc.html": {
+      "page": "t233",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Catálogos · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Canal.dc.html": {
+      "page": "t234",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Gastos de viaje · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Canal.dc.html": {
+      "page": "t234",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Gastos de viaje · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Atencion.dc.html": {
+      "page": "t235",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Chats · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Atencion.dc.html": {
+      "page": "t235",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Chats · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Aclaracion.dc.html": {
+      "page": "t236",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Chats · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Aclaracion.dc.html": {
+      "page": "t236",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Chats · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Servicio.dc.html": {
+      "page": "t237",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Chats · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Servicio.dc.html": {
+      "page": "t237",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Chats · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Asistente.dc.html": {
+      "page": "t238",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Asistente · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Asistente.dc.html": {
+      "page": "t238",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Asistente · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Borrador.dc.html": {
+      "page": "t239",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Chats · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Borrador.dc.html": {
+      "page": "t239",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Chats · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Codigo.dc.html": {
+      "page": "t2310",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Ingresá el código · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Codigo.dc.html": {
+      "page": "t2310",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Ingresá el código · Teléfono",
+      "is_interactive": true
+    },
+    "T23-Roles.dc.html": {
+      "page": "t2311",
+      "x": 60,
+      "y": 160,
+      "w": 1440,
+      "h": 900,
+      "title": "Roles · Escritorio",
+      "is_interactive": true
+    },
+    "M-T23-Roles.dc.html": {
+      "page": "t2311",
+      "x": 1580,
+      "y": 160,
+      "w": 390,
+      "h": 844,
+      "title": "Roles · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "T23-Respuestas.dc.html",
+    "M-T23-Respuestas.dc.html",
+    "T23-Documentos.dc.html",
+    "M-T23-Documentos.dc.html",
+    "T23-Formulario.dc.html",
+    "M-T23-Formulario.dc.html",
+    "T23-Catalogo.dc.html",
+    "M-T23-Catalogo.dc.html",
+    "T23-Canal.dc.html",
+    "M-T23-Canal.dc.html",
+    "T23-Atencion.dc.html",
+    "M-T23-Atencion.dc.html",
+    "T23-Aclaracion.dc.html",
+    "M-T23-Aclaracion.dc.html",
+    "T23-Servicio.dc.html",
+    "M-T23-Servicio.dc.html",
+    "T23-Asistente.dc.html",
+    "M-T23-Asistente.dc.html",
+    "T23-Borrador.dc.html",
+    "M-T23-Borrador.dc.html",
+    "T23-Codigo.dc.html",
+    "M-T23-Codigo.dc.html",
+    "T23-Roles.dc.html",
+    "M-T23-Roles.dc.html"
+  ],
+  "notes": {}
+}
