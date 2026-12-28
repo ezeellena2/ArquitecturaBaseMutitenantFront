@@ -913,6 +913,34 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.integrations.connect",
+    "access": "business",
+    "route": "/org/configuracion/integraciones/conectar",
+    "module": "integrations",
+    "permissions": [
+      "integrations.manage"
+    ],
+    "helpTopics": [
+      "integrations.connect"
+    ],
+    "texts": {
+      "es": {
+        "name": "Conectar por MCP",
+        "asks": [
+          "¿Cómo compruebo la conexión?",
+          "¿Cuándo conviene separar las credenciales?"
+        ]
+      },
+      "en": {
+        "name": "Connect via MCP",
+        "asks": [
+          "How can I check the connection?",
+          "When should I use separate credentials?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.integrations.detail",
     "access": "business",
     "route": "/org/configuracion/integraciones/{id}",
@@ -2663,6 +2691,7 @@ export const assistantScreenKeys = [
   "business.forms.settings",
   "business.forms.suggestions",
   "business.integrations",
+  "business.integrations.connect",
   "business.integrations.detail",
   "business.integrations.new",
   "business.more",
