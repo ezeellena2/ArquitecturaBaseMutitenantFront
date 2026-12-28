@@ -20,6 +20,7 @@ import { activeOrganization } from "@/tenancy/access";
 import { fetchOrganizationModules, organizationModulesQueryKey } from "../api/modules";
 import { ModuleDetail, ModuleIdentity, ModuleSummary } from "../ModuleInfo";
 
+import { WithdrawProposal } from "../ModuleProposals";
 import { ModuleRequestDialog, type ModuleIntent } from "../ModuleRequestDialog";
 
 export function ModulesPage() {
@@ -89,6 +90,8 @@ function ModuleList({ organization, scope, manage, hasEmail }: { organization: s
         {t("support", { email: contact.data.supportEmail })}
       </p> : null}
     </Page>
+    {manage && !intent && modules.isSuccess && !modules.isFetching ?
+      <WithdrawProposal rows={rows} organization={organization} hasEmail={hasEmail} /> : null}
     {manage && intent ? <ModuleRequestDialog {...intent} latest={rows.find((row) => row.key === intent.row.key)}
       organization={organization} hasEmail={hasEmail} onClose={() => setIntent(undefined)} onView={() => {
         setIntent(undefined);

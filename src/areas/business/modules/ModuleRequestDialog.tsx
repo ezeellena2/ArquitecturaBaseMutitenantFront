@@ -8,13 +8,15 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { OrganizationModuleResponse as Module } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
-import { AssistantProposalMark, assistantProposalAlreadySaved, type AssistantProposal } from "@/shared/assistant-actions";
+import { AssistantProposalMark, AssistantProposalReturn, assistantProposalAlreadySaved, type AssistantProposal, useAssistantProposalFieldReview } from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { Picker } from "@/shared/ui/Picker";
+import { FormField } from "@/shared/ui/FormField";
 import { FormError } from "@/shared/ui/FormError";
 import { cancelModuleRequest, organizationModulesQueryRoot, requestModule } from "./api/modules";
 import { ModuleIcon } from "@/shared/modules/ModuleIcon";
@@ -29,13 +31,14 @@ export interface ModuleIntent {
 interface Props extends ModuleIntent {
   readonly organization: string;
   readonly hasEmail: boolean;
+  readonly picker?: { choices: readonly Module[]; proposed: string; select: (key: string) => void };
   readonly latest?: Module;
   readonly onClose: () => void;
   readonly onView: () => void;
   readonly onSaved?: () => Promise<unknown>;
 }
 
-export function ModuleRequestDialog({ row, trigger, organization, hasEmail, latest, proposal, onClose, onView, onSaved }: Props) {
+export function ModuleRequestDialog({ row, trigger, organization, hasEmail, latest, proposal, picker, onClose, onView, onSaved }: Props) {
   const { t } = useTranslation(["modules", "common", "errors"]);
   const format = useFormat();
   const client = useQueryClient();
@@ -61,6 +64,8 @@ export function ModuleRequestDialog({ row, trigger, organization, hasEmail, late
   const completed = canceled || (sent && !cancel);
   const busy = action.isPending;
   const details = { module: row.name, organization };
+  const review = useAssistantProposalFieldReview();
+  const warning = picker?.proposed === row.key && proposal ? review([proposal.doubtOf("module")]) : undefined;
   const response = t(hasEmail ? "request.responseEmail" : "request.response");
   const newRequest = latest?.request;
   const canCancel = newRequest && newRequest.id === sent && newRequest.state === "Pending" && latest.can.includes("cancelRequest");
@@ -105,15 +110,22 @@ export function ModuleRequestDialog({ row, trigger, organization, hasEmail, late
         {proposal ? <AssistantProposalMark /> : null}
         {message ? <Banner tone={completed ? "success" : "warning"}>{message}</Banner> :
           cancel ? <p>{t("request.cancelHint", details)}</p> : <>
-            <div className="flex items-center gap-3"><ModuleIcon id={row.key} large />
+            {picker ? <>
+              <p>{organization}</p>
+              <FormField label={t("module")} required warning={warning?.warning}>
+                <Picker disabled={busy} value={row.key} onChange={picker.select} adornment={warning?.adornment} className={warning?.className}
+                  options={picker.choices.map((option) => ({ value: option.key, label: option.name }))} />
+              </FormField>
+            </> : <div className="flex items-center gap-3"><ModuleIcon id={row.key} large />
               <div className="min-w-0"><span className="text-sm text-[var(--t2)]">{organization}</span>
                 <p className="font-semibold">{row.name}</p></div>
-            </div>
+            </div>}
             <Banner><strong>{t("request.review")}</strong>
               <span className="block">{row.state === "On" && row.endsOn ? t("request.extend", { date: format.formatDate(row.endsOn) }) : t("request.new", details)}</span>
             </Banner>
           </>}
         {!cancel && !changed && !denied ? <p>{response}</p> : null}
+        {proposal ? <AssistantProposalReturn disabled={busy} /> : null}
         {error && !message ? <FormError message={wait.label ?? apiErrorMessage(error, t)} /> : null}
       </DialogBody>
       <DialogFooter>
