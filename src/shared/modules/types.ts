@@ -200,6 +200,23 @@ export interface ModuleSidebarExtension {
   readonly MoreSection?: ComponentType<ModuleMoreSectionProps>;
 }
 
+/** Panel lateral contextual que un módulo suma a la barra privada sin acoplar el núcleo ni cargar su código antes de abrirlo. */
+export interface ModuleSidePanelProps {
+  readonly me: MeResponse;
+  readonly onClose: () => void;
+  readonly onUnavailable: () => void;
+}
+
+export interface ModuleSidePanel {
+  readonly guard: ModuleGuard;
+  readonly matchesRoute: (access: Access, pathname: string, search: string) => boolean;
+  readonly icon: IconComponent;
+  readonly labelKey: string;
+  readonly buttonLabelKey: string;
+  /** React.lazy: se monta recién al abrir el panel. */
+  readonly Content: ComponentType<ModuleSidePanelProps>;
+}
+
 export interface ModuleRegistration {
   id: string;
   /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
@@ -239,6 +256,8 @@ export interface ModuleRegistration {
   assistantProposal?: { readonly canAuthor: (me: MeResponse) => boolean; readonly Content: ComponentType<ModuleAssistantProposalProps> };
   /** Sección dinámica en el menú lateral con su propio panel contiguo (carpetas de Formularios, E26). */
   sidebarExtension?: ModuleSidebarExtension;
+  /** Panel contextual en la barra superior y barra móvil, montado bajo demanda al abrirlo (Base común de IA). */
+  sidePanel?: ModuleSidePanel;
 }
 
 /**

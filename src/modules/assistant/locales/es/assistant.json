@@ -76,6 +76,21 @@
     "noPeople": "No hay personas para mostrar"
   },
   "title": "Asistente",
+  "panel": {
+    "open": "Preguntarle al Asistente",
+    "options": "Opciones de la conversación",
+    "close": "Cerrar",
+    "backToScreen": "Volver a la pantalla",
+    "inScreen": "Estás en",
+    "detach": "Quitar la referencia a esta pantalla",
+    "noScreen": "Sin pantalla de referencia",
+    "useThis": "Usar esta",
+    "askTitle": "¿Qué querés saber?",
+    "askAbout": "¿Qué querés saber de {{name}}?",
+    "askSubtitle": "Contesto con tus permisos, sobre lo que estás viendo.",
+    "askPlainSubtitle": "Contesto con tus permisos.",
+    "askPersonalSubtitle": "Contesto solo sobre lo tuyo."
+  },
   "policy": {
     "description": { "own": "Puede usar su clave", "platform": "Con la clave de la plataforma" },
     "actions": { "permit": "Permitir su propia clave", "revoke": "Solo con la clave de la plataforma" },
@@ -100,7 +115,8 @@
     "keyUnreadable": "No pudimos leer la clave guardada: reemplazala.",
     "unsupportedProvider": "La conexión está pausada: el proveedor guardado no está disponible en esta versión. Guardá la configuración para descartarlo.",
     "platformUnavailable": "El asistente no está disponible por ahora.",
-    "reportTimeout": "La consulta tardó demasiado. Probá con un filtro más acotado."
+    "reportTimeout": "La consulta tardó demasiado. Probá con un filtro más acotado.",
+    "accessRevoked": "Ya no tenés permiso para ver eso."
   },
   "cancel": "Cancelar",
   "quick": {

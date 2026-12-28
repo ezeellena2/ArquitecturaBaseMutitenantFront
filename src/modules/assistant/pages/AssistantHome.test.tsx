@@ -17,6 +17,7 @@ import { AssistantPhonePage } from "./AssistantPhonePage";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import * as modules from "@/shared/modules/useModules";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+import { readPanelMemory, rememberInPanel } from "../lib/panelMemory";
 
 vi.mock("../lib/audioRecording", () => ({
   audioRecordingType: (available: unknown) => available ? "audio/webm" : undefined,
@@ -29,7 +30,7 @@ vi.mock("../components/AudioRecorder", () => ({
 }));
 
 const state: AssistantStateResponse = { configured: true, canConfigure: true, models: [], quickQueries: [{ key: "active_users", labelKey: "unknown" }], dailyLimit: 50,
-  dailyResetAtUtc: "2026-10-10T21:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null };
+  dailyResetAtUtc: "2026-10-10T21:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null, context: true };
 const message = (id: string, role: AssistantMessageResponse["role"], text: string, status: AssistantMessageResponse["status"] = "Complete"): AssistantMessageResponse => ({
   id, role, text, status, version: 1, createdAtUtc: "2026-10-10T12:00:00Z", attachments: [], links: [],
 });
@@ -297,6 +298,8 @@ describe("interfaz del asistente", () => {
     { code: "Assistant.Provider.ModelRejected", fixer: "El proveedor no aceptó el modelo, el archivo o el pedido.", other: "El proveedor no aceptó el modelo, el archivo o el pedido." },
     { code: "Assistant.Provider.Rejected", fixer: "El proveedor rechazó el pedido.", other: "El proveedor rechazó el pedido." },
     { code: "Assistant.Provider.PlatformUnavailable", fixer: forNow.es, other: forNow.es },
+    // Le sacaron el permiso mientras contestaba: lo que faltaba no llega y la conversación sigue.
+    { code: "Assistant.Turn.AccessRevoked", fixer: "Ya no tenés permiso para ver eso.", other: "Ya no tenés permiso para ver eso." },
   ].flatMap((row) => [true, false].map((canConfigure) => ({ code: row.code, canConfigure, text: canConfigure ? row.fixer : row.other }))))("la falla $code, con canConfigure $canConfigure, dice su texto sin Reintentar", async ({ code, canConfigure, text }) => {
     const app = setup({ ...state, canConfigure });
     failTurn(app, code);
@@ -1293,6 +1296,23 @@ describe("guardar y borrar avisan al terminar", () => {
     expect(screen.queryByText("Borraste la conversación.")).not.toBeInTheDocument();
     await app.user.click(within(dialog).getByRole("button", { name: "Borrar" }));
     expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+  });
+  // Lo que el panel recuerda es suyo: el Inicio empieza de cero y no lo pisa, pero una conversación borrada no vuelve ahí.
+  it("el Inicio no abre ni cambia lo que recuerda el panel, y borrar esa conversación la saca de ahí", async () => {
+    const app = setup();
+    app.changeDetail(detail());
+    rememberInPanel(app.queryClient, props.scope, { conversationId: "chat", text: "a medias en el panel" });
+    server.use(http.delete("/api/organization/assistant/conversations/chat", () => new HttpResponse(null, { status: 204 })));
+    const input = await screen.findByRole("textbox", { name: "Tu consulta" });
+    expect(input).toHaveValue("");
+    expect(screen.getByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+    await app.user.type(input, "otra cosa");
+    expect(readPanelMemory(app.queryClient, props.scope)).toEqual({ conversationId: "chat", text: "a medias en el panel" });
+
+    await choose(app, "Borrar");
+    await app.user.click(within(await screen.findByRole("dialog", { name: "¿Borrar la conversación?" })).getByRole("button", { name: "Borrar" }));
+    expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+    expect(readPanelMemory(app.queryClient, props.scope)).toEqual({ conversationId: null, text: "" });
   });
   it("el ⋮ de la barra ofrece las acciones de la conversación abierta", async () => {
     const app = setup();

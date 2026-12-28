@@ -4,19 +4,23 @@
 import { useSyncExternalStore } from "react";
 
 const pending = new Set<object>();
+const pagePending = new Set<object>();
 const listeners = new Set<() => void>();
 
 function notify(): void {
   for (const listener of listeners) listener();
 }
 
-/** Anota algo sin guardar hasta que se llama a lo que devuelve. */
-export function keepUnsavedWork(): () => void {
+/** Anota algo sin guardar hasta que se llama a lo que devuelve. Si `assistantContext` es `false`, no avisa como borrador de la pantalla de atrás. */
+export function keepUnsavedWork(options?: { assistantContext?: boolean }): () => void {
   const work = {};
   pending.add(work);
+  if (options?.assistantContext !== false) pagePending.add(work);
   notify();
   return () => {
-    if (pending.delete(work)) notify();
+    const removed = pending.delete(work);
+    const removedPage = pagePending.delete(work);
+    if (removed || removedPage) notify();
   };
 }
 
@@ -24,10 +28,15 @@ export function hasUnsavedWork(): boolean {
   return pending.size > 0;
 }
 
+export function hasUnsavedPageWork(): boolean {
+  return pagePending.size > 0;
+}
+
 /** La persona ya eligió salir sin guardar: el navegador no se lo vuelve a preguntar. */
 export function discardUnsavedWork(): void {
-  if (pending.size === 0) return;
+  if (pending.size === 0 && pagePending.size === 0) return;
   pending.clear();
+  pagePending.clear();
   notify();
 }
 
@@ -38,4 +47,8 @@ function subscribe(listener: () => void) {
 
 export function useHasUnsavedWork(): boolean {
   return useSyncExternalStore(subscribe, hasUnsavedWork, hasUnsavedWork);
+}
+
+export function useHasUnsavedPageWork(): boolean {
+  return useSyncExternalStore(subscribe, hasUnsavedPageWork, hasUnsavedPageWork);
 }

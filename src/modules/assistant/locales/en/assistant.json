@@ -76,6 +76,21 @@
     "noPeople": "No people to show"
   },
   "title": "Assistant",
+  "panel": {
+    "open": "Ask the Assistant",
+    "options": "Conversation options",
+    "close": "Close",
+    "backToScreen": "Back to screen",
+    "inScreen": "You're on",
+    "detach": "Remove screen reference",
+    "noScreen": "No screen reference",
+    "useThis": "Use this screen",
+    "askTitle": "What would you like to know?",
+    "askAbout": "What would you like to know about {{name}}?",
+    "askSubtitle": "I answer with your permissions, about what you're viewing.",
+    "askPlainSubtitle": "I answer with your permissions.",
+    "askPersonalSubtitle": "I answer only about your own account."
+  },
   "policy": {
     "description": { "own": "Can use its own key", "platform": "With the platform key" },
     "actions": { "permit": "Allow its own key", "revoke": "Only with the platform key" },
@@ -100,7 +115,8 @@
     "keyUnreadable": "We couldn't read the saved key: replace it.",
     "unsupportedProvider": "The connection is paused: the saved provider isn't available in this version. Save the settings to discard it.",
     "platformUnavailable": "The assistant isn't available for now.",
-    "reportTimeout": "The query took too long. Try a narrower filter."
+    "reportTimeout": "The query took too long. Try a narrower filter.",
+    "accessRevoked": "You no longer have permission to see that."
   },
   "cancel": "Cancel",
   "quick": {

@@ -3,32 +3,12 @@ import type { AssistantTurnState } from "../runtime/assistantTurnState";
 import { CheckIcon } from "@/shared/ui/icons";
 import { Spinner } from "@/shared/ui/Spinner";
 
-// Catálogo publicado de Assistant.resx; nunca traducir claves arbitrarias del modelo.
-const publishedLabels = new Set([
-  "Tool.org_users",
-  "Tool.org_find_person",
-  "Tool.org_role_members",
-  "Tool.org_companies",
-  "Tool.org_company_members",
-  "Tool.org_invitations",
-  "Tool.org_audit",
-  "Tool.org_pending",
-  "Tool.platform_organizations",
-  "Tool.platform_find_organization",
-  "Tool.platform_accounts",
-  "Tool.platform_recoveries",
-  "Tool.platform_security",
-  "Tool.org_roles",
-  "Tool.platform_assistant_usage",
-  "Tool.my_account",
-  "Tool.my_organizations",
-  "Tool.my_interactions",
-  "Tool.help_article",
-  "Tool.report",
-]);
+const safeToolKey = /^[a-z0-9_]+$/i;
 
+/// Muestra el progreso de las herramientas del turno usando el texto en el idioma de la persona que envía el servidor
+/// (`label`), con respaldo en las traducciones existentes cuando una copia anterior todavía no lo incluye.
 export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null; pending: boolean }) {
-  const { t } = useTranslation("assistant");
+  const { t, i18n } = useTranslation("assistant");
   const initialStatus = turn?.phase === "consulting" && turn.documentExample ? "status.readingDocument"
     : turn?.phase === "writing" ? "status.writing" : "status.consulting";
   const tools = turn?.tools ?? [];
@@ -41,9 +21,18 @@ export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null;
       index++;
       continue;
     }
+    const validState = tool.state === "running" || tool.state === "complete" || tool.state === "failed";
     const state = tool.state === "complete" || tool.state === "failed" ? tool.state : "running";
-    const known = publishedLabels.has(tool.labelKey) && ["running", "complete", "failed"].includes(tool.state);
-    rows.push({ key: tool.toolKey, state, label: t(known ? `tools.labels.${tool.labelKey.slice(5)}.${state}` : `tools.${state}`) });
+    const serverLabel = tool.label?.trim();
+    const rawKey = tool.labelKey.startsWith("Tool.") ? tool.labelKey.slice(5) : "";
+    const translationKey = safeToolKey.test(rawKey) ? `tools.labels.${rawKey}.${state}` : null;
+    const translated = validState && translationKey && i18n.exists(translationKey, { ns: "assistant" })
+      ? t(translationKey)
+      : null;
+    const label = state === "running" && serverLabel
+      ? serverLabel
+      : translated ?? t(`tools.${state}`);
+    rows.push({ key: tool.toolKey, state, label });
   }
   const spinner = <Spinner decorative className="inline-flex shrink-0 [&>span]:size-3 [&>span]:border-[var(--borde2)] [&>span]:border-t-[var(--marca)]" />;
   return <div className="flex flex-col gap-1 text-[0.8125rem] text-[var(--t2)] empty:hidden">
