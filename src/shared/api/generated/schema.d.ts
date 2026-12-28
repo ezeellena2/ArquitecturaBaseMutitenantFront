@@ -67273,6 +67273,7 @@ export interface components {
             /** Format: int32 */
             maxConcurrentPlatformKeyTurns?: null | number;
         };
+        /** @description Recibe el cambio de vigencia y las versiones de las vías que el operador revisó en la ficha. */
         UpdatePlatformFeatureHttpRequest: {
             enabled?: null | boolean;
             source?: null | components["schemas"]["TenantFeatureSource"];
