@@ -1,8 +1,8 @@
-# Traspaso 23 · propuestas para revisar
+# Traspaso 23 · diseños aprobados
 
-28/12/2026 · **Por aprobar** en Genérico, Nexobyte, Tower Travel y Del Sud. El orden está aprobado. Se mantienen las parejas actuales hasta decisión expresa sobre cada cambio. En el Estudio, abrir el ID y usar Estados. Cada enlace parte de Genérico. Cambiar la marca sin cambiar de estado.
+**Aprobación visual de Ezequiel · 28/12/2026.** Aprobados los 24 tableros de la tabla, 12 de escritorio y sus 12 pares de teléfono, en Genérico, Nexobyte, Tower Travel y Del Sud. Cada pareja es la referencia para el cambio indicado. Se conserva el diseño anterior fuera de ese alcance. La implementación sigue pendiente. En el Estudio, abrir el ID y usar Estados. Cada enlace parte de Genérico. Cambiar la marca sin cambiar de estado.
 
-| Pareja | Acceso y ticket | Base y capítulo V1E | Cambio a revisar |
+| Pareja | Acceso y ticket | Base y capítulo V1E | Cambio aprobado |
 |---|---|---|---|
 | [Respuestas](http://127.0.0.1:4179/?marca=generico&tablero=T23-Respuestas) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Respuestas) | 881 · Organización con formrecords.read o lectura propia | LC4 y V4D Resultados · 03 | RecordFacetControl y Picker. Abrir Estado, tildar dos, volver y retirar una opción |
 | [Documentos recibidos](http://127.0.0.1:4179/?marca=generico&tablero=T23-Documentos) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Documentos) | 881 · Organización con formrecords.read | LC4-V4D-Documentos · 03 | DocumentsPage y Picker. Formulario múltiple, chip por valor y reintento conservando la selección |
@@ -17,7 +17,7 @@
 | [Ingresá el código](http://127.0.0.1:4179/?marca=generico&tablero=T23-Codigo) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Codigo) | 878 · Acceso público por código | V5A · 05 | OtpInput. Un dígito se corrige sin desplazar los demás |
 | [Roles](http://127.0.0.1:4179/?marca=generico&tablero=T23-Roles) · [M](http://127.0.0.1:4179/?marca=generico&tablero=M-T23-Roles) | 887 · Organización con lectura o gestión de roles | V2A y Usuarios-Compacta · 02 | RowActions. Ver o editar como vínculo, detalle como panel |
 
-## Revisión
+## Alcance y pruebas pendientes
 
 Datos de ejemplo, en español. Navegación y densidad de Tinta compacta, marco de la decisión 328, controles de 144 y 262. Se mantienen los nombres y el permiso de las fichas reales. Origen de datos al implementar en las specs de [atención](../../../../../ArquitecturaBaseMutitenant/docs/plans/traspasos/23/spec.md), [filtros](../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/filtros-multiples/spec.md) y [emoji](../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/emoji/spec.md).
 
@@ -25,4 +25,4 @@ Datos de ejemplo, en español. Navegación y densidad de Tinta compacta, marco d
 - El contacto ve una simulación del contenido de la oferta. La aplicación no controla la interfaz de Meta. No se contacta a un proveedor.
 - Para borradores, comparar pendiente con descartado. Seguir escribiendo conserva el texto. La caducidad de los permisos manda sobre el diálogo.
 - Los arreglos de foco, espacio táctil, recuento y consultas no agregan una pantalla. Se contrastan contra los controles existentes. Para 875 se mantiene la bandeja ya aprobada sin acción para quien no pueda decidir.
-- La revisión humana, la matriz funcional completa de V1E, el inglés, dispositivos reales, tecnología asistiva, permisos efectivos, navegación productiva, concurrencia y efectos de red quedan pendientes. Las maquetas no simulan persistencia ni ejecución de reglas de negocio.
+- La matriz funcional completa de V1E, el inglés, dispositivos reales, tecnología asistiva, permisos efectivos, navegación productiva, concurrencia y efectos de red quedan pendientes. Las maquetas no simulan persistencia ni ejecución de reglas de negocio.
