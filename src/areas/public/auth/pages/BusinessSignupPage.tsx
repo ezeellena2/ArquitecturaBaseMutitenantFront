@@ -17,7 +17,7 @@ import { AuthSeparator } from "../components/AuthSeparator";
 import { useBrand } from "@/layouts/brandContext";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { ApiError } from "@/shared/api/ApiError";
-import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { sameRequestBody, useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useCountdown } from "@/shared/hooks/useCountdown";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
@@ -27,7 +27,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { AuthDestinationField } from "../components/AuthDestinationField";
 import { authDestinationSchema, destinationFromFields, destinationNavigationState, phoneFromNavigation, signupCodeOperation, signupCodeRequest, sameSignupCodeOperation, type SignupCodeOperation } from "../lib/authDestinationForm";
 import { loginDestinationErrorField } from "../lib/loginDestination";
-import type { LoginDestination } from "@/shared/api/types";
+import type { BusinessSignupRequest, LoginDestination } from "@/shared/api/types";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import { useHasLoginChannel } from "@/shared/account/useLoginChannels";
@@ -128,15 +128,10 @@ export function BusinessSignupPage() {
   const slugQuery = useQuery({ queryKey: ["business-signup", "slug", slugToCheck],
     queryFn: () => checkBusinessSlug(slugToCheck), enabled: step === "details" && slugToCheck !== "",
     retry: false, staleTime: 0 });
-  const createMutation = useIdempotentMutation((input: {
-    organizationName: string; slug: string; firstCompanyName: string; taxNumber: string;
-  }, key) => createBusinessOrganization({
-    organizationName: input.organizationName,
-    slug: input.slug,
-    firstCompanyName: input.firstCompanyName,
-    taxId: input.taxNumber ? { type: cuitType?.code ?? "", number: input.taxNumber } : null,
-    acceptedTerms: true,
-  }, key, antiforgery.data?.requestToken ?? ""), { meta: { handlesError: true } });
+  const createMutation = useIdempotentMutation(
+    (input: BusinessSignupRequest, key) => createBusinessOrganization(input, key, antiforgery.data?.requestToken ?? ""),
+    { meta: { handlesError: true }, sameOperation: sameRequestBody },
+  );
 
   useEffect(() => {
     if (auth.isAuthenticated && step === "email") {
@@ -247,7 +242,11 @@ export function BusinessSignupPage() {
     if (!canCreate) return;
     setRequestError(null);
     setLimitReached(false);
-    createMutation.mutate({ organizationName: values.organizationName, slug: slugToCheck, firstCompanyName: values.firstCompanyName, taxNumber: values.taxNumber }, {
+    createMutation.mutate({
+      organizationName: values.organizationName, slug: slugToCheck, firstCompanyName: values.firstCompanyName,
+      taxId: values.taxNumber ? { type: cuitType?.code ?? "", number: values.taxNumber } : null,
+      acceptedTerms: true,
+    }, {
       onSuccess: (response) => {
         setNotificationEmail(response.notificationEmail ?? email);
         setStep(response.requiresApproval ? "approval" : "success");

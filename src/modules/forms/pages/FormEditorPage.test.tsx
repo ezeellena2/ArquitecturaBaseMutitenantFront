@@ -199,6 +199,26 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(puts[0]?.questions?.[0]).not.toHaveProperty("calculationDecimalsInput");
   });
 
+  it("tras perder la respuesta solo reutiliza la clave del mismo borrador", async () => {
+    const keys: (string | null)[] = [];
+    server.use(http.post("/api/organization/forms", ({ request }) => {
+      keys.push(request.headers.get("Idempotency-Key"));
+      return HttpResponse.error();
+    }));
+    const { user } = mountForms(formDesigner, "/org/formularios/nuevo");
+    const name = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await user.type(name, "Pedido");
+    const save = screen.getByRole("button", { name: "Guardar borrador" });
+    for (const attempt of [1, 2, 3]) {
+      if (attempt === 3) await user.type(name, " corregido");
+      await user.click(save);
+      await waitFor(() => { expect(keys).toHaveLength(attempt); expect(save).toBeEnabled(); });
+    }
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
   it("crea un formulario en /org/formularios/nuevo mandando prefix null si va vacío, muestra el tope 80/80 al llegar (269) y pasa axe", async () => {
     let createdBody: CreateFormRequest | null = null;
     const detail = makeForm({ id: "f-nuevo", name: "Relevamiento comercial", prefix: "REL", questions: [], titles: [], version: 1 });

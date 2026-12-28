@@ -10,7 +10,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
-import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { sameRequestBody, useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -353,6 +353,7 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
   const { area: dataArea, focusInvalid } = useFocusInvalidField();
   const createMutation = useIdempotentMutation<FormDetailResponse, CreateFormRequest>(
     (request, idempotencyKey) => createForm(request, idempotencyKey),
+    { sameOperation: sameRequestBody },
   );
 
   const isDirty =
