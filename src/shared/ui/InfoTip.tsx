@@ -17,7 +17,7 @@ import { InformativeTooltip } from "./InformativeTooltip";
 ///
 /// `standalone` es la (i) del estado en la banda (175, `.t10n-i`): no acompaña a un campo, así que la frase es su nombre
 /// («El 18/09/2026, 16:45. Motivo: dos meses sin pago.»).
-export function InfoTip({ id, text, title, className, standalone = false }: { id?: string; text: string; title: string; className?: string; standalone?: boolean }) {
+export function InfoTip({ id, text, title, className, standalone = false, side }: { side?: "top" | "bottom"; id?: string; text: string; title: string; className?: string; standalone?: boolean }) {
   const { t } = useTranslation();
   const { phone } = useAppChrome();
   const generatedId = useId();
@@ -27,13 +27,13 @@ export function InfoTip({ id, text, title, className, standalone = false }: { id
   const base = cn("relative inline-flex shrink-0 cursor-default items-center justify-center rounded-full align-middle text-[var(--t3)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
     phone && "after:absolute after:-inset-3.75", className);
 
-  if (standalone) return <InformativeTooltip text={text}>
+  if (standalone) return <InformativeTooltip text={text} side={side}>
     <span role="img" tabIndex={0} aria-label={text} data-slot="info-tip" className={base}>{icon}</span>
   </InformativeTooltip>;
 
   return <>
     <span id={textId} hidden>{text}</span>
-    <InformativeTooltip text={text}>
+    <InformativeTooltip text={text} side={side}>
       <button type="button" data-slot="info-tip" aria-label={t("actions.moreInfo", { label: title })} aria-describedby={textId} className={base}>{icon}</button>
     </InformativeTooltip>
   </>;

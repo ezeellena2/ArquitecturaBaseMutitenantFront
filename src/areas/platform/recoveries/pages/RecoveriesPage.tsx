@@ -79,7 +79,7 @@ export function RecoveriesPage() {
           filters={[{ key: "status", label: t("platformRecoveries:filters.status"), menuLabel: t("platformRecoveries:filters.statusMenu"), value: query.status ?? "", active: query.status !== undefined,
             onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value), options: statuses.map((value) => ({ value: value ?? "all", label: t(`platformRecoveries:filters.statuses.${value ?? "all"}`) })) }]} />
         <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={selected?.id ?? null} mobileRow={(row) => recoveryPhoneRow(row, t, open, rowActions(row))}
-          isLoading={recoveries.isPending} isFetching={recoveries.isFetching} error={recoveries.error ? apiErrorMessage(recoveries.error, t) : undefined} onRetry={() => { void recoveries.refetch(); void globalCounts.refetch(); }}
+          isLoading={recoveries.isPending} isFetching={recoveries.isFetching} error={recoveries.error ? apiErrorMessage(recoveries.error, t) : undefined} failure={recoveries.error} onRetry={() => { void recoveries.refetch(); void globalCounts.refetch(); }}
           emptyTitle={t(filtered ? "platformRecoveries:empty.filtered" : "platformRecoveries:empty.all")} emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformRecoveries:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}</Surface>
       </div>

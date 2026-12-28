@@ -10,7 +10,7 @@ import { useAppChrome } from "./app/AppChrome";
 /// La salida de la pantalla de error: «Volver al inicio» o «Reintentar» (no se pudo abrir, M-Error-Org e2).
 type ErrorPageAction =
   | { homePath: string; onHomeClick?: () => void; onRetry?: never }
-  | { onRetry: () => void; homePath?: never; onHomeClick?: never };
+  | { onRetry: () => void; retryIn?: string | null; homePath?: never; onHomeClick?: never };
 
 /// «Ir al inicio» lleva al inicio del acceso de la sesión: quien la usa lo sabe (homeOf en tenancy/access.ts).
 /// «Reintentar» vuelve a pedir lo que no cargó; ese aviso aparece después de un pedido que falló y se anuncia.
@@ -36,6 +36,8 @@ export function ErrorPageFrame({ icon, title, back, screen, standalone = false, 
     return () => hideActiveSection?.(false);
   }, [hideActiveSection]);
   const retry = action.onRetry;
+  const retryIn = retry ? action.retryIn : null;
+  const retryLabel = retryIn ?? t("common:actions.retry");
   const announce = (heading: ReactNode) => retry ? <div role="alert">{heading}</div> : heading;
 
   const page = (content: ReactNode) => standalone
@@ -54,7 +56,7 @@ export function ErrorPageFrame({ icon, title, back, screen, standalone = false, 
         <span aria-hidden="true" className="inline-flex size-16 items-center justify-center rounded-full bg-[var(--s3)] text-[var(--t2)] [&_svg]:size-7">{icon}</span>
         {announce(<Title className="mt-1.5 text-[1.375rem] font-bold leading-tight tracking-[-0.015em]">{title}</Title>)}
         {retry
-          ? <button type="button" onClick={retry} className={`${pill} border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]`}>{t("common:actions.retry")}</button>
+          ? <button type="button" onClick={retry} disabled={Boolean(retryIn)} className={`${pill} border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] disabled:opacity-50`}>{retryLabel}</button>
           : <Link to={action.homePath} onClick={action.onHomeClick} className={`${pill} border border-[var(--marca-boton-borde)] bg-[var(--marca-boton)] text-[var(--marca-boton-tx)]`}>{t("errorPage.home")}</Link>}
       </div>
     </div>);
@@ -68,7 +70,7 @@ export function ErrorPageFrame({ icon, title, back, screen, standalone = false, 
       {/* Tablero Error-Org y «Criterio · Botones»: el botón principal de siempre, de 36 y letra de 14; «Reintentar», el
           secundario («Criterio · Avisos», Pantalla de error). */}
       {retry
-        ? <Button type="button" variant="outline" onClick={retry}>{t("common:actions.retry")}</Button>
+        ? <Button type="button" variant="outline" onClick={retry} disabled={Boolean(retryIn)}>{retryLabel}</Button>
         : <Button asChild><Link to={action.homePath} onClick={action.onHomeClick}>{t("errorPage.home")}</Link></Button>}
     </div>
   </div>);

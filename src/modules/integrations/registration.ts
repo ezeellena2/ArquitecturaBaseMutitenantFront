@@ -1,3 +1,4 @@
+import { Link2 } from "lucide-react";
 import { lazy } from "react";
 import type { ModuleGuard, ModuleRegistration } from "@/shared/modules/types";
 import { integrationDetailRoute, integrationListPath, newCredentialPath } from "./paths";
@@ -20,6 +21,7 @@ const DetailPage = lazy(() => import("./pages/IntegrationDetailPage").then((modu
 
 export const integrationsRegistration: ModuleRegistration = {
   id: "integrations",
+  catalogIcon: Link2,
   nameKey: "integrations:title",
   resources: {
     es: { integrations: () => import("./locales/es/integrations.json").then((module) => module.default), enums: () => import("./locales/es/enums.json").then((module) => module.default) },

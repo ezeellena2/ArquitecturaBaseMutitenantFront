@@ -58,7 +58,7 @@ export function CompanyRolesTab({ roles, company }: { roles: CompanyRoles; compa
     <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(role) => role.id} sort={pagination.sort} onSortChange={pagination.setSort}
       mobileRow={(role) => <CompactPhoneRow identity={identity(role)} summary={t("companies:roleUsers", countOf(format, role.userCount))} trailing={roleActions(role)} />}
       isLoading={result.isPending} isFetching={result.isFetching} error={result.error ? apiErrorMessage(result.error, t) : undefined}
-      onRetry={() => { void result.refetch(); }} emptyTitle={t("companies:detail.rolesEmpty")} />
+      failure={result.error} onRetry={() => { void result.refetch(); }} emptyTitle={t("companies:detail.rolesEmpty")} />
     {paginationProps ? <Pagination {...paginationProps} /> : null}
     {selection && roles.canReadRoles && rows.some((role) => role.id === selection.id) ?
       <QuickDetail selection={selection} onClose={close} title={t("roles:quickDetail")} queryKey={[...roles.own.queryKeyRoot, query]}

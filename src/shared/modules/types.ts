@@ -236,6 +236,8 @@ export interface ModuleRegistration {
   account?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
   /** El nombre del módulo en la ficha de una organización (Plataforma › Módulos), aunque no aporte acciones propias. */
   nameKey?: string;
+  /** Ícono para identificar el módulo en el catálogo aun con su función apagada. */
+  catalogIcon?: IconComponent;
   organizationUi?: { nameKey: string; guard: ModuleGuard; Content: ComponentType<ModuleOrganizationUiProps> };
   /** Acciones en la banda de pantallas del núcleo, por pantalla. */
   pageActions?: { readonly users?: readonly ModulePageAction[] };

@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/shared/api/ApiError";
 import { DataTable, type Column } from "./DataTable";
 
 const formatDate = vi.hoisted(() => vi.fn(() => "27/09/2026"));
@@ -153,6 +154,16 @@ describe("DataTable", () => {
     expect(screen.getByText("Código 123")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Reintentar" }));
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("un 429 con espera impide reintentar desde la tabla", async () => {
+    const retry = vi.fn();
+    const failure = new ApiError(429, { code: "Security.RateLimit.Exceeded", retryAfter: 42 });
+    render(<DataTable columns={columns} rows={[]} rowKey={(row) => row.id} error="Esperá" failure={failure} onRetry={retry} />);
+    const button = screen.getByRole("button", { name: "retryIn" });
+    expect(button).toBeDisabled();
+    await userEvent.setup().click(button);
+    expect(retry).not.toHaveBeenCalled();
   });
 
   // Un error que ya dice la app entera llega sin texto (`apiErrorMessage`): la tabla no cargó, no es que no haya datos.

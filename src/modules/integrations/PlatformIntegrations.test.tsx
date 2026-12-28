@@ -29,6 +29,16 @@ beforeEach(async () => {
 });
 
 describe("Integraciones de Plataforma", () => {
+  it("con Integraciones prendido solo por un pedido consulta y permite crear", async () => {
+    let reads = 0;
+    server.use(http.get(organization + "/features", () => HttpResponse.json([
+      { key: "integrations", enabled: false, on: true, source: "Manual", version: 0, approvedVersion: 10, can: [] },
+    ])), http.get(base, () => { reads++; return HttpResponse.json(page([])); }));
+    mount();
+    await userEvent.click(await screen.findByRole("tab", { name: "Integraciones" }));
+    await waitFor(() => expect(reads).toBeGreaterThan(0));
+    expect(screen.getByRole("button", { name: "Crear a pedido" })).toBeEnabled();
+  });
   it("crea una credencial a pedido con motivo y sin guardar el secreto en consultas", async () => {
     const user = userEvent.setup();
     const sent: unknown[] = [];

@@ -102,6 +102,16 @@ describe("policy del Asistente en fila real de Módulos", () => {
     expect(bodies).toEqual([{ allowOwnKey: true, version: 12, reason: "Motivo preservado" }]);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument()); await waitFor(() => expect(originalTrigger).toHaveFocus());
   }, 15_000);
+  it("con el Asistente prendido solo por un pedido permite guardar la política", async () => {
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([
+      { key: "assistant", enabled: false, on: true, source: "Manual", version: 0, approvedVersion: 10, can: ["disable", "changeDate"] },
+    ])));
+    const page = await mount();
+    await screen.findByText("Con la clave de la plataforma");
+    await action(page.user, "Permitir su propia clave");
+    await submit(page.user, "Permitir");
+    await waitFor(() => expect(bodies).toEqual([{ allowOwnKey: true, version: 12, reason: "Revisión" }]));
+  });
   it("StrictMode permite un PUT normal autorizado y conserva su resultado", async () => {
     configure({ reactStrictMode: true });
     const page = await mount(); await screen.findByText("Con la clave de la plataforma");
@@ -265,7 +275,7 @@ describe("policy del Asistente en fila real de Módulos", () => {
     const featureBodies: unknown[] = [];
     server.use(http.put("/api/platform/tenants/delta/features/:key", async ({ request }) => { featureBodies.push(await request.json()); return HttpResponse.json({ version: 44 }); }));
     const page = await mount(); await screen.findByText("Con la clave de la plataforma"); await action(page.user, "Permitir su propia clave"); await submit(page.user, "Permitir"); await screen.findByText("Organización real puede usar su propia clave."); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    await action(page.user, "Extender prueba"); await submit(page.user, "Extender prueba"); await screen.findByText("Extendimos la prueba de Asistente."); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await action(page.user, "Cambiar la fecha"); await submit(page.user, "Cambiar la fecha"); await screen.findByText("Cambiamos la fecha de Asistente."); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await page.user.click(screen.getByRole("button", { name: "Acciones de WhatsApp" })); await page.user.click(screen.getByRole("menuitem", { name: "Apagar" })); await submit(page.user, "Apagar"); await screen.findByText("Apagamos WhatsApp.");
     expect(featureBodies).toEqual([{ enabled: true, source: "Trial", expiresOn: "2026-10-27", version: 3, reason: "Revisión" }, { enabled: false, source: "Manual", expiresOn: null, version: 8, reason: "Revisión" }]);
   });

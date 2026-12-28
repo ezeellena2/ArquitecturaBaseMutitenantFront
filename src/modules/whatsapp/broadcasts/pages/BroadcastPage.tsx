@@ -72,7 +72,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   if (detail.isPending) return <Page title={t("whatsapp:broadcasts.detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!broadcast) return isNotFoundError(detail.error)
     ? <NotFoundPage homePath={homeOf("business")} back={back} />
-    : <LoadErrorPage onRetry={() => { void detail.refetch(); }} screen={t("whatsapp:broadcasts.detail.title")} back={back} />;
+    : <LoadErrorPage failure={detail.error} onRetry={() => { void detail.refetch(); }} screen={t("whatsapp:broadcasts.detail.title")} back={back} />;
 
   const name = (recipient: WhatsAppRecipientResponse) => recipient.contactName ?? (format.isLoading ? "" : format.formatPhone(recipient.displayNumber));
   // «No llegó» con su ⓘ: el motivo que informó Meta y qué hacer (tablero WA-Difusion-Resultados, «Por qué no llegó»).
@@ -142,7 +142,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
               { label: t("whatsapp:broadcasts.recipients.columns.status"), value: status(recipient) },
               { label: t("whatsapp:broadcasts.recipients.columns.changed"), value: <DateText value={recipient.changedAtUtc} kind="dateTime" />, wide: true },
             ]} trailing={canSeeContacts ? recipientActions(recipient) : undefined} />}
-            isFetching={detail.isFetching} error={detail.error ? apiErrorMessage(detail.error, t) : undefined} onRetry={() => { void detail.refetch(); }}
+            isFetching={detail.isFetching} error={detail.error ? apiErrorMessage(detail.error, t) : undefined} failure={detail.error} onRetry={() => { void detail.refetch(); }}
             emptyTitle={filtered ? t("whatsapp:broadcasts.recipients.empty.filtered") : t("whatsapp:broadcasts.recipients.empty.all")}
             emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}

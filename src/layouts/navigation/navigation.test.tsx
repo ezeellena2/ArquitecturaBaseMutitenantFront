@@ -20,7 +20,7 @@ vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button"
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: {
   displayName: "Ana", email: "ana@example.com", activeTenantId: "empresa-a",
   organizations: [{ id: "empresa-a", name: "Empresa A" }], features: session.features,
-  effectivePermissions: { platform: [], organization: ["users.read", "roles.read", "companies.read", "settings.read", "publicpage.manage", "audit.read"], companies: {} },
+  effectivePermissions: { platform: [], organization: ["users.read", "roles.read", "companies.read", "settings.read", "modules.read", "publicpage.manage", "audit.read"], companies: {} },
 } }) }));
 
 beforeAll(async () => {
@@ -48,7 +48,7 @@ describe("navegación por acceso en 3a", () => {
       { labelKey: "navigation.roles", path: "/org/roles", permission: "roles.read" },
     ]);
     expect(businessNavigation.administration?.links.map((entry) => entry.path)).toEqual([
-      "/org/empresas", "/org/configuracion", "/org/pagina", "/org/auditoria",
+      "/org/empresas", "/org/configuracion", "/org/modulos", "/org/pagina", "/org/auditoria",
     ]);
     render(<MemoryRouter initialEntries={["/org/roles"]}><BusinessLayout><h1>{"Inicio organización"}</h1></BusinessLayout></MemoryRouter>);
     expect(within(screen.getByRole("complementary", { name: "Navegación principal" })).getByRole("link", { name: "Inicio" })).toHaveAttribute("href", "/org");
@@ -59,6 +59,7 @@ describe("navegación por acceso en 3a", () => {
     expect(screen.getByRole("link", { name: "Usuarios" })).toHaveAttribute("href", "/org/usuarios");
     expect(screen.getByRole("link", { name: "Empresas" })).toHaveAttribute("href", "/org/empresas");
     expect(screen.getByRole("link", { name: "Configuración" })).toHaveAttribute("href", "/org/configuracion");
+    expect(screen.getByRole("link", { name: "Módulos" })).toHaveAttribute("href", "/org/modulos");
     expect(screen.getByRole("link", { name: "Página pública" })).toHaveAttribute("href", "/org/pagina");
     expect(screen.getByRole("link", { name: "Auditoría" })).toHaveAttribute("href", "/org/auditoria");
   });
@@ -80,7 +81,7 @@ describe("los íconos del menú", () => {
     expect(businessNavigation.administration?.sections?.[0].icon).toBe(icons.UsersIcon);
     expect(businessNavigation.administration?.sections?.[0].links.map((entry) => entry.icon)).toEqual([icons.UsersIcon, icons.KeyIcon]);
     expect(businessNavigation.administration?.links.map((entry) => entry.icon)).toEqual([
-      icons.BuildingIcon, icons.SlidersHorizontalIcon, icons.GlobeIcon, icons.ClipboardIcon,
+      icons.BuildingIcon, icons.SlidersHorizontalIcon, icons.GridIcon, icons.GlobeIcon, icons.ClipboardIcon,
     ]);
 
     render(<MemoryRouter initialEntries={["/org/empresas"]}><BusinessLayout><h1>{"Empresas"}</h1></BusinessLayout></MemoryRouter>);

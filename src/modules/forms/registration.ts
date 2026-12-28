@@ -1,4 +1,4 @@
-import { BookOpen, FileQuestion, FileText, IdCard } from "lucide-react";
+import { BookOpen, FileQuestion, FileText, IdCard, ListChecks } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
@@ -348,6 +348,7 @@ export const formsNotifications: readonly ModuleNotificationKind[] = [
 
 export const formsRegistration: ModuleRegistration = {
   id: "forms",
+  catalogIcon: ListChecks,
   assistantProposal: {
     canAuthor: canStartAuthoring,
     Content: lazy(() => import("./assistant/ProposalCard").then((module) => ({ default: module.ProposalCard }))),

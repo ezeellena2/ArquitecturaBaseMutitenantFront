@@ -162,7 +162,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
           {canCorrect ? <IconButton label={t("forms:correction.open")} onClick={() => { setEditingId(detail.id); setTab("response"); }}>
             <Pencil className="size-4" aria-hidden="true" />
           </IconButton> : null}
-          <RecordIconLink to={approval ? approvalFullHref(formId, recordId, approval.taskId) : recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
+          <RecordIconLink to={approval ? approvalFullHref(formId, recordId, approval.taskId, currentSearch) : recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
           <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelectRecord} keyboardHint />

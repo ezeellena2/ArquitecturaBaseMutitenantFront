@@ -178,7 +178,7 @@ export function CompanyMembersTab({ company, list }: {
       <DataTable preferList={narrow} columns={columns}
         mobileRow={(member) => <CompactPhoneRow identity={identity(member)} summary={memberSummary(member, true)} trailing={memberActions(member)} />} rows={rows} rowKey={(member) => member.memberId}
         isLoading={members.isPending || list.changingScope} isFetching={members.isFetching} error={members.error ? apiErrorMessage(members.error, t) : undefined}
-        onRetry={() => { void members.refetch(); }}
+        failure={members.error} onRetry={() => { void members.refetch(); }}
         emptyTitle={filtered ? t("companies:detail.empty.filtered") : t("companies:detail.empty.all")}
         emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined}
         sort={pagination.sort} onSortChange={pagination.setSort} />

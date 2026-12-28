@@ -639,3 +639,9 @@ describe("Nuevo catálogo", () => {
     expect(within(origins).queryByText(/contactos/)).not.toBeInTheDocument();
   });
 });
+
+it("explica por qué no se puede usar un catálogo de contactos sin WhatsApp", async () => {
+  serve(() => [row("c-clientes", "Clientes", { source: "Contacts", optionsCount: null, usable: false, unusableReason: "ChannelUnavailable" })]);
+  mountForms(formsOwner, listPath);
+  expect(await screen.findByRole("img", { name: "La organización no tiene WhatsApp." })).toBeVisible();
+});

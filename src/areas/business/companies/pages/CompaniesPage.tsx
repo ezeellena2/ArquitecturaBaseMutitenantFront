@@ -157,7 +157,7 @@ export function CompaniesPage() {
             isLoading={companies.isPending}
             isFetching={companies.isFetching}
             error={companies.error ? apiErrorMessage(companies.error, t) : undefined}
-            onRetry={() => { void companies.refetch(); void counts.refetch(); }}
+            failure={companies.error} onRetry={() => { void companies.refetch(); void counts.refetch(); }}
             emptyTitle={status || pagination.search ? t("companies:empty.filtered") : t("companies:empty.all")}
             emptyAction={status || pagination.search ? <Button type="button" variant="outline" onClick={filters.clear}>{t("companies:empty.clear")}</Button> : undefined}
             sort={pagination.sort}

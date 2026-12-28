@@ -24,8 +24,8 @@ function sourceFiles(directory: string): string[] {
 
 const comments = /\/\*[\s\S]*?\*\/|(?<![:"'`\\])\/\/.*$/gm;
 
-/** Encuentra el `/>` que cierra un `<FilterBar ... />`, salteando expresiones `{...}` con `=>` o JSX interno. */
-function filterBarTagEnd(source: string, start: number): number {
+/** Encuentra el `/>` que cierra un componente, salteando expresiones `{...}` con `=>` o JSX interno. */
+function componentTagEnd(source: string, start: number): number {
   let depth = 0;
   for (let i = start; i < source.length; i++) {
     const ch = source[i];
@@ -41,6 +41,13 @@ function violations(relative: string, rawSource: string): string[] {
   const source = rawSource.replace(comments, "");
   const inSharedUi = normalized.startsWith("shared/ui/");
   const found: string[] = [];
+
+  for (const match of source.matchAll(/<DataTable\b/g)) {
+    const tag = source.slice(match.index, componentTagEnd(source, match.index));
+    if (/\sonRetry\s*=/.test(tag) && !/\sfailure\s*=/.test(tag)) {
+      found.push("DataTable con reintento necesita failure para respetar el plazo del 429");
+    }
+  }
 
   // Las ventanas del navegador: ni con `window.` ni sueltas. Una función propia que se llama `confirm` no cuenta.
   if (/\b(?:window|globalThis|self)\s*\.\s*(?:alert|confirm|prompt)\b/.test(source)) {
@@ -72,7 +79,7 @@ function violations(relative: string, rawSource: string): string[] {
     found.push("tabla que ordena y pasa a lista (`preferList`) sin «Ordenar por»: va `FilterBar` con `sort`");
   }
   for (const match of source.matchAll(/<FilterBar\b/g)) {
-    const end = filterBarTagEnd(source, match.index);
+    const end = componentTagEnd(source, match.index);
     if (!/\bsort=/.test(source.slice(match.index, end))) continue;
     const before = source.slice(Math.max(0, match.index - 200), match.index);
     const condition = before.slice(before.lastIndexOf("{") + 1).trim();
@@ -137,6 +144,19 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).not.toEqual([]);
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).toEqual([]);
     expect(violations("shared/ui/Row.tsx", '<a className="after:absolute focus-visible:outline-none focus-visible:after:outline-2" />')).toEqual([]);
+  });
+
+  it("exige la causa en cada tabla con reintento aunque haya otra correcta al lado", () => {
+    const good = '<DataTable rowKey={(r) => r.id} failure={query.error} onRetry={retry} />';
+    const bad = '<DataTable error={message} onRetry={() => refetch()} />';
+    expect(violations("pages/list.tsx", good + bad)).toEqual([expect.stringContaining("429")]);
+    expect(violations("pages/list.tsx", good + '<DataTable rows={local} />')).toEqual([]);
+  });
+
+  it("exige la causa también en la tabla de Módulos de la organización", () => {
+    const tab = "areas/platform/tenants/tabs/OrganizationModulesTab.tsx";
+    const table = "<DataTable rows={visibleRows} onRetry={() => { void query.refetch(); }} />";
+    expect(violations(tab, table)).toEqual([expect.stringContaining("429")]);
   });
 
   it("mantiene las reglas en el código de producción", () => {

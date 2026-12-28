@@ -37,6 +37,8 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── api/
     │   │   │   ├── components/
     │   │   │   └── pages/
+    │   │   ├── modules/  /org/modulos
+    │   │   │   └── api/
     │   │   ├── public-page/  /org/pagina: mi página pública (datos, cambio de slug, publicar)
     │   │   │   ├── api/
     │   │   │   └── pages/
@@ -81,6 +83,8 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── components/
     │   │   │   ├── lib/
     │   │   │   └── pages/
+    │   │   ├── modules/  /plataforma/modulos y /plataforma/modulos/pedidos
+    │   │   │   └── api/
     │   │   ├── recoveries/  /plataforma/recuperaciones: pedidos de «Recuperar mi cuenta» (ADR 0033)
     │   │   │   ├── api/
     │   │   │   ├── components/
@@ -282,6 +286,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/areas/business/audit/` | Feature audit: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/business/audit/api/audit.ts` | [AGENTS.md](../../src/areas/business/audit/AGENTS.md) |
 | `src/areas/business/companies/` | Feature companies: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/organizaciones.md](../../../ArquitecturaBaseMutitenant/docs/features/organizaciones.md) | `src/areas/business/companies/api/companies.ts` | [AGENTS.md](../../src/areas/business/companies/AGENTS.md) |
 | `src/areas/business/home/` | Feature home: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/inicio.md](../../../ArquitecturaBaseMutitenant/docs/features/inicio.md) | `src/areas/business/home/api/home.ts` | [AGENTS.md](../../src/areas/business/home/AGENTS.md) |
+| `src/areas/business/modules/` | Consulta, pedido y cancelación de módulos para toda la organización. | [Contrato de Módulos](../../../ArquitecturaBaseMutitenant/docs/plans/modulos-y-suscripciones/spec.md) | `src/areas/business/modules/api/modules.ts` | [AGENTS.md](../../src/areas/business/modules/AGENTS.md) |
 | `src/areas/business/public-page/` | Feature public-page: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/sitio-publico.md](../../../ArquitecturaBaseMutitenant/docs/features/sitio-publico.md) | `src/areas/business/public-page/api/publicPage.ts` | [AGENTS.md](../../src/areas/business/public-page/AGENTS.md) |
 | `src/areas/business/roles/` | Feature roles: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/roles.md](../../../ArquitecturaBaseMutitenant/docs/features/roles.md) | `src/areas/business/roles/api/roles.ts` | [AGENTS.md](../../src/areas/business/roles/AGENTS.md) |
 | `src/areas/business/settings/` | Feature settings: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/business/settings/api/settings.ts` | [AGENTS.md](../../src/areas/business/settings/AGENTS.md) |
@@ -295,6 +300,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/areas/platform/home/` | Feature home: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/inicio.md](../../../ArquitecturaBaseMutitenant/docs/features/inicio.md) | `src/areas/platform/home/api/pending.ts` | [AGENTS.md](../../src/areas/platform/home/AGENTS.md) |
 | `src/areas/platform/jobs/` | Trabajos de Plataforma. Las pantallas consultan los horarios, el historial y las funciones con demoras. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/platform/jobs/pages/JobsPage.tsx` | [AGENTS.md](../../src/areas/platform/jobs/AGENTS.md) |
 | `src/areas/platform/legal/` | Feature legal: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/platform/legal/api/legalDocuments.ts` | [AGENTS.md](../../src/areas/platform/legal/AGENTS.md) |
+| `src/areas/platform/modules/` | Catálogo de módulos y resolución de pedidos de las organizaciones. | [Contrato de Módulos](../../../ArquitecturaBaseMutitenant/docs/plans/modulos-y-suscripciones/spec.md) | `src/areas/platform/modules/api/modules.ts` | [AGENTS.md](../../src/areas/platform/modules/AGENTS.md) |
 | `src/areas/platform/recoveries/` | Feature recoveries: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/plataforma.md](../../../ArquitecturaBaseMutitenant/docs/features/plataforma.md) | `src/areas/platform/recoveries/api/recoveries.ts` | [AGENTS.md](../../src/areas/platform/recoveries/AGENTS.md) |
 | `src/areas/platform/settings/` | Feature settings: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; lib/ los perfiles de los límites de uso. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/platform/settings/api/platformSettings.ts` | [AGENTS.md](../../src/areas/platform/settings/AGENTS.md) |
 | `src/areas/platform/tenants/` | Feature tenants: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/plataforma.md](../../../ArquitecturaBaseMutitenant/docs/features/plataforma.md) | `src/areas/platform/tenants/api/tenants.ts` | [AGENTS.md](../../src/areas/platform/tenants/AGENTS.md) |

@@ -222,6 +222,9 @@
     "rolesShort": "Roles",
     "companies": "Companies",
     "settings": "Settings",
+    "moduleCatalog": "Catalog",
+    "moduleRequests": "Requests",
+    "modules": "Modules",
     "publicPage": "Public page",
     "jobs": "Jobs",
     "audit": "Audit"

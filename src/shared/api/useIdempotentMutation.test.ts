@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "@/test/mocks/server";
 import { ApiError } from "./ApiError";
 import { api, resetHttpClient } from "./httpClient";
-import { useIdempotentMutation } from "./useIdempotentMutation";
+import { sameRequestBody, useIdempotentMutation } from "./useIdempotentMutation";
 
 function renderMutation<TData, TVariables>(fn: (variables: TVariables, key: string) => Promise<TData>, sameOperation?: (previous: TVariables, next: TVariables) => boolean) {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
@@ -244,4 +244,14 @@ describe("useIdempotentMutation", () => {
     expect(seen).toEqual([{ handlesError: true }]);
     client.clear();
   });
+});
+
+it("compara el contenido completo del pedido, incluido el orden de preguntas y opciones", () => {
+  const items = [{ code: "A", text: "Norte" }, { code: "B", text: "Sur" }];
+  const body = { name: "Zonas", items };
+  expect(sameRequestBody(body, { items: items.map(({ code, text }) => ({ text, code })), name: "Zonas" })).toBe(true);
+  expect(sameRequestBody(body, { ...body, items: [...items].reverse() })).toBe(false);
+  expect(sameRequestBody(body, { ...body, items: [items[0], { ...items[1], text: "Sur 2" }] })).toBe(false);
+  expect(sameRequestBody(body, { ...body, items: null })).toBe(false);
+  expect(sameRequestBody(body, { ...body, description: "Nueva" })).toBe(false);
 });

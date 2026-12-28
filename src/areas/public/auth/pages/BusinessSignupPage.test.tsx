@@ -235,6 +235,32 @@ describe("BusinessSignupPage", () => {
     expect(screen.getByRole("link", { name: "Usar otro método" })).toHaveAttribute("href", "/registro/empresa");
   });
 
+  it("tras perder la respuesta solo reutiliza la clave de la misma organización", async () => {
+    const keys: (string | null)[] = [];
+    server.use(
+      http.get("/api/public-site/slug-availability", () => HttpResponse.json({ slug: "acme", availability: "Available" })),
+      http.post("/api/auth/business-signup", ({ request }) => {
+        keys.push(request.headers.get("Idempotency-Key"));
+        return HttpResponse.error();
+      }),
+    );
+    show("/registro/empresa?google=complete");
+    const name = await screen.findByRole("textbox", { name: "Nombre de la organización" });
+    fireEvent.change(name, { target: { value: "Acme" } });
+    fireEvent.change(screen.getByRole("textbox", { name: /Dirección de tu página/ }), { target: { value: "acme" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Primera empresa" }), { target: { value: "Acme Argentina" } });
+    expect(await screen.findByRole("status")).toHaveTextContent("Disponible");
+    const create = screen.getByRole("button", { name: "Crear organización" });
+    for (const attempt of [1, 2, 3]) {
+      if (attempt === 3) fireEvent.change(name, { target: { value: "Acme Sur" } });
+      fireEvent.click(create);
+      await waitFor(() => { expect(keys).toHaveLength(attempt); expect(create).toBeEnabled(); });
+    }
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
   it("después de Google, «Recibimos el pedido» dice el correo al que avisamos, en negrita como el tablero", async () => {
     server.use(
       http.get("/api/public-site/slug-availability", () => HttpResponse.json({ slug: "acme", availability: "Available" })),

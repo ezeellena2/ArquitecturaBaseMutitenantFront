@@ -186,7 +186,7 @@ export function AssistantsPage({ me }: ModuleContentProps) {
         <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(item) => item.id} sort={query.sort} onSortChange={pagination.setSort}
           mobileRow={(item) => <CompactPhoneRow identity={identity(item)} summary={attends(item)} trailing={rowActions(item)} />}
           isLoading={result.isPending} isFetching={result.isFetching} error={result.error ? t("whatsapp:agents.loadFailed") : undefined}
-          onRetry={() => { void result.refetch(); }} emptyTitle={t("whatsapp:agents.empty")} />
+          failure={result.error} onRetry={() => { void result.refetch(); }} emptyTitle={t("whatsapp:agents.empty")} />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
     </Page>

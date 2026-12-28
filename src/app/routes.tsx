@@ -64,6 +64,7 @@ const businessPages: Record<Exclude<keyof typeof businessRoutes, "home">, LazyRo
   companies: lazyFramedPage(() => import("@/areas/business/companies/pages/CompaniesPage"), (page) => page.CompaniesPage),
   company: lazyFramedPage(() => import("@/areas/business/companies/pages/CompanyDetailPage"), (page) => page.CompanyDetailPage),
   settings: lazyFramedPage(() => import("@/areas/business/settings/pages/SettingsPage"), (page) => page.SettingsPage),
+  modules: lazyFramedPage(() => import("@/areas/business/modules/pages/ModulesPage"), (page) => page.ModulesPage),
   publicPage: lazyFramedPage(() => import("@/areas/business/public-page/pages/PublicPagePage"), (page) => page.PublicPagePage),
   audit: lazyFramedPage(() => import("@/areas/business/audit/pages/AuditPage"), (page) => page.AuditPage),
 };
@@ -84,6 +85,8 @@ export const platformPages: PlatformPages = {
   accounts: lazyFramedPage(() => import("@/areas/platform/accounts/pages/AccountsPage"), (page) => page.AccountsPage),
   account: lazyFramedPage(() => import("@/areas/platform/accounts/pages/AccountPage"), (page) => page.AccountPage),
   recoveries: lazyFramedPage(() => import("@/areas/platform/recoveries/pages/RecoveriesPage"), (page) => page.RecoveriesPage),
+  moduleCatalog: lazyFramedPage(() => import("@/areas/platform/modules/pages/CatalogPage"), (page) => page.CatalogPage),
+  moduleRequests: lazyFramedPage(() => import("@/areas/platform/modules/pages/RequestsPage"), (page) => page.RequestsPage),
   legal: lazyFramedPage(() => import("@/areas/platform/legal/pages/LegalDocumentsPage"), (page) => page.LegalDocumentsPage),
   newLegal: lazyFramedPage(() => import("@/areas/platform/legal/pages/PublishLegalVersionPage"), (page) => page.PublishLegalVersionPage),
   audit: lazyFramedPage(() => import("@/areas/platform/audit/pages/SecurityAuditPage"), (page) => page.SecurityAuditPage),

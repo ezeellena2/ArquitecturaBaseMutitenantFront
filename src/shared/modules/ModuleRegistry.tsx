@@ -1,3 +1,4 @@
+import { featureOn } from "@/shared/modules/featureOn";
 import { Suspense, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
@@ -28,7 +29,7 @@ export function ModuleOrganizationUi({ moduleId, children, ...props }: Omit<Modu
   const { data: me } = useCurrentUser();
   const contribution = registry.find((module) => module.id === moduleId)?.organizationUi;
   const fallback = children({});
-  if (!me || !contribution || !props.feature.enabled || props.organization.status === "Closed" || contribution.guard(me) !== "allowed") return fallback;
+  if (!me || !contribution || !featureOn(props.feature) || props.organization.status === "Closed" || contribution.guard(me) !== "allowed") return fallback;
   const Content = contribution.Content;
   return <Suspense fallback={fallback}><Content key={`${me.access}:${me.activeTenantId}:${me.id}:${props.organization.id}`} me={me} {...props}>{children}</Content></Suspense>;
 }

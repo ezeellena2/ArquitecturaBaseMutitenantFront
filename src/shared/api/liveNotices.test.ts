@@ -84,6 +84,10 @@ describe("avisos en vivo", () => {
       try {
         await vi.advanceTimersByTimeAsync(0);
         readFolders.mockClear();
+        const lists = [["entry", "list"], ["approvals", "pending"], ["catalogs", "list"]]
+          .map((key) => ["forms", ...key, { page: 2 }]);
+        const detail = ["forms", "entry", "detail", "draft"];
+        for (const key of [...lists, detail]) client.setQueryData(key, {});
         client.setQueryData(chats, {});
         for (let index = 0; index < 10; index++) {
           notice("forms");
@@ -96,6 +100,8 @@ describe("avisos en vivo", () => {
         expect(readFolders).not.toHaveBeenCalled();
         await vi.advanceTimersByTimeAsync(1);
         expect(readFolders).toHaveBeenCalledOnce();
+        for (const key of lists) expect(client.getQueryState(key)?.isInvalidated).toBe(true);
+        expect(client.getQueryState(detail)?.isInvalidated).toBe(false);
         await vi.advanceTimersByTimeAsync(10_000);
         expect(readFolders).toHaveBeenCalledOnce();
 

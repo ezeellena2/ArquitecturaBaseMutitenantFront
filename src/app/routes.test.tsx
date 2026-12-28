@@ -95,6 +95,16 @@ describe("rutas de ingreso 3a", () => {
     legal.unmount();
   });
 
+  it("Módulos abre con solo lectura y sin ningún módulo habilitado", async () => {
+    const me = { ...currentUsers["business-no-permissions"], permissions: ["modules.read"],
+      effectivePermissions: { platform: [], organization: ["modules.read"], companies: {} } };
+    server.use(http.get("/api/organization/modules", () => HttpResponse.json([])));
+    renderRouteWithProviders("/org/modulos", { as: "business-admin", me });
+    expect(await screen.findByRole("heading", { level: 1, name: "Módulos" })).toBeVisible();
+    expect(await screen.findByText("Todavía no hay módulos para sumar")).toBeVisible();
+    expect(screen.getByText("Cuando Plataforma ofrezca uno, lo vas a ver acá.")).toBeVisible();
+  });
+
   // F5 y 290: el permiso de cada ruta se declara una vez, en el manifiesto, y lo aplica la ruta: sin él, «No tenés permiso.»
   // en su misma URL dentro de la organización, con el nombre de su opción en la banda.
   it.each(Object.entries<AppRoute>(businessRoutes).filter(([, route]) => route.permission !== undefined))(
@@ -170,11 +180,11 @@ function platformRouter(path: string, pages: PlatformPages = testPages, account:
 }
 
 describe("las rutas del marco de Plataforma", () => {
-  it("T23d monta Configuración junto a Organizaciones, Cuentas, Recuperaciones, Legales, Auditoría y Trabajos lazy", async () => {
-    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "legal", "newLegal", "audit", "settings", "jobs", "stuckWork", "technicalWork"]);
+  it("T23d monta Configuración junto a Organizaciones, Cuentas, Recuperaciones, Módulos, Legales, Auditoría y Trabajos lazy", async () => {
+    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "moduleCatalog", "moduleRequests", "legal", "newLegal", "audit", "settings", "jobs", "stuckWork", "technicalWork"]);
     const available = createPlatformPageRoutes(platformPages);
-    expect(available).toHaveLength(13);
-    expect(available[12].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
+    expect(available).toHaveLength(15);
+    expect(available[14].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
     expect(available[0].children?.[0]).toMatchObject({ index: true, lazy: platformPages.organizations });
     const page = platformPages.organizations;
     expect(typeof page).toBe("function");
@@ -195,7 +205,7 @@ describe("las rutas del marco de Plataforma", () => {
     const recoveries = platformPages.recoveries;
     expect(typeof recoveries).toBe("function");
     if (typeof recoveries === "function") expect(await recoveries()).toHaveProperty("Component");
-    for (const [index, name] of [[5, "legal"], [6, "newLegal"], [7, "audit"], [8, "settings"], [9, "jobs"], [10, "stuckWork"], [11, "technicalWork"]] as const) {
+    for (const [index, name] of [[5, "moduleCatalog"], [6, "moduleRequests"], [7, "legal"], [8, "newLegal"], [9, "audit"], [10, "settings"], [11, "jobs"], [12, "stuckWork"], [13, "technicalWork"]] as const) {
       expect(available[index].children?.[0]).toMatchObject({ path: platformRoutes[name].path, lazy: platformPages[name] });
       const page = platformPages[name];
       expect(typeof page).toBe("function");
@@ -209,6 +219,8 @@ describe("las rutas del marco de Plataforma", () => {
       "/plataforma/cuentas": "platform.accounts.read",
       "/plataforma/cuentas/:id": "platform.accounts.read",
       "/plataforma/recuperaciones": "platform.recoveries.manage",
+      "/plataforma/modulos": "platform.modules.read",
+      "/plataforma/modulos/pedidos": "platform.modules.read",
       "/plataforma/legales": "platform.legal.manage",
       "/plataforma/legales/nueva": "platform.legal.manage",
       "/plataforma/auditoria": "platform.audit.read",

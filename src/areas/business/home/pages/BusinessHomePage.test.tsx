@@ -127,9 +127,29 @@ describe("BusinessHomePage", () => {
       { area: "publicPage", kind: "publicPageDraft", urgent: false },
     ] });
     renderRouteWithProviders("/org", { as: "visual-owner" });
+    if (!mobile) {
+      const user = userEvent.setup();
+      await user.click(await screen.findByRole("button", { name: "Ver menú" }));
+      expect(screen.getByRole("navigation", { name: "Administración" })).toBeVisible();
+    }
     const region = await screen.findByRole("region", { name: "Para resolver" });
     expect(within(region).getByText("Urgente").closest(mobile ? "li" : "tr")).toHaveTextContent("Despublicada por la plataforma");
-    expect(within(region).getByText("Borrador").closest(mobile ? "li" : "tr")).not.toHaveTextContent("Urgente");
+    const state = within(region).getByText("Borrador");
+    const draft = state.closest(mobile ? "li" : "tr")!;
+    expect(state).toBeVisible();
+    expect(draft).not.toHaveTextContent("Urgente");
+    const action = within(draft).getByRole("link", { name: "Ver" });
+    expect(action).toBeVisible();
+    expect(action).toHaveAttribute("href", "/org/pagina");
+    if (!mobile) {
+      const headers = within(region).getAllByRole("columnheader");
+      const cells = within(draft).getAllByRole("cell");
+      expect(headers[1]).toHaveTextContent("Estado");
+      expect(cells[1]).toContainElement(state);
+      expect(cells[1]).toHaveClass("w-32");
+      expect(headers.at(-1)).toHaveTextContent("Acción");
+      expect(cells.at(-1)).toContainElement(action);
+    }
   });
   it("al cambiar de acceso cancela la lectura tardía y retira grupos de la sesión anterior", async () => {
     let receivedSignal: AbortSignal | undefined;
