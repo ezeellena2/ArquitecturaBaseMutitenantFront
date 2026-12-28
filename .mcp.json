@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mint": {
+      "type": "http",
+      "url": "https://arquitectura-base-multitenant.mintlify.site/mcp"
+    }
+  }
+}

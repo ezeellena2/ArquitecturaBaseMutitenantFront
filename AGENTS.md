@@ -4,6 +4,8 @@
 
 SPA del multitenant. La arquitectura canónica está en [`docs/architecture/frontend.md`](docs/architecture/frontend.md). Cada pantalla copia su tablero aprobado: [qué dibujo mirar](docs/design/lienzo/README.md#qué-dibujo-mirar). El tablero manda sobre la forma; las ADR y las decisiones posteriores del usuario, sobre la conducta. Los colores, los tokens y el menú salen del [tema](docs/architecture/tema.md), no de `../ArquitecturaBaseFront`. El backend y el plan de desarrollo están en `../ArquitecturaBaseMutitenant/docs/`.
 
+**Documentación.** También en cambios solo de front, [consultá la guía existente y contrastala con Mintlify](../ArquitecturaBaseMutitenant/docs/rules/documentacion.md#entregables-de-un-desarrollo) antes de planificar o editar. Actualizá el manual en el back.
+
 ## Antes de escribir código: el arnés
 
 **Identidad por canal.** Toda operación en nombre de una persona exige su cuenta registrada, autenticada y autorizada. El canal solo puede restringir los permisos vigentes. Revalidá antes de descubrir, ejecutar y entregar, incluso si la operación ya estaba en curso. El teléfono, el modelo y la clave del proveedor no otorgan permisos. [Regla y matriz por operación](../ArquitecturaBaseMutitenant/docs/guides/nuevo-desarrollo.md#matriz-por-operación).
