@@ -114,7 +114,7 @@ export function AllowedModelsSections({ editing, models, loading, error, onRetry
   const optionOf = (model: AssistantModelPriceResponse): PickerOption => ({
     value: model.id,
     label: model.isActive ? model.name : `${model.name} · ${t("assistant:settings.unavailableModel")}`,
-    description: <Trans t={t} i18nKey="assistant:settings.modelPriceDescription" components={{ inputPrice: <MoneyText value={model.inputPricePerMillion} />, outputPrice: <MoneyText value={model.outputPricePerMillion} /> }} />,
+    description: <Trans t={t} i18nKey="assistant:settings.modelPriceDescription" components={{ inputPrice: <MoneyText precision="technical-tariff" value={model.inputPricePerMillion} />, outputPrice: <MoneyText precision="technical-tariff" value={model.outputPricePerMillion} /> }} />,
   });
   const allowed = values.allowedModelIds ?? [];
   return <SettingsColumns>
@@ -173,8 +173,8 @@ export function ModelCostSection({ model }: { model?: AssistantModelPriceRespons
   const { t } = useTranslation("assistant");
   return model ? <Section headingIcon={<Coins className={icon} />} title={t("settings.modelCost")} phone="inset"><SectionFields>
     <DetailGrid layout="stacked" aria-label={t("settings.modelCost")} items={[
-      { key: "input", compact: true, label: t("settings.inputPrice"), value: <MoneyText value={model.inputPricePerMillion} /> },
-      { key: "output", compact: true, label: t("settings.outputPrice"), value: <MoneyText value={model.outputPricePerMillion} /> },
+      { key: "input", compact: true, label: t("settings.inputPrice"), value: <MoneyText precision="technical-tariff" value={model.inputPricePerMillion} /> },
+      { key: "output", compact: true, label: t("settings.outputPrice"), value: <MoneyText precision="technical-tariff" value={model.outputPricePerMillion} /> },
     ]} />
   </SectionFields></Section> : null;
 }
