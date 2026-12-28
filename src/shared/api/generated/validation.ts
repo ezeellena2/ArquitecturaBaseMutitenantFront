@@ -4543,6 +4543,11 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "RequestDataExportHttpRequest": {
+    "confirmedEmail": {
+      "maxLength": 254
+    }
+  },
   "RequestLoginCodeHttpRequest": {
     "email": {
       "maxLength": 254

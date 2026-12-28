@@ -245,7 +245,10 @@ describe("Mi cuenta", () => {
     expect(deletionAction).toHaveAttribute("data-variant", "danger");
     // Tablero Cuenta (v168): «Borrar mi cuenta» es una fila de la lista, sin texto que explique el plazo, y su botón dice
     // «Borrar», como el de la confirmación.
-    expect(within(privacy).getByRole("listitem")).toHaveTextContent(/^Borrar mi cuenta/);
+    const rows = within(privacy).getAllByRole("listitem");
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent(/^Exportar mis datos/);
+    expect(rows[1]).toHaveTextContent(/^Borrar mi cuenta/);
     await waitFor(() => expect(within(privacy).queryByText(/días para arrepentirte/)).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Descartar cambios" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
