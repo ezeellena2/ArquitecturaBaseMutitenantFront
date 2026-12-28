@@ -1,3 +1,4 @@
+import { featureOn } from "@/shared/modules/featureOn";
 import { useQueryClient } from "@tanstack/react-query";
 import { KeyRound } from "lucide-react";
 import { useId, useState } from "react";
@@ -29,7 +30,7 @@ const all = "all";
 
 export function PlatformIntegrationTab(props: ModulePlatformOrganizationTabProps) {
   const manage = props.me.effectivePermissions.platform.includes("platform.integrations.manage");
-  const key = [props.me.id, props.organization.id, props.feature?.enabled, manage].join(":");
+  const key = [props.me.id, props.organization.id, props.feature && featureOn(props.feature), manage].join(":");
   return <IntegrationTabContent {...props} key={key} manage={manage} />;
 }
 
@@ -42,11 +43,11 @@ function IntegrationTabContent({ organization, feature, manage }: ModulePlatform
   const [secret, setSecret] = useState<{ credential: IntegrationCredentialCreated; rotated?: boolean; trigger?: HTMLElement | null }>();
   const rowActions = useCredentialRowActions(setAction, true);
   const list = usePagedQuery({
-    prefix: "integrations", filterKeys, enabled: feature?.enabled !== false, toQuery: toIntegrationListQuery,
+    prefix: "integrations", filterKeys, enabled: !feature || featureOn(feature), toQuery: toIntegrationListQuery,
     queryKey: (query) => integrationListKey(query, scope), queryFn: (query) => fetchIntegrationList(query, scope), meta: { silent: true },
   });
   const { filters, query, result } = list;
-  const disabled = feature?.enabled === false || result.error instanceof ApiError && result.error.code === "Integrations.ModuleDisabled";
+  const disabled = !!feature && !featureOn(feature) || result.error instanceof ApiError && result.error.code === "Integrations.ModuleDisabled";
   if (disabled && (creating || action || secret)) {
     setCreating(false);
     setAction(null);

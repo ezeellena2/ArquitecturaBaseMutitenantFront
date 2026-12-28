@@ -23,10 +23,10 @@ describe("contribución neutral de una fila de organización", () => {
     </ModuleOrganizationUi></ModuleRegistryProvider>);
     expect(screen.getByText("Fila genérica")).toBeVisible(); expect(load).not.toHaveBeenCalled();
   });
-  it("dos módulos válidos contribuyen independientemente y retirarlos desmonta sus owners", async () => {
+  it("dos módulos prendidos por pedido contribuyen independientemente y retirarlos desmonta sus owners", async () => {
     me = platformOperator; const unmount = vi.fn();
     const modules = ["first", "second"].map((id): ModuleRegistration => ({ id, routes: [], organizationUi: { nameKey: `${id}:title`, guard: () => "allowed", Content: ({ children }) => { useEffect(() => () => unmount(id), []); return children({ description: id }); } } }));
-    const ui = (registry: readonly ModuleRegistration[]) => <ModuleRegistryProvider value={registry}>{modules.map((module) => <ModuleOrganizationUi key={module.id} moduleId={module.id} {...props} feature={{ ...props.feature, key: module.id }}>{(row) => <p>{row.description ?? `Fila ${module.id}`}</p>}</ModuleOrganizationUi>)}</ModuleRegistryProvider>;
+    const ui = (registry: readonly ModuleRegistration[]) => <ModuleRegistryProvider value={registry}>{modules.map((module) => <ModuleOrganizationUi key={module.id} moduleId={module.id} {...props} feature={{ ...props.feature, key: module.id, enabled: false, on: true, approvedVersion: 11 }}>{(row) => <p>{row.description ?? `Fila ${module.id}`}</p>}</ModuleOrganizationUi>)}</ModuleRegistryProvider>;
     const view = renderWithProviders(ui(modules)); expect(screen.getByText("first")).toBeVisible(); expect(screen.getByText("second")).toBeVisible();
     view.rerender(ui([])); expect(screen.getByText("Fila first")).toBeVisible(); expect(screen.getByText("Fila second")).toBeVisible(); expect(unmount.mock.calls).toEqual([["first"], ["second"]]);
   });

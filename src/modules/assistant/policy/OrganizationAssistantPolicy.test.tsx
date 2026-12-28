@@ -102,6 +102,16 @@ describe("policy del Asistente en fila real de Módulos", () => {
     expect(bodies).toEqual([{ allowOwnKey: true, version: 12, reason: "Motivo preservado" }]);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument()); await waitFor(() => expect(originalTrigger).toHaveFocus());
   }, 15_000);
+  it("con el Asistente prendido solo por un pedido permite guardar la política", async () => {
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([
+      { key: "assistant", enabled: false, on: true, source: "Manual", version: 0, approvedVersion: 10, can: ["disable", "changeDate"] },
+    ])));
+    const page = await mount();
+    await screen.findByText("Con la clave de la plataforma");
+    await action(page.user, "Permitir su propia clave");
+    await submit(page.user, "Permitir");
+    await waitFor(() => expect(bodies).toEqual([{ allowOwnKey: true, version: 12, reason: "Revisión" }]));
+  });
   it("StrictMode permite un PUT normal autorizado y conserva su resultado", async () => {
     configure({ reactStrictMode: true });
     const page = await mount(); await screen.findByText("Con la clave de la plataforma");
