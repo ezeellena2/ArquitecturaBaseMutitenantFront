@@ -58292,6 +58292,37 @@ export interface components {
             requestId: string;
             transcript: string;
         };
+        /** @description Opción tocable propuesta por el Asistente para desambiguar o elegir una empresa o registro. */
+        AssistantMessageChoiceResponse: {
+            id: string;
+            label: string;
+        };
+        /** @description Contexto de pantalla enviado por el cliente al preguntar desde el ícono del Asistente. */
+        AssistantMessageContextHttpRequest: {
+            screen?: null | string;
+            record?: null | components["schemas"]["AssistantMessageContextRecordHttpRequest"];
+            filtered?: null | boolean;
+            unsaved?: null | boolean;
+        };
+        /** @description Identificador del registro que mostraba la pantalla desde donde se envió la pregunta. */
+        AssistantMessageContextRecordHttpRequest: {
+            type?: null | string;
+            id?: null | string;
+            parentId?: null | string;
+        };
+        /** @description Tipo e identificador del registro referenciado en un mensaje de la persona. */
+        AssistantMessageContextRecordResponse: {
+            type: string;
+            id: string;
+            parentId?: null | string;
+        };
+        /** @description Contexto de pantalla guardado en el mensaje de la persona. */
+        AssistantMessageContextResponse: {
+            screen: string;
+            record?: null | components["schemas"]["AssistantMessageContextRecordResponse"];
+            filtered?: null | boolean;
+            unsaved?: null | boolean;
+        };
         /**
          * @description Lo que el mensaje del historial y del SSE dice de su propuesta, con su estado guardado (nueva, reemplazada o aplicada); lo
          *     demás, también «no disponible» y «Sin confirmar», lo calcula el GET de la propuesta.
@@ -58351,9 +58382,20 @@ export interface components {
             proposal?: null | components["schemas"]["AssistantMessageProposalResponse"];
             report?: null | components["schemas"]["AssistantMessageReportResponse"];
             audio?: null | components["schemas"]["AssistantMessageAudioResponse"];
+            context?: null | components["schemas"]["AssistantMessageContextResponse"];
+            /** @description Hasta tres enlaces «Ver…» a las pantallas de las lecturas que usó la respuesta. */
+            sources?: null | components["schemas"]["AssistantMessageSourceResponse"][];
+            /** @description Hasta diez opciones tocables devueltas por el Asistente para continuar la conversación. */
+            choices?: null | components["schemas"]["AssistantMessageChoiceResponse"][];
         };
         /** @enum {string} */
         AssistantMessageRole: "user" | "assistant";
+        /** @description Enlace «Ver…» armado por el servidor para una lectura usada en la respuesta; `Path` va solo si sigue autorizada. */
+        AssistantMessageSourceResponse: {
+            screen: string;
+            label: string;
+            path?: null | string;
+        };
         /** @enum {string} */
         AssistantMessageStatus: "Complete" | "Stopped" | "Failed" | "Generating";
         /** @enum {string} */
@@ -58669,7 +58711,11 @@ export interface components {
         };
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
-        /** @enum {string} */
+        /**
+         * @description Claves de enlaces históricos del asistente serializadas como enteros en `LinksJson`: cualquier valor nuevo se agrega
+         *     al final para conservar la compatibilidad entre versiones (ADR 0060).
+         * @enum {string}
+         */
         AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records" | "business.whatsapp.agent" | "business.whatsapp.attention" | "business.whatsapp.unanswered" | "business.forms.missing" | "business.whatsapp.agents" | "business.whatsapp.agentDetails" | "business.whatsapp.teams" | "business.forms.documents";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
@@ -58720,6 +58766,8 @@ export interface components {
             monthlyLimitReached: boolean;
             /** Format: date-time */
             monthlyResetAtUtc: null | string;
+            /** @description Si el servidor acepta y escribe turnos con referencia de pantalla (motor 6, ADR 0060). */
+            context: boolean;
             audioRecording?: null | components["schemas"]["AssistantAudioRecordingResponse"];
         };
         AssistantStreamHttpResponse: components["schemas"]["AssistantStreamHttpResponseAssistantStartStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantQueueStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantToolStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantTitleStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDoneStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantErrorStreamHttpResponse"];
@@ -58786,12 +58834,14 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        /** @description Evento de progreso de una herramienta en el stream SSE: conserva `LabelKey` por convivencia y manda `Label` ya traducido. */
         AssistantToolEventResponse: {
             /** Format: uuid */
             turnId: string;
             toolKey: string;
             state: components["schemas"]["AssistantToolState"];
             labelKey: string;
+            label?: null | string;
         };
         /** @enum {string} */
         AssistantToolState: "running" | "complete" | "failed";
@@ -65617,6 +65667,7 @@ export interface components {
             /** Format: uuid */
             sortCatalogFieldId?: null | string;
         };
+        /** @description Cuerpo HTTP para enviar un mensaje en una conversación del Asistente, con contexto de pantalla optativo. */
         SendAssistantMessageHttpRequest: {
             text?: null | string;
             attachmentIds?: null | string[];
@@ -65626,6 +65677,7 @@ export interface components {
             audioRequestId?: null | string;
             /** @description Intención explícita de armar un formulario (Form) o catálogo (Catalog). Sólo en Empresa, con Formularios habilitado y el permiso correspondiente. Se aplica únicamente a este turno, también si lleva audio. */
             authoringKind?: null | components["schemas"]["AssistantAuthoringKind"];
+            context?: null | components["schemas"]["AssistantMessageContextHttpRequest"];
         };
         /** @description Mandar un formulario desde una conversación de la organización (E14, §5); `text` en `null` usa el mensaje por defecto (T10). */
         SendWhatsAppFormHttpRequest: {

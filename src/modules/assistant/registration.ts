@@ -1,6 +1,8 @@
+/** Registro declarativo del módulo Asistente en el núcleo (rutas, Inicio, panel contextual, configuración y uso). */
 import { lazy } from "react";
 import { Sparkles } from "lucide-react";
 import type { MeResponse } from "@/shared/api/types";
+import { hasAssistantScreen } from "@/shared/assistant-context";
 import type { ModuleAccess, ModuleRegistration } from "@/shared/modules/types";
 
 /** Política del módulo: no consulta State y no amplía el catálogo del núcleo. */
@@ -20,6 +22,7 @@ export function assistantAccess(me: MeResponse, action: "chat" | "configure" | "
 
 const Home = lazy(() => import("./pages/RegisteredAssistant").then((module) => ({ default: module.RegisteredAssistantHome })));
 const Phone = lazy(() => import("./pages/RegisteredAssistant").then((module) => ({ default: module.RegisteredAssistantPhone })));
+const Panel = lazy(() => import("./panel/AssistantPanel").then((module) => ({ default: module.AssistantPanel })));
 const chat = (me: MeResponse) => assistantAccess(me, "chat");
 export const assistantPolicyAccess = (me: MeResponse): ModuleAccess => me.access !== "platform" ? "forbidden"
   : !me.moduleCapabilities?.some((item) => item.key === "assistant") ? "unavailable"
@@ -59,6 +62,7 @@ export const assistantRegistration: ModuleRegistration = {
   },
   organizationUi: { nameKey: "assistant:title", guard: assistantPolicyAccess, Content: OrganizationPolicy },
   home: { guard: chat, Content: Home },
+  sidePanel: { guard: chat, matchesRoute: hasAssistantScreen, icon: Sparkles, labelKey: "assistant:title", buttonLabelKey: "assistant:panel.open", Content: Panel },
   platformSettings: [{ placement: "privacy", guard: retentionGuard, Part: RetentionPart }],
   routes: [
     { access: "business", path: "/org/asistente/configuracion", guard: configure, Page: OrganizationSettings, navigation: settingsNavigation },

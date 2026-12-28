@@ -25,7 +25,7 @@ const emptyMessages: AssistantMessageResponse[] = [];
  *  página. Como el centinela de `AssistantLifetime`, viven sin plazo: los borra la limpieza del efecto al cerrar o cambiar
  *  la conversación, y `queryClient.clear()` al cambiar de acceso o salir. Las escrituras con función solo cambian una
  *  entrada que ya existe (sin ella devuelven `undefined` y Query no crea nada), así que pueden seguir con `setQueryData`. */
-function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): void {
+export function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): void {
   client.getQueryCache().build(client, client.defaultQueryOptions({ queryKey, gcTime: Infinity }));
   client.setQueryData<T>(queryKey, data);
 }
@@ -88,11 +88,13 @@ export interface AssistantRuntimeOptions {
   scope: AssistantScope;
   conversationId: string | null;
   enabled: boolean;
+  /** Un 403 de la conversación reemplaza la pantalla entera. No en el panel, que está al costado de otra que sí se puede ver. */
+  blocksView?: boolean;
   ui?: Pick<ExternalStoreAdapter<AssistantMessageResponse | ThreadMessageLike>, "onNew" | "adapters">;
 }
 
 /** UI reutilizable: datos raw de Query, estado efímero y acciones con cuerpos/versiones explícitos. */
-export function useAssistantRuntime({ scope, conversationId, enabled, ui }: AssistantRuntimeOptions) {
+export function useAssistantRuntime({ scope, conversationId, enabled, blocksView = true, ui }: AssistantRuntimeOptions) {
   const client = useQueryClient();
   const identity = useMemo(() => ({ access: scope.access, tenantId: scope.tenantId, userId: scope.userId }), [scope.access, scope.tenantId, scope.userId]);
   const root = useMemo(() => assistantQueryKeyRoot(identity), [identity]);
@@ -310,7 +312,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       const wasPending = isDetailPending(previousDetail, previousMessages);
       return readDetail(conversationId!, signal, lifetime, identity, wasPending);
     },
-    meta: { blocksView: true, silent: true },
+    meta: { blocksView, silent: true },
   });
   async function reconcile(operation: SendOperation | StopOperation, signal: AbortSignal): Promise<AssistantConversationResponse> {
     const expectedOwner = "operationId" in operation ? operation : operation.localSend;

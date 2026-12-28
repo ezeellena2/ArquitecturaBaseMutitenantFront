@@ -1,8 +1,9 @@
+/** Decodifica y valida los eventos SSE del Asistente (delta, herramienta, propuesta, fuentes, opciones y cierre). */
 import { SseFrames } from "@/shared/api/sse";
 import { assistantAttachmentTypes } from "../lib/assistantFiles";
 import { schemaEnums, validationConstraints } from "@/shared/api/generated/validation";
 import { z } from "zod";
-import type { AssistantAttachmentSummaryResponse, AssistantDeltaEventResponse, AssistantErrorEventResponse, AssistantLinkResponse, AssistantMessageProposalResponse, AssistantMessageResponse, AssistantQueueEventResponse, AssistantStartEventResponse, AssistantStreamHttpResponse, AssistantTitleEventResponse, AssistantToolEventResponse, AssistantTurnResultResponse, AssistantTurnUsageResponse } from "@/modules/assistant/api/types";
+import type { AssistantAttachmentSummaryResponse, AssistantDeltaEventResponse, AssistantErrorEventResponse, AssistantLinkResponse, AssistantMessageChoiceResponse, AssistantMessageContextResponse, AssistantMessageProposalResponse, AssistantMessageResponse, AssistantMessageSourceResponse, AssistantQueueEventResponse, AssistantStartEventResponse, AssistantStreamHttpResponse, AssistantTitleEventResponse, AssistantToolEventResponse, AssistantTurnResultResponse, AssistantTurnUsageResponse } from "@/modules/assistant/api/types";
 
 export class AssistantStreamError extends Error {
   readonly code: "Assistant.Stream.Protocol" | "Assistant.Stream.Incomplete";
@@ -32,11 +33,26 @@ const proposal: z.ZodType<AssistantMessageProposalResponse> = z.object({
   id: z.string(), kind: z.enum(["action"]), action: z.string(), version: integer,
   state: z.enum(["new", "replaced", "applied", "unconfirmed", "unavailable"]),
 });
+const messageContext: z.ZodType<AssistantMessageContextResponse> = z.object({
+  screen: z.string(),
+  record: z.object({ type: z.string(), id: z.string(), parentId: z.string().nullish() }).nullish(),
+  filtered: z.boolean().nullish(),
+  unsaved: z.boolean().nullish(),
+});
+const source: z.ZodType<AssistantMessageSourceResponse> = z.object({
+  screen: z.string(), label: z.string(), path: z.string().nullish(),
+});
+const choice: z.ZodType<AssistantMessageChoiceResponse> = z.object({
+  id: z.string(), label: z.string(),
+});
 const message: z.ZodType<AssistantMessageResponse> = z.object({
   id: z.string(), role: z.enum(["user", "assistant"]), text: z.string(),
   status: z.enum(["Complete", "Stopped", "Failed", "Generating"]), createdAtUtc: z.string(), version,
   attachments: z.array(attachment), links: z.array(link), rating: z.enum(["up", "down"]).nullish(),
   proposal: proposal.nullish(),
+  context: messageContext.nullish(),
+  sources: z.array(source).nullish(),
+  choices: z.array(choice).nullish(),
 });
 const usage: z.ZodType<AssistantTurnUsageResponse> = z.object({
   inputTokens: integer, outputTokens: integer, cacheWriteTokens: integer, cacheReadTokens: integer, cost: money,
@@ -50,7 +66,7 @@ const start: z.ZodType<AssistantStartEventResponse> = z.object({
 });
 const delta: z.ZodType<AssistantDeltaEventResponse> = z.object({ turnId: z.string(), sequence: integer, text: z.string() });
 const tool: z.ZodType<AssistantToolEventResponse> = z.object({
-  turnId: z.string(), toolKey: z.string(), state: z.enum(["running", "complete", "failed"]), labelKey: z.string(),
+  turnId: z.string(), toolKey: z.string(), state: z.enum(["running", "complete", "failed"]), labelKey: z.string(), label: z.string().nullish(),
 });
 const queue: z.ZodType<AssistantQueueEventResponse> = z.object({ turnId: z.string(), waiting: z.boolean(), ahead: integer.min(0) });
 const title: z.ZodType<AssistantTitleEventResponse> = z.object({ conversationId: z.string(), title: z.string(), version });

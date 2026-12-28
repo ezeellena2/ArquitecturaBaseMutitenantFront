@@ -65,6 +65,7 @@ export const cases = [
   ["whatsapp/configuracion", "14", "wa-config-base2-sin-cambios"],
   ["whatsapp/whatsapp-de-la-plataforma", "11", "plat-wa-numero-conectado"],
   ["asistente/preguntar", "8b", "asistente-org-bienvenida"],
+  ["asistente/panel", "base-12b", "rol-editar-el-rol-recursos-humanos"],
   ["formularios/pedir-al-asistente", "25", "asistente-org-25-pedido-con-un-texto"],
   ["asistente/conversaciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-enviada"],
   ["asistente/topes-y-uso", "base-12b", "asistente-uso-org-por-persona"],
@@ -150,6 +151,43 @@ async function main(args) {
           .replace('"label":"Ventas mayoristas"', '"label":"Ventas","detail":"2 subcarpetas, 3 formularios y 2 catálogos. Los formularios y los catálogos se conservan."'));
         entry.app.readyText = undefined;
         entry.app.readyTexts = ["Borrado de carpeta"];
+      }
+      // El panel del Asistente al costado de la ficha de un rol, con una pregunta ya contestada.
+      if (name === "asistente/panel") {
+        entry.app = JSON.parse(JSON.stringify(entry.app).replaceAll("Recursos humanos", "Vendedores")
+          .replace("Invita, edita y da de baja usuarios.", "Atiende a los clientes y carga sus pedidos."));
+        const body = path => entry.app.responses.find(r => r.path === path).body;
+        const me = body("/api/me");
+        me.features = ["assistant"];
+        me.effectivePermissions.organization.push("assistant.use");
+        body("/api/roles/role-hr").userCount = 3;
+        const base = "/api/organization/assistant", chat = { id: "c-1", title: "Personas con este rol", version: 2, isSaved: false,
+          createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z" };
+        const message = (id, role, text) => ({ id, role, text, status: "Complete", version: 1, createdAtUtc: chat.createdAtUtc, attachments: [], links: [] });
+        const question = message("m-1", "user", "¿Quiénes tienen este rol?");
+        const answer = { ...message("m-2", "assistant", "Lo tienen 3 personas: Ana Torres, Julián Ruiz y Sofía Medina."),
+          sources: [{ screen: "business.roles.detail", label: "Ver rol", path: "/org/roles/role-hr" }] };
+        const event = (type, data) => `event: ${type}\ndata: ${JSON.stringify({ turnId: "t-1", ...data })}\n\n`;
+        const sent = { method: "POST", path: base + "/conversations/c-1/messages" };
+        const thread = (items, extra) => ({ method: "GET", path: base + "/conversations/c-1", status: 200,
+          body: { conversation: chat, messages: { items, hasMore: false }, activeTurnId: null }, ...extra });
+        entry.app.responses.push(
+          { method: "GET", path: base, status: 200, body: { configured: true, canConfigure: false, context: true, models: [], quickQueries: [],
+            dailyLimit: 50, dailyResetAtUtc: "2026-10-11T00:00:00Z", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true,
+            retentionDays: 30, maxAttachmentBytes: 10485760, maxAttachments: 5, monthlyBudgetProgress: null } },
+          { method: "GET", path: base + "/conversations", status: 200, body: { items: [], hasMore: false } },
+          { method: "POST", path: base + "/conversations", status: 201, body: { ...chat, title: null, version: 1 } },
+          thread([], {}),
+          thread([question, answer], { afterResponse: sent }),
+          { ...sent, status: 200, contentType: "text/event-stream", rawBody:
+            event("start", { userMessageId: "m-1", assistantMessageId: "m-2", conversationVersion: 2 })
+            + event("done", { message: answer, conversationVersion: 2,
+              usage: { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, cost: { amount: 0, currency: "USD" } } }) },
+        );
+        entry.app.actions = [{ type: "click", role: "button", name: "Preguntarle al Asistente" },
+          { type: "fill", role: "textbox", name: "Tu consulta", value: question.text },
+          { type: "press", role: "textbox", name: "Tu consulta", key: "Enter" }];
+        entry.app.readyTexts = ["Lo tienen 3 personas", "Ver rol"];
       }
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];
       if (name === "organizacion/auditoria") {

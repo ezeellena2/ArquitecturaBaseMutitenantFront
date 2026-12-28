@@ -1,3 +1,4 @@
+/** Hooks neutrales para consultar rutas, textos, tarjetas y paneles que aportan los módulos habilitados. */
 import { createContext, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
@@ -93,4 +94,13 @@ export function useModuleSidebarExtensions(access: Access | undefined) {
       ? [{ id: module.id, me, ...ext }]
       : [];
   });
+}
+
+/** Panel contextual registrado por un módulo para la barra privada cuando el usuario tiene acceso vigente. */
+export function useModuleSidePanel(access: Access | undefined) {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  if (!access || !me || me.access !== access) return undefined;
+  const entry = registry.find((module) => module.sidePanel?.guard(me) === "allowed");
+  return entry?.sidePanel ? { id: entry.id, me, ...entry.sidePanel } : undefined;
 }

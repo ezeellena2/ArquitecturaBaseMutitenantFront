@@ -15,7 +15,7 @@ const scope: AssistantScope = { access: "business", tenantId: "org", userId: "us
 const state: AssistantStateResponse = {
   configured: true, canConfigure: false, models: [], quickQueries: [], dailyLimit: 100,
   dailyResetAtUtc: "2026-10-10T03:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 80, noticeVersion: "v1", noticeAccepted: true,
-  retentionDays: 30, maxAttachmentBytes: 1024, maxAttachments: 2, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null,
+  retentionDays: 30, maxAttachmentBytes: 1024, maxAttachments: 2, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null, context: true,
 };
 const message = (id: string, role: AssistantMessageResponse["role"], status: AssistantMessageResponse["status"] = "Complete", text = "Respuesta"): AssistantMessageResponse => ({
   id, role, status, text, version: 2, createdAtUtc: "2026-10-09T12:00:00Z", attachments: [], links: [],

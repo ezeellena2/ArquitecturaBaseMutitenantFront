@@ -232,6 +232,13 @@
     --marca: var(--cabecera-acento);
     --superficie: var(--cabecera-fondo);
   }
+  /* El botón del Asistente, sobre la barra de color: el tinte, el relleno y su texto salen de la barra, también con un color
+     propio. Aparte de la campana, que solo cambia dos. */
+  [data-cabecera] .app-topbar [data-slot="panel-trigger"] {
+    --marca-t: var(--cabecera-hover);
+    --marca: var(--cabecera-acento);
+    --superficie: var(--cabecera-fondo);
+  }
   [data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }
   [data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }
   /* La acción de un aviso, en la compu: en el teléfono va en un color propio, sobre la franja oscura. */
@@ -300,9 +307,11 @@
 }
 .app-topbar > :first-child { flex: 1 1 0; }
 .app-topbar > :last-child { flex-shrink: 0; }
-@container app-topbar (max-width: 40rem) {
+/* Con un segundo menú abierto, entre 768 y 1231, las migas van en su renglón. El Asistente, la campana y tu menú siguen al
+   lado de las marcas solo si les quedan 20,5rem; si no, bajan al suyo en vez de apretarse hasta partir tu nombre por letra. */
+@container app-topbar (max-width: 53rem) {
   .app-topbar > :first-child { flex-basis: 100%; margin-top: .6rem; }
-  .app-topbar > :last-child { max-width: none; flex: 1 1 0; justify-content: flex-end; }
+  .app-topbar > :last-child { max-width: none; flex: 1 1 20.5rem; justify-content: flex-end; }
   .app-topbar > .brand-selector { margin-bottom: .4rem; }
 }
 .brand-selector button, .brand-access > * {
@@ -334,8 +343,21 @@
 [data-swatch="nexobyte"] { background: linear-gradient(110deg, #222e27 50%, #a3ce31 50%); }
 [data-swatch="tower-travel"] { background: linear-gradient(110deg, #122256 50%, #e82173 50%); }
 [data-swatch="del-sud"] { background: linear-gradient(110deg, #00529a 50%, #19c2d8 50%); }
+/* Más angosta, el Asistente queda en su ícono, como en el teléfono (su nombre sale de `aria-label`): tu nombre tiene lugar al
+   lado de las marcas sin partirse. */
+@container app-topbar (max-width: 34rem) {
+  .app-topbar > :last-child { flex-basis: 16rem; }
+  .app-topbar [data-slot="panel-trigger"] { width: 2.25rem; justify-content: center; padding-inline: 0; }
+  .app-topbar [data-slot="panel-trigger"] > span { display: none; }
+}
+/* Y donde ni así entra, las marcas suben al lado de las migas y lo tuyo toma el renglón entero: la ficha de un rol, con migas
+   de dos renglones, no suma un cuarto. */
+@container app-topbar (max-width: 27rem) {
+  .app-topbar > :first-child { flex: 1 1 0; }
+  .app-topbar > :last-child { flex-basis: 100%; margin-bottom: .4rem; }
+}
 .compact.brand-selector button { width: 2.35rem; min-height: 2.35rem; padding: 0; }
-@container app-topbar (max-width: 23rem) {
+@container app-topbar (max-width: 32rem) {
   .compact.brand-selector { gap: 0; }
   .compact.brand-selector button { width: 1.95rem; }
 }

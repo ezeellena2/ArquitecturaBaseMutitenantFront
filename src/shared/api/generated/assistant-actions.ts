@@ -23,6 +23,7 @@ export interface AssistantActionContract {
   readonly module?: string;
   readonly saveRoute: string;
   readonly confirmation: string;
+  readonly confirmIn?: "chat" | "screen";
   readonly screen: string;
   readonly effect: string;
   readonly target?: { readonly readRoute: string };
@@ -42,7 +43,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "PUT api/organization/whatsapp/assistant/agents/{id}",
     "confirmation": "page",
-    "screen": "whatsAppAgentDetails",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.assistants.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/whatsapp/assistant/agents/{id}"
@@ -296,7 +298,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "POST api/organization/whatsapp/assistant/agents",
     "confirmation": "dialog",
-    "screen": "whatsAppAgentCreate",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.assistants",
     "effect": "none",
     "fieldsFromTarget": false,
     "fields": [
@@ -319,7 +322,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "POST api/organization/whatsapp/assistant/agents/{id}/deactivation",
     "confirmation": "removeConfirmation",
-    "screen": "whatsAppAgents",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.assistants",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/whatsapp/assistant/agents/{id}"
@@ -338,7 +342,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/catalogs/{id}",
     "confirmation": "page",
-    "screen": "catalogEditor",
+    "confirmIn": "chat",
+    "screen": "business.forms.catalogs.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/catalogs/{id}"
@@ -357,7 +362,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "DELETE api/organization/forms/catalogs/{id}",
     "confirmation": "removeConfirmation",
-    "screen": "catalogEditor",
+    "confirmIn": "screen",
+    "screen": "business.forms.catalogs.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/catalogs/{id}"
@@ -376,7 +382,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/catalogs/{id}/folders",
     "confirmation": "dialog",
-    "screen": "catalogEditor",
+    "confirmIn": "chat",
+    "screen": "business.forms.catalogs.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/catalogs/{id}"
@@ -402,7 +409,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/documents/{id}/discard",
     "confirmation": "removeConfirmation",
-    "screen": "formDocuments",
+    "confirmIn": "screen",
+    "screen": "business.forms.documents",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/documents/{id}"
@@ -421,7 +429,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/documents/{id}/record",
     "confirmation": "page",
-    "screen": "formDocuments",
+    "confirmIn": "screen",
+    "screen": "business.forms.documents",
     "effect": "sendsMessage",
     "target": {
       "readRoute": "GET api/organization/forms/documents/{id}"
@@ -440,7 +449,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/documents/{id}/reopen",
     "confirmation": "dialog",
-    "screen": "formDocuments",
+    "confirmIn": "chat",
+    "screen": "business.forms.documents",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/documents/{id}"
@@ -459,7 +469,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/folders",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "chat",
+    "screen": "business.forms",
     "effect": "none",
     "fieldsFromTarget": false,
     "fields": [
@@ -493,7 +504,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/folders/{id}",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "chat",
+    "screen": "business.forms",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/folders/{id}"
@@ -525,7 +537,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/folders/{id}/forms",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "chat",
+    "screen": "business.forms",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/folders/{id}"
@@ -551,7 +564,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/folders/{id}/parent",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "chat",
+    "screen": "business.forms",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/folders/{id}"
@@ -582,7 +596,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "DELETE api/organization/forms/folders/{id}",
     "confirmation": "removeConfirmation",
-    "screen": "forms",
+    "confirmIn": "screen",
+    "screen": "business.forms",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/folders/{id}"
@@ -601,7 +616,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/person-data",
     "confirmation": "dialog",
-    "screen": "personDataEditor",
+    "confirmIn": "chat",
+    "screen": "business.forms.person-data",
     "effect": "none",
     "fieldsFromTarget": false,
     "fields": [
@@ -641,7 +657,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/person-data/{id}",
     "confirmation": "dialog",
-    "screen": "personDataEditor",
+    "confirmIn": "chat",
+    "screen": "business.forms.person-data",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/person-data"
@@ -683,7 +700,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/person-data/members/{memberId}",
     "confirmation": "page",
-    "screen": "memberData",
+    "confirmIn": "chat",
+    "screen": "business.users.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/person-data/members/{memberId}"
@@ -702,7 +720,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/{id}/records/{recordId}/void",
     "confirmation": "removeConfirmation",
-    "screen": "formRecord",
+    "confirmIn": "screen",
+    "screen": "business.forms.records.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/{id}/records/{recordId}"
@@ -733,7 +752,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/{id}/deactivation",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "screen",
+    "screen": "business.forms",
     "effect": "changesWhatsApp",
     "target": {
       "readRoute": "GET api/organization/forms/{id}"
@@ -752,7 +772,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/{id}/folders",
     "confirmation": "dialog",
-    "screen": "forms",
+    "confirmIn": "chat",
+    "screen": "business.forms",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/{id}"
@@ -778,7 +799,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "DELETE api/organization/forms/{id}",
     "confirmation": "removeConfirmation",
-    "screen": "forms",
+    "confirmIn": "screen",
+    "screen": "business.forms",
     "effect": "changesWhatsApp",
     "target": {
       "readRoute": "GET api/organization/forms/{id}"
@@ -797,7 +819,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/settings",
     "confirmation": "page",
-    "screen": "formSettings",
+    "confirmIn": "chat",
+    "screen": "business.forms.settings",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/settings"
@@ -824,7 +847,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "PUT api/organization/forms/settings",
     "confirmation": "page",
-    "screen": "formSettings",
+    "confirmIn": "chat",
+    "screen": "business.forms.settings",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/settings"
@@ -893,7 +917,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "forms",
     "saveRoute": "POST api/organization/forms/missing/{id}/dismiss",
     "confirmation": "removeConfirmation",
-    "screen": "missingForms",
+    "confirmIn": "screen",
+    "screen": "business.forms.missing",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/missing"
@@ -911,7 +936,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "POST api/roles",
     "confirmation": "page",
-    "screen": "roleEditor",
+    "confirmIn": "screen",
+    "screen": "business.roles.new",
     "effect": "none",
     "fieldsFromTarget": false,
     "fields": [
@@ -956,7 +982,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "PUT api/roles/{id}",
     "confirmation": "page",
-    "screen": "roleEditor",
+    "confirmIn": "screen",
+    "screen": "business.roles.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/roles/{id}"
@@ -992,7 +1019,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "DELETE api/roles/{id}",
     "confirmation": "removeConfirmation",
-    "screen": "roles",
+    "confirmIn": "screen",
+    "screen": "business.roles",
     "effect": "none",
     "target": {
       "readRoute": "GET api/roles/{id}"
@@ -1011,7 +1039,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "POST api/organization/whatsapp/unanswered-topics/{id}/dismiss",
     "confirmation": "removeConfirmation",
-    "screen": "whatsAppUnansweredTopics",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.unanswered",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/whatsapp/unanswered-topics"
@@ -1029,7 +1058,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "PUT api/users/{memberId}",
     "confirmation": "page",
-    "screen": "userDetail",
+    "confirmIn": "screen",
+    "screen": "business.users.detail",
     "effect": "none",
     "target": {
       "readRoute": "GET api/users/{memberId}"
@@ -1064,7 +1094,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "POST api/users/invitations",
     "confirmation": "dialog",
-    "screen": "inviteUser",
+    "confirmIn": "chat",
+    "screen": "business.users",
     "effect": "sendsMessage",
     "fieldsFromTarget": false,
     "fields": [
@@ -1102,7 +1133,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "saveRoute": "DELETE api/users/{memberId}",
     "confirmation": "removeConfirmation",
-    "screen": "userDetail",
+    "confirmIn": "screen",
+    "screen": "business.users.detail",
     "effect": "sendsMessage",
     "target": {
       "readRoute": "GET api/users/{memberId}"
@@ -1121,7 +1153,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "PUT api/organization/whatsapp/attention",
     "confirmation": "page",
-    "screen": "whatsAppAttention",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.assistant",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/whatsapp/attention"
@@ -1175,7 +1208,8 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "module": "whatsapp",
     "saveRoute": "PUT api/organization/whatsapp/teams/{id}/assistant",
     "confirmation": "dialog",
-    "screen": "whatsAppTeamAssistant",
+    "confirmIn": "screen",
+    "screen": "business.whatsapp.teams",
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/whatsapp/teams/{id}"
