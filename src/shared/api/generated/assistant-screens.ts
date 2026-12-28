@@ -28,8 +28,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "route": "/cuenta",
     "permissions": [],
     "helpTopics": [
-      "personal.account",
-      "identity.signin"
+      "business.account"
     ],
     "texts": {
       "es": {
@@ -51,6 +50,34 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.assistant.capabilities",
+    "access": "business",
+    "route": "/org/asistente/capacidades",
+    "module": "assistant",
+    "permissions": [
+      "assistant.use"
+    ],
+    "helpTopics": [
+      "assistant.business.capabilities"
+    ],
+    "texts": {
+      "es": {
+        "name": "Qué podés pedirme",
+        "asks": [
+          "¿Qué podés hacer?",
+          "¿Cómo uso un ejemplo?"
+        ]
+      },
+      "en": {
+        "name": "What you can ask me",
+        "asks": [
+          "What can I ask you to do?",
+          "How do I use an example?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.assistant.settings",
     "access": "business",
     "route": "/org/asistente/configuracion",
@@ -59,7 +86,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "assistant.configure"
     ],
     "helpTopics": [
-      "assistant.business"
+      "assistant.configure"
     ],
     "texts": {
       "es": {
@@ -87,7 +114,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "assistant.configure"
     ],
     "helpTopics": [
-      "assistant.business"
+      "assistant.configure"
     ],
     "texts": {
       "es": {
@@ -177,7 +204,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "type": "company"
     },
     "helpTopics": [
-      "business.companies"
+      "business.companies",
+      "business.members"
     ],
     "texts": {
       "es": {
@@ -268,6 +296,12 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "formcatalogs.read"
     ],
+    "record": {
+      "type": "formCatalog"
+    },
+    "helpTopics": [
+      "forms.catalogs"
+    ],
     "texts": {
       "es": {
         "name": "Catálogo",
@@ -292,6 +326,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "forms",
     "permissions": [
       "formcatalogs.manage"
+    ],
+    "helpTopics": [
+      "forms.catalogs.new"
     ],
     "texts": {
       "es": {
@@ -321,6 +358,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "record": {
       "type": "form"
     },
+    "helpTopics": [
+      "forms.dashboard"
+    ],
     "texts": {
       "es": {
         "name": "Tablero de respuestas",
@@ -349,6 +389,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "record": {
       "type": "form"
     },
+    "helpTopics": [
+      "forms.detail"
+    ],
     "texts": {
       "es": {
         "name": "Formulario",
@@ -492,6 +535,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "formrecords.create"
     ],
+    "helpTopics": [
+      "forms.entry"
+    ],
     "texts": {
       "es": {
         "name": "Cargar respuesta",
@@ -612,6 +658,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "forms.manage"
     ],
+    "helpTopics": [
+      "forms.missing"
+    ],
     "texts": {
       "es": {
         "name": "Formularios que faltan",
@@ -636,6 +685,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "forms",
     "permissions": [
       "forms.manage"
+    ],
+    "helpTopics": [
+      "forms.new"
     ],
     "texts": {
       "es": {
@@ -662,6 +714,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "formrules.manage"
     ],
+    "helpTopics": [
+      "forms.pdf"
+    ],
     "texts": {
       "es": {
         "name": "Diseño de PDF",
@@ -686,6 +741,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "forms",
     "permissions": [
       "formpersondata.manage"
+    ],
+    "helpTopics": [
+      "forms.people"
     ],
     "texts": {
       "es": {
@@ -718,6 +776,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "record": {
       "type": "form"
     },
+    "helpTopics": [
+      "forms.records"
+    ],
     "texts": {
       "es": {
         "name": "Respuestas del formulario",
@@ -750,6 +811,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "record": {
       "type": "formRecord"
     },
+    "helpTopics": [
+      "forms.response"
+    ],
     "texts": {
       "es": {
         "name": "Respuesta completa",
@@ -774,6 +838,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "forms",
     "permissions": [
       "formrules.manage"
+    ],
+    "helpTopics": [
+      "forms.rules"
     ],
     "texts": {
       "es": {
@@ -800,6 +867,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "forms.read"
     ],
+    "helpTopics": [
+      "forms.settings"
+    ],
     "texts": {
       "es": {
         "name": "Configuración de Formularios",
@@ -824,6 +894,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "forms",
     "permissions": [
       "formsuggestions.manage"
+    ],
+    "helpTopics": [
+      "forms.suggestions"
     ],
     "texts": {
       "es": {
@@ -850,6 +923,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "integrations.manage"
     ],
+    "helpTopics": [
+      "integrations.list"
+    ],
     "texts": {
       "es": {
         "name": "Integraciones",
@@ -868,12 +944,43 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.integrations.connect",
+    "access": "business",
+    "route": "/org/configuracion/integraciones/conectar",
+    "module": "integrations",
+    "permissions": [
+      "integrations.manage"
+    ],
+    "helpTopics": [
+      "integrations.connect"
+    ],
+    "texts": {
+      "es": {
+        "name": "Conectar por MCP",
+        "asks": [
+          "¿Cómo compruebo la conexión?",
+          "¿Cuándo conviene separar las credenciales?"
+        ]
+      },
+      "en": {
+        "name": "Connect via MCP",
+        "asks": [
+          "How can I check the connection?",
+          "When should I use separate credentials?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.integrations.detail",
     "access": "business",
     "route": "/org/configuracion/integraciones/{id}",
     "module": "integrations",
     "permissions": [
       "integrations.manage"
+    ],
+    "helpTopics": [
+      "integrations.detail"
     ],
     "texts": {
       "es": {
@@ -899,6 +1006,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "module": "integrations",
     "permissions": [
       "integrations.manage"
+    ],
+    "helpTopics": [
+      "integrations.new"
     ],
     "texts": {
       "es": {
@@ -951,6 +1061,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "access": "business",
     "route": "/mas",
     "permissions": [],
+    "helpTopics": [
+      "identity.more"
+    ],
     "texts": {
       "es": {
         "name": "Más",
@@ -973,6 +1086,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "access": "business",
     "route": "/avisos",
     "permissions": [],
+    "helpTopics": [
+      "identity.notices"
+    ],
     "texts": {
       "es": {
         "name": "Avisos",
@@ -1115,7 +1231,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "integrations.manage"
     ],
     "helpTopics": [
-      "business.settings"
+      "business.settings",
+      "business.connections"
     ],
     "texts": {
       "es": {
@@ -1517,7 +1634,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "users.invite"
     ],
     "helpTopics": [
-      "whatsapp.contacts"
+      "whatsapp.phones"
     ],
     "texts": {
       "es": {
@@ -1571,7 +1688,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "settings.manage"
     ],
     "helpTopics": [
-      "whatsapp.admin"
+      "whatsapp.settings"
     ],
     "texts": {
       "es": {
@@ -1698,10 +1815,39 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "personal.assistant.capabilities",
+    "access": "consumer",
+    "route": "/asistente/capacidades",
+    "module": "assistant",
+    "permissions": [],
+    "helpTopics": [
+      "assistant.personal.capabilities"
+    ],
+    "texts": {
+      "es": {
+        "name": "Qué podés pedirme",
+        "asks": [
+          "¿Qué podés hacer?",
+          "¿Cómo uso un ejemplo?"
+        ]
+      },
+      "en": {
+        "name": "What you can ask me",
+        "asks": [
+          "What can I ask you to do?",
+          "How do I use an example?"
+        ]
+      }
+    }
+  },
+  {
     "key": "personal.more",
     "access": "consumer",
     "route": "/mas",
     "permissions": [],
+    "helpTopics": [
+      "identity.more"
+    ],
     "texts": {
       "es": {
         "name": "Más",
@@ -1724,6 +1870,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "access": "consumer",
     "route": "/avisos",
     "permissions": [],
+    "helpTopics": [
+      "identity.notices"
+    ],
     "texts": {
       "es": {
         "name": "Avisos",
@@ -1797,8 +1946,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "route": "/cuenta",
     "permissions": [],
     "helpTopics": [
-      "personal.account",
-      "identity.signin"
+      "platform.account"
     ],
     "texts": {
       "es": {
@@ -1870,6 +2018,60 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
         "asks": [
           "What is the current status of this account?",
           "Which security events happened on this account?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.assistant.capabilities",
+    "access": "platform",
+    "route": "/plataforma/asistente/capacidades",
+    "permissions": [
+      "platform.assistant.use"
+    ],
+    "helpTopics": [
+      "assistant.platform.capabilities"
+    ],
+    "texts": {
+      "es": {
+        "name": "Qué podés pedirme",
+        "asks": [
+          "¿Qué podés hacer?",
+          "¿Cómo uso un ejemplo?"
+        ]
+      },
+      "en": {
+        "name": "What you can ask me",
+        "asks": [
+          "What can I ask you to do?",
+          "How do I use an example?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.assistant.catalog",
+    "access": "platform",
+    "route": "/plataforma/asistente/catalogo",
+    "permissions": [
+      "platform.assistant.read"
+    ],
+    "helpTopics": [
+      "assistant.platform.catalog"
+    ],
+    "texts": {
+      "es": {
+        "name": "Catálogo del Asistente",
+        "asks": [
+          "¿Por qué aparece una acción apagada?",
+          "¿Cómo comparo los accesos?"
+        ]
+      },
+      "en": {
+        "name": "Assistant catalog",
+        "asks": [
+          "Why is an action disabled?",
+          "How do I compare access types?"
         ]
       }
     }
@@ -1961,6 +2163,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "route": "/plataforma/formularios/configuracion",
     "permissions": [
       "platform.settings.manage"
+    ],
+    "helpTopics": [
+      "platform.forms"
     ],
     "texts": {
       "es": {
@@ -2336,6 +2541,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "access": "platform",
     "route": "/plataforma/mas",
     "permissions": [],
+    "helpTopics": [
+      "identity.more"
+    ],
     "texts": {
       "es": {
         "name": "Más",
@@ -2358,6 +2566,9 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "access": "platform",
     "route": "/plataforma/avisos",
     "permissions": [],
+    "helpTopics": [
+      "identity.notices"
+    ],
     "texts": {
       "es": {
         "name": "Avisos",
@@ -2471,6 +2682,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "platform.settings.read"
     ],
     "helpTopics": [
+      "platform.settings.view",
       "platform.settings"
     ],
     "texts": {
@@ -2644,6 +2856,7 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
 
 export const assistantScreenKeys = [
   "business.account",
+  "business.assistant.capabilities",
   "business.assistant.settings",
   "business.assistant.usage",
   "business.audit",
@@ -2673,6 +2886,7 @@ export const assistantScreenKeys = [
   "business.forms.settings",
   "business.forms.suggestions",
   "business.integrations",
+  "business.integrations.connect",
   "business.integrations.detail",
   "business.integrations.new",
   "business.modules",
@@ -2703,6 +2917,7 @@ export const assistantScreenKeys = [
   "business.whatsapp.templates",
   "business.whatsapp.unanswered",
   "personal.account",
+  "personal.assistant.capabilities",
   "personal.more",
   "personal.notices",
   "personal.whatsapp.messages",
@@ -2710,6 +2925,8 @@ export const assistantScreenKeys = [
   "platform.account",
   "platform.accounts",
   "platform.accounts.detail",
+  "platform.assistant.capabilities",
+  "platform.assistant.catalog",
   "platform.assistant.settings",
   "platform.assistant.usage",
   "platform.audit",

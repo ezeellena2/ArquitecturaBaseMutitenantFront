@@ -208,6 +208,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
           session={session}
           state={state}
           panel={{
+            onClose,
             topSlot: state.context && resolved ? (
               <ScreenReferenceChip
                 resolved={resolved}

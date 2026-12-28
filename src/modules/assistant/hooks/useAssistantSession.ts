@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { MessageNotSentError } from "@assistant-ui/react";
 import { Bookmark, BookmarkMinus, FileDown, FileText } from "lucide-react";
@@ -31,7 +31,7 @@ import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import { assistantLimitRefusal, assistantUploadRefusal, isAssistantGone, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
-import { forgetPanelConversation, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
+import { forgetPanelConversation, panelExampleKey, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
 
 /** Coordina el estado vivo de una conversación del Asistente (turnos, adjuntos, contexto, diálogos y permisos). */
 export function useAssistantSession(props: AssistantHomeProps) {
@@ -141,6 +141,19 @@ export function useAssistantSession(props: AssistantHomeProps) {
     if (aside) latest.current.runtime.thread.composer.setText(readPanelMemory(client, scope).text);
   });
   useEffect(() => { restoreText(); }, []);
+  const example = useQuery<string | null>({ queryKey: panelExampleKey(scope), queryFn: skipToken, enabled: false });
+  const takeExample = useEffectEvent(() => {
+    const key = panelExampleKey(scope);
+    const suggestion = client.getQueryData<string | null>(key);
+    if (!aside || !suggestion) return;
+    client.setQueryData(key, null);
+    const input = latest.current.runtime.thread.composer;
+    const draft = input.getState().text;
+    const text = draft.trim() ? `${draft}\n${suggestion}` : suggestion;
+    input.setText(text);
+    remember({ text });
+  });
+  useEffect(() => { if (aside && example.data) takeExample(); }, [aside, example.data]);
   function select(id: string | null) {
     remember({ conversationId: id, text: "" });
     operations.lifetime.close();

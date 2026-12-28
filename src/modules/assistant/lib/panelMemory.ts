@@ -17,6 +17,13 @@ const nothing: PanelMemory = { conversationId: null, text: "" };
 // de organización y de salir, y la clave separa además a cada persona en cada organización.
 const memoryKey = (scope: AssistantScope) => ["assistant-panel", scope.access, scope.tenantId, scope.userId] as const;
 
+// El panel puede estar cerrado o abierto al elegir un ejemplo. Solo el panel del mismo acceso lo recoge.
+export const panelExampleKey = (scope: AssistantScope) => [...memoryKey(scope), "example"] as const;
+
+export function offerPanelExample(client: QueryClient, scope: AssistantScope, text: string): void {
+  setRuntimeData(client, panelExampleKey(scope), text);
+}
+
 export function readPanelMemory(client: QueryClient, scope: AssistantScope): PanelMemory {
   return client.getQueryData<PanelMemory>(memoryKey(scope)) ?? nothing;
 }

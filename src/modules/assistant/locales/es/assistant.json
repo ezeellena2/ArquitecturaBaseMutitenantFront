@@ -1,4 +1,34 @@
 {
+  "capabilities": {
+    "title": "Qué podés pedirme",
+    "navigation": "Catálogo",
+    "hint": "Tocá un ejemplo para usarlo",
+    "organizationHint": "Revisá qué permisos pide cada ejemplo y dónde está disponible",
+    "inventory": "Todo lo que existe en la aplicación, por acceso",
+    "scope": "Qué pedidos mostrar",
+    "mine": "Lo que puedo usar",
+    "all": "Toda la organización",
+    "access": "Acceso",
+    "business": "Organización",
+    "consumer": "Personal",
+    "search": "Buscar pedidos",
+    "placeholder": "Buscar por tema o ejemplo",
+    "noMatches": "No hay coincidencias.",
+    "empty": "No hay pedidos disponibles.",
+    "permission": " · Pide «{{permission}}»",
+    "app": "App",
+    "mcp": "MCP",
+    "direct": "MCP, directo",
+    "off": "{{name}} · {{reason}}",
+    "unavailable": "No disponible",
+    "kind": {
+      "read": "Consulta",
+      "report": "Reporta",
+      "explain": "Explica",
+      "screen": "Hace, en la pantalla",
+      "button": "Hace, con un botón"
+    }
+  },
   "authoring": {
     "formPrompt": "Armame un formulario para…",
     "catalogPrompt": "Armame un catálogo con una planilla…"

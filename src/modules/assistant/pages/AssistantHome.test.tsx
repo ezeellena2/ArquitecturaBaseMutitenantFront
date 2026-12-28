@@ -79,6 +79,12 @@ beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); a
 afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); vi.unstubAllGlobals(); });
 
 describe("interfaz del asistente", () => {
+  it("F4 ofrece el catálogo de la organización sin iniciar un turno", async () => {
+    const app = setup();
+    expect(await screen.findByRole("link", { name: "Qué podés pedirme" })).toHaveAttribute("href", "/org/asistente/capacidades");
+    expect(app.requests).toHaveLength(0);
+  });
+
   it.each([
     ["Armame un formulario para…", "Form"],
     ["Armame un catálogo con una planilla…", "Catalog"],

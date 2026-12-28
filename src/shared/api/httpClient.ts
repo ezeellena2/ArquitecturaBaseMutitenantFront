@@ -375,6 +375,16 @@ async function getWithMetadata<T>(path: string, init: RequestInit = {}) {
 }
 
 export const api = {
+  // La prueba de una credencial es independiente de la sesión. No renueva el ingreso, no acepta
+  // redirecciones, no envía cookies y nunca usa la dirección pública recibida en un contrato.
+  postWithBearer: (path: `/${string}`, bearer: string, body: unknown, accept: string, signal: AbortSignal) => {
+    const url = new URL(path, location.origin);
+    if (url.origin !== location.origin || url.pathname !== path) throw new TypeError("Expected a same-origin path");
+    return send(path, {
+      method: "POST", mode: "same-origin", redirect: "error", credentials: "omit", cache: "no-store",
+      referrerPolicy: "no-referrer", headers: { accept }, body: JSON.stringify(body), signal,
+    }, bearer, false, options.requestTimeoutMs ?? defaultRequestTimeoutMs);
+  },
   // SSE y binarios reciben la misma autenticación/errores sin consumir el cuerpo ni cortar por tiempo.
   response: (path: string, init: RequestInit = {}) => receive(path, init, { withTimeout: false }),
   cookieResponse: (path: string, init: RequestInit = {}) =>

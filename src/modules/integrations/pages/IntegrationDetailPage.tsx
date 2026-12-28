@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plug, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
@@ -29,7 +29,7 @@ import { integrationStackClass } from "../lib/layout";
 import { integrationStatus, integrationStatusTones } from "../lib/tones";
 import { useCredentialRowActions, type CredentialAction } from "../lib/useCredentialRowActions";
 import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialEditor";
-import { integrationListPath } from "../paths";
+import { integrationConnectPath, integrationListPath } from "../paths";
 
 const formId = "integration-editor";
 
@@ -38,6 +38,7 @@ function useIntegrationBack() {
   return { ...useListReturn(integrationListPath), label: t("title") };
 }
 
+/** Muestra una integración de la organización, sus roles y comentarios para administrar su acceso. */
 export function IntegrationDetailPage() {
   const { id = "" } = useParams();
   const { t } = useTranslation("integrations");
@@ -89,6 +90,11 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
         <IntegrationStatusNotice credential={credential} />
         <Section title={t("metadata.title")} headingIcon={<ShieldCheck className="size-4" />}>
           <div className="px-4 py-1 md:px-5"><IntegrationAccessGrid credential={credential} omitRoles /></div>
+          <div className="px-4 pb-4 md:px-5">
+            <Button asChild variant="outline" className="max-md:w-full">
+              <Link to={`${integrationConnectPath}?credentialId=${encodeURIComponent(credential.id)}`}>{t("connect.title")}</Link>
+            </Button>
+          </div>
         </Section>
         <IntegrationCredentialEditor editor={editor} credential={credential} formId={formId} />
         <IntegrationFeedback id={credential.id} />

@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AssistantAuthoringKind } from "@/modules/assistant/api/types";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -15,7 +15,7 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import { cn } from "@/shared/lib/utils";
 import { AppIconButton } from "@/shared/ui/app/AppBar";
 import { RowActions } from "@/shared/ui/RowActions";
-import { Mic, PanelLeft, PanelLeftClose, Sparkles, SquarePen } from "lucide-react";
+import { Info, Mic, PanelLeft, PanelLeftClose, Sparkles, SquarePen } from "lucide-react";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { AssistantNotice } from "./AssistantNotice";
 import { AssistantThread } from "./AssistantThread";
@@ -36,6 +36,7 @@ import type { AssistantStateResponse } from "../api/types";
 import type { useAssistantSession } from "../hooks/useAssistantSession";
 
 export interface AssistantWorkspacePanel {
+  readonly onClose: () => void;
   readonly topSlot?: ReactNode;
   readonly emptyState: (disabled: boolean) => ReactNode;
 }
@@ -55,6 +56,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const [recordingGeneration, setRecordingGeneration] = useState<number>();
   const audio = scope.access === "business" && state.audioRecording && recorded?.generation === generation ? recorded.audio : undefined;
   const personal = scope.access === "consumer";
+  const capabilitiesPath = personal ? "/asistente/capacidades" : scope.access === "platform" ? "/plataforma/asistente/capacidades" : "/org/asistente/capacidades";
   const monthlyResetFromError = [operations.error, runtime.error]
     .find((item): item is ApiError => item instanceof ApiError && item.code === "Assistant.Limit.PersonalMonthlyReached")
     ?.problem.monthlyResetAtUtc;
@@ -213,13 +215,16 @@ export function AssistantWorkspace({ props, session, state, panel }: {
     {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" className="self-start" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
     {writable && !limited ? <>{limitNotice}{composer}{attachmentError}{selectedId && remaining ? <p className="text-center text-sm text-[var(--t2)]">{remaining}</p> : null}</> : null}
     {writable && selectedId ? limitReached : null}
+    {!notice && location.pathname !== capabilitiesPath ? <Button asChild variant="link" className="self-center">
+      <Link to={capabilitiesPath} onClick={panel?.onClose}><Info aria-hidden="true" />{t("capabilities.title")}</Link>
+    </Button> : null}
   </div>;
   if (panel) {
     return <AssistantRuntimeProvider runtime={runtime.runtime}>
       {configured && !notice ? panel.topSlot : null}
       {body}
       {footer}
-      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} /> : null}
+      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} onClose={panel.onClose} /> : null}
       {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} audio={scope.access === "business"} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
     </AssistantRuntimeProvider>;
   }

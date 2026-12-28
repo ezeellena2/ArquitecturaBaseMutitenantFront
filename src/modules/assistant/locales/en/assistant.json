@@ -1,4 +1,34 @@
 {
+  "capabilities": {
+    "title": "What you can ask me",
+    "navigation": "Catalog",
+    "hint": "Choose an example to use it",
+    "organizationHint": "See which permissions each example requires and where it is available",
+    "inventory": "Everything in the app, by access",
+    "scope": "Requests to show",
+    "mine": "What I can use",
+    "all": "Entire organization",
+    "access": "Access",
+    "business": "Organization",
+    "consumer": "Personal",
+    "search": "Search requests",
+    "placeholder": "Search by topic or example",
+    "noMatches": "No matches.",
+    "empty": "No requests available.",
+    "permission": " · Requires “{{permission}}”",
+    "app": "App",
+    "mcp": "MCP",
+    "direct": "MCP, direct",
+    "off": "{{name}} · {{reason}}",
+    "unavailable": "Unavailable",
+    "kind": {
+      "read": "Looks up",
+      "report": "Reports",
+      "explain": "Explains",
+      "screen": "Acts on screen",
+      "button": "Acts with a button"
+    }
+  },
   "authoring": {
     "formPrompt": "Build me a form for…",
     "catalogPrompt": "Build me a catalog from a spreadsheet…"

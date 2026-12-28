@@ -28,6 +28,7 @@ import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialE
 const filterKeys = ["status"] as const;
 const all = "all";
 
+/** Permite al operador administrar credenciales con los permisos de Plataforma y el motivo requerido. */
 export function PlatformIntegrationTab(props: ModulePlatformOrganizationTabProps) {
   const manage = props.me.effectivePermissions.platform.includes("platform.integrations.manage");
   const key = [props.me.id, props.organization.id, props.feature && featureOn(props.feature), manage].join(":");
@@ -82,7 +83,7 @@ function IntegrationTabContent({ organization, feature, manage }: ModulePlatform
     {manage && !disabled && action ? <IntegrationCredentialActions action={action} scope={scope} onClose={() => setAction(null)}
       onSecret={(credential) => { setSecret({ credential, rotated: true, trigger: action.trigger }); refresh(); }}
       onRevoked={() => { toastSuccess(t("revoke.removed", { name: action.row.name })); refresh(); }} /> : null}
-    {manage && !disabled && secret ? <IntegrationSecretDialog credential={secret.credential} rotated={secret.rotated} returnFocusTo={secret.trigger}
+    {manage && !disabled && secret ? <IntegrationSecretDialog platform credential={secret.credential} rotated={secret.rotated} returnFocusTo={secret.trigger}
       onClose={() => setSecret(undefined)} /> : null}
   </>;
 }
