@@ -15865,6 +15865,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/integrations/tools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Administra integraciones de la organización del token. Con el módulo apagado responde 404. */
+        get: {
+            parameters: {
+                query?: {
+                    credentialId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["IntegrationToolsResponse"];
+                        "application/json": components["schemas"]["IntegrationToolsResponse"];
+                        "text/json": components["schemas"]["IntegrationToolsResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Integrations.Credential.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/integrations": {
         parameters: {
             query?: never;
@@ -62842,6 +62947,22 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+        };
+        IntegrationToolResponse: {
+            name: string;
+            title: string;
+            description: string;
+            saves: boolean;
+            permission?: null | string;
+            example: string;
+            visible?: null | boolean;
+        };
+        /** @description Datos para conectar un cliente. La vista previa nunca contiene una credencial ni sus secretos. */
+        IntegrationToolsResponse: {
+            address: string;
+            /** Format: date-time */
+            lastUsedAtUtc?: null | string;
+            tools: components["schemas"]["IntegrationToolResponse"][];
         };
         /** @enum {null|string} */
         InvitationDeliveryStatus: "Pending" | "Sent" | "Uncertain" | "Failed" | null;
