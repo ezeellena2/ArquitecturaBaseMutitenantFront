@@ -69,7 +69,8 @@ function FormRecordsShell(props: FormRecordsShellProps) {
   const scope = canReadFormRecords(props.me) ? "all" : "own";
   const writeScope = props.me.effectivePermissions.organization.includes("formrecords.correct") ? "all" : "own";
   return <FormRecordScopeContext value={scope}><FormRecordWriteScopeContext value={writeScope}>
-    {props.activeTab === "records" && (canDecideFormApprovals(props.me) || (scope === "all" && canManageFormRules(props.me)))
+    {/* Perder solo la decisión no desmonta la planilla ni una corrección en curso. El alcance de lectura sí la reinicia. */}
+    {props.activeTab === "records"
       ? <WorkflowRecords key={`${id}:${scope}`} formId={id} {...props} />
       : <FormRecordsView key={`${id}:${scope}`} {...props} />}
   </FormRecordWriteScopeContext></FormRecordScopeContext>;
@@ -103,7 +104,7 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
   const columns = useQuery({
     queryKey: formRecordColumnsQueryKey(formId, scope),
     queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal, scope),
-    enabled: canBrowse && Boolean(formId),
+    enabled: canBrowse && (canDecide || canResolve) && Boolean(formId),
     meta: { silent: true },
   });
   const cached = cachedFormSummary(queryClient, formId, scope);

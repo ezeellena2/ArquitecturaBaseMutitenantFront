@@ -938,3 +938,17 @@ it("si falla la conexión al comprobar la versión actual tras 409 al abrir Corr
   expect(notice.closest("[role=status]")).not.toBeNull();
   expect(router.state.location.search).toBe("?vista=todas&respuesta=record-9");
 });
+
+it("al perder solo aprobación mantiene lo escrito en la corrección de la planilla", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))));
+  const { user, client } = mountForms(corrector, `${planilla}?vista=todas&respuesta=record-1`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  const reason = { name: "Motivo de la corrección" };
+  await user.type(await screen.findByRole("textbox", reason), "Dato revisado");
+  const without = formsMember(["formrecords.read", "formrecords.correct"], ["forms"]);
+  server.use(http.get("/api/me", () => HttpResponse.json(without)));
+  await settle(() => client.setQueryData(currentUserQueryKey, without));
+  expect(screen.getByRole("textbox", reason)).toHaveValue("Dato revisado");
+  expect(screen.queryByRole("button", { name: "Aprobar" })).not.toBeInTheDocument();
+});
