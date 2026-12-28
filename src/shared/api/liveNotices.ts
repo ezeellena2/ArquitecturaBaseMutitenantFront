@@ -1,3 +1,4 @@
+// Escucha los avisos de la sesión activa y vuelve a pedir los datos que cambiaron sin recargar la pantalla.
 import type { Query, QueryClient, QueryKey } from "@tanstack/react-query";
 import type { Access } from "@/tenancy/access";
 import { waitForDelay } from "@/shared/lib/waitForDelay";

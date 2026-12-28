@@ -374,7 +374,6 @@ src/shared/api/accountContract.ts
 src/shared/api/conversationTopics.ts
 src/shared/api/errorMessage.ts
 src/shared/api/invitationContract.ts
-src/shared/api/liveNotices.ts
 src/shared/api/queryClient.ts
 src/shared/api/recordFiles.ts
 src/shared/api/resourceOptions.ts
