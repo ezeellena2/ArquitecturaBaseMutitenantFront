@@ -28,6 +28,15 @@ export function fetchIntegrationList(query: IntegrationListQuery, scope?: Integr
   return api.get<ApiSchemas["PagedResultOfIntegrationCredentialRow"]>(`${integrationsPath(scope)}${toSearch({ page, pageSize, status, search: scope ? undefined : search }, true)}`, { signal });
 }
 
+export const integrationOptions: ResourceOptions<IntegrationCredentialRow> = {
+  queryKeyRoot: [...credentialsKey(), "options"], id: (credential) => credential.id,
+  queryFn: ({ page, pageSize, search }, signal) => fetchIntegrationList({ page, pageSize, search: search ?? undefined }, undefined, signal),
+};
+
+export function fetchIntegrationTools(credentialId: string | undefined, signal: AbortSignal) {
+  return api.get<ApiSchemas["IntegrationToolsResponse"]>(`${integrationsPath()}/tools${toSearch({ credentialId }, true)}`, { signal });
+}
+
 export function fetchIntegrationCredential(id: string, signal?: AbortSignal) {
   return api.get<IntegrationCredentialDetail>(credentialPath(id), { signal });
 }

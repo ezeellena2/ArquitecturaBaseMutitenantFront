@@ -14,6 +14,7 @@ import { asPhone } from "@/test/utils/phone";
 const base = "/api/organization/integrations";
 const listPath = "/org/configuracion/integraciones";
 const newPath = listPath + "/nueva";
+const connectPath = listPath + "/conectar";
 const secret = "abmi_8cZR6fEs_secret_visible_una_vez";
 const integration = {
   id: "bi", name: "BI de ventas", prefix: "8cZR6fEs", last4: "_vez", status: "active",
@@ -64,6 +65,122 @@ beforeEach(async () => {
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("Integraciones de organización", () => {
+  it("copia la receta sin secretos, elige una credencial y separa lectura de clientes de escritura", async () => {
+    const user = userEvent.setup();
+    const copy = vi.spyOn(navigator.clipboard, "writeText");
+    const address = "https://portal.ejemplo.com/mcp";
+    const tools = [
+      { name: "read_v1", title: "Leer consultas", saves: false, permission: "Ver consultas", example: "¿Qué preguntaron?", description: "Consultas recientes", readsThirdPartyText: true },
+      { name: "edit_v1", title: "Editar roles", saves: true, example: "Editá un rol", description: "Guarda cambios" },
+      { name: "other_v1", title: "Otra consulta", saves: false, example: "Ver datos", description: "Datos internos" },
+    ];
+    let reads = 0;
+    server.use(http.get(base, () => HttpResponse.json(page([integration]))),
+      http.get(base + "/bi", () => HttpResponse.json(integration)),
+      http.get(base + "/tools", ({ request }) => {
+        const selected = new URL(request.url).searchParams.get("credentialId") === "bi";
+        if (selected) reads++;
+        return HttpResponse.json({ address, tools: selected ? tools.map((tool, index) => ({ ...tool, visible: index < 2 })) : tools });
+      }));
+    const { router } = view(listPath);
+    await user.click(await screen.findByRole("link", { name: "Conectar por MCP" }));
+    expect(router.state.location.pathname).toBe(connectPath);
+    await user.click(await screen.findByRole("button", { name: "Copiar dirección" }));
+    expect(copy).toHaveBeenLastCalledWith(address);
+    await user.click(screen.getByRole("button", { name: "Copiar configuración" }));
+    expect(copy).toHaveBeenLastCalledWith(expect.stringContaining("Bearer TU-SECRETO"));
+    await user.click(screen.getByRole("button", { name: /^Programa/ }));
+    await user.click(await screen.findByRole("option", { name: "Codex" }));
+    await user.click(screen.getByRole("button", { name: "Copiar configuración" }));
+    expect(copy).toHaveBeenLastCalledWith(expect.stringContaining('bearer_token_env_var = "MI_ORGANIZACION_MCP"'));
+    expect(screen.queryByText(/lee lo que escriben/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: /^Credencial/ }));
+    await user.click(await screen.findByRole("option", { name: "BI de ventas" }));
+    expect(await screen.findByText(/lee lo que escriben/)).toBeVisible();
+    expect(screen.getByText("No la ve")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Leer consultas/ }));
+    expect(screen.getByText("¿Qué preguntaron?")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Volver a mirar" }));
+    await waitFor(() => expect(reads).toBeGreaterThan(1));
+  });
+
+  it("ofrece crear la primera credencial y no inventa actividad", async () => {
+    asPhone();
+    server.use(http.get(base, () => HttpResponse.json(page([]))),
+      http.get(base + "/tools", () => HttpResponse.json({ address: "/mcp", tools: [] })));
+    view(connectPath);
+    expect(await screen.findByText("Todavía no hay ninguna credencial")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Crear integración" })).toHaveAttribute("href", newPath);
+    expect(screen.queryByRole("button", { name: "Volver a mirar" })).toBeNull();
+  });
+
+  it("abre la credencial desde la ficha, permite volver y funciona con una versión sin marcas de texto externo", async () => {
+    const user = userEvent.setup();
+    const seen: string[] = [];
+    server.use(http.get(base + "/bi", () => HttpResponse.json(integration)),
+      http.get(base + "/bi/feedback", () => HttpResponse.json(page([]))),
+      http.get(base + "/tools", ({ request }) => {
+        seen.push(new URL(request.url).search);
+        return HttpResponse.json({ address: "/mcp", lastUsedAtUtc: "2026-12-26T11:42:00Z", tools: [
+          { name: "read_v1", title: "Listar roles", saves: false, example: "Ver roles", visible: true, description: "Roles actuales" },
+          { name: "edit_v1", title: "Editar roles", saves: true, example: "Editar un rol", visible: true, description: "Modifica un rol" },
+        ] });
+      }));
+    const { router } = view(listPath + "/bi");
+    await user.click(await screen.findByRole("link", { name: "Conectar por MCP" }));
+    const search = await screen.findByRole("searchbox", { name: "Buscar herramientas" });
+    expect(seen).toEqual(["?credentialId=bi"]);
+    expect(screen.queryByText(/lee lo que escriben/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Copiar dirección" })).toBeVisible();
+    await user.type(search, "edit_v1");
+    expect(screen.queryByText("Listar roles")).toBeNull();
+    expect(screen.getByText("Editar roles")).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Credencial" }));
+    expect(router.state.location.pathname).toBe(listPath + "/bi");
+  });
+
+  it.each([[false, true], [true, false]])("protege el catálogo con módulo %s y permiso %s", async (enabled, permitted) => {
+    const seen: string[] = [];
+    server.use(http.get(base + "/*", ({ request }) => { seen.push(request.url); return HttpResponse.json({}); }));
+    view(connectPath + "?credentialId=bi", enabled, permitted);
+    if (enabled) expect(await screen.findByText(/No tenés permiso/)).toBeVisible();
+    else expect(await screen.findByRole("heading", { name: /No encontramos|No existe|Página no encontrada/i })).toBeVisible();
+    expect(seen).toEqual([]);
+  });
+
+  it("prueba el secreto solo a pedido, sin sesión, sin guardar ni repetir automáticamente", async () => {
+    const user = userEvent.setup();
+    createHandlers(() => HttpResponse.json({ ...integration, secret }, { status: 201 }));
+    const requests: Request[] = [];
+    server.use(http.post("/mcp", async ({ request }) => {
+      requests.push(request.clone());
+      if (requests.length === 1) return new HttpResponse(null, { status: 401 });
+      const tools = requests.length === 2 ? [{ name: "legacy" }] :
+        [true, false].map((readOnlyHint) => ({ name: String(readOnlyHint), annotations: { readOnlyHint } }));
+      return HttpResponse.text('event: message\ndata: ' + JSON.stringify({ jsonrpc: "2.0", id: 1, result: { tools } }) + '\n\n',
+        { headers: { "Content-Type": "text/event-stream" } });
+    }));
+    const { router, queryClient } = view(newPath);
+    await fillCredential(user);
+    await user.click(screen.getByRole("button", { name: "Revisar" }));
+    await user.click(await screen.findByRole("button", { name: "Crear integración" }));
+    const test = await screen.findByRole("button", { name: "Probar la conexión" });
+    expect(requests).toHaveLength(0);
+    await user.click(test);
+    expect(await screen.findByText(/No pude comprobarlo/)).toBeVisible();
+    expect(requests).toHaveLength(1);
+    expect(requests[0].headers.get("Authorization")).toBe("Bearer " + secret);
+    expect(requests[0].credentials).toBe("omit");
+    expect(requests[0].redirect).toBe("error");
+    expect(requests[0].url).not.toContain(secret);
+    expect(await requests[0].json()).toMatchObject({ method: "tools/list", params: {} });
+    await user.click(screen.getByRole("button", { name: "Probar de nuevo" }));
+    expect(await screen.findByText("Anda. Ve 1 herramienta.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Probar de nuevo" }));
+    expect(await screen.findByText(/Anda. Ve 2 herramientas/)).toHaveTextContent(/1 consulta.*1 guarda/);
+    expectSecretNotStored(queryClient, router);
+  });
+
   it.each([true, false])("entra al listado desde Configuración (teléfono: %s) sin leer las preferencias de organización", async (phone) => {
     if (phone) asPhone();
     let coreReads = 0;
@@ -268,6 +385,7 @@ describe("Integraciones de organización", () => {
       await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: confirm }));
     };
     await act("Rotar el secreto", "Rotar secreto");
+    expect(await screen.findByRole("button", { name: "Probar la conexión" })).toBeVisible();
     await user.click(await screen.findByRole("button", { name: "Listo" }));
     expectSecretNotStored(queryClient, router);
     await act("Dar de baja");
