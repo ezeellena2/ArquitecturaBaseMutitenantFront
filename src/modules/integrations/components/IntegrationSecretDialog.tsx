@@ -7,6 +7,7 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import type { IntegrationCredentialCreated } from "../api/credentials";
 import { IntegrationSecret } from "./IntegrationSecret";
 
+/** Entrega el secreto al crearlo o rotarlo y devuelve el foco al cerrar la única vista que lo muestra. */
 export function IntegrationSecretDialog({ credential, rotated = false, onClose, returnFocusTo, platform }: {
   platform?: boolean;
   credential: IntegrationCredentialCreated;

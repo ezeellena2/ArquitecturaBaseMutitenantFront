@@ -14,6 +14,7 @@ import type { IntegrationTool } from "../api/types";
 const option = (row: IntegrationCredentialRow) => ({ value: row.id, label: row.name, description: row.prefix });
 const all = "all";
 
+/** Compara las herramientas instaladas con las que permite una credencial y advierte si conviene separar accesos. */
 export function IntegrationTools({ tools, credential, onChange }: {
   tools: readonly IntegrationTool[];
   credential?: IntegrationCredentialRow;

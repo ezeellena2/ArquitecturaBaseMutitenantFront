@@ -1,3 +1,4 @@
+/** Centraliza las direcciones de Integraciones para enlazar la lista, las fichas y la conexión MCP. */
 export const integrationSettingsPath = "/org/configuracion";
 export const integrationListPath = `${integrationSettingsPath}/integraciones`;
 export const newCredentialPath = `${integrationListPath}/nueva`;

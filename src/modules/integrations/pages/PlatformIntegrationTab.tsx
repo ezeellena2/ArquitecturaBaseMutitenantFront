@@ -27,6 +27,7 @@ import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialE
 const filterKeys = ["status"] as const;
 const all = "all";
 
+/** Permite al operador administrar credenciales con los permisos de Plataforma y el motivo requerido. */
 export function PlatformIntegrationTab(props: ModulePlatformOrganizationTabProps) {
   const manage = props.me.effectivePermissions.platform.includes("platform.integrations.manage");
   const key = [props.me.id, props.organization.id, props.feature?.enabled, manage].join(":");

@@ -1,3 +1,4 @@
+/** Registra las rutas y accesos de Integraciones para poder retirar el módulo sin cambiar el núcleo. */
 import { lazy } from "react";
 import type { ModuleGuard, ModuleRegistration } from "@/shared/modules/types";
 import { integrationConnectPath, integrationDetailRoute, integrationListPath, newCredentialPath } from "./paths";
