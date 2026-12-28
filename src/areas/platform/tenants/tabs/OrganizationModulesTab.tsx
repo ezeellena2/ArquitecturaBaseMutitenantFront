@@ -126,7 +126,7 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
         <span className="text-xs text-[var(--t2)]">{[
           item.since && t("modules:since", { date: format.formatDate(item.since) }),
           item.endsOn ? t(item.active ? "modules:untilDate" : "modules:ended", { date: format.formatDate(item.endsOn) })
-            : t(item.active ? "modules:noEnd" : "platformTenants:quick.disabled"),
+            : item.active ? t("modules:noEnd") : format.formatEnum("PlatformModuleState", "Off"),
         ].filter(Boolean).join(" · ")}</span>
       </div>)}</div>;
   }
@@ -207,7 +207,8 @@ function ModuleReasonDialog({ organization, moduleLabel, confirmation, onClose, 
   return <ReasonDialog title={t(`modules.confirm.${action}.title`, { module: moduleLabel })} description={t(`modules.confirm.${action}.description`, { name: organization.name })}
     confirmLabel={t(`modules.actions.${action}`)} pendingLabel={t(`modules.confirm.${action}.pending`)} destructive={action === "disable"}
     date={action === "changeDate" ? { initialValue: feature.on === undefined ? feature.expiresOn : feature.endsOn, optional: !!feature.can } : undefined} returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot}
-    codeFieldMap={{ ...tenantReasonCodeFields, "Features.Module.InvalidExpiry": "expiresOn" }} onClose={onClose}
+    codeFieldMap={{ ...tenantReasonCodeFields, "Features.Module.InvalidExpiry": "expiresOn", "Features.Request.ExpiryInPast": "expiresOn" }}
+    onClose={onClose}
     mutationFn={async (values) => {
       if (!active.current) throw new DOMException("", "AbortError");
       const expiresOn = action === "changeDate" ? values.expiresOn ?? null : null;

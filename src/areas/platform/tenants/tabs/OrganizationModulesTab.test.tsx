@@ -39,6 +39,50 @@ describe("Módulos de Organización", () => {
       expiresOn: mode === "Cambiar la fecha" ? "2027-01-31" : null, ...(mode === "Sin fecha" ? {} : { approvedVersion: 19 }) }));
   });
 
+  it("VP-04 · señala la fecha pasada en Hasta y conserva el motivo para corregirla", async () => {
+    const user = userEvent.setup();
+    server.use(http.put("/api/platform/tenants/delta/features/:feature", () =>
+      problem("Features.Request.ExpiryInPast", "Elegí hoy o una fecha posterior.", 400)));
+    renderTabs(); await openTab(user, "Módulos");
+    await menuAction(user, "Módulo B", "Cambiar la fecha");
+    const date = screen.getByRole("textbox", { name: "Hasta" });
+    fireEvent.change(date, { target: { value: "31/12/2025" } });
+    await submitReason(user, "Cambiar la fecha");
+    await waitFor(() => expect(date).toHaveAccessibleDescription("Elegí hoy o una fecha posterior."));
+    expect(date).toHaveValue("31/12/2025");
+    expect(screen.getByRole("textbox", { name: "Motivo" })).toHaveValue("Revisión");
+  });
+
+  it.each(["apagado", "reemplazo", "vencimiento"])("VP-04 · lista y detalle al releer después del %s", async (mode) => {
+    const user = userEvent.setup();
+    const replaced = mode === "reemplazo";
+    const grant = { source: "Request", active: true, since: "2026-12-10", endsOn: "2027-03-31" };
+    let refreshed = false;
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([{
+      key: "forms", name: "Formularios", enabled: false, source: "Manual", version: 1, can: [],
+      on: !refreshed || replaced, endsOn: !refreshed ? grant.endsOn : replaced ? "2027-01-31" : null,
+      rows: !refreshed ? [grant] : [
+        { ...grant, active: false, endsOn: mode === "vencimiento" ? grant.endsOn : null },
+        ...(replaced ? [{ source: "Courtesy", active: true, endsOn: "2027-01-31" }] : []),
+      ],
+    }])));
+    const { queryClient } = renderTabs();
+    await openTab(user, "Módulos");
+    expect(await screen.findByText(/Desde el 10\/12\/2026 · Hasta el 31\/03\/2027/)).toBeVisible();
+    refreshed = true;
+    await act(async () => { await queryClient.invalidateQueries({ queryKey: tenantFeaturesQueryKey("delta") }); });
+    const text = "Desde el 10/12/2026 · " + (mode === "vencimiento" ? "Terminó el 31/03/2027" : "Apagado");
+    expect(await screen.findByText(text)).toBeVisible();
+    const table = screen.getByRole("table");
+    await user.click(within(table).getByRole("button", { name: "Formularios" }));
+    const detail = await screen.findByRole("dialog");
+    expect(await within(detail).findByText(text)).toBeVisible();
+    for (const area of [table, detail]) {
+      if (mode !== "vencimiento") expect(area).not.toHaveTextContent("31/03/2027");
+      if (replaced) expect(area).toHaveTextContent("Hasta el 31/01/2027");
+    }
+  });
+
   it("ante un 429 espera el plazo del servidor para reintentar el listado", async () => {
     server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json({
       status: 429, code: "Http.TooManyRequests", detail: "Esperá antes de volver a intentar.", retryAfter: 120,
