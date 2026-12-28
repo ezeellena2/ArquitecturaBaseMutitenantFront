@@ -32,6 +32,7 @@ import { cachedFormSummary, formCover } from "../lib/formTabs";
 import {
   buildFormRecordFilters,
   approvalFullHref,
+  approvalReturnHref,
   readRecordLinkState,
   recordFullHref,
   recordLinkState,
@@ -40,7 +41,7 @@ import {
   toApiRecordSort,
 } from "../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../lib/recordForm";
-import { canDecideFormApprovals, canManageFormRules, canReadFormRecords, formApprovalQueuePath } from "../registration";
+import { canDecideFormApprovals, canManageFormRules, canReadFormRecords } from "../registration";
 
 const emptyColumns: readonly FormRecordColumnResponse[] = [];
 
@@ -148,14 +149,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   }, [navigate, formId, location.search, directEntry]);
   const goToApproval = (nextId: string) => {
     const next = [approvals.previousItem, approvals.nextItem].find((item) => item?.taskId === nextId);
-    if (next) void navigate(approvalFullHref(formId, next.recordId, next.taskId), {
+    if (next) void navigate(approvalFullHref(formId, next.recordId, next.taskId, location.search), {
       replace: true, state: recordLinkState(next.displayNumber),
     });
   };
 
   if (forbidden) return null;
 
-  const back = { to: taskId ? formApprovalQueuePath(formId) : recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
+  const back = { to: taskId ? approvalReturnHref(formId, location.search) : recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
 
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact={phone}
     onCancel={() => setEditingId(null)}
