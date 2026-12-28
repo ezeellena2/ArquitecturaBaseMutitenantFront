@@ -72,15 +72,19 @@ describe("Plantilla de la biblioteca (V4A-Plantilla)", () => {
 
   it("ordena los catálogos manuales por cantidad de opciones", async () => {
     const base = detail.catalogs[0];
-    serve({ ...detail, catalogs: [base, { ...base, catalogRef: "zonas", name: "Zonas", items: [{ code: "N", text: "Norte" }] }] });
+    const options = (length: number) => Array.from({ length }, (_, index) => ({ code: String(index + 1), text: `Opción ${index + 1}` }));
+    serve({ ...detail, catalogs: [
+      { ...base, catalogRef: "zonas", name: "Zonas", items: options(2) },
+      { ...base, catalogRef: "clientes", name: "Clientes", items: options(1) },
+      { ...base, items: options(10) },
+    ] });
     const { user } = mountForms(designer, path);
     const sort = await screen.findByRole("button", { name: /Opciones/ });
-    const names = () => screen.getAllByText(/^(Motivos de visita|Zonas)$/).map((node) => node.textContent);
+    const names = () => screen.getAllByText(/^(Clientes|Motivos de visita|Zonas)$/).map((node) => node.textContent);
     await user.click(sort);
-    const ordered = names();
+    expect(names()).toEqual(["Motivos de visita", "Zonas", "Clientes"]);
     await user.click(sort);
-    expect(ordered).toHaveLength(2);
-    expect(names()).toEqual(ordered.reverse());
+    expect(names()).toEqual(["Clientes", "Zonas", "Motivos de visita"]);
   });
 
   it("abre en la pestaña de la dirección y en la ficha si no existe", async () => {
