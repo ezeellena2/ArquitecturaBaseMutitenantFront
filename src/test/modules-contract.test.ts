@@ -62,6 +62,7 @@ const feature = z.strictObject({
 }) satisfies z.ZodType<ApiSchemas["PlatformFeatureResponse"]>;
 
 const problem = z.strictObject({ type: z.url(), title: text, status: z.int(), detail: text, traceId: text, code: text });
+const stale = problem.extend({ code: z.literal("General.ConcurrencyConflict") });
 const missingModule = problem.extend({ code: z.literal("Features.Module.NotFound") });
 const missingRequest = problem.extend({ code: z.literal("Features.Request.NotFound") });
 const org = "/api/organization/modules";
@@ -71,16 +72,28 @@ const tenant = "/api/platform/tenants/{id}/features";
 const required = new Map<string, z.ZodType>([
   [`GET ${org} 200`, z.array(organization)],
   [`GET ${org} 404`, missingModule],
+  [`POST ${org}/{key}/requests 201`, z.strictObject({ id }) satisfies z.ZodType<ApiSchemas["ModuleRequestedResponse"]>],
   [`POST ${org}/{key}/requests 404`, missingModule],
+  [`POST ${org}/{key}/requests 409`, problem.extend({ code: z.literal("Features.Request.AlreadyPending") })],
+  [`DELETE ${org}/requests/{id} 204`, z.undefined()],
   [`DELETE ${org}/requests/{id} 404`, missingRequest],
+  [`DELETE ${org}/requests/{id} 409`, stale],
   [`GET ${platform} 200`, z.array(catalog)],
   [`GET ${platform} 403`, problem.extend({ code: z.literal("Http.Forbidden") })],
+  [`PUT ${platform}/{key} 200`, saved],
   [`PUT ${platform}/{key} 404`, missingModule],
+  [`PUT ${platform}/{key} 409`, stale],
   [`GET ${queue}/paged 200`, requests],
   [`GET ${queue}/paged 400`, problem.extend({ code: z.literal("Validation.Failed"), errors: z.record(text, z.array(text)) })],
   [`GET ${queue}/filter-counts 200`, counts],
+  [`POST ${queue}/{id}/approve 200`, saved],
+  [`POST ${queue}/{id}/approve 400`, problem.extend({
+    code: z.literal("Features.Request.ExpiryShortens"), errors: z.strictObject({ expiresOn: z.array(text).nonempty() }),
+  })],
   [`POST ${queue}/{id}/approve 404`, missingRequest],
+  [`POST ${queue}/{id}/reject 200`, saved],
   [`POST ${queue}/{id}/reject 404`, missingRequest],
+  [`POST ${queue}/{id}/reject 409`, stale],
   [`GET ${tenant} 200`, z.array(feature)],
   [`PUT ${tenant}/{featureKey} 200`, saved],
 ]);
