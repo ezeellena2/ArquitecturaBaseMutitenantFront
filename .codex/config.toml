@@ -1,0 +1,3 @@
+[mcp_servers.mint]
+url = "https://arquitectura-base-multitenant.mintlify.site/mcp"
+enabled_tools = ["search_arquitectura_base_multitenant", "query_docs_filesystem_arquitectura_base_multitenant"]
