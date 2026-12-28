@@ -25,7 +25,6 @@ src/areas/personal/account/components/AccountGoogleButton.tsx
 src/areas/personal/account/components/DeletionRequestedPage.tsx
 src/areas/personal/account/components/LoginMethodsTable.tsx
 src/areas/personal/account/components/VerifyLoginMethodDialog.tsx
-src/areas/personal/account/pages/AccountPage.tsx
 src/areas/platform/accounts/api/accounts.ts
 src/areas/platform/accounts/api/operators.ts
 src/areas/platform/accounts/columns.tsx
@@ -363,7 +362,6 @@ src/shared/account/ChangeLoginMethodDialog.tsx
 src/shared/account/api/loginChannels.ts
 src/shared/account/api/loginMethods.ts
 src/shared/api/accessErrorStore.ts
-src/shared/api/accountContract.ts
 src/shared/api/conversationTopics.ts
 src/shared/api/errorMessage.ts
 src/shared/api/invitationContract.ts

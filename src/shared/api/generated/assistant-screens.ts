@@ -28,7 +28,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "route": "/cuenta",
     "permissions": [],
     "helpTopics": [
-      "business.account"
+      "business.account",
+      "business.dataExport"
     ],
     "texts": {
       "es": {
@@ -1793,7 +1794,8 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [],
     "helpTopics": [
       "personal.account",
-      "identity.signin"
+      "identity.signin",
+      "personal.dataExport"
     ],
     "texts": {
       "es": {
