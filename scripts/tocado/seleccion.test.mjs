@@ -18,6 +18,7 @@ const app = {
   "src/test/setup.ts": "",
   "src/test/estructura.test.ts": 'import fs from "node:fs";',
   "src/test/lienzo.test.tsx": 'import fs from "node:fs"; leer("../../docs/design/lienzo");',
+  "src/test/referencia.test.tsx": 'leer("../../docs/design/lienzo");',
   "src/tipos.ts": "",
   "src/usa-tipos.ts": 'import type { A } from "./tipos";',
   [marco]: 'import { routes } from "@/app/routes";',
@@ -41,14 +42,19 @@ test("una pieza común arrastra a las pantallas que la usan, no a todo lo que mo
 });
 
 test("las de forma y las de accesos van siempre; las que lanzan un script, cuando cambia ese script", () => {
-  assert.deepEqual(elegir("docs/rules/tests.md").siempre, ["src/test/estructura.test.ts"]);
+  assert.deepEqual(elegir("docs/rules/tests.md").siempre, ["src/test/estructura.test.ts", "src/test/lienzo.test.tsx"]);
   assert.equal(vaSiempre("src/auth/useSignOut.test.tsx", ""), true);
+  const vista = "src/shared/ui/sonner.test.tsx";
+  assert.equal(vaSiempre(vista, 'import { readFileSync } from "node:fs";'), true);
+  assert.equal(vaSiempre(vista, 'import.meta.glob("./*.tsx")'), true);
+  assert.equal(vaSiempre(vista, 'import css from "./theme.css?raw"'), true);
+  assert.equal(vaSiempre(vista, 'import { render } from "@testing-library/react"'), false);
   assert.equal(vaSiempre("src/test/tamano.test.ts", 'import { spawnSync } from "node:child_process"; correr("scripts/tamano.mjs")'), false);
   assert.equal(vaSiempre("src/theme-tokens.test.ts", 'import { execFileSync } from "node:child_process";'), true);
 });
 
 test("fuera de src corre la prueba que nombra el archivo o su carpeta", () => {
-  assert.deepEqual(elegir("docs/design/lienzo/Roles.dc.html").elegidas, ["src/test/lienzo.test.tsx"]);
+  assert.deepEqual(elegir("docs/design/lienzo/Roles.dc.html").elegidas, ["src/test/referencia.test.tsx"]);
   assert.deepEqual(elegir("docs/design/tema.md").elegidas, []);
 });
 

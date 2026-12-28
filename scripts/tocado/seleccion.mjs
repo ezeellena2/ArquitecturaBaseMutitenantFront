@@ -20,7 +20,7 @@ export const sumar = (pruebas, duraciones) => pruebas.reduce((suma, prueba) => s
  */
 export function vaSiempre(ruta, contenido) {
   if (/["']node:child_process["']/.test(contenido) && /scripts\/[\w/-]+\.mjs/.test(contenido)) return false;
-  return accesos.test(ruta) || (ruta.endsWith(".test.ts") && /["']node:fs["']|import\.meta\.glob|\?raw["']/.test(contenido))
+  return accesos.test(ruta) || (esPrueba(ruta) && /["']node:fs["']|import\.meta\.glob|\?raw["']/.test(contenido))
     || /^src\/(?:test\/)?[^/]+\.test\.ts$/.test(ruta);
 }
 
