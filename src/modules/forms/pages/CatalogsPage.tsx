@@ -24,7 +24,8 @@ import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { Surface } from "@/shared/ui/Surface";
 import { catalogFilterCountsQueryKey, catalogQueryKey, catalogsQueryKey, fetchCatalog, fetchCatalogFilterCounts, fetchCatalogs, type CatalogsQuery } from "../api/catalogs";
 import type { FormCatalogRow, FormCatalogSource } from "../api/types";
-import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
+import { canStartAuthoring } from "../assistant/startAuthoring";
+import { useStartAuthoring } from "../assistant/useStartAuthoring";
 import { catalogDetail, catalogIdentity, catalogPath, catalogSortColumns, catalogSummary, catalogUsedByPath, compactRow, createCatalogColumns } from "../columns";
 import { CatalogDeactivationDialog, type CatalogDeactivationTarget } from "../components/catalog/CatalogDeactivationDialog";
 import { CatalogDeletionDialog, type CatalogDeletionTarget } from "../components/catalog/CatalogDeletionDialog";
@@ -55,6 +56,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
   const { phone } = useAppChrome();
+  const { link } = useStartAuthoring(me, phone, "Catalog");
   const client = useQueryClient();
   const navigate = useNavigate();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
@@ -186,7 +188,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
         {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}
         {canStartAuthoring(me, "formcatalogs.manage") ? <div className="flex justify-end border-t border-[var(--borde)] px-4 py-1">
           <Button asChild variant="link" className="min-h-11 px-0">
-            <Link {...startAuthoring(phone, t("forms:authoring.catalogPrompt"), "Catalog")}><Sparkles aria-hidden="true" />{t("forms:authoring.start")}</Link>
+            <Link {...link(t("forms:authoring.catalogPrompt"))}><Sparkles aria-hidden="true" />{t("forms:authoring.start")}</Link>
           </Button>
         </div> : null}
       </Surface>

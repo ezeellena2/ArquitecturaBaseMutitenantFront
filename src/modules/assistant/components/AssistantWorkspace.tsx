@@ -3,7 +3,9 @@ import { Trans, useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AssistantAuthoringKind } from "@/modules/assistant/api/types";
-import { Link, useLocation } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { takeAuthoringRequest } from "@/shared/assistant-actions";
+import { Link, useLocation, useNavigationType } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -50,7 +52,9 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const { t } = useTranslation("assistant");
   const { scope, format, phone, selectedId, blockedCode: code, configured, openConversation, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError, prepareAuthoring, clearAuthoring, currentAuthoringKind } = session;
   const location = useLocation();
-  const prefilled = useRef<string | undefined>(undefined);
+  const navigation = useNavigationType();
+  const client = useQueryClient();
+  const { hasPermission } = props;
   const [recorded, setRecorded] = useState<{ generation: number; audio: DraftAudio; authoringKind?: AssistantAuthoringKind }>();
   const recordingIntent = useRef<{ generation: number; kind?: AssistantAuthoringKind } | undefined>(undefined);
   const [recordingGeneration, setRecordingGeneration] = useState<number>();
@@ -69,19 +73,12 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   const busy = operations.pending || runtime.isPending;
   const recordingType = scope.access === "business" ? audioRecordingType(state.audioRecording) : undefined;
   const recordingBusy = !!recordingType && recordingGeneration === generation;
-  const navigation: unknown = location.state;
-  const prefill = navigation && typeof navigation === "object" && "authoringPrompt" in navigation
-    ? navigation.authoringPrompt : null;
-  const prefillKind = navigation && typeof navigation === "object" && "authoringKind" in navigation
-    ? navigation.authoringKind : null;
   useEffect(() => {
-    if (!session.canAuthor || !configured || notice || prefilled.current === location.key || typeof prefill !== "string" || !prefill.trim()) return;
-    prefilled.current = location.key;
-    const input = runtime.runtime.thread.composer;
-    if (input.getState().text.trim()) return;
-    if (prefillKind === "Form" || prefillKind === "Catalog") prepareAuthoring(prefill, prefillKind);
-    else input.setText(prefill);
-  }, [configured, location.key, notice, prefill, prefillKind, prepareAuthoring, runtime.runtime, session.canAuthor]);
+    if (panel || navigation === "POP" || !configured || notice) return;
+    const request = takeAuthoringRequest(client, scope, location.state);
+    if (!request || !session.canAuthor || !hasPermission(request.kind === "Form" ? "forms.manage" : "formcatalogs.manage")) return;
+    if (!runtime.runtime.thread.composer.getState().text.trim()) prepareAuthoring(request.prompt, request.kind);
+  }, [client, configured, hasPermission, location.state, navigation, notice, panel, prepareAuthoring, runtime.runtime, scope, session.canAuthor]);
   const actionError = actionErrorMessage(operations.error, t);
   // P2 (E9, Asistente-Org «Demasiadas consultas seguidas»): el aviso va arriba de la caja con la cuenta, porque mandar es un
   // ícono; lo escrito queda y mandar vuelve a mano cuando termina.

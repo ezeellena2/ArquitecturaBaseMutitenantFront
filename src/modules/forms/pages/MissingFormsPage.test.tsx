@@ -39,6 +39,19 @@ describe("Formularios que faltan", () => {
     );
   });
 
+  it("Armar con la IA lleva el tema al Inicio una sola vez sin dejar el texto en el historial", async () => {
+    const member = me();
+    const { user, router } = mountForms({
+      ...member,
+      effectivePermissions: { ...member.effectivePermissions, organization: [...member.effectivePermissions.organization, "assistant.use"] },
+    }, path);
+    (await screen.findByRole("button", { name: "Acciones de Reclamos de clientes" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Armar con la IA" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org"));
+    expect(JSON.stringify(router.state.location)).not.toContain(claims.topic);
+  });
+
   it("abre en «Sin revisar», separa lo revisado en su pestaña y deja lo descartado en el filtro", async () => {
     const { container, router, user } = mountForms(me(), path);
     const row = await screen.findByRole("row", { name: /Reclamos de clientes/ });

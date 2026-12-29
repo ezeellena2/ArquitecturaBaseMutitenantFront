@@ -8,6 +8,7 @@ export {
 } from "./AssistantProposalParts";
 export { useAssistantProposalDoubtReasons, useAssistantProposalFieldReview, type AssistantProposalFieldReview } from "./useAssistantProposalFieldReview";
 export { assistantProposalQueryKey } from "./api";
+export { offerAuthoringRequest, takeAuthoringRequest } from "./authoringRequest";
 export { takeAssistantConversation } from "./conversationReturn";
 export type {
   AssistantProposalChanges, AssistantProposalFieldValue, AssistantProposalOption, AssistantProposalRow, AssistantProposalValues,

@@ -109,6 +109,13 @@ const forbiddenInPublicEntry = [
 ];
 
 describe("arranque público liviano (KAN-91)", () => {
+  it("la comprobación de permisos de Formularios no carga el pedido al Asistente ni React Query (KAN-885)", () => {
+    const graph = collectStaticEntryGraph(path.join(srcRoot, "modules/forms/assistant/startAuthoring.ts"));
+    const request = path.join(srcRoot, "shared/assistant-actions/authoringRequest.ts");
+    expect(graph.files.has(request), traceChain(request, graph.parents)).toBe(false);
+    expect(graph.packages.get("@tanstack/react-query") ?? []).toEqual([]);
+  });
+
   it("no importa estáticamente layouts ni inicios privados, InviteUserDialog ni libphonenumber-js desde main.tsx", () => {
     const entry = path.join(srcRoot, "main.tsx");
     const graph = collectStaticEntryGraph(entry);

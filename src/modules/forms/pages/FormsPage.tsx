@@ -39,7 +39,8 @@ import {
 } from "../api/forms";
 import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse, FormWorkflowSearchQuery, PagedPendingFormApprovals } from "../api/types";
 import { fetchPendingFormApprovals, pendingFormApprovalsQueryKey } from "../api/workflow";
-import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
+import { canStartAuthoring } from "../assistant/startAuthoring";
+import { useStartAuthoring } from "../assistant/useStartAuthoring";
 import {
   compactRow,
   createApprovalColumns,
@@ -245,7 +246,7 @@ function useStatusTotal<TQuery extends { search?: string | null } & FolderFilter
 function FormsListLayout<TRow extends { id: string }>({
   summary,
   canDesign,
-  canAuthor,
+  author,
   columns,
   sortColumns,
   rows,
@@ -265,7 +266,7 @@ function FormsListLayout<TRow extends { id: string }>({
   /** Lo que dice la banda. Mientras se cuenta va `undefined`; `null` es que no hay nada para decir. */
   summary: ReactNode;
   canDesign: boolean;
-  canAuthor?: boolean;
+  author?: ModuleContentProps["me"];
   columns: readonly Column<TRow>[];
   sortColumns: readonly SortableColumn[];
   rows: readonly TRow[];
@@ -290,8 +291,9 @@ function FormsListLayout<TRow extends { id: string }>({
   const fromScratch = t("forms:templateLibrary.fromScratch");
   const fromTemplate = t("forms:templateLibrary.fromTemplate");
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
-  const authoring = (className?: string) => canAuthor ? <Button asChild variant="outline" className={className}>
-    <Link {...startAuthoring(phone, t("forms:authoring.formPrompt"), "Form")}>{t("forms:authoring.start")}</Link>
+  const { link } = useStartAuthoring(author, phone, "Form");
+  const authoring = (className?: string) => author ? <Button asChild variant="outline" className={className}>
+    <Link {...link(t("forms:authoring.formPrompt"))}>{t("forms:authoring.start")}</Link>
   </Button> : null;
   const coverButton = "min-h-11 shrink-0 bg-[var(--superficie)] text-[var(--marca-tx)] max-md:px-2 max-md:text-xs";
 
@@ -476,7 +478,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     <FormsListLayout<FormSummaryResponse>
       summary={summary}
       canDesign={canDesign}
-      canAuthor={canStartAuthoring(me, "forms.manage")}
+      author={canStartAuthoring(me, "forms.manage") ? me : undefined}
       columns={columns}
       sortColumns={formSortColumns(t, { canReadRecords, canDecide, whatsAppConnected: rows[0]?.whatsAppConnected })}
       rows={rows}
@@ -685,6 +687,7 @@ function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
   />;
 }
 
+/** Abre el diseño, las respuestas propias o las aprobaciones según los permisos de la persona. */
 export function FormsPage({ me }: ModuleContentProps) {
   const [params] = useSearchParams();
   const canCreate = canCreateFormRecords(me);
