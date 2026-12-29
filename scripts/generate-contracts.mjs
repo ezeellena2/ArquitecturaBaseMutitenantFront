@@ -171,6 +171,7 @@ export function renderAssistantScreenRoutes(source) {
 
 const assistantScreenTypes = `export interface AssistantScreenRecordContract {
   readonly type: string;
+  readonly requiredPermission?: string;
 }
 
 export interface AssistantScreenTextsContract {
