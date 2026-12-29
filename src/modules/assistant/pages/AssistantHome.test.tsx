@@ -184,6 +184,18 @@ describe("interfaz del asistente", () => {
     expect(app.requests[1]).not.toHaveProperty("authoringKind");
   });
 
+  it("al volver a una entrada antigua no recupera ni envía el pedido de otra cuenta", async () => {
+    vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ Content: undefined, allowAuthoring: true });
+    const app = setup(state, false, {
+      pathname: "/org",
+      state: { authoringPrompt: "Pedido de otra organización", authoringKind: "Form" },
+    });
+    const input = await screen.findByRole<HTMLTextAreaElement>("textbox", { name: "Tu consulta" });
+    expect(input.value).toBe("");
+    expect(app.created()).toBe(0);
+    expect(app.requests).toHaveLength(0);
+  });
+
   it("borrar el pedido escrito quita la intención explícita", async () => {
     vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ Content: undefined, allowAuthoring: true });
     const app = setup();

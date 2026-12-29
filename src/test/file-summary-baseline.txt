@@ -167,7 +167,6 @@ src/modules/forms/assistant/ProposalPreviewBody.tsx
 src/modules/forms/assistant/ProposalPreviewDialog.tsx
 src/modules/forms/assistant/catalogImportLocation.ts
 src/modules/forms/assistant/proposalPreview.ts
-src/modules/forms/assistant/startAuthoring.ts
 src/modules/forms/columns.tsx
 src/modules/forms/components/CatalogQuestionFields.tsx
 src/modules/forms/components/FormAssistantLifecycle.tsx
@@ -261,9 +260,7 @@ src/modules/forms/lib/settingsProposal.ts
 src/modules/forms/lib/templateDraft.ts
 src/modules/forms/lib/values.ts
 src/modules/forms/pages/FormRecordsPage.tsx
-src/modules/forms/pages/FormsPage.tsx
 src/modules/forms/pages/LoadResponsePage.tsx
-src/modules/forms/pages/MissingFormsPage.tsx
 src/modules/forms/pages/PlatformTemplateCategoriesPage.tsx
 src/modules/forms/pages/PlatformTemplatePage.tsx
 src/modules/forms/pages/PlatformTemplatesPage.tsx
