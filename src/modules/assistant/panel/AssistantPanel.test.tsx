@@ -26,6 +26,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone, atWidth } from "@/test/utils/phone";
 import { rereadAll } from "@/test/utils/rereadAll";
 import { assistantRegistration } from "../registration";
+import { mountSettings } from "../settings/settingsTestSupport";
 
 const baseState: AssistantStateResponse = {
   configured: true,
@@ -219,6 +220,36 @@ afterEach(() => {
 });
 
 describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
+  it("F4 al elegir un ejemplo queda editable en el panel, sin crear conversación ni enviar nada", async () => {
+    const text = "¿Qué roles hay?";
+    server.use(http.get("/api/organization/assistant/capabilities", () => HttpResponse.json({ areas: [{
+      access: "business", area: "Roles", items: [{ key: "org_roles", version: 1, kind: "read", example: text, description: "Lista roles",
+        channels: [{ channel: "assistant", on: true }] }],
+    }] })));
+    const app = mountSettings(businessWithAssistant, "/org/asistente/capacidades");
+    await app.user.click(await screen.findByRole("button", { name: /Qué roles hay/ }));
+    const input = await screen.findByRole("textbox", { name: "Tu consulta" });
+    await waitFor(() => expect(input).toHaveValue(text));
+    await app.user.type(input, " Más");
+    expect(input).toHaveValue(text + " Más");
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument());
+    await app.user.click(screen.getByRole("button", { name: /Qué roles hay/ }));
+    const reopened = await screen.findByRole("textbox", { name: "Tu consulta" });
+    await waitFor(() => expect(reopened).toHaveValue(text + " Más\n" + text));
+    expect(app.router.state.location.pathname).toBe("/org/asistente/capacidades");
+    expect(app.router.state.location.search).toBe("");
+    expect(created).toBe(0);
+    expect(sentBodies).toEqual([]);
+  });
+
+  it("F4 lleva del panel al catálogo sin mandar un mensaje", async () => {
+    const app = mountPanel("/org/usuarios");
+    const panel = await openPanel(app);
+    expect(await within(panel).findByRole("link", { name: "Qué podés pedirme" })).toHaveAttribute("href", "/org/asistente/capacidades");
+    expect(sentBodies).toEqual([]);
+  });
+
   beforeAll(async () => {
     await import("./AssistantPanel");
   });
@@ -275,6 +306,24 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     mountPanel("/org/roles/role-1");
     expect(screen.getByRole("button", { name: "Preguntarle al Asistente" })).toHaveAttribute("aria-expanded", "false");
     expect(stateCalls).toBe(0);
+  });
+
+  it.each(["Cerrar", "Escape"])("permite salir del aviso con %s sin aceptar ni perder el borrador", async (exit) => {
+    server.use(http.get("/api/organization/assistant", () => HttpResponse.json({ ...baseState, noticeAccepted: false })));
+    const app = mountPanel("/org/roles/role-1");
+    const input = screen.getByLabelText("Descripción del rol");
+    await app.user.type(input, "Borrador");
+    const trigger = screen.getByRole("button", { name: "Preguntarle al Asistente" });
+    await app.user.click(trigger);
+    const notice = await screen.findByRole("dialog", { name: "Antes de tu primera consulta" });
+    if (exit === "Escape") await app.user.keyboard("{Escape}");
+    else await app.user.click(within(notice).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
+    expect(input).toHaveValue("Borrador");
+    await app.user.click(trigger);
+    expect(await screen.findByRole("dialog", { name: "Antes de tu primera consulta" })).toBeVisible();
   });
 
   it("abre el panel con chip y sugerencias, conserva lo escrito atrás, envía context y Esc devuelve el foco", async () => {

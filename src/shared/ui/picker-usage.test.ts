@@ -12,6 +12,7 @@ const twoViews = new Map([
   ["areas/platform/jobs/components/JobsOverview.tsx", "«Horarios | Qué está trabado» muestra dos vistas de los trabajos de Plataforma (ARQ-Horarios y ARQ-Resumen)"],
   ["modules/assistant/settings/ModelEditorDialog.tsx", "«Modelo | Capacidades | Límites»: las tres partes del mismo modelo (V2G-Editor)"],
   ["modules/assistant/usage/AssistantUsageRows.tsx", "«Por día | Por persona»: dos vistas del mismo uso"],
+  ["modules/assistant/pages/AssistantCapabilitiesPage.tsx", "Lo que puedo pedir y toda la organización son dos vistas del mismo catálogo (IA, E1b F4)"],
   ["modules/whatsapp/bot/components/BotScreen.tsx", "«Configuración | Recorrido»: dos vistas del mismo bot"],
   ["modules/whatsapp/chats/components/ChatsWorkspace.tsx", "«Clientes | Internos»: dos vistas de la bandeja (tablero Criterio-Elegir)"],
   ["modules/forms/components/catalog/CatalogPreviewPhone.tsx", "«Una opción | Varias»: dos vistas de la misma vista previa de un catálogo (FRM-Catalogo)"],

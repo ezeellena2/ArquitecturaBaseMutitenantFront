@@ -129,7 +129,6 @@ src/modules/assistant/api/usage.ts
 src/modules/assistant/components/AssistantAudioMessage.tsx
 src/modules/assistant/components/AssistantMarkdown.tsx
 src/modules/assistant/components/AssistantMessageActions.tsx
-src/modules/assistant/components/AssistantNotice.tsx
 src/modules/assistant/components/AssistantRetryButton.tsx
 src/modules/assistant/components/AudioRecorder.tsx
 src/modules/assistant/components/ConversationDialog.tsx
@@ -274,14 +273,12 @@ src/modules/forms/settings/FormSettingsPage.tsx
 src/modules/forms/settings/OrganizationFormSettingsPage.tsx
 src/modules/forms/settings/PlatformFormSettingsPage.tsx
 src/modules/forms/settings/documentLimits.ts
-src/modules/integrations/api/credentials.ts
 src/modules/integrations/components/IntegrationCredentialActions.tsx
 src/modules/integrations/components/IntegrationCredentialEditor.tsx
 src/modules/integrations/components/IntegrationCredentialFields.tsx
 src/modules/integrations/components/IntegrationExpiryPicker.tsx
 src/modules/integrations/components/IntegrationFeedback.tsx
 src/modules/integrations/components/IntegrationReview.tsx
-src/modules/integrations/components/IntegrationSecretDialog.tsx
 src/modules/integrations/components/IntegrationSummary.tsx
 src/modules/integrations/lib/credentialForm.ts
 src/modules/integrations/lib/credentialRoles.ts
@@ -289,10 +286,6 @@ src/modules/integrations/lib/listQuery.ts
 src/modules/integrations/lib/tones.ts
 src/modules/integrations/lib/useCredentialRowActions.ts
 src/modules/integrations/lib/useIntegrationCredentialEditor.ts
-src/modules/integrations/pages/IntegrationDetailPage.tsx
-src/modules/integrations/pages/PlatformIntegrationTab.tsx
-src/modules/integrations/paths.ts
-src/modules/integrations/registration.ts
 src/modules/whatsapp/access.ts
 src/modules/whatsapp/api/untaken.ts
 src/modules/whatsapp/assistant/api/agent.ts
