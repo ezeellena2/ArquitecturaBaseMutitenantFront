@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -17,7 +18,7 @@ type Overrides = Partial<Omit<AuthCodeStepProps, "code" | "onCodeChange">>;
 
 function Harness(props: Overrides) {
   const [code, setCode] = useState("");
-  return <AuthCodeStep destination="ana@example.com" code={code} onCodeChange={setCode} onBack={vi.fn()} onVerify={vi.fn()} onResend={vi.fn()}
+  return <AuthCodeStep destination="ana@example.com" code={code} onCodeChange={setCode} onBack={vi.fn()} onVerify={vi.fn()} onResend={() => setCode("")}
     resendSeconds={0} {...props} />;
 }
 
@@ -69,6 +70,33 @@ describe("AuthCodeStep", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     fireEvent.paste(screen.getByRole("textbox", { name: "Código 1" }), { clipboardData: { getData: () => "123456" } });
     fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+    expect(onVerify).toHaveBeenCalledOnce();
+  });
+
+  it("solo verifica una vez al completar el hueco y el reenvío limpia las casillas", async () => {
+    const user = userEvent.setup();
+    const onVerify = vi.fn();
+    render(<Harness onVerify={onVerify} />);
+    const boxes = screen.getAllByRole("textbox");
+    const verify = screen.getByRole("button", { name: "Verificar" });
+    await user.paste("123456");
+    await user.click(boxes[2]);
+    await user.keyboard("{Backspace}");
+    await user.click(verify);
+    expect(screen.getByRole("alert")).toHaveTextContent("Escribí los 6 números del código.");
+    expect(onVerify).not.toHaveBeenCalled();
+    expect(boxes.map((box) => (box as HTMLInputElement).value)).toEqual(["1", "2", "", "4", "5", "6"]);
+    await user.type(boxes[2], "8");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await user.click(verify);
+    expect(onVerify).toHaveBeenCalledOnce();
+    await user.click(boxes[1]);
+    await user.keyboard("{Backspace}");
+    await user.click(screen.getByRole("button", { name: "Reenviar código" }));
+    for (const box of boxes) expect(box).toHaveValue("");
+    await user.type(boxes[0], "12");
+    expect(boxes[1]).toHaveValue("2");
+    expect(boxes[2]).toHaveFocus();
     expect(onVerify).toHaveBeenCalledOnce();
   });
 
