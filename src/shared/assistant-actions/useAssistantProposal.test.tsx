@@ -1,17 +1,32 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
-import type { ReactNode } from "react";
+import type { User } from "oidc-client-ts";
+import { StrictMode, useLayoutEffect, type ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { selectSession } from "@/auth/sessionScope";
 import { ApiError } from "@/shared/api/ApiError";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import type { AssistantProposalResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
+import { assistantProposalQueryKey } from "./api";
 import type { AssistantProposalValues } from "./operations";
 import { assistantProposalAlreadySaved, useAssistantProposal, type AssistantProposal } from "./useAssistantProposal";
 
 const base = "/api/organization/assistant/proposals/p-1";
+const profile = (tenant: string): User["profile"] => ({
+  iss: "https://example.test", aud: "web", sub: "ana", iat: 1, exp: 4102444800, access: "business", tenant_id: tenant,
+});
+
+function delayedReply() {
+  let release!: () => void;
+  let started!: () => void;
+  const blocked = new Promise<void>((resolve) => { release = resolve; });
+  const waiting = new Promise<void>((resolve) => { started = resolve; });
+  const pause = async () => { started(); await blocked; };
+  return { pause, waiting, release };
+}
 
 function proposal(overrides: Partial<AssistantProposalResponse> = {}): AssistantProposalResponse {
   return {
@@ -45,7 +60,10 @@ function ready<TForm>(state: AssistantProposal<TForm>) {
   return state;
 }
 
-afterEach(() => resetHttpClient());
+afterEach(() => {
+  act(() => selectSession(undefined));
+  resetHttpClient();
+});
 
 describe("useAssistantProposal", () => {
   it("sin ?proposal es la pantalla de siempre y no lee nada", () => {
@@ -149,6 +167,118 @@ describe("useAssistantProposal", () => {
     expect(saved).toEqual({ id: "i-1" });
     expect(calls).toEqual(["attempts", "save k-1", "applied {}"]);
     await waitFor(() => expect(result.current.status).toBe("applied"));
+  });
+
+  it.each(["send", "markApplied"].flatMap((operation) =>
+    ["otra organización", "ida y vuelta"].map((change) => ({ operation, change })),
+  ))("primera llamada a $operation desde una referencia anterior tras $change", async ({ operation, change }) => {
+    const creating = operation === "send";
+    const data = creating ? proposal() : proposal({ action: "users.edit", target: { id: "m-1", label: "Kevin", version: 7 }, values: [] });
+    const calls: string[] = [];
+    server.use(
+      http.post(`${base}/attempts`, () => { calls.push("attempts"); return HttpResponse.json({ idempotencyKey: "k-1" }); }),
+      http.post(`${base}/applied`, () => { calls.push("applied"); return HttpResponse.json({ ...data, state: "applied" }); }),
+    );
+    const client = new QueryClient();
+    const queryKey = assistantProposalQueryKey(data.id);
+    client.setQueryData(queryKey, data);
+    const current: AssistantProposalValues = { fields: {}, lists: {}, rows: {} };
+    let session = profile("a");
+    // Como HttpClientBridge, el padre selecciona el perfil después de renderizar al hijo.
+    function Bridge({ children }: { children: ReactNode }) {
+      useLayoutEffect(() => { selectSession(session); });
+      useLayoutEffect(() => () => selectSession(undefined), []);
+      return <QueryClientProvider client={client}><MemoryRouter initialEntries={["/org?proposal=p-1"]}>{children}</MemoryRouter></QueryClientProvider>;
+    }
+    const { result, rerender } = renderHook(() => useAssistantProposal(
+      creating ? "users.invite@1" : "users.edit@1", toRoleIds, current, undefined, { readOnMount: false },
+    ), { wrapper: ({ children }) => <StrictMode><Bridge>{children}</Bridge></StrictMode> });
+    const previous = ready(result.current);
+    session = profile("b");
+    rerender();
+    if (change === "ida y vuelta") {
+      session = profile("a");
+      rerender();
+    }
+    const active = ready(result.current);
+    act(() => selectSession({ ...session, iat: 2 }));
+    const write = vi.spyOn(client, "setQueryData");
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    const save = async (key: string) => { calls.push(`save ${key}`); return "creada"; };
+    const outcome = await act(() => (creating ? previous.send(save) : previous.markApplied(8)).catch((error: unknown) => error));
+    expect(calls).toEqual([]);
+    expect(write).not.toHaveBeenCalled();
+    expect(invalidate).not.toHaveBeenCalled();
+    expect(client.getQueryData(queryKey)).toEqual(data);
+    if (creating) expect(outcome).toMatchObject({ name: "AbortError" });
+    else expect(outcome).toBeUndefined();
+
+    await act(async () => {
+      if (creating) expect(await active.send(save)).toBe("creada");
+      else await active.markApplied(8);
+    });
+    expect(calls).toEqual(creating ? ["attempts", "save k-1", "applied"] : ["applied"]);
+    expect(client.getQueryData(queryKey)).toMatchObject({ state: "applied" });
+  });
+
+  it.each(["clave", "422", "applied", "applied con error"].flatMap((phase) =>
+    ["otra organización", "ida y vuelta", "misma sesión"].map((change) => ({ phase, change })),
+  ))("crear conserva el perfil durante la espera de $phase con $change", async ({ phase, change }) => {
+    selectSession(profile("a"));
+    const { pause, waiting, release } = delayedReply();
+    let attempts = 0;
+    let applied = 0;
+    const saved: string[] = [];
+    const marking = phase === "applied" || phase === "applied con error";
+    server.use(
+      http.get(base, () => HttpResponse.json(proposal())),
+      http.post(`${base}/attempts`, async () => {
+        const key = `k-${++attempts}`;
+        if (phase === "clave" && attempts === 1) await pause();
+        return HttpResponse.json({ idempotencyKey: key });
+      }),
+      http.post(`${base}/applied`, async () => {
+        applied++;
+        if (marking) await pause();
+        return phase === "applied con error" ? HttpResponse.json({}, { status: 500 }) : HttpResponse.json(proposal({ state: "applied" }));
+      }),
+    );
+    const { result, client } = render(() => useAssistantProposal("users.invite@1", toInviteForm));
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+    const current = change === "misma sesión";
+    const queryKey = assistantProposalQueryKey("p-1");
+    const fresh = proposal({ conversationId: "otra-lectura" });
+    await act(async () => {
+      const outcome = ready(result.current).send(async (key) => {
+        saved.push(key);
+        if (phase === "422" && key === "k-1") {
+          await pause();
+          throw new ApiError(422, { code: "Request.IdempotencyKeyReused" });
+        }
+        return "creada";
+      }).catch((error: unknown) => error);
+      await waiting;
+      if (!current) selectSession(profile("b"));
+      if (change !== "otra organización") selectSession(profile("a"));
+      if (!current) client.setQueryData(queryKey, fresh);
+      const write = vi.spyOn(client, "setQueryData");
+      const invalidate = vi.spyOn(client, "invalidateQueries");
+      release();
+      const completed = await outcome;
+      expect(attempts).toBe(current && phase === "422" ? 2 : 1);
+      expect(saved).toEqual(phase === "422" && current ? ["k-1", "k-2"] : phase === "clave" && !current ? [] : ["k-1"]);
+      expect(applied).toBe(current || marking ? 1 : 0);
+      if (current) {
+        expect(completed).toBe("creada");
+        if (phase === "applied con error") expect(invalidate).toHaveBeenCalledWith({ queryKey });
+        else expect(client.getQueryData(queryKey)).toMatchObject({ state: "applied" });
+      } else {
+        expect(write).not.toHaveBeenCalled();
+        expect(invalidate).not.toHaveBeenCalled();
+        expect(client.getQueryData(queryKey)).toEqual(fresh);
+        expect(completed).toMatchObject({ name: "AbortError" });
+      }
+    });
   });
 
   it("un 422 de una clave que ya se guardó es «Ya se guardó», con el enlace a lo creado", async () => {
@@ -281,5 +411,43 @@ describe("useAssistantProposal", () => {
     await act(() => ready(result.current).markApplied(8));
     expect(body).toEqual({ version: 8 });
     await waitFor(() => expect(result.current.status).toBe("applied"));
+  });
+
+  it.each([200, 500].flatMap((status) =>
+    ["otra organización", "ida y vuelta", "misma sesión"].map((change) => ({ status, change })),
+  ))("marcado directo de edición con respuesta $status tras $change", async ({ status, change }) => {
+    selectSession(profile("a"));
+    const { pause, waiting, release } = delayedReply();
+    const edit = proposal({ action: "users.edit", target: { id: "m-1", label: "Kevin", version: 7 }, values: [] });
+    const bodies: unknown[] = [];
+    server.use(
+      http.get(base, () => HttpResponse.json(edit)),
+      http.post(`${base}/applied`, async ({ request }) => {
+        bodies.push(await request.json());
+        await pause();
+        return HttpResponse.json(status === 200 ? { ...edit, state: "applied" } : {}, { status });
+      }),
+    );
+    const read: AssistantProposalValues = { fields: {}, lists: {}, rows: {} };
+    const { result, client } = render(() => useAssistantProposal("users.edit@1", toRoleIds, read));
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+    const queryKey = assistantProposalQueryKey(edit.id);
+    const fresh = { ...edit, conversationId: "otra-lectura" };
+    const current = change === "misma sesión";
+    await act(async () => {
+      const marking = ready(result.current).markApplied(8);
+      await waiting;
+      if (!current) selectSession(profile("b"));
+      if (change !== "otra organización") selectSession(profile("a"));
+      if (!current) client.setQueryData(queryKey, fresh);
+      const write = vi.spyOn(client, "setQueryData");
+      const invalidate = vi.spyOn(client, "invalidateQueries");
+      release();
+      await expect(marking).resolves.toBeUndefined();
+      expect(bodies).toEqual([{ version: 8 }]);
+      expect(write).toHaveBeenCalledTimes(current && status === 200 ? 1 : 0);
+      expect(invalidate).toHaveBeenCalledTimes(current && status === 500 ? 1 : 0);
+      if (!current) expect(client.getQueryData(queryKey)).toEqual(fresh);
+    });
   });
 });
