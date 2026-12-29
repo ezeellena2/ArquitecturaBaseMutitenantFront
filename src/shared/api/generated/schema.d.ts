@@ -52638,15 +52638,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
                 /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
                 503: {
                     headers: {
@@ -52743,15 +52734,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -60555,7 +60537,10 @@ export interface components {
             chosen: string;
             used: string;
         };
-        /** @description Los colores que elige la organización, cada uno en `#RRGGBB`. `null` es «Automático»: lo calcula la regla. */
+        /**
+         * @description Los códigos deben llegar completos en `#RRGGBB` para que solo `null` signifique «Automático».
+         *         Una cadena vacía o con espacios no equivale a quitar el color.
+         */
         BrandColorsHttpInput: {
             primary?: null | string;
             menu?: null | string;

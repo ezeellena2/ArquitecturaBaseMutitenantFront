@@ -332,6 +332,67 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "fields": []
   },
   {
+    "id": "brand.edit",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "settings.manage"
+    },
+    "saveRoute": "PUT api/organization/brand",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "business.brand",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/brand"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "primary",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "menu",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "menuAccent",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "topBar",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "header",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "alternateRow",
+        "type": "text",
+        "required": false,
+        "maxLength": 7
+      },
+      {
+        "name": "font",
+        "type": "choice",
+        "required": false
+      }
+    ]
+  },
+  {
     "id": "catalogoptions.edit",
     "version": 1,
     "kind": "edit",
@@ -1271,6 +1332,7 @@ export const assistantActionKeys = [
   "assistant.agent.edit@2",
   "assistants.create@1",
   "assistants.remove@1",
+  "brand.edit@1",
   "catalogoptions.edit@1",
   "formcatalogs.discard@1",
   "formcatalogs.folders.assign@1",

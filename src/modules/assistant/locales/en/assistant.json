@@ -542,6 +542,16 @@
         "complete": "Looked up security",
         "failed": "Could not look up security."
       },
+      "org_brand": {
+        "running": "Reading the brand…",
+        "complete": "Read the brand",
+        "failed": "Could not read the brand."
+      },
+      "org_brand_preview": {
+        "running": "Previewing the brand…",
+        "complete": "Previewed the brand",
+        "failed": "Could not preview the brand."
+      },
       "org_roles": {
         "running": "Looking up roles…",
         "complete": "Looked up roles",
@@ -996,6 +1006,26 @@
           "target": "Catalog",
           "noPermission": "You no longer have the “Manage catalogs” permission.",
           "noTarget": "The catalog is no longer in the organization."
+        }
+      },
+      "brand": {
+        "edit": {
+          "name": "Brand change",
+          "open": "Review in Brand",
+          "applied": "Brand updated",
+          "appliedLink": "View brand",
+          "target": "Organization",
+          "noPermission": "You no longer have permission to change settings.",
+          "noTarget": "This organization is no longer available.",
+          "fields": {
+            "primary": "Primary color",
+            "menu": "Menu",
+            "menuAccent": "Menu accent",
+            "topBar": "Top bar",
+            "header": "Headers",
+            "alternateRow": "Alternate rows",
+            "font": "Font"
+          }
         }
       },
       "modules": {

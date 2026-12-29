@@ -164,6 +164,35 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.brand",
+    "access": "business",
+    "route": "/org/marca",
+    "permissions": [
+      "settings.read"
+    ],
+    "helpTopics": [
+      "business.brand"
+    ],
+    "texts": {
+      "es": {
+        "name": "Marca",
+        "asks": [
+          "¿Qué colores tenemos?",
+          "¿Por qué mis enlaces no son del color que elegí?",
+          "¿Cómo vuelvo a la marca de antes?"
+        ]
+      },
+      "en": {
+        "name": "Brand",
+        "asks": [
+          "Which colors do we use?",
+          "Why do my links differ from the color I chose?",
+          "How can I restore the previous brand?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.companies",
     "access": "business",
     "route": "/org/empresas",
@@ -2862,6 +2891,7 @@ export const assistantScreenKeys = [
   "business.assistant.settings",
   "business.assistant.usage",
   "business.audit",
+  "business.brand",
   "business.companies",
   "business.companies.detail",
   "business.forms",

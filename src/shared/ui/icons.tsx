@@ -1,3 +1,4 @@
+/** Íconos del marco y de la navegación. El nombre accesible lo da la acción o el destino. */
 import type { ComponentType, ReactNode } from "react";
 
 interface IconProps {
@@ -124,6 +125,13 @@ export function UsersIcon(props: IconProps) {
       <path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6" />
     </Icon>
   );
+}
+
+export function PaletteIcon(props: IconProps) {
+  return <Icon {...props}>
+    <path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 4-4.5 4H15a2 2 0 0 0-1.8 2.9C14 20.5 13.7 22 12 22Z" />
+    <circle cx="7" cy="10" r="1" /><circle cx="11" cy="6.5" r="1" /><circle cx="16.5" cy="8" r="1" />
+  </Icon>;
 }
 
 /// «Gestión» de Plataforma (tableros Organizaciones y Config-Plat): cuatro cuadrados.

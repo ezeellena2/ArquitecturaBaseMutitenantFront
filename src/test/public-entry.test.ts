@@ -133,6 +133,13 @@ describe("arranque público liviano (KAN-91)", () => {
     expect(eager.map(relative), "import.meta.glob con eager en lo que carga main.tsx").toEqual([]);
   });
 
+  it("reserva la paleta y la tabla de pendientes para cuando hagan falta", () => {
+    const graph = collectStaticEntryGraph(path.join(srcRoot, "main.tsx"));
+    expect(graph.files.has(path.join(srcRoot, "shared/brand/applyBrand.ts"))).toBe(false);
+    const home = collectStaticEntryGraph(path.join(srcRoot, "areas/business/home/pages/BusinessHomePage.tsx"));
+    expect(home.files.has(path.join(srcRoot, "shared/ui/DataTable.tsx"))).toBe(false);
+  });
+
   it("no carga todas las traducciones con eager: true en shared/i18n", () => {
     const i18nSource = readFileSync(path.join(srcRoot, "shared/i18n/index.ts"), "utf8");
     expect(i18nSource).not.toMatch(/import\.meta\.glob[^)]*eager\s*:\s*true/s);

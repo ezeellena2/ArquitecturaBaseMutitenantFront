@@ -1,7 +1,6 @@
 # Archivos de src/ con lógica que no decían arriba para qué existen cuando nació file-summary.test.ts. Una ruta por línea.
 # Solo baja (docs/rules/estructura-y-features.md): al tocar o mover uno, escribí su resumen y borrá su línea.
 src/app/RouteViews.tsx
-src/app/routes.tsx
 src/areas/business/audit/api/audit.ts
 src/areas/business/audit/pages/AuditPage.tsx
 src/areas/business/companies/api/companies.ts
@@ -419,7 +418,6 @@ src/shared/ui/format/NumberText.tsx
 src/shared/ui/format/PercentText.tsx
 src/shared/ui/format/PhoneText.tsx
 src/shared/ui/format/TimeZoneText.tsx
-src/shared/ui/icons.tsx
 src/shared/ui/input.tsx
 src/shared/ui/label.tsx
 src/shared/ui/pickerRows.ts

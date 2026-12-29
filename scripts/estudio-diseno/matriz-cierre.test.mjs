@@ -6,8 +6,35 @@ import test from "node:test";
 import { Script } from "node:vm";
 import { contrast, findControlOverlaps, findCuts, findOverlaps, findTextOverlaps, findUnreadable, isBrokenWord, isErrorScreen, isRawKey, isToken } from "./controles-visuales.mjs";
 import { clear, entryOf, list, markMissing, openings, options, plan, sheet, translator } from "./matriz-cierre.mjs";
+import { accountOf, brandedApp, closureThemes } from "./prueba-usuarios.mjs";
+
+test("cambia la respuesta de Empresa sin mezclar aperturas ni otros accesos", () => {
+  const original = { userFixture: "business-admin", responses: [] };
+  const brands = closureThemes.map(({ id }) => accountOf(brandedApp(original, id)).organizationBrand);
+  assert.equal(new Set(brands.map(item => JSON.stringify(item))).size, 8);
+  assert.equal(brands[0], null);
+  assert.ok(brands.some(item => item?.font === "poppins"));
+  assert.deepEqual(original.responses, []);
+  for (const userFixture of ["consumer-empty", "platform-operator", "visual-unavailable-suspended"]) {
+    const me = accountOf(brandedApp({ userFixture, responses: [] }, "amarillo"));
+    assert.equal(me.organizationBrand, undefined);
+  }
+});
 
 const word = (text, more = {}) => ({ word: text, lines: 2, width: 80, container: 40, hyphens: false, ...more });
+
+test("completa el menú de carpetas en las galerías anteriores sin desplazar respuestas de la pantalla", () => {
+  const { app } = entryOf(list.pantallas.find(s => s.id === "frm-editor"), 1440);
+  const path = "/api/organization/forms/folders/menu";
+  const first = brandedApp(app, "amarillo");
+  expectMenu(first, { canManageFolders: false, folders: [] });
+  const body = { canManageFolders: true, folders: [{ id: "carpeta-1" }] };
+  app.responses.push({ method: "GET", path, status: 200, body });
+  expectMenu(brandedApp(app, "negro"), body);
+  function expectMenu({ responses }, expected) {
+    assert.deepEqual(responses.filter(r => r.path === path), [{ method: "GET", path, status: 200, body: expected }]);
+  }
+});
 
 test("avisa por una palabra partida sin guion o que entraba entera", () => {
   assert.equal(isBrokenWord(word("Reenviar", { lines: 3 })), true, "«Ree / nvi / ar» en una columna angosta");
@@ -112,7 +139,7 @@ test("las muestras de Trabajos incluyen las respuestas de la pantalla elegida en
     ["trabados", "stuck-work"], ["tecnico", "stuck-work/technical"]]) {
     const screen = list.pantallas.find(s => s.id === "trabajos-" + id);
     assert.ok(screen, id);
-    assert.equal(plan([screen]).length, 18);
+    assert.equal(plan([screen]).length, 34);
     for (const width of [1440, 768, 390, 320]) {
       const { app } = entryOf(screen, width);
       assert.ok(app.responses.some(r => r.path === "/api/platform/" + route && r.status === 200), id);
@@ -153,12 +180,13 @@ test("el Asistente se abre en el Inicio en la compu y en su pantalla en el telé
   }
 });
 
-test("cada pantalla sale en cuatro marcas y cuatro anchos, y en inglés solo en Genérico a 768 y 320", () => {
+test("cada pantalla sale en ocho marcas y cuatro anchos, y en inglés solo en Genérico a 768 y 320", () => {
   const shots = plan([{ id: "x" }]);
-  assert.equal(shots.length, 18);
-  assert.equal(new Set(shots.map(s => s.key)).size, 18);
+  assert.equal(shots.length, 34);
+  assert.equal(new Set(shots.map(s => s.key)).size, 34);
   const groups = openings(shots);
-  assert.equal(groups.length, 8, "compu, tableta, un teléfono por marca y dos en inglés");
+  assert.equal(groups.length, 26, "compu, tableta y teléfono por marca y dos en inglés");
+  for (const group of groups) assert.equal(new Set(group.map(s => s.brand)).size, 1);
   assert.deepEqual(groups.flat().map(s => s.key).toSorted(), shots.map(s => s.key).toSorted());
   assert.deepEqual(shots.filter(s => s.language === "en").map(s => [s.brand, s.width]), [["generico", 768], ["generico", 320]]);
 });
@@ -218,14 +246,15 @@ test("la hoja sabe qué captura no salió, de qué corrida es cada una y si la �
   try {
     const screens = ["uno", "dos"].map(id => ({ id, nombre: id, area: "Área" }));
     markMissing(folder, "uno_generico_es_768", "se cerró la pestaña", { started: "2026-12-24T20:00:00.000Z", version: "abc" });
-    writeFileSync(path.join(folder, "corrida.json"), JSON.stringify({ started: "2026-12-24T20:00:00.000Z", version: "abc", asked: 36, done: 0, finished: false }));
+    writeFileSync(path.join(folder, "corrida.json"), JSON.stringify({ started: "2026-12-24T20:00:00.000Z", version: "abc", asked: 68, done: 0, finished: false }));
     const [shot] = sheet(screens, [], folder);
     assert.equal(shot.missing, true);
     assert.deepEqual(shot.findings.map(f => [f.control, f.text]), [["captura", "se cerró la pestaña"]]);
     const data = JSON.parse(readFileSync(path.join(folder, "index.html"), "utf8").match(/run,expected\}=(\{.*\});\r?\n/)[1]);
-    assert.equal(data.expected, 36);
+    assert.equal(data.expected, 68);
     assert.equal(data.run.finished, false);
     writeFileSync(path.join(folder, "uno_generico_es_768.jpg"), "");
+    writeFileSync(path.join(folder, "dos_amarillo_es_320.jpg"), "");
     writeFileSync(path.join(folder, "apuntes_de_otro.jpg"), "");
     clear(folder);
     assert.deepEqual(readdirSync(folder).toSorted(), ["apuntes_de_otro.jpg", "corrida.json", "index.html"], "solo borra sus capturas");

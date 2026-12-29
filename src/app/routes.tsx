@@ -1,3 +1,4 @@
+/** Compone las rutas de cada acceso con sus guardas de sesión, permisos y carga diferida. */
 import { lazy, Suspense, type ComponentType } from "react";
 import type { LazyRouteFunction, RouteObject } from "react-router";
 import { Outlet } from "react-router";
@@ -64,6 +65,7 @@ const businessPages: Record<Exclude<keyof typeof businessRoutes, "home">, LazyRo
   companies: lazyFramedPage(() => import("@/areas/business/companies/pages/CompaniesPage"), (page) => page.CompaniesPage),
   company: lazyFramedPage(() => import("@/areas/business/companies/pages/CompanyDetailPage"), (page) => page.CompanyDetailPage),
   settings: lazyFramedPage(() => import("@/areas/business/settings/pages/SettingsPage"), (page) => page.SettingsPage),
+  brand: lazyFramedPage(() => import("@/areas/business/brand/pages/BrandPage"), (page) => page.BrandPage),
   modules: lazyFramedPage(() => import("@/areas/business/modules/pages/ModulesPage"), (page) => page.ModulesPage),
   publicPage: lazyFramedPage(() => import("@/areas/business/public-page/pages/PublicPagePage"), (page) => page.PublicPagePage),
   audit: lazyFramedPage(() => import("@/areas/business/audit/pages/AuditPage"), (page) => page.AuditPage),

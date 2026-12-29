@@ -1,4 +1,3 @@
-import { BrandSelector } from "./BrandSelector";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { AccessMenu } from "@/tenancy/AccessMenu";
 
@@ -26,7 +25,6 @@ export function Topbar({ breadcrumbs, panelTrigger, bell }: TopbarProps) {
   return (
     <header ref={barRef} className="app-topbar flex min-h-[3.71rem] shrink-0 items-center justify-between gap-3 border-b border-[var(--lado-borde)] bg-[var(--superficie)] px-5.5 text-[var(--t1)] print:hidden">
       {breadcrumbs ? <div className="min-w-0">{breadcrumbs}</div> : <span />}
-      <BrandSelector compact />
       <div className="flex min-w-0 max-w-1/2 items-center gap-2 wrap-anywhere">
         {panelTrigger}
         {bell}

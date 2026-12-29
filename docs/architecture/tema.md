@@ -14,17 +14,23 @@ Usá `--marca-boton` con `--marca-boton-tx` para el botón principal, `--marca` 
 
 La composición **Tinta** usa la paleta **Petróleo**. El lateral grafito identifica el espacio de trabajo. La barra superior y el segundo panel son blancos. Las opciones tienen líneas finas, incluso cuando el menú se contrae. Esta elección reemplaza la paleta Pradera y las medidas de la decisión 180. Se mantienen los textos completos (174), el activo con barra (173) y los tres chevrones (292).
 
-El color de la interfaz se define en `src/index.css`, para los tres accesos. Cambiá el grupo de marca y el de lateral juntos y comprobá los contrastes en `theme-tokens.test.ts`. No hay una preferencia de cuenta u organización. El logo de cada organización viene de su página pública. El selector de **Diseño del PDF** guarda el color del documento, con verde por defecto (valor nulo). Sus muestras y la vista de plantilla tienen tokens propios. La impresión mantiene la paleta anterior.
+El color de la interfaz se define en `src/index.css`, para los tres accesos. Cambiá el grupo de marca y el de lateral juntos y comprobá los contrastes en `theme-tokens.test.ts`. En Empresa, cada organización puede elegir colores y letra desde Administración › Marca. El logo de cada organización viene de su página pública. El selector de **Diseño del PDF** guarda el color del documento, con verde por defecto (valor nulo). Sus muestras y la vista de plantilla tienen tokens propios. La impresión mantiene la paleta anterior.
 
 ### Marcas de ingreso
 
-**Genérico** es el estilo predeterminado. Usa Tinta con Petróleo, el nombre Portal y una ilustración de paisaje sin marcas comerciales. El primer círculo permite volver a este estilo. Para las capturas del manual usá una pestaña limpia o elegí **Genérico** antes de empezar. Dentro de la aplicación usá las muestras junto a la campana o, en el teléfono, **Más**.
+**Genérico** es el estilo predeterminado. Usa Tinta con Petróleo, el nombre Portal y una ilustración de paisaje sin marcas comerciales. El primer círculo permite volver a este estilo. Para las capturas del manual usá una pestaña limpia o elegí **Genérico** antes de empezar. Al ingresar desaparece el selector de muestras.
 
 Los enlaces personales usan `/login?marca=generico` y los de empresa `/login/empresa?marca=generico`. Para abrir otro estilo, reemplazá el valor de `marca` por su identificador del catálogo. Los enlaces sin parámetro conservan la elección de la pestaña.
 
 `BrandProvider` solo se monta en el dominio principal. Lee el catálogo cerrado de `src/shared/lib/brand.ts` en ambas rutas de ingreso y conserva el identificador en `sessionStorage` con la clave `arquitecturabasemt.brand` para el regreso de la autorización. Si el navegador bloquea el almacenamiento, conserva la selección en memoria hasta recargar. Cada pestaña mantiene su elección. La marca no modifica el acceso, la organización, el retorno, los documentos ni la página pública del subdominio.
 
 `src/index.css` agrupa las variantes de pantalla bajo `data-brand`. El selector usa muestras bicolor. Las portadas usan `--portada` para el contraste, `--detalle` para el acento y `--titulo-ingreso` para el encabezado. Los logotipos y las portadas se sirven desde `public/brands/`. La ilustración genérica y la de viajes son propias. Los demás recursos pertenecen a las referencias visuales aprobadas.
+
+### Marca de la organización
+
+Con sesión, `data-brand` vale `generico`. En las rutas de Empresa, incluso Mi cuenta, Más y Avisos, `BrandProvider` usa `organizationBrand` de `/api/me` únicamente si la cuenta, el acceso y la organización activa coinciden con la sesión. El cambio de acceso desmonta la hoja anterior. Personal, Plataforma, portada, directorio y documentos legales conservan el tema base. No se persiste la marca de la organización en el navegador.
+
+Usá `derivePalette` de `src/shared/brand/palette.ts` también para la vista previa. Ajusta cada tono en pasos de 1 % y devuelve las diferencias y sus avisos. La [regla de contraste](../../../ArquitecturaBaseMutitenant/docs/plans/marca/spec-parte-colores.md) exige 4,5:1 para leer y 3:1 para distinguir controles. `applyBrand` limita la hoja a pantalla con `@media screen`. Activa `data-cabecera` para una barra propia y `data-enlaces` cuando el color de enlace se parece al texto. Con los seis colores en automático y la letra Inter no agrega ninguna hoja.
 
 ### Paleta base
 
@@ -54,6 +60,9 @@ Los enlaces personales usan `/login?marca=generico` y los de empresa `/login/emp
 | `--portada-fin` | `var(--marca)` | punta final del degradé de la banda de portada (`page-cover`) |
 | `--cab-acento` | `var(--marca-tx)` | todo texto de marca sobre un encabezado `--cab`, también la columna que ordena. Ahí adentro `--marca-tx` ya vale esto: lo da una regla de `index.css` |
 | `--cabecera-titulo` | `var(--superficie)` | texto principal sobre una barra superior de color (`[data-cabecera]`) |
+| `--cabecera-fondo` | Solo con barra de color | fondo de la barra superior y cabecera del menú |
+| `--cabecera-texto` / `--cabecera-tenue` | Solo con barra de color | texto y ayudas |
+| `--cabecera-hover` / `--cabecera-borde` / `--cabecera-acento` | Solo con barra de color | interacción, separación y foco |
 | `--fondo` | `#f6f8fc` | fondo de la pantalla |
 | `--cab` | `#edf2f9` | encabezados gris frío de tablas, cajas y diálogos |
 | `--s2` / `--s3` | `#f6f8fb` / `#e7edf6` | superficies tenues (buscador, el paso del mouse por una opción de un segmentado) |
@@ -108,7 +117,7 @@ El estado es un **punto de 8 px y la palabra, sin fondo** («Criterio · Tablas 
 - Botones normales de 36 px y 14 px de texto; los compactos, de 32 px y 13 px. Ambos usan radio de 8 px, que es **el radio de un control**. El principal es sólido en `--marca-boton`, con el texto en `--marca-boton-tx`, sin degradé ni sombra, y `--marca-boton-h` al pasar el mouse (173); el botón que confirma algo que destruye es sólido en `--peligro` (161).
 - **Filtros, etiquetas y contadores** (173): los filtros y las etiquetas, con el radio de un control, nunca en pastilla; un contador (el de una pestaña, el de una opción del menú) va como texto, sin fondo. El número de la campana es un cuadrado chico con el mismo radio.
 - **Tablas:** si queda poco espacio entre los 768 y los 1280 px de pantalla, las columnas se reparten por contenido y, si hace falta, se desplaza solo la tabla. El encabezado sobre `--cab`, filas alternadas (`--fila-alterna` desde la primera) y encabezados que bajan de línea en lugar de pisarse. **Entre columnas va una línea fina** del tono de la que separa las filas, en el encabezado y en el cuerpo. Es una sombra interior de la celda y no un borde, así una columna fija se la lleva al desplazar. La última fila conserva su línea, salvo que la tabla toque el borde de su caja (137).
-- **Letra:** la de toda la app sale de `--font-sans`, Inter. Las otras seis que va a poder elegir una organización están en `src/shared/brand/`, ajustadas al ancho y al alto de Inter, y su licencia se publica en `licencias-letras.txt`.
+- **Letra:** la de toda la app sale de `--font-sans`, Inter por defecto. Las otras seis que puede elegir una organización están en `src/shared/brand/`, ajustadas al ancho y al alto de Inter, y su licencia se publica en `licencias-letras.txt`.
 - **Marca:** el nombre del producto, en 700, sin cuadrado ni degradé (173). El menú lateral usa `--lateral-acento` y las pantallas públicas usan `--t1`. Reemplaza el cuadrado con degradé de `--marca` a `--marca-2` y su sombra.
 - **Banda de la página:** el título y su segunda línea, sin ícono de la sección; una pantalla interna lleva «‹» antes del título (173).
 - **Avatar:** un cuadrado chico con la inicial, relleno de `--marca` y la letra blanca en 600, con radio de 6: 32 en la barra de arriba y en el pie del menú (173). En el lateral grafito los tonos se invierten. Sin círculo ni degradé. En la cabecera de tu menú y en las filas del teléfono conserva su medida, también cuadrado (radio de 8 hasta 44 y de 12 más grande); el de una invitación sin cuenta, gris.
@@ -145,4 +154,6 @@ Al entrar o recargar una ruta de panel abrí el panel y el grupo de la coinciden
 - **En el teléfono** no hay menú lateral ni segundo panel: la Administración es un grupo de «Más», abajo («Criterio · Marco y pantallas»).
 
 ## Lo verifica
+- `palette.test.ts` compara veinte casos y veintidós pares con el contrato compartido, sobre 2.000 paletas. `BrandProvider.test.tsx` cubre los cambios de sesión, la caché de la organización anterior y el dominio público.
+- `scripts/estudio-diseno/matriz-cierre.mjs` prueba a 1440, 768, 390 y 320 px con ocho marcas en Empresa. La galería entrega los colores y la letra mediante la respuesta simulada de la cuenta y conserva los demás accesos sin marca propia.
 - `theme-tokens.test.ts`: los tokens de esta tabla existen en `index.css`, ningún componente usa un color literal fuera de `index.css`, y ninguna ficha ni componente usa `--color-*` fuera de los alias de shadcn en `index.css`.

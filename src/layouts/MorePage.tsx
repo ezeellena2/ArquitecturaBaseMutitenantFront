@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { BrandSelector } from "./components/BrandSelector";
 import { initials } from "@/shared/lib/initials";
 import { Check } from "lucide-react";
 import { LogOutIcon } from "@/shared/ui/icons";
@@ -60,7 +59,6 @@ export function MorePage() {
   // Como en Page: la caja no se encoge al alto del marco, así la barra de arriba queda fija hasta el final de «Más».
   return <div className="flex min-h-full shrink-0 flex-col bg-[var(--s2)]">
     <AppBar title={t("navigation.more")} subtitle={subtitle} />
-    {!personal && <BrandSelector />}
     <div data-slot={personal ? "page-cover" : undefined} className={cn("flex items-center gap-3.5",
       personal ? "relative isolate mx-3 mt-3 min-h-16 px-3 py-2 text-[var(--superficie)]" : "px-5 pt-2 pb-1")}>
       <Avatar size="profile" initials={avatarInitials} muted={avatarMuted} />
@@ -124,6 +122,5 @@ export function MorePage() {
       {!personal && <SettingsItem title={t("accessMenu.signOut")} tone="danger" onClick={() => { void signOut(); }} trailing={<span />}
         leading={<LogOutIcon className="size-4.5 shrink-0 text-[var(--peligro)]" />} />}
     </SettingsGroup>
-    {personal && <div className="my-4 flex justify-center"><BrandSelector compact /></div>}
   </div>;
 }

@@ -28,6 +28,11 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   ├── audit/
     │   │   │   ├── api/
     │   │   │   └── pages/
+    │   │   ├── brand/  /org/marca
+    │   │   │   ├── api/
+    │   │   │   ├── components/
+    │   │   │   ├── lib/
+    │   │   │   └── pages/
     │   │   ├── companies/
     │   │   │   ├── api/
     │   │   │   ├── components/
@@ -284,6 +289,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/areas/` | Áreas de acceso: público, sitio de organización, persona, empresa y Plataforma. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/areas/business/audit/api/audit.ts` | [AGENTS.md](../../src/areas/AGENTS.md) |
 | `src/areas/business/` | Features del acceso empresarial. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/areas/business/audit/api/audit.ts` | [AGENTS.md](../../src/areas/business/AGENTS.md) |
 | `src/areas/business/audit/` | Feature audit: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/rules/formatos.md](../rules/formatos.md) | `src/areas/business/audit/api/audit.ts` | [AGENTS.md](../../src/areas/business/audit/AGENTS.md) |
+| `src/areas/business/brand/` | Marca de la organización, vista previa e historial de colores y letra. | [docs/rules/formularios.md](../rules/formularios.md) | `src/areas/business/brand/api/brand.ts` | [AGENTS.md](../../src/areas/business/brand/AGENTS.md) |
 | `src/areas/business/companies/` | Feature companies: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/organizaciones.md](../../../ArquitecturaBaseMutitenant/docs/features/organizaciones.md) | `src/areas/business/companies/api/companies.ts` | [AGENTS.md](../../src/areas/business/companies/AGENTS.md) |
 | `src/areas/business/home/` | Feature home: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/inicio.md](../../../ArquitecturaBaseMutitenant/docs/features/inicio.md) | `src/areas/business/home/api/home.ts` | [AGENTS.md](../../src/areas/business/home/AGENTS.md) |
 | `src/areas/business/modules/` | Consulta, pedido y cancelación de módulos para toda la organización. | [Contrato de Módulos](../../../ArquitecturaBaseMutitenant/docs/plans/modulos-y-suscripciones/spec.md) | `src/areas/business/modules/api/modules.ts` | [AGENTS.md](../../src/areas/business/modules/AGENTS.md) |
