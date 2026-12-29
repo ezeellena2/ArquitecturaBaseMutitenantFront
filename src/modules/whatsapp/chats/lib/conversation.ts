@@ -1,3 +1,4 @@
+/** Prepara el hilo y el estado de atención para que las vistas de WhatsApp respeten el orden de la API y la ventana de respuesta. */
 import type { FormatState } from "@/shared/format/useFormat";
 import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { isPast } from "@/shared/time/serverClock";
