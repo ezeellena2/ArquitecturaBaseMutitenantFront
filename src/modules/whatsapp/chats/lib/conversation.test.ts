@@ -6,6 +6,22 @@ const at = (id: string, createdAtUtc: string, direction: WhatsAppChatMessageResp
   ({ id, kind: "Text", direction, author: null, text: id, mediaKind: null, status: "Received", failureReason: null, createdAtUtc });
 
 describe("orden del hilo", () => {
+  it("muestra el adjunto y la elección antes de sus respuestas dentro del mismo segundo", () => {
+    const page = [
+      at("horario", "2026-12-29T14:46:44.231456Z", "Outbound"),
+      at("elección", "2026-12-29T14:46:44Z"),
+      at("opciones", "2026-12-29T14:46:43.1Z", "Outbound"),
+      at("foto", "2026-12-29T14:46:43Z"),
+    ];
+    expect(chronological(page).map(({ id }) => id)).toEqual(["foto", "opciones", "elección", "horario"]);
+    expect(page[0].id).toBe("horario");
+  });
+
+  it("conserva el orden de fracciones de diferente longitud y precisión menor a un milisegundo", () => {
+    const page = [at("tres", "2026-12-29T14:46:43.100002Z"), at("dos", "2026-12-29T14:46:43.100001Z"), at("uno", "2026-12-29T14:46:43.1Z")];
+    expect(chronological(page).map(({ id }) => id)).toEqual(["uno", "dos", "tres"]);
+  });
+
   it("la página llega con lo más nuevo primero (CC15) y el hilo va del más viejo al más nuevo, como WhatsApp", () => {
     const page = [at("respuesta", "2026-10-15T21:00:05Z", "Outbound"), at("hola", "2026-10-15T21:00:00Z"), at("ayer", "2026-10-14T20:46:00Z")];
     expect(chronological(page).map((message) => message.id)).toEqual(["ayer", "hola", "respuesta"]);

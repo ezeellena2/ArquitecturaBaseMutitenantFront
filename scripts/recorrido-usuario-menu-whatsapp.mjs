@@ -80,7 +80,7 @@ export async function setHoursOption(page, numberId, enabled) {
 }
 
 // La bandeja prueba el estado del chat. El recibo del transporte comprueba qué llegó y en qué orden.
-export async function exchange({ page, base, signal }, contact, input, expected, { buttons = false, list = false, person = false } = {}) {
+export async function exchange({ page, base, signal }, contact, input, expected, { buttons = false, list = false, person = false, checkThread } = {}) {
   const { send, numberId, phone } = contact;
   const data = typeof input === "string" ? { text: input } : { reply: input };
   const received = input.media ? await send(input.media) : await send("orgInbound", data);
@@ -111,6 +111,7 @@ export async function exchange({ page, base, signal }, contact, input, expected,
   }
   await openChat(page, base, chat.id);
   for (const text of expected) await chatLog(page).getByText(text, { exact: true }).first().waitFor();
+  if (checkThread) await checkThread(chatLog(page), detail.messages.items, expected);
   return last;
 }
 
