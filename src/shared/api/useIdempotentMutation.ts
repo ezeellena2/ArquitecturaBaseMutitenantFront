@@ -1,3 +1,4 @@
+import { sessionSignal } from "@/auth/sessionScope";
 import { waitForDelay } from "@/shared/lib/waitForDelay";
 import { useMutation, type MutationMeta } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
@@ -13,7 +14,8 @@ const isInProgress = (error: unknown): error is ApiError => error instanceof Api
  * todavía no terminó), con su Retry-After y hasta treinta veces. Lo usan esta mutación y la clave de una propuesta del
  * asistente, que dos pestañas comparten.
  */
-export async function retryWhileInProgress<T>(send: () => Promise<T>, signal: AbortSignal): Promise<T> {
+export async function retryWhileInProgress<T>(send: () => Promise<T>, lifetime: AbortSignal): Promise<T> {
+  const signal = AbortSignal.any([lifetime, sessionSignal()]);
   let retries = 0;
   for (;;) {
     signal.throwIfAborted();

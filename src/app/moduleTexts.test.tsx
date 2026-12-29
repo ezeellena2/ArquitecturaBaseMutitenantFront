@@ -28,6 +28,7 @@ const operator: MeResponse = { ...platformOperator, effectivePermissions: { ...p
 function mount(me: MeResponse, fixture: Parameters<typeof fixtureAuth>[0], path: string, Layout: ComponentType<{ children?: ReactNode }>) {
   server.use(meHandlerFor(me),
     http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: 0 })),
+    http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
     http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({ items: [], counts: { untaken: 0 } })));
   const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
   client.setQueryData(currentUserQueryKey, me);

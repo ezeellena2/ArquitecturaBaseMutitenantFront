@@ -1,5 +1,6 @@
 /** Conserva las esperas al renovar el token y las cancela al cambiar de cuenta, acceso u organización, incluso si luego se vuelve al perfil inicial. */
 import type { User } from "oidc-client-ts";
+import { settleRecentAuthentication } from "@/shared/api/recentAuthentication";
 import { dismissLegalHold } from "./legalHold";
 
 type Profile = User["profile"] | undefined;
@@ -19,6 +20,7 @@ export function selectSession(profile: Profile): void {
   controller = new AbortController();
   previous.abort();
   dismissLegalHold();
+  settleRecentAuthentication(false);
 }
 
 /// OIDC puede entregar el usuario antes de que React vuelva a pintar el puente de sesión.

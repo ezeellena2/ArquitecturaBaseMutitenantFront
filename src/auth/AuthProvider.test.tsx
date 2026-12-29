@@ -11,7 +11,11 @@ import { server } from "@/test/mocks/server";
 import { api, resetHttpClient } from "@/shared/api/httpClient";
 import { queryClient } from "@/shared/api/queryClient";
 import { currentUserQueryKey } from "@/shared/api/queryKeys";
+import { settleRecentAuthentication } from "@/shared/api/recentAuthentication";
+import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
 import { discardUnsavedWork, hasUnsavedWork, keepUnsavedWork } from "@/shared/lib/unsavedWork";
+import * as delay from "@/shared/lib/waitForDelay";
+import { RecentAuthenticationHost } from "@/shared/platform/RecentAuthenticationDialog";
 import { Toaster } from "@/shared/ui/sonner";
 import { deliverPendingMessages, FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { AppAuthProvider } from "./AuthProvider";
@@ -72,10 +76,10 @@ describe("AppAuthProvider", () => {
       return <button onClick={() => void switchAccess({ access: "business", tenantId: "org-beta" })}>{"Cambiar"}</button>;
     }
 
-    function open() {
+    function open(extra?: ReactNode) {
       keepUnsavedWork();
       const app = () => <AppAuthProvider><QueryClientProvider client={queryClient}><MemoryRouter>
-        <ChangeAccess /><SessionEndedDialog /><LegalAcceptanceDialog />
+        <ChangeAccess /><SessionEndedDialog /><LegalAcceptanceDialog />{extra}
       </MemoryRouter></QueryClientProvider></AppAuthProvider>;
       const view = render(app());
       return (user: object) => {
@@ -83,6 +87,85 @@ describe("AppAuthProvider", () => {
         view.rerender(app());
       };
     }
+
+    const operator = (token: string, sub = "lucia") => sessionOf(token, { sub, access: "platform", tenant_id: undefined });
+    const requireProof = () => HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 });
+
+    it.each(["409 en curso", "confirmación reciente"].flatMap((reason) =>
+      ["otro perfil", "ida y vuelta", "solo token"].map((change) => ({ reason, change })),
+    ))("espera ligada a la sesión: $reason con cambio de $change", async ({ reason, change }) => {
+      const platform = reason === "confirmación reciente";
+      const blocked = gate();
+      const waiting = vi.spyOn(delay, "waitForDelay").mockImplementationOnce(() => blocked.promise);
+      const seen: string[] = [];
+      server.use(http.post("/api/auth-provider", async ({ request }) => {
+        seen.push(`${request.headers.get("authorization")}:${request.headers.get("idempotency-key")}:${await request.text()}`);
+        if (seen.length > 1) return HttpResponse.json({ ok: true });
+        return platform ? requireProof() : HttpResponse.json({ code: "Request.InProgress" }, { status: 409 });
+      }));
+      if (platform) oidc.user = operator("test-token");
+      const changeProfile = open(platform ? <RecentAuthenticationHost /> : null);
+      const result = (platform ? send() : retryWhileInProgress(send, new AbortController().signal))
+        .catch((error: unknown) => error);
+      if (platform) await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+      else await waitFor(() => expect(waiting).toHaveBeenCalledOnce());
+      if (change !== "solo token") {
+        changeProfile(platform ? operator("beta", "mateo") : sessionOf("beta", { tenant_id: "org-beta" }));
+      }
+      if (change !== "otro perfil") changeProfile(platform ? operator("renewed") : sessionOf("renewed"));
+      if (platform) act(() => settleRecentAuthentication(true));
+      else blocked.release();
+      const outcome = await result;
+      const first = 'Bearer test-token:alta:{"name":"Carpeta"}';
+      if (change === "solo token") {
+        expect(seen).toEqual([first, 'Bearer renewed:alta:{"name":"Carpeta"}']);
+        expect(outcome).toEqual({ ok: true });
+      } else {
+        expect(seen).toEqual([first]);
+        expect(outcome).toMatchObject({ name: expect.stringMatching(/^(AbortError|ReauthenticationCancelled)$/u) });
+      }
+    });
+
+    it("espera ligada a la sesión: una confirmación anterior no se comparte ni confirma la del nuevo operador", async () => {
+      const proof = gate();
+      const proofs: string[] = [];
+      const writes: string[] = [];
+      server.use(http.post("/api/auth-provider", async ({ request }) => {
+        const key = request.headers.get("idempotency-key")!;
+        writes.push(`${request.headers.get("authorization")}:${key}:${await request.text()}`);
+        return writes.filter((item) => item.includes(`:${key}:`)).length === 1 ? requireProof() : HttpResponse.json({ ok: true });
+      }), http.post("/api/platform/reauthentication", async ({ request }) => {
+        proofs.push(request.headers.get("authorization")!);
+        if (proofs.length === 1) await proof.promise;
+        return HttpResponse.json({ ok: true });
+      }));
+      function confirm(code: string) {
+        fireEvent.change(screen.getByRole("textbox", { name: "Código 1" }), { target: { value: code } });
+        fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+      }
+      oidc.user = operator("one");
+      const changeProfile = open(<RecentAuthenticationHost />);
+      const first = send().catch((error: unknown) => error);
+      const oldDialog = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+      confirm("123456");
+      await waitFor(() => expect(proofs).toEqual(["Bearer one"]));
+      changeProfile(operator("two", "mateo"));
+      const second = api.post("/api/auth-provider", { name: "Otra" }, { headers: { "Idempotency-Key": "otra" } })
+        .catch((error: unknown) => error);
+      await waitFor(() => expect(writes).toHaveLength(2));
+      const nextDialog = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+      proof.release();
+      await waitFor(() => expect(queryClient.isMutating()).toBe(0));
+      expect(nextDialog).not.toBe(oldDialog);
+      expect(nextDialog).toBeVisible();
+      expect(screen.getByRole("textbox", { name: "Código 1" })).toHaveValue("");
+      expect(writes).toEqual(['Bearer one:alta:{"name":"Carpeta"}', 'Bearer two:otra:{"name":"Otra"}']);
+      confirm("654321");
+      await expect(second).resolves.toEqual({ ok: true });
+      expect(proofs).toEqual(["Bearer one", "Bearer two"]);
+      expect(writes).toEqual(['Bearer one:alta:{"name":"Carpeta"}', 'Bearer two:otra:{"name":"Otra"}', 'Bearer two:otra:{"name":"Otra"}']);
+      await expect(first).resolves.toMatchObject({ name: expect.stringMatching(/^(AbortError|ReauthenticationCancelled)$/u) });
+    });
 
     it.each([401, 403].flatMap((status) => [
       { status, change: "organización", claims: { tenant_id: "org-beta" } },

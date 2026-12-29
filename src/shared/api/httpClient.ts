@@ -376,15 +376,18 @@ async function readBody<T>(response: Response): Promise<T> {
 export const recentAuthenticationPath = "/api/platform/reauthentication";
 
 async function request<T>(path: string, init: RequestInit = {}, receiveOptions: ReceiveOptions = {}): Promise<T> {
+  const origin = sessionSignal();
   try {
     return readBody<T>(await receive(path, init, receiveOptions));
   } catch (error) {
     // E9: sin una confirmación reciente, el back responde antes de registrar la clave. Confirmado, se repite una sola vez
     // el mismo pedido (cuerpo, versión y clave); un segundo 403 llega al formulario.
     if (!(error instanceof ApiError) || error.code !== reauthenticationRequiredCode || path === recentAuthenticationPath) throw error;
+    origin.throwIfAborted();
     const confirmation = requestRecentAuthentication(init.signal);
     if (!confirmation) throw error;
     await confirmation;
+    origin.throwIfAborted();
     return readBody<T>(await receive(path, init, receiveOptions));
   }
 }

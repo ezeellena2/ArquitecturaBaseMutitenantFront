@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { api, recentAuthenticationPath } from "@/shared/api/httpClient";
-import { registerRecentAuthenticationHost, settleRecentAuthentication, useRecentAuthentication } from "@/shared/api/recentAuthentication";
+import { registerRecentAuthenticationHost, settleRecentAuthentication, useRecentAuthentication, type PendingRecentAuthentication } from "@/shared/api/recentAuthentication";
 import type { ApiSchemas } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
@@ -36,14 +36,14 @@ export function RecentAuthenticationHost() {
     opened.current = where;
     settleRecentAuthentication(false);
   }, [where]);
-  return pending ? <RecentAuthenticationDialog purpose={pending.purpose} /> : null;
+  return pending ? <RecentAuthenticationDialog key={pending.id} id={pending.id} purpose={pending.purpose} /> : null;
 }
 
 /// «Confirmá que sos vos» (tableros Cuenta-Plat y M-Cuenta-Plat, Recuperaciones, Legales y Config-Plat, Etapa 9): el código
 /// de la app o uno de recuperación, cada uno con su error; el bloqueo de la cuenta apaga todo. Reemplaza al diálogo de la
 /// acción, que se oculta detrás (`Dialog`); «Cancelar» lo devuelve con lo cargado. Confirmado, la acción se repite sola, una
 /// vez, con su mismo cuerpo, versión y clave.
-function RecentAuthenticationDialog({ purpose }: { purpose: string | null }) {
+function RecentAuthenticationDialog({ id, purpose }: PendingRecentAuthentication) {
   const { t } = useTranslation(["common", "errors"]);
   const hintId = useId();
   const [method, setMethod] = useState<Method>("authenticator");
@@ -65,7 +65,7 @@ function RecentAuthenticationDialog({ purpose }: { purpose: string | null }) {
     setError(null);
     try {
       await verify.mutateAsync({ method, code: value });
-      settleRecentAuthentication(true);
+      settleRecentAuthentication(true, id);
     } catch (caught) {
       if (!(caught instanceof ApiError)) return;
       if (caught.code === "Identity.Account.LockedOut") lock.startFromError(caught);
@@ -85,7 +85,7 @@ function RecentAuthenticationDialog({ purpose }: { purpose: string | null }) {
   // Lo que no es del código (sin conexión, el servidor) va en la franja, arriba de los botones.
   const failure = error && !fieldError ? apiErrorMessage(error, t) : null;
 
-  return <Dialog open recentAuthentication onOpenChange={(open) => { if (!open) settleRecentAuthentication(false); }}>
+  return <Dialog open recentAuthentication onOpenChange={(open) => { if (!open) settleRecentAuthentication(false, id); }}>
     {/* M-Cuenta-Plat: en el teléfono la hoja lleva ✕, que cancela como «Cancelar»; en la compu, sin ✕ (Cuenta-Plat). */}
     <DialogContent size="sm" showCloseButton="phone">
       <DialogHeader><DialogTitle>{t("recentAuthentication.title")}</DialogTitle></DialogHeader>
@@ -105,7 +105,7 @@ function RecentAuthenticationDialog({ purpose }: { purpose: string | null }) {
           <FormError message={failure} />
         </DialogBody>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => settleRecentAuthentication(false)}>{t("actions.cancel")}</Button>
+          <Button type="button" variant="outline" onClick={() => settleRecentAuthentication(false, id)}>{t("actions.cancel")}</Button>
           <Button type="submit" disabled={lock.isRunning} pending={verify.isPending} pendingLabel={t("recentAuthentication.confirming")}>{t("recentAuthentication.confirm")}</Button>
         </DialogFooter>
       </form>
