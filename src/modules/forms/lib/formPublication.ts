@@ -1,3 +1,4 @@
+/** Unifica el destino, los avisos y los motivos de bloqueo que muestran la ficha y el diálogo al publicar un formulario. */
 import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
