@@ -15,8 +15,8 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useFileUpload } from "@/shared/hooks/useFileUpload";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -45,6 +45,8 @@ interface RequestFormProps {
   screen?: string;
   screenPath?: string;
   lastTraceId?: string;
+  /** La superficie cambia de ancho por debajo del estado del borrador, igual que en la página. */
+  renderPanel?: (content: ReactNode) => ReactNode;
   page?: {
     setDirty: (dirty: boolean) => void;
     registerCancel: (cancel: (() => void) | null) => void;
@@ -76,15 +78,19 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
       {wait.label ?? t("common:actions.retry")}
     </Button>
   </> : <FormSkeleton zones={3} />;
-  return page ? page.render(body) : body;
+  if (page) return page.render(body);
+  if (!props.renderPanel) return body;
+  // Abrir una sola vez el panel, desde la carga. Una denegación sí desmonta el borrador.
+  if (isPermissionLossError(limits.error)) return props.renderPanel(body);
+  return <RequestDraft {...props} placeholder={body} />;
 }
 
 type Draft = Pick<CreateHelpdeskRequest, "type" | "title" | "description"> & { private: boolean };
 
-function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
-  RequestFormProps & { me: MeResponse; limits: HelpdeskLimitsResponse }) {
+function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
+  RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode }) {
   const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
-  const phone = useMediaQuery("(max-width: 767px)");
+  const { phone } = useAppChrome();
   const format = useFormat();
   const client = useQueryClient();
   const mounted = useMountedRef();
@@ -106,7 +112,7 @@ function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, repor
   const { isDirty, errors } = form.formState;
   const upload = useFileUpload({
     files: input => input.files ?? [],
-    maximumBytes: () => limits.maxCaptures * captureBytes(limits),
+    maximumBytes: () => limits ? limits.maxCaptures * captureBytes(limits) : 0,
     sameOperation: sameHelpdeskOperation,
     send: (input, key, { signal, onProgress }) => createHelpdeskRequest(input, key, signal, onProgress),
   });
@@ -146,7 +152,7 @@ function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, repor
   }
 
   async function submit(draft: Draft) {
-    if (busy || wait.isRunning || !current()) return;
+    if (!limits || busy || wait.isRunning || !current()) return;
     // Si cambiaron los topes durante la revisión, volvé al campo que muestra el motivo.
     if (captureIssue(files, limits)) { setReview(undefined); return; }
     if (phone && !review) { setReview(draft); return; }
@@ -160,7 +166,11 @@ function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, repor
     onCreated(result.id);
   }
 
-  if (isPermissionLossError(upload.error)) return <FormError message={apiErrorMessage(upload.error, t)} />;
+  if (!limits) return renderPanel ? renderPanel(placeholder) : placeholder;
+  if (isPermissionLossError(upload.error)) {
+    const denied = <FormError message={apiErrorMessage(upload.error, t)} />;
+    return renderPanel ? renderPanel(denied) : denied;
+  }
   const organization = me.organizations.find(item => item.id === me.activeTenantId)?.name;
   const audience = <p className="text-sm text-[var(--t2)]" aria-live="polite">{t(privacy.value ? "privateAudience" : "sharedAudience")}</p>;
   const recipient = <Section title={t("recipient")}>
@@ -221,5 +231,7 @@ function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, repor
       {phone && !review ? t("review") : t(page ? "send" : "sendToSupport")}
     </Button>
   </>;
-  return page ? page.render(body, actions) : <>{body}<div className="flex flex-wrap justify-end gap-2">{actions}</div></>;
+  if (page) return page.render(body, actions);
+  const content = <>{body}<div className="flex flex-wrap justify-end gap-2">{actions}</div></>;
+  return renderPanel ? renderPanel(content) : content;
 }

@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
 import { businessUser } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -24,13 +25,16 @@ beforeEach(() => {
   server.use(http.get(api + "/limits", () => HttpResponse.json(limits)));
 });
 
-function open(panel = false) {
+function open(panel = false, phone = false) {
   const onCreated = vi.fn();
   const router = createMemoryRouter([
     { path: "/", element: panel ? <RequestForm onCancel={vi.fn()} onCreated={onCreated} /> : <NewRequestPage /> },
     { path: "/org/soporte/:id", element: <div /> },
   ]);
-  const rendered = renderWithProviders(<RouterProvider router={router} />, { as: "business-admin", me });
+  const rendered = renderWithProviders(
+    <AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+      <RouterProvider router={router} />
+    </AppChromeProvider>, { as: "business-admin", me });
   return { ...rendered, router, onCreated, user: userEvent.setup() };
 }
 
@@ -78,7 +82,7 @@ it("SP-09 sin almacenamiento permite texto, en teléfono muestra la revisión an
   const send = vi.fn(() => HttpResponse.json(received, { status: 202 }));
   server.use(http.get(api + "/limits", () => HttpResponse.json({ ...limits, storageAvailable: false })),
     http.post(api + "/requests", send));
-  const { user, router } = open();
+  const { user, router } = open(false, true);
   await fill();
   expect(screen.getByText(/Podés enviar el texto/)).toBeVisible();
   expect(screen.queryByRole("button", { name: "Adjuntar" })).not.toBeInTheDocument();
@@ -94,7 +98,7 @@ it("SP-09 si cambian los topes en la revisión vuelve al campo sin enviar ni per
   onTestFinished(asPhone());
   const send = vi.fn(() => HttpResponse.json(received, { status: 202 }));
   server.use(http.post(api + "/requests", send));
-  const { user, container, queryClient } = open();
+  const { user, container, queryClient } = open(false, true);
   await fill();
   const file = new File(["a"], "pantalla.png", { type: "image/png" });
   await user.upload(container.querySelector<HTMLInputElement>("input[type=file]")!, file);

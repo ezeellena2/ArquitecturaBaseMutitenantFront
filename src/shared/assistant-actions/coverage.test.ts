@@ -2,33 +2,14 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { assistantActionComposition } from "@/app/assistantActionComposition";
-import { assistantActions, type AssistantActionContract } from "@/shared/api/generated/assistant-actions";
-import { assistantActionKey, findAssistantActionAdapter, withAssistantProposal, type AssistantActionAdapter } from "./registry";
+import { assistantActions } from "@/shared/api/generated/assistant-actions";
+import { chatProposalActions, keyOf, proposalActions, type Channel, type ContractAction } from "@/test/utils/assistantProposals";
+import { findAssistantActionAdapter, withAssistantProposal, type AssistantActionAdapter } from "./registry";
 
 // ADR 0068: cada propuesta de chat necesita un adaptador y una pantalla que la lea. Las acciones exclusivas de MCP
 // se aprueban por ese canal. Cruzamos ambos contratos por versión para que una omisión nunca quite cobertura.
 
-type ContractAction = Pick<AssistantActionContract, "id" | "version">;
 type Adapter = Pick<AssistantActionAdapter, "action">;
-type Channel = { channel: string; on: boolean; reason?: string };
-type Exposure = ContractAction & { channels: Channel[] };
-const keyOf = ({ id, version }: ContractAction) => assistantActionKey(id, version);
-
-function proposalActions(actions: readonly ContractAction[], matrix: readonly Exposure[]): ContractAction[] {
-  const byKey = new Map(matrix.map((entry) => [keyOf(entry), entry.channels]));
-  if (byKey.size !== matrix.length || byKey.size !== actions.length || new Set(actions.map(keyOf)).size !== actions.length)
-    throw new Error("Las dos listas de acciones deben coincidir sin repetir versiones");
-  return actions.filter((action) => {
-    const key = keyOf(action);
-    const channels = byKey.get(key);
-    if (channels?.length !== 3 || !["assistant", "mcp", "whatsapp"].every((name) => channels.some(({ channel }) => channel === name))
-      || channels.some(({ on, reason }) => typeof on !== "boolean" || (!on && !reason?.trim())))
-      throw new Error(`Matriz de canales incompleta para ${key}`);
-    if (channels.some(({ channel, on }) => on && channel !== "mcp")) return true;
-    if (!channels.some(({ channel, on }) => channel === "mcp" && on)) throw new Error(`Sin canal habilitado para ${key}`);
-    return false;
-  });
-}
 
 /** Lo que rompe «un adaptador por acción»: una acción sin adaptador, una con dos, o un adaptador de una acción que no está. */
 function coverageProblems(actions: readonly ContractAction[], adapters: readonly Adapter[]): string[] {
@@ -57,8 +38,6 @@ function readActions(sources: readonly string[]): ReadonlySet<string> {
 }
 
 const srcRoot = path.resolve(import.meta.dirname, "../..");
-const capabilities: { actions: Exposure[] } = JSON.parse(readFileSync(
-  path.resolve(srcRoot, "../../ArquitecturaBaseMutitenant/docs/contracts/assistant-capabilities.json"), "utf8"));
 
 function sourcesIn(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -100,7 +79,7 @@ describe("la cobertura de las acciones del asistente", () => {
 
   it("cada propuesta de chat tiene un adaptador, y uno solo, y ninguna acción exclusiva de MCP lo tiene", () => {
     expect(assistantActions.length).toBeGreaterThan(0);
-    expect(coverageProblems(proposalActions(assistantActions, capabilities.actions), assistantActionComposition)).toEqual([]);
+    expect(coverageProblems(chatProposalActions, assistantActionComposition)).toEqual([]);
   });
 
   it("distingue una acción que una pantalla lee de una que solo tiene adónde ir", () => {
@@ -115,8 +94,7 @@ describe("la cobertura de las acciones del asistente", () => {
 
   it("las pantallas y los diálogos leen exactamente las propuestas habilitadas en el contrato", () => {
     const read = readActions(sourcesIn(srcRoot));
-    const proposals = proposalActions(assistantActions, capabilities.actions);
-    expect(assistantActions.map(keyOf).filter((key) => read.has(key))).toEqual(proposals.map(keyOf));
+    expect(assistantActions.map(keyOf).filter((key) => read.has(key))).toEqual(chatProposalActions.map(keyOf));
   });
 
   it("lleva la propuesta de Formularios a la pantalla de revisión", () => {

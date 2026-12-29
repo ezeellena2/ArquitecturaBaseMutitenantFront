@@ -46,15 +46,17 @@ async function copyTraceId(traceId: string): Promise<void> {
 /// Red, 5xx y 429, iguales para consultas y mutaciones («Criterio · Avisos»): sin conexión, «Reintentar» vuelve a
 /// pedir lo mismo; un 5xx ofrece copiar el código de seguimiento, que no se muestra; un 429 nunca se reintenta solo, y
 /// un tope diario dice el suyo (`rateLimitMessage`).
-function toastGenericError(client: QueryClient, error: ApiError, retry: () => void): void {
+function toastGenericError(client: QueryClient, error: ApiError, retry: () => void, isCurrent: () => boolean): void {
+  const guarded = (run: () => void) => () => isCurrent() ? run() : undefined;
   if (error.isNetworkError) {
-    toastError(apiErrorMessage(error, i18n.t), { action: { label: i18n.t("actions.retry"), onClick: retry } });
+    toastError(apiErrorMessage(error, i18n.t), { action: { label: i18n.t("actions.retry"), onClick: guarded(retry) } });
   } else if (error.status === 429) {
     toastError(rateLimitMessage(error, i18n.t));
   } else if (error.traceId) {
     const traceId = error.traceId;
-    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: () => copyTraceId(traceId) },
-      error.status >= 500 && error.status < 600 ? serverErrorAction(client, traceId) : undefined);
+    const report = error.status >= 500 && error.status < 600 ? serverErrorAction(client, traceId) : undefined;
+    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: guarded(() => copyTraceId(traceId)) },
+      report && { ...report, onClick: guarded(report.onClick) });
   } else {
     toastError(apiErrorMessage(error, i18n.t));
   }
@@ -76,9 +78,19 @@ const appDefaults: DefaultOptions = {
 
 /// La app usa el cliente de abajo; los tests crean uno por render con los mismos avisos y sus propias opciones.
 export function createQueryClient(defaultOptions: DefaultOptions = appDefaults): QueryClient {
-  const client: QueryClient = new QueryClient({
+  // Un aviso con acción puede durar más que la entrada en caché. El vencimiento individual
+  // conserva el reintento, pero clear() al cambiar de perfil invalida hasta los clics retenidos.
+  let sessionRequests = new WeakSet<object>();
+  class SessionClient extends QueryClient {
+    override clear() {
+      sessionRequests = new WeakSet();
+      super.clear();
+    }
+  }
+  const client: QueryClient = new SessionClient({
     queryCache: new QueryCache({
       onSuccess: (data, query) => {
+        if (!sessionRequests.has(query)) return;
         const current = getAccessError();
         if (!current || query.queryKey[0] !== currentUserQueryKey[0] || !isOrganizationUnavailableError(current)) return;
         const me = data as MeResponse | undefined;
@@ -89,6 +101,8 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
       },
       onError: (error, query) => {
         if (!(error instanceof ApiError)) return;
+        const origin = sessionRequests;
+        if (!origin.has(query)) return;
         if (publishesAccessError(error, query.meta?.blocksView === true)) publishAccessError(error);
         if (query.meta?.refreshesScreenOnForbidden === true && isPermissionLossError(error)) {
           void client.invalidateQueries({
@@ -101,20 +115,23 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (error.status === 401 || error.status === 403) return;
 
         // Las queries no tienen un botón iniciador para mostrar la cuenta regresiva de un 429.
-        if (isGenericApiError(error)) toastGenericError(client, error, () => void query.fetch());
-        else toastError(apiErrorMessage(error, i18n.t));
+        if (isGenericApiError(error)) {
+          toastGenericError(client, error, () => { void query.fetch().catch(() => undefined); }, () => sessionRequests === origin);
+        } else toastError(apiErrorMessage(error, i18n.t));
       },
     }),
     mutationCache: new MutationCache({
       onError: (error, variables, _context, mutation) => {
         if (!(error instanceof ApiError)) return;
+        const origin = sessionRequests;
+        if (!origin.has(mutation)) return;
+        const isCurrent = () => sessionRequests === origin;
         // Los términos nuevos bloquean la app; un 403 de pérdida de permiso al guardar vuelve a leer permisos y pantalla (290).
         if (publishesAccessError(error, false)) publishAccessError(error);
         if (mutation.meta?.handlesError !== true && isPermissionLossError(error)) {
           if (isOrganizationUnavailableError(error) && typeof error.problem.organizationName === "string" && typeof error.problem.tenantId === "string") {
             const me = client.getQueryData<MeResponse>(currentUserQueryKey);
-            const isActiveMutation = client.getMutationCache().getAll().some((active) => active === mutation);
-            if (isActiveMutation && (!me?.activeTenantId || me.activeTenantId === error.problem.tenantId)) {
+            if (!me?.activeTenantId || me.activeTenantId === error.problem.tenantId) {
               publishAccessError(error);
             }
           }
@@ -127,10 +144,16 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (error.status === 429 && mutation.meta?.handlesRateLimit === true) return;
         // «Reintentar» repite la misma mutación con lo mismo: la clave idempotente se conserva ante red y 5xx, y
         // corren otra vez sus callbacks, así que la pantalla termina igual que si hubiera salido bien la primera vez.
-        toastGenericError(client, error, () => { void mutation.execute(variables).catch(() => undefined); });
+        toastGenericError(client, error, () => { void mutation.execute(variables).catch(() => undefined); }, isCurrent);
       },
     }),
     defaultOptions,
+  });
+  client.getQueryCache().subscribe(event => {
+    if (event.type === "added") sessionRequests.add(event.query);
+  });
+  client.getMutationCache().subscribe(event => {
+    if (event.type === "added") sessionRequests.add(event.mutation);
   });
   return client;
 }
