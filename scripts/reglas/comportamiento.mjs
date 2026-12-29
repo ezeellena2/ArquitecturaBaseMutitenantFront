@@ -29,6 +29,23 @@ export const catalogo = [
   prueba("F10", "shared/hooks/useUnsavedChangesGuard.test.tsx", "shared/hooks/useUnsavedChangesGuard.ts"),
   prueba("F11", "shared/ui/ConfirmDialog.test.tsx", "shared/ui/ConfirmDialog.tsx"),
   prueba("F12", "shared/ui/fields/PhoneField.test.tsx", "shared/ui/fields/PhoneField.tsx"),
+  prueba("F1/F6/E14", "auth/AuthProvider.test.tsx",
+    "tenancy/useSwitchAccess.ts",
+    "auth/sessionScope.ts",
+    "auth/AuthProvider.tsx",
+    "auth/sessionHold.ts",
+    "auth/signInChannel.ts",
+    "auth/SessionEndedDialog.tsx",
+    "auth/legalHold.ts",
+    "auth/LegalAcceptanceDialog.tsx",
+    "auth/legalAcceptedChannel.ts",
+    "app/providers.tsx",
+    "shared/api/httpClient.ts",
+    "shared/api/useIdempotentMutation.ts",
+    "shared/api/recentAuthentication.ts",
+    "shared/platform/RecentAuthenticationDialog.tsx"),
+  prueba("F6/E14", "shared/assistant-actions/useAssistantProposal.test.tsx",
+    "shared/assistant-actions/useAssistantProposal.ts", "shared/assistant-actions/api.ts", "auth/sessionScope.ts"),
 ];
 
 export function seleccionar(rutas) {

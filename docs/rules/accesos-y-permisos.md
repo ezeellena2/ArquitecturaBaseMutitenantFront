@@ -33,7 +33,7 @@
 - **Módulos habilitados:** `GET /api/me` trae `features` del acceso activo.
   - `usePermissions().hasFeature("x")` muestra u oculta.
   - Las rutas y los enlaces de un módulo declaran `feature` además de `permission`. Apagado, el enlace no aparece y la ruta muestra `NotFoundPage`, como el 404 del back.
-- **Términos nuevos:** si una respuesta trae `Legal.AcceptanceRequired`, se muestra la pantalla de aceptación, que bloquea. Con algo sin guardar o un diálogo abierto, la pantalla se queda: `LegalAcceptanceDialog` ofrece aceptar en otra pestaña y, cuando acepta la misma cuenta, los pedidos que esperaban siguen una vez, con su cuerpo y su clave (`auth/legalHold.ts`).
+- **Términos nuevos:** si una respuesta trae `Legal.AcceptanceRequired`, se muestra la pantalla de aceptación, que bloquea. Con algo sin guardar o un diálogo abierto, la pantalla se queda: `LegalAcceptanceDialog` ofrece aceptar en otra pestaña y, si se conserva el [contexto del guardado](datos-y-api.md), los pedidos que esperaban siguen una vez, con su cuerpo y su clave (`auth/legalHold.ts`).
 - **La cuenta** (`/cuenta`) es de la identidad y conserva el acceso actual: persona, empresa o plataforma.
 - El `companyId` sale de la URL (`/org/empresas/:companyId`, con `useParams`, como `RequirePermission` y `CompanyDetailPage`); nunca hay una "empresa activa" guardada.
 - **Inicio de Plataforma con módulo (E8b A2):** la compu conserva Inicio en `/plataforma`. En el teléfono, la barra usa Organizaciones (`/plataforma/organizaciones`), Asistente y Cuentas según permisos, más Más; `/plataforma` lleva con `replace` a la primera sección permitida de esa barra. El registro neutral decide qué módulos contribuyen; no se agrega una pestaña Inicio vacía ni se adelantan las Consultas de E11. Sin contribución de Inicio se conserva la entrada histórica y su selección por permiso.
@@ -54,7 +54,7 @@
 
 ## Lo verifica
 - `platform-contract.test.ts` (E5), `usePermissions.test.ts` para los permisos efectivos, `routes-by-host.test.ts` para el subdominio, `AccessRoute.test.tsx` para los enlaces, `useSignOut.test.tsx` para la salida, `SessionRecovery.test.tsx` para recargar y `useOrganizationReload.test.tsx` (E10) para la organización en mantenimiento.
-- `app/otherAccess.test.tsx` y `tenancy/useSwitchAccess.test.tsx` (base de la 12, E12): el link del otro acceso, con cada acceso, y un link ajeno
+- `app/otherAccess.test.tsx` y `tenancy/useSwitchAccess.test.tsx` (base de la 12, E12): el link del otro acceso, con cada acceso, y un link ajeno. Para los reenvíos, [pruebas de sesión](datos-y-api.md#lo-verifica).
 
 ## Detalle
 [frontend.md §3](../architecture/frontend.md#3-rutas) · back: `docs/architecture/multitenancy.md` y `docs/rules/modulos-habilitados.md`
