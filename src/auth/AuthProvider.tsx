@@ -105,15 +105,15 @@ function onSigninCallback(): void {
   globalThis.history.replaceState({}, document.title, globalThis.location.pathname);
 }
 
-function HttpClientBridge({ children }: { children: ReactNode }) {
+function HttpClientBridge({ children, rememberAccess }: { children: ReactNode; rememberAccess: boolean }) {
   const auth = useAuth();
 
   useLayoutEffect(() => {
     session = auth;
     selectSession(auth.user?.profile);
-    if (auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
+    if (rememberAccess && auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
     configureHttpClient(httpClientOptions);
-  }, [auth]);
+  }, [auth, rememberAccess]);
 
   // Renovar el token repinta el puente. Solo al desmontarlo termina también la espera de sus pedidos.
   useLayoutEffect(() => () => {
@@ -127,8 +127,8 @@ function HttpClientBridge({ children }: { children: ReactNode }) {
 
 /** Vincula la sesión OIDC en memoria con los pedidos para que una pantalla pueda retomarlos solo en el perfil que los inició. */
 export function AppAuthProvider({ children, authContext }: { children: ReactNode; authContext?: AuthContextProps }) {
-  // En pruebas y galerías, la sesión inyectada también debe llegar al puente HTTP.
-  const content = <HttpClientBridge>{children}</HttpClientBridge>;
+  // Las pruebas y galerías usan su propia sesión HTTP. Solo OIDC decide qué acceso recuperar al recargar la pestaña.
+  const content = <HttpClientBridge rememberAccess={!authContext}>{children}</HttpClientBridge>;
   return authContext
     ? <AuthContext.Provider value={authContext}>{content}</AuthContext.Provider>
     : <OidcProvider {...authConfig} onSigninCallback={onSigninCallback}>{content}</OidcProvider>;

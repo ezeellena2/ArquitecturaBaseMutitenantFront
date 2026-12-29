@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "@/layouts/AppShell";
+import { fixtureAuth } from "@/test/mocks/authContext";
 import { server } from "@/test/mocks/server";
 import { api, resetHttpClient } from "@/shared/api/httpClient";
 import { queryClient } from "@/shared/api/queryClient";
@@ -49,6 +50,7 @@ describe("AppAuthProvider", () => {
     signinRedirect.mockReset();
     discardUnsavedWork();
     sessionStorage.removeItem("arquitecturabasemt.sessionExpired");
+    sessionStorage.removeItem("arquitecturabasemt.last-access");
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -331,6 +333,21 @@ describe("AppAuthProvider", () => {
     await api.get("/api/auth-provider");
 
     expect(authorization).toBe("Bearer test-token");
+  });
+
+  it("la sesión inyectada usa su token sin crear ni reemplazar el acceso de la pestaña", async () => {
+    const key = "arquitecturabasemt.last-access";
+    server.use(http.get("/api/auth-provider", ({ request }) =>
+      HttpResponse.json({ authorization: request.headers.get("authorization") })));
+    const view = render(<AppAuthProvider authContext={fixtureAuth("consumer-empty")}><div /></AppAuthProvider>);
+    await expect(api.get("/api/auth-provider")).resolves.toEqual({ authorization: "Bearer test-consumer-empty" });
+    expect(sessionStorage.getItem(key)).toBeNull();
+
+    view.rerender(<AppAuthProvider><div /></AppAuthProvider>);
+    expect(sessionStorage.getItem(key)).toBe("business:org-delta");
+    view.rerender(<AppAuthProvider authContext={fixtureAuth("platform-operator")}><div /></AppAuthProvider>);
+    await expect(api.get("/api/auth-provider")).resolves.toEqual({ authorization: "Bearer test-platform-operator" });
+    expect(sessionStorage.getItem(key)).toBe("business:org-delta");
   });
 
   it("inyecta la renovación OIDC y entrega el token renovado al reintento", async () => {
