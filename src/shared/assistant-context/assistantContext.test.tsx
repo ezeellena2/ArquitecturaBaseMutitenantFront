@@ -68,9 +68,10 @@ describe("matchAssistantScreen", () => {
 const folderId = "01900000-0000-7000-8000-000000000009";
 const formFilters = ["status", "folder"];
 
-function Probe({ access, language = "es", leaf, override, dirty, assistantDirty, filterKeys, filterPrefix }: {
+function Probe({ access, language = "es", permissions, leaf, override, dirty, assistantDirty, filterKeys, filterPrefix }: {
   access: Access;
   language?: string;
+  permissions?: readonly string[];
   leaf?: string;
   override?: { screen?: string; record?: { type: string; id: string } | null };
   dirty?: boolean;
@@ -83,11 +84,28 @@ function Probe({ access, language = "es", leaf, override, dirty, assistantDirty,
   useUnsavedWork(Boolean(dirty));
   useUnsavedWork(Boolean(assistantDirty), { assistantContext: false });
   useFilters(filterKeys ?? [], filterPrefix);
-  const resolved = useResolvedAssistantContext(access, language);
+  const resolved = useResolvedAssistantContext(access, language, permissions);
   return <pre data-testid="resolved">{JSON.stringify(resolved)}</pre>;
 }
 
 describe("useResolvedAssistantContext", () => {
+  it.each([
+    ["cargar", "entry"], ["pdf", "pdf"], ["reglas", "rules"], ["sugerencias", "suggestions"],
+  ])("adjunta la ficha de %s solo con forms.read", (path, key) => {
+    const view = (permissions: string[]) => (
+      <MemoryRouter initialEntries={[`/org/formularios/form-1/${path}`]}>
+        <Probe access="business" leaf="Reparaciones" permissions={permissions} />
+      </MemoryRouter>
+    );
+    const { rerender } = render(view(["forms.read"]));
+    const context = () => JSON.parse(screen.getByTestId("resolved").textContent ?? "null");
+    expect(context().requestContext).toEqual({ screen: `business.forms.${key}`, record: { type: "form", id: "form-1" } });
+    rerender(view([]));
+    expect(context().requestContext).toEqual({ screen: `business.forms.${key}` });
+    expect(context().record).toBeUndefined();
+    expect(context().leafName).toBeUndefined();
+  });
+
   it("combina pantalla, hoja de migas, filtros activos y borrador de página sin incluir borrador del chat", () => {
     render(
       <MemoryRouter initialEntries={["/org/roles/role-42?status=Active"]}>

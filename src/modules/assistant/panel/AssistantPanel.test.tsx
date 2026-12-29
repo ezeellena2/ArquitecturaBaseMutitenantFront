@@ -14,7 +14,9 @@ import type { AssistantMessageResponse, AssistantStateResponse, SendAssistantMes
 import { clearAccessError, getAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
+import { useAssistantContext, useReportActiveFilters } from "@/shared/assistant-context";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { useUnsavedWork } from "@/shared/hooks/useUnsavedWork";
 import { Page } from "@/shared/ui/Page";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { mainSiteHost } from "@/tenancy/publicSite";
@@ -69,6 +71,14 @@ function RoleDetailStub() {
   );
 }
 
+function FormEntryStub() {
+  useBreadcrumbLeaf("Reparaciones");
+  useAssistantContext({ record: { type: "form", id: "form-1" } });
+  useReportActiveFilters(["status"]);
+  useUnsavedWork(true);
+  return <Page title="Cargar respuesta"><p>{"Reparaciones"}</p></Page>;
+}
+
 /** Una pantalla que abre lo suyo al costado, como las respuestas de un formulario. */
 function AnswersStub() {
   const [open, setOpen] = useState(false);
@@ -96,6 +106,7 @@ function mountPanel(path: string, me: MeResponse = businessWithAssistant, client
           { path: "/org/usuarios", element: <Page title="Usuarios"><p>{"Listado"}</p></Page> },
           { path: "/plataforma/trabajos", element: <Page title="Trabajos"><p>{"Listado"}</p></Page> },
           { path: "/org/formularios/:id/respuestas", element: <AnswersStub /> },
+          { path: "/org/formularios/:id/cargar", element: <FormEntryStub /> },
         ],
       },
     ],
@@ -276,7 +287,7 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     expect(sentBodies[0]?.context).toBeUndefined();
   });
 
-  it("mantiene el contexto con uno de los permisos alternativos y lo retira al perder el último", async () => {
+  it.each(["el último permiso alternativo", "el módulo"])("retira el contexto de Respuestas al perder %s con el panel abierto", async (loss) => {
     const me: MeResponse = {
       ...businessWithAssistant, features: ["assistant", "forms"],
       effectivePermissions: { ...businessWithAssistant.effectivePermissions, organization: ["assistant.use", "formapprovals.decide"] },
@@ -285,11 +296,37 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     const panel = within(await openPanel(app));
     const ask = { name: "¿Cómo apruebo o corrijo una respuesta?" };
     expect(await panel.findByRole("button", ask)).toBeVisible();
-    const revoked = { ...me, effectivePermissions: { ...me.effectivePermissions, organization: ["assistant.use"] } };
+    expect(panel.getByText("Respuestas del formulario")).toBeVisible();
+    const box = panel.getByRole("textbox", { name: "Tu consulta" });
+    const revoked = loss === "el módulo"
+      ? { ...me, features: ["assistant"] }
+      : { ...me, effectivePermissions: { ...me.effectivePermissions, organization: ["assistant.use"] } };
     server.use(meHandlerFor(revoked));
     await act(async () => { app.client.setQueryData(currentUserQueryKey, revoked); });
     await waitFor(() => expect(panel.queryByRole("button", ask)).toBeNull());
+    expect(panel.queryByText("Respuestas del formulario")).toBeNull();
     expect(panel.getByText("Contesto con tus permisos.")).toBeVisible();
+    await app.user.type(box, "Hola{Enter}");
+    await waitFor(() => expect(sentBodies).toHaveLength(1));
+    expect(sentBodies[0]?.context).toBeUndefined();
+  });
+
+  it("al perder forms.read conserva la pantalla de carga y sus avisos, sin nombre ni identificador del formulario", async () => {
+    const me: MeResponse = {
+      ...businessWithAssistant, features: ["assistant", "forms"],
+      effectivePermissions: { ...businessWithAssistant.effectivePermissions, organization: ["assistant.use", "formrecords.create", "forms.read"] },
+    };
+    const app = mountPanel("/org/formularios/form-1/cargar", me);
+    const panel = within(await openPanel(app));
+    expect(await panel.findByText("Cargar respuesta · Reparaciones")).toBeVisible();
+    const revoked = { ...me, effectivePermissions: { ...me.effectivePermissions, organization: ["assistant.use", "formrecords.create"] } };
+    server.use(meHandlerFor(revoked));
+    await act(async () => { app.client.setQueryData(currentUserQueryKey, revoked); });
+    await waitFor(() => expect(panel.queryAllByText(/Reparaciones/)).toHaveLength(0));
+    expect(panel.getByText("Cargar respuesta")).toBeVisible();
+    await app.user.click(panel.getByRole("button", { name: "¿Puedo corregir una respuesta después de enviarla?" }));
+    await waitFor(() => expect(sentBodies).toHaveLength(1));
+    expect(sentBodies[0]?.context).toEqual({ screen: "business.forms.entry", filtered: true, unsaved: true });
   });
 
   it("no muestra el ícono en Inicio ni cuando el módulo está apagado, y no pide State antes de abrirlo", () => {
