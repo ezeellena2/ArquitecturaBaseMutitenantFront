@@ -229,7 +229,7 @@ export async function createEnvironment({ build = true, stage = null } = {}) {
     started = true;
     await aspire(["run", "--detach", "--no-build", "--non-interactive", "--nologo", "--format", "Json", "--apphost", appHostProject], {
       ...process.env, MT_E2E_ISOLATED: "1", MT_E2E_BUSINESS_EMAIL: businessEmail,
-      MT_E2E_MENU_WHATSAPP: stage === "menu-whatsapp" ? "1" : "0",
+      MT_E2E_MENU_WHATSAPP: stage === "menu-whatsapp" || stage === "fotos-whatsapp" ? "1" : "0",
       MT_E2E_PICKUP_DIR: directory, MT_E2E_READY_FILE: readyFile,
     });
     await waitFile(readyFile);
