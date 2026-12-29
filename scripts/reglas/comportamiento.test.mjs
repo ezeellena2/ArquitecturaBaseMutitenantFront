@@ -87,6 +87,7 @@ test("F1/F6/E14 cubren la sesión, sus esperas y los reintentos una sola vez", (
     "auth/sessionScope.ts",
     "auth/AuthProvider.tsx",
     "auth/sessionHold.ts",
+    "auth/signInChannel.ts",
     "auth/SessionEndedDialog.tsx",
     "auth/legalHold.ts",
     "auth/LegalAcceptanceDialog.tsx",
@@ -105,6 +106,6 @@ test("F1/F6/E14 cubren la sesión, sus esperas y los reintentos una sola vez", (
 
 test("las propuestas de alta y edición cubren también las esperas de sesión", () => {
   const propuesta = "src/shared/assistant-actions/useAssistantProposal";
-  for (const ruta of [propuesta+".ts", "src/auth/sessionScope.ts"])
+  for (const ruta of [propuesta+".ts", "src/shared/assistant-actions/api.ts", "src/auth/sessionScope.ts"])
     assert.ok(seleccionar([ruta]).some(p => p.prueba === propuesta+".test.tsx"));
 });

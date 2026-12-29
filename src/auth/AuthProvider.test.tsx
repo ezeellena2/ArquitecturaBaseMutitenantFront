@@ -5,6 +5,7 @@ import { HttpResponse, http } from "msw";
 import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AppProviders } from "@/app/providers";
 import { AppShell } from "@/layouts/AppShell";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { server } from "@/test/mocks/server";
@@ -353,9 +354,11 @@ describe("AppAuthProvider", () => {
           return accepted ? HttpResponse.json({ ok: true }) : rejected(403);
         }),
       );
-      open();
+      keepUnsavedWork();
+      queryClient.setQueryData(currentUserQueryKey, me);
+      render(<AppProviders><div /></AppProviders>);
       const result = send().catch((error: unknown) => error);
-      await screen.findByRole("dialog");
+      await screen.findByRole("dialog", { name: "Actualizamos los términos" });
       expect(attempts).toEqual(['alta:{"name":"Carpeta"}']);
       accepted = true;
       announceLegalAccepted(access, me.id);
@@ -507,7 +510,8 @@ describe("AppAuthProvider", () => {
       return seen.at(-1) === "Bearer again-token" ? HttpResponse.json({ ok: true }) : HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 });
     }));
     keepUnsavedWork();
-    render(<AppAuthProvider><SessionEndedDialog /></AppAuthProvider>);
+    queryClient.setQueryData(currentUserQueryKey, { id: "lucia", access: "business", activeTenantId: "org-delta" });
+    render(<AppProviders><div /></AppProviders>);
     return { assign, clear, seen, sent: api.post("/api/auth-provider", {}).catch((error: unknown) => error) };
   }
 

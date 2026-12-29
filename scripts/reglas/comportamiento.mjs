@@ -34,6 +34,7 @@ export const catalogo = [
     "auth/sessionScope.ts",
     "auth/AuthProvider.tsx",
     "auth/sessionHold.ts",
+    "auth/signInChannel.ts",
     "auth/SessionEndedDialog.tsx",
     "auth/legalHold.ts",
     "auth/LegalAcceptanceDialog.tsx",
@@ -44,7 +45,7 @@ export const catalogo = [
     "shared/api/recentAuthentication.ts",
     "shared/platform/RecentAuthenticationDialog.tsx"),
   prueba("F6/E14", "shared/assistant-actions/useAssistantProposal.test.tsx",
-    "shared/assistant-actions/useAssistantProposal.ts", "auth/sessionScope.ts"),
+    "shared/assistant-actions/useAssistantProposal.ts", "shared/assistant-actions/api.ts", "auth/sessionScope.ts"),
 ];
 
 export function seleccionar(rutas) {
