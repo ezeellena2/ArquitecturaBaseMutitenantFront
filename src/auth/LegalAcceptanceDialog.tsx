@@ -13,6 +13,7 @@ import { discardUnsavedWork, hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { parseAccess } from "@/tenancy/access";
 import { siteOfHost } from "@/tenancy/publicSite";
 import { HoldScreenDialog } from "./HoldScreenDialog";
+import { sessionSignal } from "./sessionScope";
 import { acceptLegalHref, holdLegalAcceptance, registerLegalAcceptanceHost, useLegalHold, type LegalCheckOutcome } from "./legalHold";
 
 /// «Actualizamos los términos» encima de lo que se estaba escribiendo, que queda detrás tal cual. Va en los providers de la app.
@@ -30,12 +31,17 @@ export function LegalAcceptanceDialog() {
     const access = parseAccess(profile?.access ?? cached?.access);
     const account = profile?.sub ?? cached?.id;
     if (!access || !account) return null;
+    // Personal también tiene un espacio activo. Solo Plataforma carece de él.
+    const tenant = access === "platform" ? null : profile?.tenant_id ?? cached?.activeTenantId;
+    const signal = sessionSignal();
 
     const check = async (): Promise<LegalCheckOutcome> => {
       try {
-        const me = await api.get<MeResponse>(accountPaths.me);
-        client.setQueryData(currentUserQueryKey, me);
+        const me = await api.get<MeResponse>(accountPaths.me, { signal });
+        signal.throwIfAborted();
         if (me.id !== account) return "otherAccount";
+        if (me.access !== access || (me.activeTenantId ?? null) !== tenant) return "error";
+        client.setQueryData(currentUserQueryKey, me);
         if ((me.pendingLegalDocuments?.length ?? 0) === 0) {
           if (getAccessError()?.code === accountErrorCodes.legalAcceptanceRequired) clearAccessError();
           return "accepted";

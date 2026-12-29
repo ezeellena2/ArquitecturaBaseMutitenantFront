@@ -1,4 +1,5 @@
 import { requestLegalAcceptance } from "@/auth/legalHold";
+import { sessionSignal } from "@/auth/sessionScope";
 import { accountErrorCodes, accountPaths } from "./accountContract";
 import { ApiError } from "./ApiError";
 import { announceOrganizationReload } from "./organizationAvailability";
@@ -37,9 +38,16 @@ export const defaultRequestTimeoutMs = 30_000;
 
 const defaults: HttpClientOptions = {};
 let options: HttpClientOptions = defaults;
-let endedSession: { token: string; resumed: Promise<string | ApiError | undefined> } | undefined;
-let renewalInFlight: Promise<string | undefined> | undefined;
-let lastRenewal: { previousToken: string; renewedToken: string } | undefined;
+
+interface SessionRetries {
+  signal: AbortSignal;
+  endedSession?: { token: string; resumed: Promise<string | ApiError | undefined> };
+  renewalInFlight?: Promise<string | undefined>;
+  lastRenewal?: { previousToken: string; renewedToken: string };
+}
+
+// Una renovación que termina tarde solo puede actualizar el estado de su propio perfil.
+let retries: SessionRetries = { signal: sessionSignal() };
 
 export function configureHttpClient(next: HttpClientOptions): void {
   options = { ...defaults, ...next };
@@ -48,24 +56,25 @@ export function configureHttpClient(next: HttpClientOptions): void {
 export function resetHttpClient(): void {
   resetServerClock();
   options = defaults;
-  endedSession = undefined;
-  renewalInFlight = undefined;
-  lastRenewal = undefined;
+  retries = { signal: sessionSignal() };
 }
 
-function currentOrRenewedToken(previousToken: string, renew: () => Promise<string | undefined>): Promise<string | undefined> {
+function currentOrRenewedToken(session: SessionRetries, previousToken: string, renew: () => Promise<string | undefined>): Promise<string | undefined> {
   const current = options.getAccessToken?.();
   if (current && current !== previousToken) return Promise.resolve(current);
-  if (lastRenewal?.previousToken === previousToken) return Promise.resolve(lastRenewal.renewedToken);
-  if (renewalInFlight) return renewalInFlight;
+  if (session.lastRenewal?.previousToken === previousToken) return Promise.resolve(session.lastRenewal.renewedToken);
+  if (session.renewalInFlight) return session.renewalInFlight;
 
-  const pending = Promise.resolve().then(renew).then((renewedToken) => {
-    if (renewedToken) lastRenewal = { previousToken, renewedToken };
+  const pending = Promise.resolve().then(async () => {
+    session.signal.throwIfAborted();
+    const renewedToken = await renew();
+    session.signal.throwIfAborted();
+    if (renewedToken) session.lastRenewal = { previousToken, renewedToken };
     return renewedToken;
   }).finally(() => {
-    if (renewalInFlight === pending) renewalInFlight = undefined;
+    if (session.renewalInFlight === pending) session.renewalInFlight = undefined;
   });
-  renewalInFlight = pending;
+  session.renewalInFlight = pending;
   return pending;
 }
 
@@ -81,7 +90,8 @@ async function readProblem(response: Response): Promise<ProblemDetails> {
 }
 
 function isAbortError(error: unknown): boolean {
-  return error instanceof Error && error.name === "AbortError";
+  // Una DOMException de otro contexto no necesariamente hereda de nuestro Error.
+  return typeof error === "object" && error !== null && "name" in error && error.name === "AbortError";
 }
 
 // Corta solo la espera de este caller: una renovación compartida sigue para los demás, y un cuerpo colgado deja de
@@ -115,14 +125,19 @@ async function isSessionRejection(response: Response): Promise<boolean> {
  * La sesión de ese token terminó: se avisa una sola vez, y todos sus pedidos esperan lo mismo. Si la persona vuelve a
  * ingresar, siguen con el token nuevo o fallan con el error que se entregó; si no, cada uno conserva su 401.
  */
-function endSession(token: string): Promise<string | ApiError | undefined> {
-  if (endedSession?.token !== token) {
-    const resumed = Promise.resolve().then(() => options.onSessionExpired?.(token))
-      // Conserva el ProblemDetails original aunque falle la salida de la sesión.
-      .then((next) => next || undefined, () => undefined);
-    endedSession = { token, resumed };
+function endSession(session: SessionRetries, token: string): Promise<string | ApiError | undefined> {
+  if (session.endedSession?.token !== token) {
+    const resumed = Promise.resolve().then(() => {
+      session.signal.throwIfAborted();
+      return options.onSessionExpired?.(token);
+    }).then((next) => next || undefined, (error: unknown) => {
+      // Una cancelación sigue siendo tal. Si falló la salida, conserva el ProblemDetails original.
+      if (isAbortError(error)) throw error;
+      return undefined;
+    });
+    session.endedSession = { token, resumed };
   }
-  return endedSession.resumed;
+  return session.endedSession.resumed;
 }
 
 /** Una organización en mantenimiento vale para la app entera. Acá solo se avisa: qué se ve lo decide `useOrganizationReload`. */
@@ -257,6 +272,8 @@ async function receive(
   { allowNotModified = false, cookieOnly = false, withTimeout = true, onUploadProgress }: ReceiveOptions = {},
 ): Promise<Response> {
   init.signal?.throwIfAborted();
+  if (retries.signal.aborted) retries = { signal: sessionSignal() };
+  const session = retries;
   const token = cookieOnly ? undefined : options.getAccessToken?.();
   const timeoutMs = withTimeout ? (options.requestTimeoutMs ?? defaultRequestTimeoutMs) : undefined;
 
@@ -275,17 +292,19 @@ async function receive(
   let activeToken = token;
 
   if (response.status === 401 && token && options.renewAccessToken) {
+    const signal = init.signal ? AbortSignal.any([init.signal, session.signal]) : session.signal;
+    signal.throwIfAborted();
     let renewedToken: string | undefined;
     let endedToken: string | undefined = token;
-    if (endedSession?.token !== token) {
+    if (session.endedSession?.token !== token) {
       try {
-        renewedToken = await untilAborted(currentOrRenewedToken(token, options.renewAccessToken), init.signal);
+        renewedToken = await untilAborted(currentOrRenewedToken(session, token, options.renewAccessToken), signal);
       } catch (error) {
-        init.signal?.throwIfAborted();
+        signal.throwIfAborted();
         if (isAbortError(error)) throw error;
         // El 401 original conserva su código y traceId si la sesión ya no se puede renovar.
       }
-      init.signal?.throwIfAborted();
+      signal.throwIfAborted();
     }
     if (renewedToken) {
       activeToken = renewedToken;
@@ -294,7 +313,9 @@ async function receive(
       // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
       endedToken = response.status === 401 && await isSessionRejection(response) ? renewedToken : undefined;
     }
-    const resumed = endedToken && await untilAborted(endSession(endedToken), init.signal);
+    signal.throwIfAborted();
+    const resumed = endedToken && await untilAborted(endSession(session, endedToken), signal);
+    signal.throwIfAborted();
     if (resumed instanceof ApiError) throw announced(resumed);
     if (resumed) {
       activeToken = resumed;
@@ -309,9 +330,11 @@ async function receive(
   if (response.status === 403 && !cookieOnly && path !== accountPaths.me && path !== accountPaths.acceptLegal) {
     const { code } = await readProblem(response.clone());
     if (code === accountErrorCodes.legalAcceptanceRequired) {
+      session.signal.throwIfAborted();
       const waiting = requestLegalAcceptance(init.signal);
       if (waiting) {
         const accepted = await waiting;
+        session.signal.throwIfAborted();
         if (accepted) {
           const latestToken = options.getAccessToken?.();
           const retryToken = latestToken && latestToken !== token ? latestToken : activeToken;
@@ -327,6 +350,7 @@ async function receive(
   if (!response.ok && !(allowNotModified && response.status === 304)) {
     const problem = await readProblem(response);
     init.signal?.throwIfAborted();
+    if (!cookieOnly && problem.code === accountErrorCodes.legalAcceptanceRequired) session.signal.throwIfAborted();
     const retryAfter = response.headers.get("retry-after");
     const seconds = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter) : undefined;
     throw announced(new ApiError(response.status, typeof seconds === "number" && Number.isFinite(seconds)
@@ -352,15 +376,18 @@ async function readBody<T>(response: Response): Promise<T> {
 export const recentAuthenticationPath = "/api/platform/reauthentication";
 
 async function request<T>(path: string, init: RequestInit = {}, receiveOptions: ReceiveOptions = {}): Promise<T> {
+  const origin = sessionSignal();
   try {
     return readBody<T>(await receive(path, init, receiveOptions));
   } catch (error) {
     // E9: sin una confirmación reciente, el back responde antes de registrar la clave. Confirmado, se repite una sola vez
     // el mismo pedido (cuerpo, versión y clave); un segundo 403 llega al formulario.
     if (!(error instanceof ApiError) || error.code !== reauthenticationRequiredCode || path === recentAuthenticationPath) throw error;
+    origin.throwIfAborted();
     const confirmation = requestRecentAuthentication(init.signal);
     if (!confirmation) throw error;
     await confirmation;
+    origin.throwIfAborted();
     return readBody<T>(await receive(path, init, receiveOptions));
   }
 }

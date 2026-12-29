@@ -17,6 +17,8 @@ export class ReauthenticationCancelled extends Error {
 export const isReauthenticationCancelled = (error: unknown): error is ReauthenticationCancelled => error instanceof ReauthenticationCancelled;
 
 export interface PendingRecentAuthentication {
+  /** Una respuesta tardía solo puede resolver el diálogo que hizo la comprobación. */
+  id: number;
   /** «Para guardar los permisos de Laura Díaz»: lo que declaró la acción que se está confirmando; sin ella, el genérico. */
   purpose: string | null;
 }
@@ -51,7 +53,7 @@ export function requestRecentAuthentication(signal?: AbortSignal | null): Promis
     const promise = new Promise<void>((resolve, reject) => { settle = (confirmed) => confirmed ? resolve() : reject(new ReauthenticationCancelled()); });
     // Nadie espera la base si todos los pedidos abortaron: su rechazo no queda suelto.
     promise.catch(() => {});
-    pending = { purpose: purposes.at(-1)?.text ?? null, promise, settle };
+    pending = { id: ++sequence, purpose: purposes.at(-1)?.text ?? null, promise, settle };
     notify();
   }
   const current = pending.promise;
@@ -64,9 +66,9 @@ export function requestRecentAuthentication(signal?: AbortSignal | null): Promis
 }
 
 /** Confirmó (repite los pedidos que esperaban) o canceló (los rechaza). */
-export function settleRecentAuthentication(confirmed: boolean): void {
+export function settleRecentAuthentication(confirmed: boolean, id?: number): void {
   const current = pending;
-  if (!current) return;
+  if (!current || (id !== undefined && current.id !== id)) return;
   pending = null;
   notify();
   current.settle(confirmed);

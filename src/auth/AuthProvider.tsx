@@ -1,6 +1,6 @@
 import type { User } from "oidc-client-ts";
 import { useLayoutEffect, type ReactNode } from "react";
-import { AuthProvider as OidcProvider, useAuth, type AuthContextProps } from "react-oidc-context";
+import { AuthContext, AuthProvider as OidcProvider, useAuth, type AuthContextProps } from "react-oidc-context";
 import type { ApiError } from "@/shared/api/ApiError";
 import { configureHttpClient } from "@/shared/api/httpClient";
 import { organizationReloadRequired } from "@/shared/api/organizationAvailability";
@@ -11,6 +11,7 @@ import { discardUnsavedWork, hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { authConfig } from "./authConfig";
 import { sessionExpiredNotice } from "./sessionExpiredNotice";
 import { holdSession } from "./sessionHold";
+import { requireCurrentProfile, selectSession, sessionSignal } from "./sessionScope";
 import { rememberRecoveryAccess } from "./recoveryAccess";
 import { accessOfPath, activeOrganization, loginPathOf, parseAccess } from "@/tenancy/access";
 import { siteOfHost } from "@/tenancy/publicSite";
@@ -41,11 +42,14 @@ async function keepScreen(endedToken: string, signInHref: string): Promise<strin
   const profile = session?.user?.profile;
   const access = parseAccess(profile?.access);
   if (!profile || !access || !hasUnsavedWork()) return undefined;
-  const resumed = await holdSession({ access, account: profile.sub, signInHref, resume: resumeSession });
+  const signal = sessionSignal();
+  const resumed = await holdSession({ access, account: profile.sub, signInHref, resume: resumeSession, signal });
+  signal.throwIfAborted();
   if (!resumed) {
     discardUnsavedWork();
     return undefined;
   }
+  requireCurrentProfile(resumed.profile);
   if (dataRevision(resumed.profile) !== dataRevision(profile)) {
     outdated = { ended: endedToken, resumed: resumed.access_token };
     const organization = activeOrganization(queryClient.getQueryData<MeResponse>(currentUserQueryKey));
@@ -59,11 +63,17 @@ async function keepScreen(endedToken: string, signInHref: string): Promise<strin
 // El puente está listo antes de la primera consulta que hagan los hijos.
 const httpClientOptions = {
   getAccessToken: () => {
+    requireCurrentProfile(session?.user?.profile);
     const token = session?.user?.access_token;
     return outdated && token === outdated.resumed ? outdated.ended : token;
   },
-  renewAccessToken: async () => (await session?.signinSilent())?.access_token,
+  renewAccessToken: async () => {
+    const renewed = await session?.signinSilent();
+    if (renewed) requireCurrentProfile(renewed.profile);
+    return renewed?.access_token;
+  },
   onSessionExpired: async (endedToken: string) => {
+    const signal = sessionSignal();
     const returnUrl = `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash ?? ""}`;
     const storefront = siteOfHost(globalThis.location.host).kind === "storefront";
     // La puerta de empresa si la sesión era de empresa o si estaba en una ruta de empresa; si no, la de la persona.
@@ -74,6 +84,7 @@ const httpClientOptions = {
     if (sessionAccess === "platform") query.set("access", sessionAccess);
 
     const resumed = storefront ? undefined : await keepScreen(endedToken, `${loginPath}?${query}&resume=1`);
+    signal.throwIfAborted();
     if (resumed) return resumed;
 
     sessionExpiredNotice.remember();
@@ -81,6 +92,7 @@ const httpClientOptions = {
     try {
       await session?.removeUser();
     } finally {
+      if (session?.user) signal.throwIfAborted();
       if (storefront) await session?.signinRedirect({ extraQueryParams: { access: "consumer", prompt: "login" }, state: { returnTo: returnUrl } });
       else globalThis.location.assign(`${loginPath}?${query}`);
     }
@@ -93,23 +105,31 @@ function onSigninCallback(): void {
   globalThis.history.replaceState({}, document.title, globalThis.location.pathname);
 }
 
-function HttpClientBridge({ children }: { children: ReactNode }) {
+function HttpClientBridge({ children, rememberAccess }: { children: ReactNode; rememberAccess: boolean }) {
   const auth = useAuth();
 
   useLayoutEffect(() => {
     session = auth;
-    if (auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
+    selectSession(auth.user?.profile);
+    if (rememberAccess && auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
     configureHttpClient(httpClientOptions);
-    return () => { session = undefined; };
-  }, [auth]);
+  }, [auth, rememberAccess]);
+
+  // Renovar el token repinta el puente. Solo al desmontarlo termina también la espera de sus pedidos.
+  useLayoutEffect(() => () => {
+    session = undefined;
+    outdated = undefined;
+    selectSession(undefined);
+  }, []);
 
   return <>{children}</>;
 }
 
-export function AppAuthProvider({ children }: { children: ReactNode }) {
-  return (
-    <OidcProvider {...authConfig} onSigninCallback={onSigninCallback}>
-      <HttpClientBridge>{children}</HttpClientBridge>
-    </OidcProvider>
-  );
+/** Vincula la sesión OIDC en memoria con los pedidos para que una pantalla pueda retomarlos solo en el perfil que los inició. */
+export function AppAuthProvider({ children, authContext }: { children: ReactNode; authContext?: AuthContextProps }) {
+  // Las pruebas y galerías usan su propia sesión HTTP. Solo OIDC decide qué acceso recuperar al recargar la pestaña.
+  const content = <HttpClientBridge rememberAccess={!authContext}>{children}</HttpClientBridge>;
+  return authContext
+    ? <AuthContext.Provider value={authContext}>{content}</AuthContext.Provider>
+    : <OidcProvider {...authConfig} onSigninCallback={onSigninCallback}>{content}</OidcProvider>;
 }

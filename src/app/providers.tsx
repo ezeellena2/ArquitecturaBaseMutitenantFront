@@ -12,7 +12,7 @@ import { AppAuthProvider } from "@/auth/AuthProvider";
 import { LegalAcceptanceDialog } from "@/auth/LegalAcceptanceDialog";
 import { SessionEndedDialog } from "@/auth/SessionEndedDialog";
 import { SignOutFromOtherTabs } from "@/auth/SignOutFromOtherTabs";
-import { AuthContext, type AuthContextProps } from "react-oidc-context";
+import type { AuthContextProps } from "react-oidc-context";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ModuleRegistryProvider } from "@/shared/modules/ModuleRegistry";
 import type { ModuleRegistration } from "@/shared/modules/types";
@@ -69,9 +69,7 @@ export function AppProviders({ children, client = queryClient, authContext, modu
   return (
     <I18nextProvider i18n={i18n}>
       <IconDefaults>
-        <AppAuthProvider>
-          {authContext ? <AuthContext.Provider value={authContext}>{content}</AuthContext.Provider> : content}
-        </AppAuthProvider>
+        <AppAuthProvider authContext={authContext}>{content}</AppAuthProvider>
       </IconDefaults>
     </I18nextProvider>
   );

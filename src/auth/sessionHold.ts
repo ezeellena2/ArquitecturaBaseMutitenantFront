@@ -17,6 +17,7 @@ export interface SessionHold {
 interface HoldOptions<TSession> {
   readonly access: Access;
   readonly account: string;
+  readonly signal?: AbortSignal;
   readonly signInHref: string;
   /** Pide la sesión con la cookie del navegador. No entrega nada si no hay una de la misma cuenta. */
   readonly resume: () => Promise<TSession | undefined>;
@@ -34,18 +35,21 @@ function publish(next: SessionHold | null): void {
 /// avisar: otra pestaña pudo haber ingresado de nuevo. Después se entera por el aviso de la otra pestaña. Prueba también al
 /// volver a esta, por si ese aviso se perdió, y al volver la conexión: un corte mientras se renovaba el token parece una sesión
 /// terminada.
-export function holdSession<TSession>({ access, account, signInHref, resume }: HoldOptions<TSession>): Promise<TSession | undefined> {
+export function holdSession<TSession>({ access, account, signInHref, resume, signal }: HoldOptions<TSession>): Promise<TSession | undefined> {
+  signal?.throwIfAborted();
   return new Promise((resolve) => {
     let waiting = true;
     // La cookie del navegador es de otra cuenta: hasta que vuelva la de esta pantalla, no se pide nada con ella.
     let otherAccount = false;
     let attempts = Promise.resolve();
     const show = (failure: SessionHold["failure"]) => publish({ signInHref, leave: () => finish(), failure });
+    const cancel = () => finish();
 
     function finish(session?: TSession) {
       if (!waiting) return;
       waiting = false;
       stopListening();
+      signal?.removeEventListener("abort", cancel);
       document.removeEventListener("visibilitychange", onReturn);
       globalThis.removeEventListener("online", onReturn);
       publish(null);
@@ -67,6 +71,7 @@ export function holdSession<TSession>({ access, account, signInHref, resume }: H
       else void tryResume().then(() => { if (waiting) show("unavailable"); });
     });
     const onReturn = () => { if (!otherAccount && document.visibilityState === "visible") void tryResume(); };
+    signal?.addEventListener("abort", cancel, { once: true });
     document.addEventListener("visibilitychange", onReturn);
     globalThis.addEventListener("online", onReturn);
     void tryResume().then(() => { if (waiting && !isSessionHeld()) show(null); });
