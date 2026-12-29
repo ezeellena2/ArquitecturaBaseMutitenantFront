@@ -48,6 +48,7 @@
   "useVersion": "Use {{name}}’s version from {{date}}",
   "useFactory": "Use default brand",
   "loaded": "You loaded {{name}}. Only you can see it. Save to apply it.",
+  "matchesCurrent": "{{name}} matches the current brand.",
   "fromDate": "the version from {{date}}",
   "fromFactory": "the default brand",
   "backToDraft": "Go back to your draft",

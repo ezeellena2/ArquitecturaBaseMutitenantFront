@@ -48,6 +48,7 @@
   "useVersion": "Usar la del {{date}} de {{name}}",
   "useFactory": "Usar la de fábrica",
   "loaded": "Cargaste {{name}}. Todavía no la ve nadie. Guardá para aplicarla.",
+  "matchesCurrent": "{{name}} coincide con la marca actual.",
   "fromDate": "la del {{date}}",
   "fromFactory": "la de fábrica",
   "backToDraft": "Volver a lo que tenías",

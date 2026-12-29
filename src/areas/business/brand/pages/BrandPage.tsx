@@ -92,14 +92,20 @@ function Editor({ account, read, readOnly, organization, reload }: {
   const [loaded, setLoaded] = useState<{ name: string; previous?: BrandValues }>();
   const [undo, setUndo] = useState<Write>();
   const isDirty = !readOnly && (modified || invalidCode);
+  // Un ejemplo igual a lo guardado deja Guardar apagado, pero todavía puede tapar un borrador.
+  const hasDraft = isDirty || Boolean(loaded?.previous);
   const dropProposal = useDropAssistantProposal();
   const base = useMemo(() => proposalBase(current), [current]);
   const [params] = useSearchParams();
   // El id de una propuesta puede seguir en la URL. Solo se carga después de comprobarla en la sesión de ahora.
-  const checked = useAssistantProposalQuery(readOnly ? null : params.get(assistantProposalParam));
+  const proposalId = readOnly ? null : params.get(assistantProposalParam);
+  const checked = useAssistantProposalQuery(proposalId);
   const proposal = useAssistantProposal("brand.edit@1", fromProposal, base, undefined, { readOnMount: false });
-  const proposing = !readOnly && checked.isFetchedAfterMount && checked.isSuccess && proposal.status === "ready"
+  const candidate = proposalId && checked.isFetchedAfterMount && checked.isSuccess && proposal.status === "ready"
     && proposal.proposal.target?.id === read.id ? proposal : undefined;
+  const [reviewed, setReviewed] = useState<{ id: string; incorporated: boolean }>();
+  const proposing = reviewed?.incorporated && reviewed.id === candidate?.proposalId ? candidate : undefined;
+  const checking = Boolean(proposalId && (!checked.isFetchedAfterMount || (candidate && reviewed?.id !== candidate.proposalId)));
   const review = useAssistantProposalFieldReview();
   const fontReview = review([proposing?.doubtOf("font")]);
 
@@ -127,7 +133,7 @@ function Editor({ account, read, readOnly, organization, reload }: {
   }
 
   const edit = useEditPage({
-    isDirty, error: failure,
+    isDirty: hasDraft, error: failure,
     onSeeNew: () => { void reload().then((fresh) => { if (mounted.current && fresh) discard(fresh); }); },
     onContinueEditing: () => setFailure(undefined),
   });
@@ -141,7 +147,6 @@ function Editor({ account, read, readOnly, organization, reload }: {
     if (extras.some((piece) => colors[piece] !== values.colors[piece])) setExpanded(true);
   }
 
-  useLoadAssistantProposalOnce(proposing, ({ formValues }) => replace(formValues));
   const save = useMutation({
     mutationFn: (operation: Write) => saveBrand({ ...operation.values, version: operation.version }),
     onError: (error) => {
@@ -163,15 +168,23 @@ function Editor({ account, read, readOnly, organization, reload }: {
     },
   });
 
-  // No se ofrece Deshacer de otra sesión o sobre cambios sin guardar. La escritura conserva la versión exacta del guardado.
   const { mutate, isPending } = save;
+  // Tras una lectura fallida puede llegar un reintento cuando la persona ya está editando.
+  // Solo se identifica y se marca como aplicada la propuesta que efectivamente entró al formulario.
+  useLoadAssistantProposalOnce(candidate, ({ proposalId: id, formValues }) => {
+    const incorporated = !hasDraft && !isPending;
+    if (incorporated) replace(formValues);
+    setReviewed({ id, incorporated });
+  });
+
+  // No se ofrece Deshacer de otra sesión o sobre cambios sin guardar. La escritura conserva la versión exacta del guardado.
   const observed = useRef(read);
   useEffect(() => {
     if (observed.current === read || isPending) return;
     observed.current = read;
     // Una escritura desde otro canal puede llegar por la relectura. Nunca se promueve su versión sobre un borrador.
-    if (version !== read.version && !isDirty) resetTo(read);
-  }, [read, isPending, isDirty, version, resetTo]);
+    if (version !== read.version && !hasDraft) resetTo(read);
+  }, [read, isPending, hasDraft, version, resetTo]);
   useEffect(() => {
     if (!undo || isPending || isDirty || readOnly || version !== undo.version) return;
     const id = "brand-" + read.id;
@@ -183,8 +196,9 @@ function Editor({ account, read, readOnly, organization, reload }: {
     return () => { active = false; dismissToast(id); };
   }, [undo, isPending, isDirty, readOnly, read.id, t, allowed, mutate, version]);
 
+  const disabled = readOnly || isPending || checking;
   const submit = form.handleSubmit((values) => {
-    if (readOnly || !isDirty || isPending || !edit.canAct() || !allowed()) return;
+    if (disabled || !isDirty || !edit.canAct() || !allowed()) return;
     if (invalidCode) {
       for (const piece of pieces) if (invalid[piece]) form.setError(`colors.${piece}`, { message: t("invalid") });
       return;
@@ -194,7 +208,6 @@ function Editor({ account, read, readOnly, organization, reload }: {
   });
   const selected = compare && isDirty ? current : { colors, font };
   const summary = read.savedAtUtc ? t("modified", { date: format.formatDateTime(read.savedAtUtc), name: read.savedBy }) : t("factory");
-  const disabled = readOnly || isPending;
   const changed = proposing && proposing.proposal.baseVersion != null && proposing.proposal.baseVersion !== read.version;
   const comparing = isDirty ? <div className="w-44 max-w-full">
     <SegmentedControl fullWidth aria-label={t("preview.compare")} options={[
@@ -208,15 +221,15 @@ function Editor({ account, read, readOnly, organization, reload }: {
       cover={{ leading: <PaletteIcon className="size-5" /> }} banner={edit.banner} phoneSubtitle={organization}
       summary={phone ? summary : [organization, summary].join(" · ")} footerActions phoneBody="gray"
       actions={!readOnly ? <>
-        <Button type="button" variant="outline" disabled={isPending} onClick={() => discard(read)}>{t("discard")}</Button>
-        <Button type="submit" form="brand-editor" disabled={!isDirty} pending={isPending}>{t("save")}</Button>
+        <Button type="button" variant="outline" disabled={disabled} onClick={() => discard(read)}>{t("discard")}</Button>
+        <Button type="submit" form="brand-editor" disabled={!isDirty || checking} pending={isPending}>{t("save")}</Button>
       </> : undefined}>
       <div className="@container flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3">
         {edit.formError}
         {readOnly ? <Banner>{t("readOnly")}</Banner> : null}
         {changed ? <Banner tone="warning">{t("proposalChanged")}</Banner> : null}
-        {loaded && isDirty ? <Banner>{t("loaded", { name: loaded.name })} {loaded.previous ?
-          <Button type="button" variant="link" disabled={isPending} onClick={() => replace(loaded.previous!)}>{t("backToDraft")}</Button> : null}</Banner> : null}
+        {loaded && hasDraft ? <Banner>{t(isDirty ? "loaded" : "matchesCurrent", { name: loaded.name })} {loaded.previous ?
+          <Button type="button" variant="link" disabled={disabled} onClick={() => replace(loaded.previous!)}>{t("backToDraft")}</Button> : null}</Banner> : null}
         <div className="grid min-w-0 items-start gap-3.5 @min-[49rem]:grid-cols-[minmax(0,1.13fr)_minmax(0,1fr)]">
           <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 min-w-0 bg-[var(--s2)] md:static md:bg-transparent @min-[49rem]:order-last @min-[49rem]:sticky @min-[49rem]:top-3 [@media(max-height:600px)]:static">
             <Section title={t("preview.title")} headingIcon={<PanelsTopLeft className="size-4" />} tools={comparing}>
@@ -249,7 +262,7 @@ function Editor({ account, read, readOnly, organization, reload }: {
                 </p>
               </SectionFields>
             </Section>
-            <BrandHistory revisions={read.revisions} readOnly={readOnly} pending={isPending} onUse={replace} />
+            <BrandHistory revisions={read.revisions} readOnly={readOnly} pending={isPending || checking} onUse={replace} />
             {proposing ? <AssistantProposalReturn disabled={isPending} /> : null}
           </form>
         </div>

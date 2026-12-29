@@ -125,6 +125,28 @@ describe("Marca de la organización", () => {
     ]));
   });
 
+  it("Petróleo coincide con fábrica pero protege el borrador al salir y permite recuperarlo sin guardar", async () => {
+    const writes = acceptWrites();
+    server.use(http.get(path, () => HttpResponse.json({ ...brand, colors: {}, revisions: [], savedAtUtc: null, savedBy: null })));
+    const user = userEvent.setup();
+    const { router } = render();
+    fireEvent.change(await code(), { target: { value: "ffd400" } });
+    fireEvent.blur(await code());
+    expect(save()).toBeEnabled();
+    await user.click(button("Petróleo"));
+    expect(save()).toBeDisabled();
+    expect(screen.getByText(/Petróleo coincide con la marca actual/)).toBeVisible();
+    expect(screen.queryByText(/Guardá para aplicarla/)).toBeNull();
+    expect(button("Volver a lo que tenías")).toBeVisible();
+    await act(() => router.navigate("/org/usuarios"));
+    expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
+    await user.click(button("Seguir editando"));
+    await user.click(button("Volver a lo que tenías"));
+    expect(await code()).toHaveValue("#FFD400");
+    expect(save()).toBeEnabled();
+    expect(writes).toEqual([]);
+  });
+
   it("carga una versión o la de fábrica sin guardar y la muestra sin la barra ni la letra heredadas", async () => {
     const writes = acceptWrites();
     const user = userEvent.setup();
@@ -332,24 +354,76 @@ describe("Marca de la organización", () => {
     expect(save()).toBeDisabled();
   });
 
-  it("abre la propuesta, respeta los valores no nombrados y marca aplicada solo tras guardar", async () => {
+  it("espera la propuesta demorada antes de editar y marca aplicada solo tras guardar", async () => {
     const writes = acceptWrites();
     const proposal = "/api/organization/assistant/proposals/p-1";
     const body = { id: "p-1", conversationId: "c-1", kind: "action", action: "brand.edit", version: 1, state: "new",
       target: { id: brand.id, label: "Empresa A", version: 6 }, baseVersion: 6,
       values: [{ field: "primary", value: "#A4452C" }, { field: "topBar", value: "auto" }] };
     const applied: unknown[] = [];
-    server.use(http.get(proposal, () => HttpResponse.json(body)), http.post(proposal + "/applied", async ({ request }) => {
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    let requested = false;
+    server.use(http.get(proposal, async () => {
+      requested = true;
+      await pending;
+      return HttpResponse.json(body);
+    }), http.post(proposal + "/applied", async ({ request }) => {
       applied.push(await request.json());
       return HttpResponse.json({ ...body, state: "applied" });
     }));
     const user = userEvent.setup();
     render("?proposal=p-1");
+    try {
+      await waitFor(() => expect(requested).toBe(true));
+      expect(await code()).toBeDisabled();
+      expect(button(/^Letra/)).toBeDisabled();
+      expect(button("Terracota")).toBeDisabled();
+      expect(button(/Usar.*Tomás Acosta/)).toBeDisabled();
+      expect(save()).toBeDisabled();
+      expect(writes).toEqual([]);
+      expect(applied).toEqual([]);
+    } finally { release(); }
     await waitFor(async () => expect(await code()).toHaveValue("#A4452C"));
+    expect(await code()).toBeEnabled();
+    expect(button(/^Letra/)).toHaveTextContent("Inter");
     expect(writes).toEqual([]);
     expect(applied).toEqual([]);
     await user.click(save());
     await waitFor(() => expect(applied).toHaveLength(1));
     expect(writes).toEqual([{ ...saved, colors: { ...saved.colors, primary: "#A4452C", topBar: null } }]);
+  });
+
+  it("una propuesta demorada tras una lectura fallida no pisa la letra ni el código parcial ni figura aplicada", async () => {
+    const writes = acceptWrites();
+    const proposal = "/api/organization/assistant/proposals/p-1";
+    const applied: unknown[] = [];
+    let available = false;
+    server.use(http.get(proposal, () => available
+      ? HttpResponse.json({ id: "p-1", conversationId: "c-1", kind: "action", action: "brand.edit", version: 1, state: "new",
+        target: { id: brand.id, label: "Empresa A", version: 6 }, baseVersion: 6, values: [{ field: "primary", value: "#A4452C" }] })
+      : new HttpResponse(null, { status: 503 })),
+    http.post(proposal + "/applied", async ({ request }) => {
+      applied.push(await request.json());
+      return HttpResponse.json({});
+    }));
+    const user = userEvent.setup();
+    const { queryClient } = render("?proposal=p-1");
+    const queryKey = assistantProposalQueryKey("p-1");
+    await waitFor(() => expect(queryClient.getQueryState(queryKey)?.status).toBe("error"));
+    await user.click(button(/^Letra/));
+    await user.click(await screen.findByRole("option", { name: "Poppins" }));
+    fireEvent.change(await code(), { target: { value: "#12" } });
+    available = true;
+    await act(() => queryClient.invalidateQueries({ queryKey }));
+    await waitFor(() => expect(queryClient.getQueryData(queryKey)).toMatchObject({ state: "new" }));
+    expect(button(/^Letra/)).toHaveTextContent("Poppins");
+    expect(await code()).toHaveValue("#12");
+    expect(writes).toEqual([]);
+    fireEvent.change(await code(), { target: { value: "#123456" } });
+    await user.click(save());
+    await screen.findByRole("button", { name: "Deshacer" });
+    expect(writes).toEqual([{ ...saved, colors: { ...saved.colors, primary: "#123456" }, font: "poppins" }]);
+    expect(applied).toEqual([]);
   });
 });
