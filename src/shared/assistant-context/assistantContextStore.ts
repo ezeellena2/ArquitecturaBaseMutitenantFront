@@ -34,6 +34,7 @@ export interface ResolvedAssistantContext {
 export function useResolvedAssistantContext(
   access: Access | undefined,
   language: string,
+  permissions?: readonly string[],
 ): ResolvedAssistantContext | null {
   const { pathname, search } = useLocation();
   const breadcrumbLeaf = useCurrentBreadcrumbLeaf();
@@ -50,9 +51,12 @@ export function useResolvedAssistantContext(
       : matched?.screen ?? null;
     if (!screen) return null;
 
-    const record = override?.record !== undefined
+    const candidate = override?.record !== undefined
       ? (override.record ?? undefined)
       : matched?.record;
+    // Quien puede abrir la pantalla podría no tener acceso a la ficha, incluso si la aportó el panel.
+    const required = screen.record?.requiredPermission;
+    const record = required && !permissions?.includes(required) ? undefined : candidate;
     const texts = screen.texts[lang] ?? screen.texts.es;
     const screenName = texts.name;
     const leaf = record && breadcrumbLeaf && breadcrumbLeaf.trim() && breadcrumbLeaf.trim() !== screenName
@@ -88,5 +92,5 @@ export function useResolvedAssistantContext(
       unsaved,
       requestContext,
     };
-  }, [access, pathname, search, override, lang, breadcrumbLeaf, activeFilters, unsaved]);
+  }, [access, pathname, search, override, lang, breadcrumbLeaf, activeFilters, unsaved, permissions]);
 }

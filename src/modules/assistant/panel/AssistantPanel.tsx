@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { permissionsOf } from "@/auth/usePermissions";
 import { useResolvedAssistantContext, type ResolvedAssistantContext } from "@/shared/assistant-context/assistantContextStore";
 import type { ModuleSidePanelProps } from "@/shared/modules/types";
 import { useModuleRegistry } from "@/shared/modules/useModules";
@@ -112,7 +113,8 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   const { profiles, status } = useProfiles();
   const [detached, setDetached] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const current = useResolvedAssistantContext(me.access, i18n.language);
+  const permissions = me.access === "platform" ? me.effectivePermissions.platform : me.effectivePermissions.organization;
+  const current = useResolvedAssistantContext(me.access, i18n.language, permissions);
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -122,10 +124,13 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
     module.routes.some((route) => route.path === path && route.access === me.access && route.guard(me) === "allowed"));
   const configurationPath = me.access === "platform" ? "/plataforma/asistente/configuracion" : "/org/asistente/configuracion";
   const usagePath = me.access === "platform" ? "/plataforma/asistente/uso" : "/org/asistente/uso";
-  const permissions = me.access === "platform" ? me.effectivePermissions.platform : me.effectivePermissions.organization;
-  // El marco sigue montado cuando el contenido pierde permiso. La dirección sola ya no habilita el contexto.
+  // El marco sigue montado cuando se retira un módulo o permiso. La dirección sola no habilita el contexto.
+  const { hasFeature } = permissionsOf(me);
   const hasPermission = (permission: string) => permissions.includes(permission);
-  const resolved = current && current.screen.permissions.every(hasPermission)
+  const resolved = current
+    && (!current.screen.module || hasFeature(current.screen.module))
+    && (current.screen.alsoRequires ?? []).every(hasFeature)
+    && current.screen.permissions.every(hasPermission)
     && (!current.screen.anyOfPermissions?.length || current.screen.anyOfPermissions.some(hasPermission)) ? current : null;
 
   const stateRef = useRef<AssistantStateResponse | undefined>(undefined);
