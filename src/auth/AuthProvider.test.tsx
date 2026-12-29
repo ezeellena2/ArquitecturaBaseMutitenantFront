@@ -14,9 +14,11 @@ import { discardUnsavedWork, hasUnsavedWork, keepUnsavedWork } from "@/shared/li
 import { Toaster } from "@/shared/ui/sonner";
 import { deliverPendingMessages, FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { AppAuthProvider } from "./AuthProvider";
+import { LegalAcceptanceDialog } from "./LegalAcceptanceDialog";
 import { SessionEndedDialog } from "./SessionEndedDialog";
 import { announceSignIn } from "./signInChannel";
 import { publicSiteHost } from "@/tenancy/publicSite";
+import { useSwitchAccess } from "@/tenancy/useSwitchAccess";
 
 const signinSilent = vi.hoisted(() => vi.fn());
 const removeUser = vi.hoisted(() => vi.fn());
@@ -39,6 +41,7 @@ vi.mock("react-oidc-context", async () => {
 describe("AppAuthProvider", () => {
   beforeEach(() => { oidc.user = sessionOf("test-token"); });
   afterEach(() => {
+    queryClient.clear();
     resetHttpClient();
     signinSilent.mockReset();
     removeUser.mockReset();
@@ -47,6 +50,199 @@ describe("AppAuthProvider", () => {
     sessionStorage.removeItem("arquitecturabasemt.sessionExpired");
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  describe("reintentos en el acceso de origen", () => {
+    function gate() {
+      let release!: () => void;
+      const promise = new Promise<void>((resolve) => { release = resolve; });
+      return { promise, release };
+    }
+
+    const send = () => api.post("/api/auth-provider", { name: "Carpeta" }, { headers: { "Idempotency-Key": "alta" } });
+    const rejected = (status: number) => HttpResponse.json({
+      code: status === 401 ? "Http.Unauthorized" : "Legal.AcceptanceRequired",
+    }, { status });
+
+    function ChangeAccess() {
+      const { switchAccess } = useSwitchAccess();
+      return <button onClick={() => void switchAccess({ access: "business", tenantId: "org-beta" })}>{"Cambiar"}</button>;
+    }
+
+    function open() {
+      keepUnsavedWork();
+      const app = () => <AppAuthProvider><QueryClientProvider client={queryClient}><MemoryRouter>
+        <ChangeAccess /><SessionEndedDialog /><LegalAcceptanceDialog />
+      </MemoryRouter></QueryClientProvider></AppAuthProvider>;
+      const view = render(app());
+      return (user: object) => {
+        oidc.user = user;
+        view.rerender(app());
+      };
+    }
+
+    it.each([401, 403].flatMap((status) => [
+      { status, change: "organización", claims: { tenant_id: "org-beta" } },
+      { status, change: "cuenta", claims: { sub: "mateo" } },
+      { status, change: "acceso", claims: { access: "consumer", tenant_id: undefined } },
+      { status, change: "solo token", claims: {} },
+    ]))("con $status tardío y cambio de $change solo repite si sigue en el mismo perfil", async ({ status, claims, change }) => {
+      const blocked = gate();
+      const next = sessionOf("next-token", claims);
+      const seen: string[] = [];
+      const check = vi.fn(() => HttpResponse.json({ id: next.profile.sub, access: next.profile.access, activeTenantId: next.profile.tenant_id }));
+      server.use(http.get("/api/me", check), http.post("/api/auth-provider", async ({ request }) => {
+        seen.push(`${request.headers.get("authorization")}:${request.headers.get("idempotency-key")}:${await request.text()}`);
+        if (seen.length > 1) return HttpResponse.json({ ok: true });
+        await blocked.promise;
+        return rejected(status);
+      }));
+      const changeProfile = open();
+      const result = send().catch((error: unknown) => error);
+      await waitFor(() => expect(seen).toHaveLength(1));
+      changeProfile(next);
+      blocked.release();
+
+      const same = change === "solo token";
+      await expect(result).resolves.toMatchObject(same ? { ok: true } : { name: "AbortError" });
+      expect(seen).toEqual(same
+        ? ['Bearer test-token:alta:{"name":"Carpeta"}', 'Bearer next-token:alta:{"name":"Carpeta"}']
+        : ['Bearer test-token:alta:{"name":"Carpeta"}']);
+      expect(check).toHaveBeenCalledTimes(same && status === 403 ? 1 : 0);
+      expect(signinSilent).not.toHaveBeenCalled();
+      expect(removeUser).not.toHaveBeenCalled();
+    });
+
+    it("separa las renovaciones en curso de dos organizaciones aunque el cambio todavía no se haya pintado", async () => {
+      const pending = gate();
+      const next = sessionOf("beta", { tenant_id: "org-beta" });
+      const seen: string[] = [];
+      signinSilent.mockImplementationOnce(async () => { await pending.promise; return sessionOf("delta-renovado"); })
+        .mockResolvedValueOnce(next).mockResolvedValueOnce(sessionOf("beta-renovado", next.profile));
+      server.use(http.post("/api/auth-provider", ({ request }) => {
+        const bearer = request.headers.get("authorization") ?? "";
+        seen.push(bearer);
+        return bearer.endsWith("-renovado") ? HttpResponse.json({ ok: true }) : rejected(401);
+      }));
+      const changeProfile = open();
+      const first = send().catch((error: unknown) => error);
+      await waitFor(() => expect(signinSilent).toHaveBeenCalledOnce());
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Cambiar" })); });
+      changeProfile(next);
+      const second = send();
+      await waitFor(() => expect(seen).toContain("Bearer beta"));
+      pending.release();
+      await expect(first).resolves.toMatchObject({ name: "AbortError" });
+      await expect(second).resolves.toEqual({ ok: true });
+      expect(seen).toEqual(["Bearer test-token", "Bearer beta", "Bearer beta-renovado"]);
+      expect(removeUser).not.toHaveBeenCalled();
+    });
+
+    it("un ingreso pendiente no vuelve a mandar ni descarta lo escrito al cambiar de cuenta", async () => {
+      const pending = gate();
+      signinSilent.mockResolvedValueOnce(null).mockImplementationOnce(async () => {
+        await pending.promise;
+        return sessionOf("again-token");
+      });
+      const post = vi.fn(() => rejected(401));
+      server.use(http.post("/api/auth-provider", post));
+      const changeProfile = open();
+      const result = send().catch((error: unknown) => error);
+      await waitFor(() => expect(signinSilent).toHaveBeenCalledTimes(2));
+      changeProfile(sessionOf("mateo", { sub: "mateo" }));
+      pending.release();
+      await expect(result).resolves.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(hasUnsavedWork()).toBe(true);
+      expect(removeUser).not.toHaveBeenCalled();
+    });
+
+    it("una comprobación de términos tardía no reemplaza /me ni reenvía en la otra organización", async () => {
+      const pending = gate();
+      const post = vi.fn(() => rejected(403));
+      const check = vi.fn(async () => {
+        await pending.promise;
+        return HttpResponse.json({ id: "lucia", access: "business", activeTenantId: "org-delta" });
+      });
+      server.use(http.post("/api/auth-provider", post), http.get("/api/me", check));
+      const changeProfile = open();
+      const result = send().catch((error: unknown) => error);
+      await waitFor(() => expect(check).toHaveBeenCalledOnce());
+      changeProfile(sessionOf("beta", { tenant_id: "org-beta" }));
+      const me = { id: "lucia", access: "business", activeTenantId: "org-beta" };
+      queryClient.setQueryData(currentUserQueryKey, me);
+      const write = vi.spyOn(queryClient, "setQueryData");
+      await act(async () => { pending.release(); await result; });
+      await expect(result).resolves.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(write).not.toHaveBeenCalled();
+      expect(queryClient.getQueryData(currentUserQueryKey)).toEqual(me);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("al volver a la organización inicial no revive un pedido anterior aunque React no haya pintado la intermedia", async () => {
+      const blocked = gate();
+      const post = vi.fn(async () => {
+        await blocked.promise;
+        return rejected(401);
+      });
+      server.use(http.post("/api/auth-provider", post));
+      const changeProfile = open();
+      const result = send().catch((error: unknown) => error);
+      await waitFor(() => expect(post).toHaveBeenCalledOnce());
+      signinSilent.mockResolvedValueOnce(sessionOf("beta", { tenant_id: "org-beta" }));
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Cambiar" })); });
+      changeProfile(sessionOf("delta-otra-vez"));
+      blocked.release();
+      await expect(result).resolves.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(signinSilent).toHaveBeenCalledOnce();
+      expect(removeUser).not.toHaveBeenCalled();
+    });
+
+    it("una renovación con otro perfil antes del repintado no reenvía ni cierra la sesión", async () => {
+      const post = vi.fn(() => rejected(401));
+      server.use(http.post("/api/auth-provider", post));
+      signinSilent.mockResolvedValue(sessionOf("beta", { tenant_id: "org-beta" }));
+      open();
+      await expect(send()).rejects.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(signinSilent).toHaveBeenCalledOnce();
+      expect(removeUser).not.toHaveBeenCalled();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("un reingreso con otro perfil antes del repintado cancela sin descartar el borrador", async () => {
+      const post = vi.fn(() => rejected(401));
+      server.use(http.post("/api/auth-provider", post));
+      signinSilent.mockResolvedValueOnce(null).mockResolvedValueOnce(sessionOf("beta", { tenant_id: "org-beta" }));
+      open();
+      await expect(send()).rejects.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(signinSilent).toHaveBeenCalledTimes(2);
+      expect(removeUser).not.toHaveBeenCalled();
+      expect(hasUnsavedWork()).toBe(true);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("si /me devuelve otra organización conserva la caché y espera una comprobación del perfil correcto", async () => {
+      const me = { id: "lucia", access: "business", activeTenantId: "org-delta" };
+      let valid = false;
+      const post = vi.fn(() => valid ? HttpResponse.json({ ok: true }) : rejected(403));
+      server.use(http.post("/api/auth-provider", post),
+        http.get("/api/me", () => HttpResponse.json(valid ? me : { ...me, activeTenantId: "org-beta" })));
+      open();
+      queryClient.setQueryData(currentUserQueryKey, me);
+      const result = send().catch((error: unknown) => error);
+      await screen.findByRole("dialog");
+      expect(post).toHaveBeenCalledOnce();
+      expect(queryClient.getQueryData(currentUserQueryKey)).toEqual(me);
+      valid = true;
+      await act(async () => { globalThis.dispatchEvent(new Event("online")); await result; });
+      await expect(result).resolves.toEqual({ ok: true });
+      expect(post).toHaveBeenCalledTimes(2);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
   });
 
   it("entrega el token de memoria al cliente HTTP", async () => {
@@ -63,7 +259,7 @@ describe("AppAuthProvider", () => {
   });
 
   it("inyecta la renovación OIDC y entrega el token renovado al reintento", async () => {
-    signinSilent.mockResolvedValue({ access_token: "renewed-token" });
+    signinSilent.mockResolvedValue(sessionOf("renewed-token"));
     const seen: string[] = [];
     server.use(http.get("/api/auth-provider", ({ request }) => {
       seen.push(request.headers.get("authorization") ?? "");
@@ -141,7 +337,7 @@ describe("AppAuthProvider", () => {
   }
 
   it("con algo sin guardar sigue sin interrumpir si otra pestaña ya volvió a ingresar con la misma cuenta", async () => {
-    signinSilent.mockImplementation(async (args?: { forceIframeAuth?: boolean }) => args?.forceIframeAuth ? { access_token: "again-token" } : null);
+    signinSilent.mockImplementation(async (args?: { forceIframeAuth?: boolean }) => args?.forceIframeAuth ? sessionOf("again-token") : null);
     const { assign, clear, seen, sent } = endWithUnsavedWork();
 
     await expect(sent).resolves.toEqual({ ok: true });

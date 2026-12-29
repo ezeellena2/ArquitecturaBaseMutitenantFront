@@ -89,7 +89,6 @@ src/areas/public/site/api/directory.ts
 src/areas/public/site/pages/DirectoryPage.tsx
 src/areas/public/site/pages/LandingPage.tsx
 src/auth/AccessRoute.tsx
-src/auth/AuthProvider.tsx
 src/auth/SessionStatusPage.tsx
 src/auth/authConfig.ts
 src/auth/deletionRequestStatus.ts
@@ -426,4 +425,3 @@ src/shared/ui/tooltip.tsx
 src/tenancy/publicSite.ts
 src/tenancy/useAccess.ts
 src/tenancy/usePublicSite.ts
-src/tenancy/useSwitchAccess.ts

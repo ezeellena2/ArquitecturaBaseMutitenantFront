@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import { selectSession } from "@/auth/sessionScope";
 import { accessOfPath, homeOf, type Access } from "./access";
 import { mainSiteUrl } from "./publicSite";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
@@ -14,6 +15,7 @@ function belongsTo(path: string, access: Access): boolean {
   return path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") && accessOfPath(path.split(/[?#]/u)[0] ?? path) === access;
 }
 
+/** Al confirmar el cambio de perfil, deja atrás las esperas y los datos privados del acceso anterior antes de navegar. */
 export function useSwitchAccess({ mainSite = false }: { mainSite?: boolean } = {}) {
   const auth = useAuth();
   const queryClient = useQueryClient();
@@ -36,6 +38,7 @@ export function useSwitchAccess({ mainSite = false }: { mainSite?: boolean } = {
       });
       if (!user) throw new Error("Silent sign-in returned no user");
 
+      selectSession(user.profile);
       queryClient.clear();
       clearAccessError();
       const destination = target.returnTo && belongsTo(target.returnTo, target.access) ? target.returnTo : homeOf(target.access);
