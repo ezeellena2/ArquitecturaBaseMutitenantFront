@@ -60,6 +60,99 @@ function stream() {
 const start = { turnId: "turn", userMessageId: "u", assistantMessageId: "a", conversationVersion: 4 };
 afterEach(() => { vi.useRealTimers(); resetHttpClient(); });
 
+describe("compatibilidad de fichas con el servidor anterior", () => {
+  const path = "/api/organization/assistant/conversations/chat/messages";
+  const id = "bb078901-55f7-4c15-8d53-693798681763";
+  const invalid = "Assistant.Context.Invalid";
+  const base = { text: "Consulta", conversationVersion: 3, attachmentIds: ["file"] };
+  const screen = "business.forms.entry";
+  const record = { type: "form", id };
+
+  it.each([
+    [screen, "form"],
+    ["business.forms.pdf", "form"],
+    ["business.forms.rules", "form"],
+    ["business.forms.suggestions", "form"],
+    ["business.forms.documents.build", "formDocument"],
+    ["business.forms.documents.detail", "formDocument"],
+    ["business.forms.documents.entry", "formDocument"],
+    ["business.whatsapp.assistants.detail", "whatsappAssistant"],
+  ])("ante el 400 previo al turno conserva solo la pantalla de %s y admite una vez", async (key, type) => {
+    const hook = setup();
+    const admitted = vi.fn();
+    const seen: Array<{ key: string | null; body: unknown }> = [];
+    server.use(http.post(path, async ({ request }) => {
+      seen.push({ key: request.headers.get("idempotency-key"), body: await request.json() });
+      if (seen.length === 1) return HttpResponse.json({ code: invalid }, { status: 400 });
+      hook.setDurable(conversation([message("u", "user"), terminal.message]));
+      return HttpResponse.json(terminal);
+    }));
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    const context = { screen: key, filtered: true, unsaved: true };
+    const input = { ...base, context: { ...context, record: { type, id } } };
+    await act(async () => { await hook.result.current.send(input, admitted); });
+    expect(seen[0]?.key).toBeTruthy();
+    expect(seen).toEqual([{ key: seen[0]?.key, body: input }, { key: seen[0]?.key, body: { ...base, context } }]);
+    expect(admitted).toHaveBeenCalledOnce();
+    hook.unmount();
+  });
+
+  it.each([
+    [400, invalid, { screen, record: { ...record, type: "formDocument" } }],
+    [400, invalid, { screen, record: { ...record, id: "inválido" } }],
+    [400, invalid, { screen, record: { ...record, parentId: id } }],
+    [400, invalid, { screen: "business.forms.library.detail", record }],
+    [400, invalid, { screen }],
+    [400, "Assistant.QuickQuery.NotAvailable", { screen, record }],
+    [403, invalid, { screen, record }],
+    [500, invalid, { screen, record }],
+  ] as const)("no sustituye el rechazo %s %s de %j", async (status, code, context) => {
+    const hook = setup();
+    let posts = 0;
+    server.use(http.post(path, () => { posts++; return HttpResponse.json({ code }, { status }); }));
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    await act(async () => { await expect(hook.result.current.send({ ...base, context })).rejects.toMatchObject({ status, code }); });
+    expect(posts).toBe(1);
+    hook.unmount();
+  });
+
+  it("un corte en el primer envío no permite cambiar el cuerpo al reintentar, aunque otra copia rechace la ficha", async () => {
+    const hook = setup();
+    const seen: string[] = [];
+    server.use(http.post(path, async ({ request }) => {
+      seen.push(await request.text());
+      return seen.length === 1 ? HttpResponse.error() : HttpResponse.json({ code: invalid }, { status: 400 });
+    }));
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    await act(async () => { await hook.result.current.send({ ...base, context: { screen, record } }).catch(() => {}); });
+    await waitFor(() => expect(hook.result.current.error).toMatchObject({ isNetworkError: true }));
+    expect(seen).toHaveLength(1);
+    await act(async () => { await expect(hook.result.current.retryNetwork()).rejects.toMatchObject({ code: invalid }); });
+    expect(seen).toEqual([seen[0], seen[0]]);
+    hook.unmount();
+  });
+
+  it("si la red se corta al enviar sin ficha, solo el reintento manual repite ese cuerpo y esa clave", async () => {
+    const hook = setup();
+    const seen: Array<{ key: string | null; body: unknown }> = [];
+    server.use(http.post(path, async ({ request }) => {
+      seen.push({ key: request.headers.get("idempotency-key"), body: await request.json() });
+      if (seen.length === 1) return HttpResponse.json({ code: invalid }, { status: 400 });
+      if (seen.length === 2) return HttpResponse.error();
+      return HttpResponse.json(terminal);
+    }));
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    await act(async () => { await hook.result.current.send({ ...base, context: { screen, record } }).catch(() => {}); });
+    await waitFor(() => expect(hook.result.current.error).toMatchObject({ isNetworkError: true }));
+    expect(seen).toHaveLength(2);
+    hook.setDurable(conversation([message("u", "user"), terminal.message]));
+    await act(async () => { await hook.result.current.retryNetwork(); });
+    expect(seen[1]).toEqual({ key: seen[0]?.key, body: { ...base, context: { screen } } });
+    expect(seen[2]).toEqual(seen[1]);
+    hook.unmount();
+  });
+});
+
 describe("páginas cronológicas del runtime", () => {
   it("notifica la admisión al recibir 2xx antes de start y no la repite al reconciliar", async () => {
     const hook = setup();

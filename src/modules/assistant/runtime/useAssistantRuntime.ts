@@ -4,7 +4,9 @@ import { matchQuery, useQuery, useQueryClient, type QueryClient, type QueryKey }
 import { ExportedMessageRepository, MessageNotSentError, useExternalStoreRuntime, type ExternalStoreAdapter, type ThreadMessageLike } from "@assistant-ui/react";
 import type { AssistantConversationResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
+import { assistantScreens } from "@/shared/api/generated/assistant-screens";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { isUuid } from "@/shared/lib/uuid";
 import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { assistantConversationQueryKey, assistantQueryKeyRoot, assistantStateQueryKey, fetchAssistantConversation, fetchAssistantState, sendAssistantMessageResponse, stopAssistantTurn, type AssistantScope } from "../api/assistant";
 import { decodeAssistantStream } from "../api/stream";
@@ -61,6 +63,24 @@ interface SendOperation {
   lifetime: AssistantLifetime;
   idempotencyKey?: string;
   admitted?: boolean;
+}
+
+// ADR 0060. La versión anterior conoce estas pantallas sin ficha. Retirar al cerrar su ventana de reversión.
+const previousScreenOnly = new Set([
+  "business.forms.entry", "business.forms.pdf", "business.forms.rules", "business.forms.suggestions",
+  "business.forms.documents.build", "business.forms.documents.detail", "business.forms.documents.entry",
+  "business.whatsapp.assistants.detail",
+]);
+
+function requestForPreviousServer(operation: SendOperation, error: unknown): SendAssistantMessageRequest | undefined {
+  if (!(error instanceof ApiError) || error.status !== 400 || error.code !== "Assistant.Context.Invalid") return;
+  const { context, choice } = operation.request;
+  if (choice || !context?.screen || !previousScreenOnly.has(context.screen)) return;
+  const { screen, record, filtered, unsaved } = context;
+  if (!record?.type || !isUuid(record.id) || record.parentId != null) return;
+  const declared = assistantScreens.find((item) => item.key === screen && item.access === operation.scope.access);
+  if (declared?.record?.type !== record.type) return;
+  return { ...operation.request, context: { screen, filtered, unsaved } };
 }
 
 interface StopOperation {
@@ -388,7 +408,8 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
   const stopMutation = useIdempotentMutation((operation: StopOperation, key) => stopAction.guarded(performStop)(operation, key), { meta: { ...stopAction.meta, handlesError: true }, sameOperation: (a, b) => a.lifetime === b.lifetime && a.turnId === b.turnId });
 
   const performSend = async (operation: SendOperation, key: string) => {
-    operation.idempotencyKey ??= key;
+    const firstAttempt = operation.idempotencyKey === undefined;
+    const idempotencyKey = operation.idempotencyKey ??= key;
     operation.lifetime.assertActive();
     if (lastOperation.current !== operation) throw ApiError.client(409, "Assistant.Runtime.OperationExpired");
     if (flightRef.current && flightRef.current.operationId !== operation.operationId && flightRef.current.lifetime === operation.lifetime) {
@@ -416,7 +437,18 @@ export function useAssistantRuntime({ scope, conversationId, enabled, blocksView
       ? { ...previous, phase: "reconciling" } : beginAssistantTurn(operation.conversationId, operation.request, operation.documentExample));
     let admitted = false;
     try {
-      const response = await sendAssistantMessageResponse(operation.scope, operation.conversationId, operation.request, operation.idempotencyKey, controller.signal);
+      const post = () => sendAssistantMessageResponse(operation.scope, operation.conversationId, operation.request, idempotencyKey, controller.signal);
+      const response = await post().catch((error: unknown) => {
+        // El 400 de contexto es previo a la admisión. Si ya hubo un corte, el cuerpo original pudo haberse admitido.
+        const compatible = firstAttempt && requestForPreviousServer(operation, error);
+        if (!compatible) throw error;
+        controller.signal.throwIfAborted();
+        operation.lifetime.assertActive();
+        // Un reintento manual de red debe reproducir exactamente el último cuerpo enviado con esta clave.
+        operation.request = compatible;
+        setRuntimeData(client, turnKey, beginAssistantTurn(operation.conversationId, compatible, operation.documentExample));
+        return post();
+      });
       controller.signal.throwIfAborted();
       operation.lifetime.assertActive();
       admitted = true;
