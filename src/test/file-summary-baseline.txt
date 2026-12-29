@@ -241,7 +241,6 @@ src/modules/forms/lib/formDesignViews.ts
 src/modules/forms/lib/formDraft.ts
 src/modules/forms/lib/formDraftLogic.ts
 src/modules/forms/lib/formLifecycle.ts
-src/modules/forms/lib/formPublication.ts
 src/modules/forms/lib/formTabs.ts
 src/modules/forms/lib/formula.ts
 src/modules/forms/lib/officialPreview.ts

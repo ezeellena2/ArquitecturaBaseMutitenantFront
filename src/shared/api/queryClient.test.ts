@@ -7,6 +7,7 @@ import { ApiError } from "./ApiError";
 import { clearAccessError, getAccessError } from "./accessErrorStore";
 import { actionErrorMessage } from "./errorMessage";
 import { createQueryClient, queryClient } from "./queryClient";
+import { currentUserQueryKey } from "./queryKeys";
 
 beforeAll(async () => {
   await configureI18n([
@@ -262,6 +263,62 @@ describe("bloqueo de la vista por un 403", () => {
     await lateSave;
 
     expect(getAccessError()).toBeNull();
+  });
+});
+
+describe("sesión de los avisos de una mutación", () => {
+  const origin = { id: "ana", access: "business", activeTenantId: "empresa-a" };
+  const serverError = new ApiError(500, { code: "General.Unexpected", traceId: "trace-a" });
+
+  it.each([
+    { change: "organización", next: { ...origin, activeTenantId: "empresa-b" } },
+    { change: "cuenta", next: { ...origin, id: "bea" } },
+  ])("no ofrece copiar ni reenviar si la respuesta llega tras cambiar de $change", async ({ next }) => {
+    const show = vi.spyOn(toast, "error");
+    queryClient.setQueryData(currentUserQueryKey, origin);
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const save = vi.fn(async (error: ApiError) => { await gate; throw error; });
+    const pending = [serverError, ApiError.network()].map(error =>
+      new MutationObserver(queryClient, { mutationFn: save }).mutate(error).catch((failure: unknown) => failure));
+    await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    queryClient.clear();
+    queryClient.setQueryData(currentUserQueryKey, next);
+    release();
+    expect(await Promise.all(pending)).toEqual([serverError, expect.objectContaining({ isNetworkError: true })]);
+    expect(show).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])("las acciones retenidas sobreviven al vencimiento solo en la sesión original (reinicio %s)", async reset => {
+    const show = vi.spyOn(toast, "error");
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    queryClient.setQueryData(currentUserQueryKey, origin);
+    const save = vi.fn().mockRejectedValueOnce(serverError).mockRejectedValueOnce(ApiError.network()).mockResolvedValue("ok");
+    for (const value of ["uno", "dos"]) {
+      const mutation = queryClient.getMutationCache().build(queryClient, { mutationFn: save, gcTime: 0 });
+      await mutation.execute(value).catch(() => undefined);
+    }
+    await vi.waitFor(() => expect(queryClient.getMutationCache().getAll()).toHaveLength(0));
+    const [copy, retry] = show.mock.calls.map(([, options]) => options?.action);
+    expect(copy).toMatchObject({ label: "Copiar código" });
+    expect(retry).toMatchObject({ label: "Reintentar" });
+    if (reset) {
+      queryClient.clear();
+      queryClient.setQueryData(currentUserQueryKey, origin);
+    }
+    for (const action of [copy, retry]) {
+      if (!action || typeof action !== "object" || !("onClick" in action)) throw new Error("Falta la acción del aviso.");
+      await Reflect.apply(action.onClick, undefined, []);
+    }
+    if (reset) {
+      expect(writeText).not.toHaveBeenCalled();
+      expect(save).toHaveBeenCalledTimes(2);
+    } else {
+      expect(writeText).toHaveBeenCalledWith("trace-a");
+      await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(3));
+      expect(save.mock.calls[2]?.[0]).toBe("dos");
+    }
   });
 });
 

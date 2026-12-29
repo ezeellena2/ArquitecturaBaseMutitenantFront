@@ -1,3 +1,4 @@
+/** Unifica el destino, los avisos y los motivos de bloqueo que muestran la ficha y el diálogo al publicar un formulario. */
 import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
@@ -421,6 +422,11 @@ export function publishDisabledReason({
     return t("forms:publication.reasons.noConnectedNumber");
   }
   return undefined;
+}
+
+/** Destino que anuncia la ficha hasta que el servidor comprueba la publicación. */
+export function showsAppOnlyDestination(form: Pick<FormDetailResponse, "appOnly" | "whatsAppConnected">): boolean {
+  return form.appOnly === true || form.whatsAppConnected === false;
 }
 
 /**

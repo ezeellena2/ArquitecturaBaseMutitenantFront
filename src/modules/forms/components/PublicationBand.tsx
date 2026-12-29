@@ -26,6 +26,7 @@ import type {
 import {
   formPublishDisabledReason,
   isPublicationInProgress,
+  showsAppOnlyDestination,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
 import { FormWhatsAppStatus } from "./FormWhatsAppStatus";
@@ -296,7 +297,7 @@ export function PublicationBand({
       onClick={onOpenPublish}
     >
       {deactivated ? <RotateCcw aria-hidden="true" className="size-4" /> : <Rocket aria-hidden="true" className="size-4" />}
-      {deactivated ? t("forms:forms.actions.reactivate") : t(form.appOnly || form.whatsAppConnected === false
+      {deactivated ? t("forms:forms.actions.reactivate") : t(showsAppOnlyDestination(form)
         ? "forms:publication.destination.publishApp" : "forms:publication.publish")}
     </Button>
   );

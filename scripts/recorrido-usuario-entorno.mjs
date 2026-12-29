@@ -117,6 +117,13 @@ const organizationOrders = {
 };
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
 
+// El control del back comprueba además que la opción haya salido por ese número para esa persona.
+function validReply({ type, id }) {
+  if (typeof id !== "string") return false;
+  if (type === "list") return /^bot\.option\.[0-9a-f]{32}$/.test(id) || /^document:(?!0{32})[0-9a-f]{32}:[0-9]$/.test(id);
+  return type === "button" && (botButtons.includes(id) || /^assistant:(?!0{32})[0-9a-f]{32}:[012]$/.test(id));
+}
+
 const formFieldKey = /^(?:field_[0-9a-f]{32}(?:_r(?:10|[0-9]))?|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 const itemFieldKey = /_r(?:10|[0-9])$/i;
 const formFileFieldKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -167,8 +174,8 @@ function organizationOrder(kind, scenario, extra) {
   const { text, reply } = extra;
   assert.ok((text === undefined) !== (reply === undefined), "Lo que entra es un texto o una respuesta, nunca los dos.");
   if (text !== undefined) assert.ok(typeof text === "string" && text.trim().length > 0 && text.length <= 200 && !/\p{Cc}/u.test(text), "El texto va en una línea, hasta 200.");
-  else assert.ok(Object.keys(reply ?? {}).every((key) => key === "type" || key === "id")
-    && (reply.type === "list" ? /^bot\.option\.[0-9a-f]{32}$/.test(reply.id) : reply.type === "button" && botButtons.includes(reply.id)), "La respuesta no es una que ofrece el bot.");
+  else assert.ok(reply && Object.keys(reply).every((key) => key === "type" || key === "id")
+    && validReply(reply), "La respuesta no es una que ofrece el bot.");
 }
 
 export function createWhatsAppControl(command) {
@@ -193,7 +200,7 @@ export function createWhatsAppControl(command) {
 }
 
 /** Usa exactamente el AppHost/base efímera/pickup del E2E real; jamás detiene un AppHost ajeno. */
-export async function createEnvironment({ build = true } = {}) {
+export async function createEnvironment({ build = true, stage = null } = {}) {
   const { stdout } = await aspire(["ps", "--format", "Json", "--non-interactive"]);
   assert.equal(JSON.parse(stdout).length, 0, "Hay un AppHost activo; no se puede ocupar su puerto ni detenerlo.");
   const directory = await mkdtemp(path.join(os.tmpdir(), "arquitecturabase-recorrido-"));
@@ -222,6 +229,7 @@ export async function createEnvironment({ build = true } = {}) {
     started = true;
     await aspire(["run", "--detach", "--no-build", "--non-interactive", "--nologo", "--format", "Json", "--apphost", appHostProject], {
       ...process.env, MT_E2E_ISOLATED: "1", MT_E2E_BUSINESS_EMAIL: businessEmail,
+      MT_E2E_MENU_WHATSAPP: stage === "menu-whatsapp" || stage === "fotos-whatsapp" ? "1" : "0",
       MT_E2E_PICKUP_DIR: directory, MT_E2E_READY_FILE: readyFile,
     });
     await waitFile(readyFile);
