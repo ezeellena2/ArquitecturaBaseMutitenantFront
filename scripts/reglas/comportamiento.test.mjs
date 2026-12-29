@@ -10,7 +10,7 @@ test("solo las fuentes vinculadas activan Vitest", () => {
   assert.deepEqual(seleccionar(["src/shared/api/generated/index.ts","docs/rules/formatos.md",
     "src/other/useEditForm.ts","src/shared/hooks/useEditForm.test.tsx"]), []);
   assert.deepEqual(seleccionar(["src/shared/hooks/useEditForm.ts"]).map(p=>p.caso), [7]);
-  assert.deepEqual(seleccionar(["src/shared/api/useIdempotentMutation.ts"]).map(p=>p.caso), [14]);
+  assert.deepEqual(seleccionar(["src/shared/api/useIdempotentMutation.ts"]).map(p=>p.caso), [14, "F1/F6/E14"]);
   assert.deepEqual(seleccionar(["src/shared/ui/fields/PercentField.tsx"]).map(p=>p.caso), [18]);
 });
 
@@ -38,10 +38,12 @@ test("cada caso del front selecciona solo su prueba por ruta exacta", () => {
   ];
   for (const [i,[fuente,archivo]] of pares.entries()) {
     const ruta = "src/"+fuente;
-    assert.deepEqual(seleccionar([ruta,ruta]).map(p=>[p.caso,p.prueba]), [["F"+(i+1),"src/"+archivo]]);
+    const esperadas = [["F"+(i+1),"src/"+archivo]];
+    if (i === 0 || i === 5) esperadas.push(["F1/F6/E14", "src/auth/AuthProvider.test.tsx"]);
+    assert.deepEqual(seleccionar([ruta,ruta]).map(p=>[p.caso,p.prueba]), esperadas);
     assert.deepEqual(seleccionar(["src/"+archivo,"src/otra/"+fuente,"src/"+fuente+".bak"]), []);
   }
-  assert.equal(seleccionar(pares.map(([fuente])=>"src/"+fuente)).length,pares.length);
+  assert.equal(seleccionar(pares.map(([fuente])=>"src/"+fuente)).length,pares.length + 1);
 });
 
 test("la vista previa y la ejecución usan solo lo preparado, incluso con un archivo parcial", t => {
@@ -77,4 +79,32 @@ test("la vista previa y la ejecución usan solo lo preparado, incluso con un arc
   git("add","--","src/shared/api/httpClient.ts");
   assert.throws(()=>correr(),/httpClient\.auth\.test\.ts/);
   assert.deepEqual(readdirSync(join(dir,".local")),[]);
+});
+
+test("F1/F6/E14 cubren la sesión, sus esperas y los reintentos una sola vez", () => {
+  const fuentes = [
+    "tenancy/useSwitchAccess.ts",
+    "auth/sessionScope.ts",
+    "auth/AuthProvider.tsx",
+    "auth/sessionHold.ts",
+    "auth/SessionEndedDialog.tsx",
+    "auth/legalHold.ts",
+    "auth/LegalAcceptanceDialog.tsx",
+    "auth/legalAcceptedChannel.ts",
+    "app/providers.tsx",
+    "shared/api/httpClient.ts",
+    "shared/api/useIdempotentMutation.ts",
+    "shared/api/recentAuthentication.ts",
+    "shared/platform/RecentAuthenticationDialog.tsx"
+  ];
+  const sesion = rutas => seleccionar(rutas).filter(p => p.prueba === "src/auth/AuthProvider.test.tsx");
+  for (const fuente of fuentes) assert.equal(sesion(["src/" + fuente]).length, 1, fuente);
+  assert.equal(sesion(fuentes.map(f => "src/" + f)).length, 1);
+  assert.equal(sesion(["src/otro/httpClient.ts", "src/auth/AuthProvider.test.tsx"]).length, 0);
+});
+
+test("las propuestas de alta y edición cubren también las esperas de sesión", () => {
+  const propuesta = "src/shared/assistant-actions/useAssistantProposal";
+  for (const ruta of [propuesta+".ts", "src/auth/sessionScope.ts"])
+    assert.ok(seleccionar([ruta]).some(p => p.prueba === propuesta+".test.tsx"));
 });
