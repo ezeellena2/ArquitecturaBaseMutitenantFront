@@ -205,6 +205,20 @@ test("las órdenes de la E11 llevan solo la organización, un texto o una respue
   assert.equal(calls.length, sent + 1);
 });
 
+test("el control del menú distingue una lista de un botón y rechaza identificadores no válidos antes del webhook", async () => {
+  const calls = [];
+  const control = environment.createWhatsAppControl(async (_, request) => { calls.push(request); return { ok: true }; });
+  const send = await control.begin("menu-1440", "+5491134567801");
+  const button = { type: "button", id: `assistant:${"b".repeat(32)}:1` };
+  const row = { type: "list", id: `document:${"a".repeat(32)}:9` };
+  for (const reply of [button, row]) await send("orgInbound", { reply });
+  for (const reply of [{ ...row, type: "button" }, { ...button, type: "list" }, { ...button, id: button.id + "0" },
+    { ...row, id: `document:${"0".repeat(32)}:0` }, { ...button, id: button.id.replace(":1", ":3") }]) {
+    await assert.rejects(send("orgInbound", { reply }), /ofrece el bot/u);
+  }
+  assert.deepEqual(calls.slice(1).map(({ reply }) => reply), [button, row]);
+});
+
 test("E23 mantiene el cursor de cada persona al reutilizar el número aislado y admite el audio sintético", async () => {
   const orders = [];
   const control = environment.createWhatsAppControl(async (_namespace, order) => { orders.push(order); return { ok: true }; });
