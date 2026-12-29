@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { act, type ComponentType, type ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterAll, describe, expect, it } from "vitest";
-import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUserQueryKey, fetchCurrentUser } from "@/auth/useCurrentUser";
 import { BusinessLayout } from "@/layouts/BusinessLayout";
 import { PlatformLayout } from "@/layouts/PlatformLayout";
 import { createQueryClient } from "@/shared/api/queryClient";
@@ -31,9 +31,10 @@ function mount(me: MeResponse, fixture: Parameters<typeof fixtureAuth>[0], path:
     http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({ items: [], counts: { untaken: 0 } })));
   const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
   client.setQueryData(currentUserQueryKey, me);
-  return render(<AppProviders client={client} authContext={fixtureAuth(fixture)}>
+  render(<AppProviders client={client} authContext={fixtureAuth(fixture)}>
     <MemoryRouter initialEntries={[path]}><Layout><h1>{"Vista de prueba"}</h1></Layout></MemoryRouter>
   </AppProviders>);
+  return client;
 }
 
 describe("los nombres de los módulos en el núcleo, recién abierta la app", () => {
@@ -47,12 +48,23 @@ describe("los nombres de los módulos en el núcleo, recién abierta la app", ()
   });
 
   it("al pasar a inglés, el menú de la organización sigue con los nombres de los módulos", async () => {
-    mount(owner, "business-e6-admin", "/org", BusinessLayout);
+    const client = mount(owner, "business-e6-admin", "/org", BusinessLayout);
+    // Como al guardar Mi cuenta, primero se relee el perfil y después se aplica su idioma.
+    async function applyCulture(culture: string) {
+      server.use(meHandlerFor({ ...owner, culture }));
+      await act(async () => {
+        const fresh = await client.fetchQuery({ queryKey: currentUserQueryKey, queryFn: fetchCurrentUser, staleTime: 0 });
+        await changeCulture(fresh.culture);
+      });
+    }
     await waitFor(() => expect(effectiveCulture()).toBe("es-AR"));
-    await act(async () => { await changeCulture("en-US"); });
+    expect(await screen.findByRole("button", { name: "Gestión de formularios" })).toBeVisible();
+    await applyCulture("en-US");
     expect(await screen.findByRole("button", { name: "Form management" })).toBeVisible();
     expect(screen.getByRole("button", { name: "WhatsApp" })).toBeVisible();
-    await act(async () => { await changeCulture("es-AR"); });
+    expect(effectiveCulture()).toBe("en-US");
+    await applyCulture("es-AR");
+    expect(await screen.findByRole("button", { name: "Gestión de formularios" })).toBeVisible();
     localStorage.clear();
   });
 

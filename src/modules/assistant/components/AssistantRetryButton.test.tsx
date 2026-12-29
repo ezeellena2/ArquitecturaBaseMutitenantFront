@@ -6,12 +6,12 @@ import { AssistantRetryButton } from "./AssistantRetryButton";
 afterEach(() => vi.useRealTimers());
 
 it("respeta RetryAfter y sólo reenvía cuando la persona pulsa Reintentar", async () => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "performance"] });
   const onRetry = vi.fn();
-  await act(async () => { renderWithProviders(<AssistantRetryButton retryAfter={60} pending={false} onRetry={onRetry} />); await vi.advanceTimersByTimeAsync(0); });
-  expect(screen.getByRole("button").textContent).toMatch(/1 min/u);
-  expect(screen.getByRole("button")).toBeDisabled();
-  fireEvent.click(screen.getByRole("button"));
+  renderWithProviders(<AssistantRetryButton retryAfter={60} pending={false} onRetry={onRetry} />);
+  const button = await screen.findByRole("button", { name: /1 min/u });
+  expect(button).toBeDisabled();
+  fireEvent.click(button);
   expect(onRetry).not.toHaveBeenCalled();
   act(() => { vi.advanceTimersByTime(60_000); fireEvent.focus(window); });
   expect(screen.getByRole("button", { name: "Reintentar" })).toBeEnabled();
