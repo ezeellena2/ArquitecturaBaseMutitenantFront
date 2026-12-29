@@ -1,8 +1,14 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { OtpInput } from "./OtpInput";
+
+function EditableCode({ initial = "123456" }: { initial?: string }) {
+  const [code, setCode] = useState(initial);
+  return <OtpInput length={6} value={code} onChange={setCode} label="Código" invalid={code === initial} />;
+}
 
 describe("OtpInput", () => {
   // Tableros Ingreso y Registro (y sus M-*): seis casillas a todo el ancho, de 44, radio 8 y número de 22, también en el
@@ -73,6 +79,43 @@ describe("OtpInput", () => {
     fireEvent.change(third, { target: { value: "5" } });
     expect(onChange).toHaveBeenLastCalledWith("5");
     expect(screen.getByRole("textbox", { name: "Código 2" })).toHaveFocus();
+  });
+
+  it("corrige un código rechazado sin desplazar cifras al escribir, borrar, pegar o autocompletar", async () => {
+    const user = userEvent.setup();
+    render(<EditableCode />);
+    const boxes = screen.getAllByRole("textbox");
+    await user.click(boxes[2]);
+    await user.keyboard("8");
+    expect(boxes.map((box) => (box as HTMLInputElement).value)).toEqual(["1", "2", "8", "4", "5", "6"]);
+    expect(boxes[3]).toHaveFocus();
+    await user.click(boxes[0]);
+    await user.keyboard("9");
+    expect(boxes[1]).toHaveFocus();
+    ["9", "2", "8", "4", "5", "6"].forEach((digit, index) => expect(boxes[index]).toHaveValue(digit));
+
+    // Dos huecos seguidos y uno al principio. Pegar el código entero los reemplaza.
+    await user.click(boxes[3]);
+    await user.keyboard("{Backspace}{Backspace}");
+    expect(boxes[2]).toHaveFocus();
+    expect(boxes[2]).toHaveValue("");
+    expect(boxes[3]).toHaveValue("");
+    expect(boxes[4]).toHaveValue("5");
+    await user.click(boxes[0]);
+    await user.keyboard("{Delete}");
+    expect(boxes[0]).toHaveValue("");
+    expect(boxes[1]).toHaveValue("2");
+    await user.click(boxes[3]);
+    await user.paste("98 76 54");
+    ["9", "8", "7", "6", "5", "4"].forEach((digit, index) => expect(boxes[index]).toHaveValue(digit));
+    expect(boxes[5]).toHaveFocus();
+
+    // El teclado del teléfono puede emitir solo input, incluso antes de la cifra previa.
+    fireEvent.input(boxes[2], { target: { value: "87" }, data: "8", inputType: "insertText" });
+    expect(boxes[2]).toHaveValue("8");
+    expect(boxes[0]).toHaveValue("9");
+    fireEvent.input(boxes[0], { target: { value: "987654" }, inputType: "insertReplacementText" });
+    ["9", "8", "7", "6", "5", "4"].forEach((digit, index) => expect(boxes[index]).toHaveValue(digit));
   });
 
   // Cuenta-Verificar y M-Cuenta-Verificar (`.p-otp.mal`, `.ap-cod6.mal`): en un diálogo, el código incorrecto marca solo
