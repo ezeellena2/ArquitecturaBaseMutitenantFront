@@ -222,7 +222,8 @@ function Editor({ account, read, readOnly, organization, reload }: {
       summary={phone ? summary : [organization, summary].join(" · ")} footerActions phoneBody="gray"
       actions={!readOnly ? <>
         <Button type="button" variant="outline" disabled={disabled} onClick={() => discard(read)}>{t("discard")}</Button>
-        <Button type="submit" form="brand-editor" disabled={!isDirty || checking} pending={isPending}>{t("save")}</Button>
+        <Button type="submit" form="brand-editor" disabled={!isDirty} pending={isPending || checking}
+          pendingLabel={checking ? t("save") : undefined}>{t("save")}</Button>
       </> : undefined}>
       <div className="@container flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3">
         {edit.formError}

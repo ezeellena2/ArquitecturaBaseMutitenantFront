@@ -381,12 +381,16 @@ describe("Marca de la organización", () => {
       expect(button("Terracota")).toBeDisabled();
       expect(button(/Usar.*Tomás Acosta/)).toBeDisabled();
       expect(save()).toBeDisabled();
+      expect(save()).toHaveAttribute("aria-busy", "true");
+      await user.click(save());
       expect(writes).toEqual([]);
       expect(applied).toEqual([]);
     } finally { release(); }
     await waitFor(async () => expect(await code()).toHaveValue("#A4452C"));
     expect(await code()).toBeEnabled();
     expect(button(/^Letra/)).toHaveTextContent("Inter");
+    expect(save()).toBeEnabled();
+    expect(save()).not.toHaveAttribute("aria-busy");
     expect(writes).toEqual([]);
     expect(applied).toEqual([]);
     await user.click(save());
