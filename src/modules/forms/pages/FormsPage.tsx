@@ -39,7 +39,8 @@ import {
 } from "../api/forms";
 import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse, FormWorkflowSearchQuery, PagedPendingFormApprovals } from "../api/types";
 import { fetchPendingFormApprovals, pendingFormApprovalsQueryKey } from "../api/workflow";
-import { canStartAuthoring, useStartAuthoring } from "../assistant/startAuthoring";
+import { canStartAuthoring } from "../assistant/startAuthoring";
+import { useStartAuthoring } from "../assistant/useStartAuthoring";
 import {
   compactRow,
   createApprovalColumns,

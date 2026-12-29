@@ -6,7 +6,8 @@ import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ConversationTopicsPage } from "@/shared/ui/ConversationTopicsPage";
 import { missingFormTopics } from "../api/missingTopics";
-import { canStartAuthoring, useStartAuthoring } from "../assistant/startAuthoring";
+import { canStartAuthoring } from "../assistant/startAuthoring";
+import { useStartAuthoring } from "../assistant/useStartAuthoring";
 import { dismissMissingFormAction, formsPath } from "../registration";
 
 /** Permite revisar los temas detectados en consultas y elegir cuáles convertir en formularios. */
