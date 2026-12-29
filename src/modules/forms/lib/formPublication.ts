@@ -423,6 +423,11 @@ export function publishDisabledReason({
   return undefined;
 }
 
+/** Destino que anuncia la ficha hasta que el servidor comprueba la publicación. */
+export function showsAppOnlyDestination(form: Pick<FormDetailResponse, "appOnly" | "whatsAppConnected">): boolean {
+  return form.appOnly === true || form.whatsAppConnected === false;
+}
+
 /**
  * El motivo de «Publicar en WhatsApp», o de «Reactivar» en un dado de baja (E17, 175), apagado en la ficha: lo de la ficha
  * más lo que sabe el editor de su borrador y de un intento sin respuesta. Lo usan la banda y el ⋮ del teléfono.
