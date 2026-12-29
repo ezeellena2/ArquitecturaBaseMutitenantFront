@@ -1,4 +1,4 @@
-import { useId, useRef, type ChangeEvent, type ClipboardEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type ChangeEvent, type ClipboardEvent, type KeyboardEvent } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Input } from "./input";
 
@@ -63,53 +63,57 @@ export function OtpInput({
   const marked = markedProp ?? (invalid || Boolean(error));
   const describedBy = [hintId, error ? errorId : null].filter(Boolean).join(" ") || undefined;
   const normalizedValue = value.replace(/\D/gu, "").slice(0, length);
-  const digits = normalizedValue.padEnd(length, " ").split("");
+  // El formulario recibe solo números. Guardamos la posición de cada uno, nunca una segunda
+  // copia del código. Al reenviar, el valor vacío del formulario deja todas las casillas libres.
+  const [positions, setPositions] = useState<number[]>([]);
+  const digits = Array<string>(length).fill("");
+  for (let i = 0; i < normalizedValue.length; i++) {
+    digits[positions.length === normalizedValue.length ? positions[i] : i] = normalizedValue[i];
+  }
 
   function focusBox(index: number) {
     boxes.current[Math.min(Math.max(index, 0), length - 1)]?.focus();
   }
 
+  function update(next: string[], focus: number) {
+    setPositions(next.flatMap((digit, i) => digit ? [i] : []));
+    onChange(next.join(""));
+    focusBox(focus);
+  }
+
+  function write(index: number, text: string) {
+    const entered = text.replace(/\D/gu, "").slice(0, length);
+    if (!entered) return;
+    // Un código entero reemplaza todo. Una corrección empieza en la casilla elegida,
+    // sin saltarse casillas al iniciar la carga.
+    const start = !normalizedValue || entered.length === length ? 0 : index;
+    const next = [...digits];
+    for (let i = 0; i < entered.length && start + i < length; i++) next[start + i] = entered[i];
+    update(next, start + entered.length);
+  }
+
+  function clear(index: number) {
+    update(digits.with(index, ""), index);
+  }
+
   function handleChange(index: number, event: ChangeEvent<HTMLInputElement>) {
-    const entered = event.target.value.replace(/\D/gu, "").slice(0, length);
-
-    if (entered.length > 1) {
-      onChange(entered);
-      focusBox(entered.length);
-      return;
-    }
-
-    if (!entered) {
-      if (event.target.value === "" && index < normalizedValue.length) {
-        onChange(normalizedValue.slice(0, index) + normalizedValue.slice(index + 1));
-      }
-      return;
-    }
-
-    const writeIndex = Math.min(index, normalizedValue.length);
-    const next = normalizedValue.slice(0, writeIndex) + entered + normalizedValue.slice(writeIndex + 1);
-    onChange(next);
-    focusBox(writeIndex + 1);
+    const input = event.nativeEvent as InputEvent;
+    // En el teléfono puede no haber keydown. El valor del campo también incluye la cifra anterior.
+    if (!event.target.value) clear(index);
+    else write(index, input.data ?? event.target.value);
   }
 
   function handleKeyDown(index: number, event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key !== "Backspace") return;
+    if (event.key !== "Backspace" && event.key !== "Delete") return;
     event.preventDefault();
-    const eraseIndex = Math.min(index, normalizedValue.length - 1);
-    if (eraseIndex < 0) return;
-    onChange(normalizedValue.slice(0, eraseIndex) + normalizedValue.slice(eraseIndex + 1));
-    focusBox(eraseIndex);
+    const target = event.key === "Backspace" && !digits[index] ? index - 1 : index;
+    if (digits[target]) clear(target);
+    else if (target >= 0) focusBox(target);
   }
 
-  function handlePaste(event: ClipboardEvent<HTMLInputElement>) {
-    const pasted = event.clipboardData.getData("text").replace(/\D/gu, "").slice(0, length);
-
-    if (!pasted) {
-      return;
-    }
-
+  function handlePaste(index: number, event: ClipboardEvent<HTMLInputElement>) {
     event.preventDefault();
-    onChange(pasted);
-    focusBox(pasted.length);
+    write(index, event.clipboardData.getData("text"));
   }
 
   return (<>
@@ -125,14 +129,14 @@ export function OtpInput({
           inputMode="numeric"
           autoComplete={index === 0 ? "one-time-code" : "off"}
           autoFocus={index === 0 ? autoFocus : undefined}
-          maxLength={index === 0 ? length : 1}
+          maxLength={index === 0 ? length : 2}
           disabled={disabled}
           aria-label={`${label} ${index + 1}`}
           aria-invalid={marked ? true : undefined}
-          value={digit.trim()}
+          value={digit}
           onChange={(event) => handleChange(index, event)}
           onKeyDown={(event) => handleKeyDown(index, event)}
-          onPaste={handlePaste}
+          onPaste={(event) => handlePaste(index, event)}
           // Apagadas y marcadas (el bloqueo del ingreso, tablero Ingreso): el borde rojo sobre el gris de apagadas.
           className={cn(layout[variant].box, "border-[var(--borde2)] p-0 text-center font-semibold max-md:px-0 aria-invalid:border-[var(--peligro)] disabled:border-[var(--borde2)] disabled:bg-[var(--s2)] disabled:text-[var(--t3)] disabled:opacity-100 disabled:aria-invalid:border-[var(--peligro)]")}
         />

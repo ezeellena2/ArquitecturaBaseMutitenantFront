@@ -64763,7 +64763,7 @@ export interface components {
         };
         /**
          * @description Un aviso. `Id` es estable y sale de la fuente: si el aviso cambia («3 por aprobar» pasa a 4), cambia de id y vuelve a
-         *     contar. `Kind` es una clave abierta que suma cada área; el front arma el texto con `Kind` y `Params`, en el
+         *     contar. `Kind` es una clave abierta que suma cada área; el front anterior arma el texto con `Kind` y `Params`, en el
          *     idioma de quien mira. `Link` es la ruta del front donde se resuelve. La fuente lo entrega sin leer; el servicio marca
          *     `Read`.
          */
@@ -64777,6 +64777,8 @@ export interface components {
             occurredAtUtc: string;
             link: string;
             read: boolean;
+            text?: string;
+            group?: string;
         };
         /**
          * @description La campana de quien mira, en los tres accesos: hasta 50 avisos, del más nuevo al más viejo. Los avisos se arman al leer,
@@ -64787,6 +64789,7 @@ export interface components {
             items: components["schemas"]["NotificationItem"][];
             /** Format: int32 */
             unread: number;
+            missing?: string[];
         };
         OrganizationAssistantSettingsResponse: {
             mode: components["schemas"]["AssistantMode"];
