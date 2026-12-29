@@ -786,6 +786,36 @@ it.each([
   expect(within(dialog).getByRole("button", { name: "Publicar versión 4" })).toHaveAttribute("aria-disabled", "true");
 });
 
+it.each([
+  { whatsAppConnected: false, inicial: "la app", appOnly: true, final: "la app" },
+  { whatsAppConnected: true, inicial: "WhatsApp", appOnly: false, final: "WhatsApp" },
+  { whatsAppConnected: false, inicial: "la app", appOnly: false, final: "WhatsApp" },
+  { whatsAppConnected: true, inicial: "WhatsApp", appOnly: true, final: "la app" },
+])("anuncia $inicial al abrir y $final al terminar la comprobación", async ({ whatsAppConnected, inicial, appOnly, final }) => {
+  const checked = gateOf();
+  const form = makeForm({
+    prefixLocked: false, activeVersion: null, appOnly: false, whatsAppConnected, hasConnectedNumber: whatsAppConnected,
+  });
+  server.use(
+    http.get("/api/organization/forms/f-visita", () => HttpResponse.json(form)),
+    http.post("/api/organization/forms/f-visita/publication-checks", async () => {
+      await checked.opened;
+      return HttpResponse.json(makeCheck({ nextVersionNumber: 1, changes: [], appOnly, hasConnectedNumber: !appOnly }));
+    }),
+  );
+  const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+  await user.click(await screen.findByRole("button", { name: `Publicar en ${inicial}` }));
+  const dialog = await screen.findByRole("dialog");
+  try {
+    expect(within(dialog).getByRole("button", { name: /Comprobando…/ })).toHaveAttribute("aria-busy", "true");
+    expect(dialog).toHaveAccessibleName(`Publicar la versión 1 en ${inicial}`);
+  } finally {
+    checked.release();
+  }
+  expect(await within(dialog).findByText(appOnly ? "Solo en la app" : "En la app y por WhatsApp")).toBeVisible();
+  expect(dialog).toHaveAccessibleName(`Publicar la versión 1 en ${final}`);
+});
+
 it("guarda el cambio a Solo en la app, vuelve a comprobar y recibe la publicación final 200", async () => {
   let current = makeForm({ whatsAppConnected: true });
   let puts = 0;

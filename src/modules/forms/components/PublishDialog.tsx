@@ -34,6 +34,7 @@ import { formPublicationInProgressId, formPublicationIssues } from "../errors";
 import {
   formatPublicationIssue,
   formatPublicationWarning,
+  showsAppOnlyDestination,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
 
@@ -201,11 +202,12 @@ function PublishDialogSession({
   // sigue, y sin «No hay cambios»: los Flows viejos no se recuperan. Lo dice el chequeo (`reactivates`), no la ficha del
   // editor, que pudo abrirse antes de la baja (revisión de la E17); la ficha vale solo mientras el chequeo carga.
   const reactivating = check ? check.reactivates : form.deactivated != null;
+  const titleAppOnly = check?.appOnly ?? showsAppOnlyDestination(form);
   const dialogTitle = reactivating
     ? t("forms:publishDialog.reactivate.title", { name: form.name })
     : phone
       ? t("forms:publishDialog.titlePhone", { n: formattedVersion })
-      : t(appOnly ? "forms:publishDialog.titleApp" : "forms:publishDialog.title", { n: formattedVersion });
+      : t(titleAppOnly ? "forms:publishDialog.titleApp" : "forms:publishDialog.title", { n: formattedVersion });
   const confirmLabel = reactivating
     ? t("forms:publishDialog.reactivate.confirm", { n: formattedVersion })
     : t("forms:publishDialog.confirm", { n: formattedVersion });
