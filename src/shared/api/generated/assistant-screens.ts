@@ -972,6 +972,32 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.helpdesk.new",
+    "access": "business",
+    "route": "/org/soporte/nuevo",
+    "module": "helpdesk",
+    "permissions": [
+      "helpdesk.request"
+    ],
+    "helpTopics": [
+      "helpdesk.new"
+    ],
+    "texts": {
+      "es": {
+        "name": "Nuevo pedido de soporte",
+        "asks": [
+          "¿Quién puede ver mi pedido?"
+        ]
+      },
+      "en": {
+        "name": "New support request",
+        "asks": [
+          "Who can see my request?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.integrations",
     "access": "business",
     "route": "/org/configuracion/integraciones",
@@ -2946,6 +2972,7 @@ export const assistantScreenKeys = [
   "business.forms.rules",
   "business.forms.settings",
   "business.forms.suggestions",
+  "business.helpdesk.new",
   "business.integrations",
   "business.integrations.connect",
   "business.integrations.detail",

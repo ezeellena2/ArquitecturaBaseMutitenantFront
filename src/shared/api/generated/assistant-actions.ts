@@ -968,6 +968,42 @@ export const assistantActions: readonly AssistantActionContract[] = [
     ]
   },
   {
+    "id": "helpdesk.create",
+    "version": 1,
+    "kind": "create",
+    "requirement": {
+      "kind": "organization",
+      "permission": "helpdesk.request"
+    },
+    "module": "helpdesk",
+    "saveRoute": "POST api/organization/helpdesk/requests",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "business.helpdesk.new",
+    "effect": "none",
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "type",
+        "type": "text",
+        "required": true,
+        "maxLength": 60
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": true,
+        "maxLength": 120
+      },
+      {
+        "name": "description",
+        "type": "longText",
+        "required": true,
+        "maxLength": 4000
+      }
+    ]
+  },
+  {
     "id": "missingforms.dismiss",
     "version": 1,
     "kind": "other",
@@ -1353,6 +1389,7 @@ export const assistantActionKeys = [
   "forms.remove@1",
   "forms.settings.edit@1",
   "forms.settings.edit@2",
+  "helpdesk.create@1",
   "missingforms.dismiss@1",
   "modules.request@1",
   "modules.withdraw@1",

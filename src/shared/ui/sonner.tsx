@@ -1,3 +1,4 @@
+/** Presenta los avisos comunes y sus acciones sin interrumpir el trabajo en curso. */
 "use client"
 
 import { useLayoutEffect } from "react"
@@ -60,8 +61,9 @@ export function toastError(message: string, options?: ToastErrorOptions): void {
 
 /// Un 5xx (tablero Avisos, «Error del servidor»): el aviso de error que queda, con «Copiar código». En la compu el botón
 /// va debajo del texto (`.aviso-codigo` en index.css); en el teléfono, al lado, como en M-Avisos. El código no se muestra.
-export function toastErrorWithCode(message: string, copyCode: { label: string; onClick: () => void }): void {
-  toastError(message, { action: copyCode, className: "aviso-codigo" })
+export function toastErrorWithCode(message: string, copyCode: { label: string; onClick: () => void },
+  report?: { label: string; onClick: () => void }): void {
+  toastError(message, { action: copyCode, ...(report ? { cancel: report, className: "aviso-reporte" } : { className: "aviso-codigo" }) })
 }
 
 /// Saca un aviso que ya no vale, por el `id` con que se mostró. Sin `id`, todos: los de otro perfil.

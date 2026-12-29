@@ -97,7 +97,7 @@ describe("BusinessHomePage", () => {
     }));
     renderRouteWithProviders("/org", { as: "visual-owner" });
     const region = await screen.findByRole("region", { name: "Para resolver" });
-    const detail = within(region).getByRole("button", { name: "delta.ejemplo.com" });
+    const detail = await within(region).findByRole("button", { name: "delta.ejemplo.com" });
     await user.click(detail);
     const dialog = await screen.findByRole("dialog", { name: "Pendiente" });
     expect(await within(dialog).findByText("delta.ejemplo.com")).toBeVisible();

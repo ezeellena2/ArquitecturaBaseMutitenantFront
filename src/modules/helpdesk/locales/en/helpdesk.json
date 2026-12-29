@@ -1,0 +1,14 @@
+{
+  "title": "Support",
+  "platformPermissionArea": "Platform support",
+  "platformPermissions": {
+    "platform.helpdesk.read": {
+      "name": "View the Support inbox",
+      "description": "View requests and screenshots from organizations, including private requests."
+    }
+  },
+  "settings": "Support settings",
+  "report": "Report a problem",
+  "created": "We received your request. Its number will be added automatically. You don’t need to send it again.",
+  "close": "Close"
+}

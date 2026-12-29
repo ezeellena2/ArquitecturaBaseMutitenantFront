@@ -132,6 +132,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   ├── en/  mismos archivos
     │   └── es/
     ├── modules/
+    │   ├── helpdesk/  pedidos de Soporte y gestión de Plataforma
     │   ├── integrations/  credenciales de Integraciones en organización y Plataforma
     │   │   ├── api/
     │   │   ├── components/
@@ -330,6 +331,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/modules/forms/components/pdf/` | Vista previa y descarga de PDF de Formularios (E21). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/pdf/PdfPage.tsx` | [AGENTS.md](../../src/modules/forms/components/pdf/AGENTS.md) |
 | `src/modules/forms/components/rules/` | Editor de reglas, acciones, condiciones e historial (E21). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/rules/RulesSection.tsx` | [AGENTS.md](../../src/modules/forms/components/rules/AGENTS.md) |
 | `src/modules/forms/components/templates/` | Catálogos, reglas de ejemplo, comprobante y publicación de plantillas (E22). | [Formularios](../rules/formularios.md), [Pantallas y UI](../rules/pantallas-y-ui.md) | `src/modules/forms/components/templates/TemplatePublication.tsx` | [AGENTS.md](../../src/modules/forms/components/templates/AGENTS.md) |
+| `src/modules/helpdesk/` | Pedidos de Soporte, bandeja y configuración de Plataforma. | [Soporte](../../../ArquitecturaBaseMutitenant/docs/plans/soporte/spec.md) | `src/modules/helpdesk/registration.ts` | [AGENTS.md](../../src/modules/helpdesk/AGENTS.md) |
 | `src/modules/integrations/` | Credenciales MCP, comentarios y avisos de vencimiento de la organización, y pestaña de administración en Plataforma. | [Integraciones MCP](../../../ArquitecturaBaseMutitenant/docs/features/mcp.md) | `src/modules/integrations/registration.ts` | [AGENTS.md](../../src/modules/integrations/AGENTS.md) |
 | `src/modules/whatsapp/` | Atención por WhatsApp (E11): números, chats, contactos, difusiones, bot, equipos, plantillas y Mensajes; cada área en su carpeta. | [docs/features/whatsapp.md](../../../ArquitecturaBaseMutitenant/docs/features/whatsapp.md) | `src/modules/whatsapp/registration.ts` | [AGENTS.md](../../src/modules/whatsapp/AGENTS.md) |
 | `src/shared/` | Componentes, hooks y servicios comunes a todas las áreas. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/shared/account/AddLoginMethodDialog.tsx` | [AGENTS.md](../../src/shared/AGENTS.md) |

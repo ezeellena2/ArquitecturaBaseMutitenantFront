@@ -62,7 +62,8 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
   const showLabels = !collapsed;
   // «Criterio · Menús» (Plat-WA-Chats): Inicio, Gestión y después las opciones de los módulos («WhatsApp»).
   const home = navigation.links.find((link) => !link.contributed);
-  const others = navigation.links.filter((link) => link !== home);
+  const others = navigation.links.filter((link) => link !== home && !link.footer);
+  const footer = navigation.links.filter((link) => link.footer);
   const inPanel = findNavigationPanelEntry(navigation, pathname) !== null;
   const isActive = (entry: NavigationLink) => entry.path === pathname || (!!entry.contributed && !inPanel && pathname.startsWith(`${entry.path}/`));
   const ManagementIcon = navigation.management?.icon;
@@ -130,8 +131,17 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
         })}
       </ul>
       {dynamicSections}
+      {footer.length > 0 && <ul className={cn(menuListClass, "mt-auto")}>
+        {footer.map(entry => <li key={entry.path} className={sidebarItemClass}>
+          <Link to={entry.path} aria-current={isActive(entry) ? "page" : undefined} title={collapsed ? t(entry.labelKey) : undefined}
+            className={cn(menuRowClass(isActive(entry)), collapsedRow)}>
+            <entry.icon aria-hidden="true" className="size-4.5 shrink-0" />
+            <span className={showLabels ? "" : "sr-only"}>{t(entry.labelKey)}</span>
+          </Link>
+        </li>)}
+      </ul>}
       {/* Abajo de todo, con una línea a todo el ancho del menú y aire arriba y abajo. */}
-      {navigation.administration ? <div className={cn(sidebarItemClass, "menu-pie mt-auto")}>
+      {navigation.administration ? <div className={cn(sidebarItemClass, "menu-pie", !footer.length && "mt-auto")}>
         <button type="button" aria-expanded={administrationOpen} aria-label={t(navigation.administration.labelKey)}
           title={collapsed ? t(navigation.administration.labelKey) : undefined} onClick={onToggleAdministration}
           className={cn(menuRowClass(administrationOpen), collapsedRow ?? "w-full text-left")}>

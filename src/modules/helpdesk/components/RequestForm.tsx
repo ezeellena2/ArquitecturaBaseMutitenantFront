@@ -1,0 +1,225 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Send } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useController } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { z } from "zod";
+import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
+import { schemaEnums } from "@/shared/api/generated/validation";
+import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
+import { applyApiErrorToForm } from "@/shared/api/formErrors";
+import type { MeResponse } from "@/shared/api/types";
+import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
+import { countOf } from "@/shared/format/countOf";
+import { useFormat } from "@/shared/format/useFormat";
+import { useEditForm } from "@/shared/hooks/useEditForm";
+import { useFileUpload } from "@/shared/hooks/useFileUpload";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useMountedRef } from "@/shared/hooks/useMountedRef";
+import { Button } from "@/shared/ui/button";
+import { CheckboxField } from "@/shared/ui/CheckboxField";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { FormError } from "@/shared/ui/FormError";
+import { FormField } from "@/shared/ui/FormField";
+import { FormSkeleton } from "@/shared/ui/FormSkeleton";
+import { EmailText } from "@/shared/ui/format/EmailText";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { Input } from "@/shared/ui/input";
+import { Picker } from "@/shared/ui/Picker";
+import { Section, SectionFields } from "@/shared/ui/Section";
+import { Textarea } from "@/shared/ui/textarea";
+import { requestAccess } from "../access";
+import {
+  createHelpdeskRequest, fetchHelpdeskLimits, helpdeskLimitsQueryKey, helpdeskQueryRoot,
+  requestDescriptionLimit, requestTitleLimit, sameHelpdeskOperation,
+} from "../api/helpdesk";
+import type { CreateHelpdeskRequest, HelpdeskLimitsResponse } from "../api/types";
+import { captureBytes, captureIssue } from "../lib/captures";
+import { RequestCaptures } from "./RequestCaptures";
+
+interface RequestFormProps {
+  onCancel: () => void;
+  onCreated: (id: string) => void;
+  reportProblem?: boolean;
+  screen?: string;
+  screenPath?: string;
+  lastTraceId?: string;
+  page?: {
+    setDirty: (dirty: boolean) => void;
+    registerCancel: (cancel: (() => void) | null) => void;
+    render: (body: ReactNode, actions?: ReactNode) => ReactNode;
+  };
+}
+
+/** La página y el panel comparten el borrador, nunca la identidad que lo abrió ni el contenido de otra pantalla. */
+export function RequestForm(props: RequestFormProps) {
+  const { data: me } = useCurrentUser();
+  if (!me?.activeTenantId || requestAccess(me) !== "allowed") return null;
+  return <AuthorizedRequest key={JSON.stringify([me.id, me.activeTenantId, props.screenPath, props.lastTraceId])} {...props} me={me} />;
+}
+
+function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
+  const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
+  const { page, me } = props;
+  const limits = useQuery({
+    queryKey: [...helpdeskLimitsQueryKey, me.activeTenantId, me.id],
+    queryFn: ({ signal }) => fetchHelpdeskLimits(signal),
+    gcTime: 0, staleTime: 0,
+    meta: { silent: true, blocksView: Boolean(page), refreshesScreenOnForbidden: true },
+  });
+  const wait = useRetryAfterOf(limits.error);
+  if (limits.data && !isPermissionLossError(limits.error)) return <RequestDraft {...props} limits={limits.data} />;
+  const body = limits.error ? <>
+    <FormError message={apiErrorMessage(limits.error, t)} />
+    <Button type="button" onClick={() => void limits.refetch()} disabled={wait.isRunning}>
+      {wait.label ?? t("common:actions.retry")}
+    </Button>
+  </> : <FormSkeleton zones={3} />;
+  return page ? page.render(body) : body;
+}
+
+type Draft = Pick<CreateHelpdeskRequest, "type" | "title" | "description"> & { private: boolean };
+
+function RequestDraft({ me, limits, page, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
+  RequestFormProps & { me: MeResponse; limits: HelpdeskLimitsResponse }) {
+  const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
+  const phone = useMediaQuery("(max-width: 767px)");
+  const format = useFormat();
+  const client = useQueryClient();
+  const mounted = useMountedRef();
+  const id = useId();
+  const [files, setFiles] = useState<File[]>([]);
+  const [review, setReview] = useState<Draft>();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const { form } = useEditForm<undefined, Draft>({
+    read: undefined, toValues: () => ({ type: "Problem", title: "", description: "", private: false }),
+    resolver: zodResolver(z.object({
+      type: z.enum(schemaEnums.HelpdeskRequestType),
+      title: z.string().trim().min(1, t("requiredTitle")).max(requestTitleLimit, t("tooLong")),
+      description: z.string().trim().min(1, t("requiredDescription")).max(requestDescriptionLimit, t("tooLong")),
+      private: z.boolean(),
+    })),
+  });
+  const { field: kind } = useController({ control: form.control, name: "type" });
+  const { field: privacy } = useController({ control: form.control, name: "private" });
+  const { isDirty, errors } = form.formState;
+  const upload = useFileUpload({
+    files: input => input.files ?? [],
+    maximumBytes: () => limits.maxCaptures * captureBytes(limits),
+    sameOperation: sameHelpdeskOperation,
+    send: (input, key, { signal, onProgress }) => createHelpdeskRequest(input, key, signal, onProgress),
+  });
+  const wait = useRetryAfterOf(upload.error);
+  const busy = upload.isUploading;
+  const dirty = isDirty || files.length > 0;
+  const registerCancel = page?.registerCancel;
+  const setDirty = page?.setDirty;
+  useEffect(() => { setDirty?.(dirty); }, [setDirty, dirty]);
+  useEffect(() => {
+    registerCancel?.(upload.cancel);
+    return () => registerCancel?.(null);
+  }, [registerCancel, upload.cancel]);
+  useEffect(() => { if (review) heading.current?.focus(); }, [review]);
+
+  const { setError } = form;
+  useEffect(() => {
+    const error = upload.error;
+    if (!error) return;
+    if (isPermissionLossError(error)) {
+      void client.invalidateQueries({ queryKey: currentUserQueryKey });
+      return;
+    }
+    const handled = applyApiErrorToForm<keyof Draft | "root.files">(error, setError,
+      { title: "title", description: "description", type: "type", visibility: "private", "files[]": "root.files", files: "root.files" },
+      {
+        "Helpdesk.Request.TooManyFiles": "root.files", "Helpdesk.Request.FileTypeNotAllowed": "root.files",
+        "Helpdesk.Request.FileTooLarge": "root.files", "Helpdesk.Request.FilesUnavailable": "root.files",
+      });
+    if (!handled) setError("root.server", { message: apiErrorMessage(error, t) });
+  }, [client, upload.error, setError, t]);
+
+  function current() {
+    const account = client.getQueryData<MeResponse>(currentUserQueryKey);
+    return mounted.current && account && account.id === me.id && account.activeTenantId === me.activeTenantId
+      && requestAccess(account) === "allowed";
+  }
+
+  async function submit(draft: Draft) {
+    if (busy || wait.isRunning || !current()) return;
+    // Si cambiaron los topes durante la revisión, volvé al campo que muestra el motivo.
+    if (captureIssue(files, limits)) { setReview(undefined); return; }
+    if (phone && !review) { setReview(draft); return; }
+    const result = await upload.start({
+      type: draft.type, title: draft.title, description: draft.description,
+      visibility: draft.private ? "Private" : "Shared", files, screen, screenPath, lastTraceId,
+    });
+    if (!current()) return;
+    if (!result) { setReview(undefined); return; }
+    void client.invalidateQueries({ queryKey: [...helpdeskQueryRoot, "list"] });
+    onCreated(result.id);
+  }
+
+  if (isPermissionLossError(upload.error)) return <FormError message={apiErrorMessage(upload.error, t)} />;
+  const organization = me.organizations.find(item => item.id === me.activeTenantId)?.name;
+  const audience = <p className="text-sm text-[var(--t2)]" aria-live="polite">{t(privacy.value ? "privateAudience" : "sharedAudience")}</p>;
+  const recipient = <Section title={t("recipient")}>
+    <SectionFields><p className="text-sm text-[var(--t2)]">{t("includes")}</p></SectionFields>
+    <DetailGrid flush phone={phone} items={[
+      { key: "organization", label: t("organization"), value: organization || <EmptyValue /> },
+      { key: "requester", label: t("requester"), value: me.displayName || <EmptyValue /> },
+      { key: "email", label: t("email"), value: me.email ? <EmailText value={me.email} /> : <EmptyValue /> },
+      ...(screen ? [{ key: "screen", label: t("screen"), value: screen }] : []),
+      ...(screenPath ? [{ key: "path", label: t("path"), value: screenPath }] : []),
+      ...(lastTraceId ? [{ key: "code", label: t("code"), value: t("included") }] : []),
+    ]} />
+    <SectionFields><p className="text-sm">{t("immutable")}</p></SectionFields>
+  </Section>;
+  const fields = <Section title={t("request")}>
+    <SectionFields className="flex flex-col gap-4">
+      {!reportProblem && <FormField label={t("type")} required error={errors.type?.message}>
+        <Picker value={kind.value} onChange={kind.onChange} disabled={busy}
+          options={[{ value: "Problem", label: t("problem") }, { value: "Improvement", label: t("improvement") }]} />
+      </FormField>}
+      <FormField label={t("title")} required error={errors.title?.message}>
+        <Input {...form.register("title")} maxLength={requestTitleLimit} disabled={busy} />
+      </FormField>
+      <FormField label={t(kind.value === "Problem" ? "problemDetail" : "improvementDetail")} required error={errors.description?.message}>
+        <Textarea {...form.register("description")} maxLength={requestDescriptionLimit} disabled={busy} className="min-h-32" />
+      </FormField>
+    </SectionFields>
+  </Section>;
+  const visibility = <Section title={t("privacy")}><SectionFields className="flex flex-col gap-2">
+    <CheckboxField label={t("private")} checked={privacy.value} onCheckedChange={privacy.onChange}
+      disabled={busy} error={errors.private?.message} />
+    {audience}
+  </SectionFields></Section>;
+  const captures = <RequestCaptures files={files} limits={limits} panel={!page} disabled={busy}
+    error={errors.root?.files?.message} onChange={next => { form.clearErrors("root.files"); setFiles(next); }} />;
+  const editor = !page || phone ? <>{fields}{visibility}{captures}{recipient}</>
+    : <div className="grid items-start gap-4 xl:grid-cols-[3fr_2fr]">
+      <div className="flex min-w-0 flex-col gap-4">{fields}{captures}</div>
+      <div className="flex min-w-0 flex-col gap-4">{visibility}{recipient}</div>
+    </div>;
+  const body = <form id={id} noValidate className="flex min-w-0 flex-col gap-4" onSubmit={form.handleSubmit(submit)}>
+    <FormError message={wait.label ? `${errors.root?.server?.message ?? ""} ${wait.label}` : errors.root?.server?.message} />
+    {review ? <>
+      <h2 tabIndex={-1} ref={heading} className="font-semibold">{t("reviewTitle")}</h2>
+      <DetailGrid items={[
+        { key: "title", label: t("title"), value: review.title },
+        { key: "privacy", label: t("privacy"), value: t(review.private ? "private" : "shared") },
+        { key: "captures", label: t("captures"), value: files.length ? t("selected", countOf(format, files.length)) : t("noCaptures") },
+      ]} />
+      {audience}{recipient}
+    </> : editor}
+  </form>;
+  const actions = <>
+    <Button type="button" variant="outline" disabled={busy}
+      onClick={review ? () => setReview(undefined) : onCancel}>{review ? t("edit") : t("common:actions.cancel")}</Button>
+    <Button key={review ? "send" : "start"} type="submit" form={id} pending={busy} disabled={wait.isRunning}>
+      {!phone && <Send aria-hidden="true" />}
+      {phone && !review ? t("review") : t(page ? "send" : "sendToSupport")}
+    </Button>
+  </>;
+  return page ? page.render(body, actions) : <>{body}<div className="flex flex-wrap justify-end gap-2">{actions}</div></>;
+}

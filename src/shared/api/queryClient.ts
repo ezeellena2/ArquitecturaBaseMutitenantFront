@@ -2,6 +2,7 @@ import { MutationCache, QueryCache, QueryClient, type DefaultOptions } from "@ta
 import i18n from "@/shared/i18n";
 import { copyToClipboard } from "@/shared/lib/clipboard";
 import { toastError, toastErrorWithCode, toastSuccess } from "@/shared/ui/sonner";
+import { serverErrorAction } from "./serverErrorAction";
 import { ApiError } from "./ApiError";
 import { clearAccessError, getAccessError, publishAccessError } from "./accessErrorStore";
 import { apiErrorMessage, isGenericApiError, isOrganizationUnavailableError, isPermissionLossError, rateLimitMessage } from "./errorMessage";
@@ -45,14 +46,15 @@ async function copyTraceId(traceId: string): Promise<void> {
 /// Red, 5xx y 429, iguales para consultas y mutaciones («Criterio · Avisos»): sin conexión, «Reintentar» vuelve a
 /// pedir lo mismo; un 5xx ofrece copiar el código de seguimiento, que no se muestra; un 429 nunca se reintenta solo, y
 /// un tope diario dice el suyo (`rateLimitMessage`).
-function toastGenericError(error: ApiError, retry: () => void): void {
+function toastGenericError(client: QueryClient, error: ApiError, retry: () => void): void {
   if (error.isNetworkError) {
     toastError(apiErrorMessage(error, i18n.t), { action: { label: i18n.t("actions.retry"), onClick: retry } });
   } else if (error.status === 429) {
     toastError(rateLimitMessage(error, i18n.t));
   } else if (error.traceId) {
     const traceId = error.traceId;
-    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: () => copyTraceId(traceId) });
+    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: () => copyTraceId(traceId) },
+      error.status >= 500 && error.status < 600 ? serverErrorAction(client, traceId) : undefined);
   } else {
     toastError(apiErrorMessage(error, i18n.t));
   }
@@ -99,7 +101,7 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (error.status === 401 || error.status === 403) return;
 
         // Las queries no tienen un botón iniciador para mostrar la cuenta regresiva de un 429.
-        if (isGenericApiError(error)) toastGenericError(error, () => void query.fetch());
+        if (isGenericApiError(error)) toastGenericError(client, error, () => void query.fetch());
         else toastError(apiErrorMessage(error, i18n.t));
       },
     }),
@@ -125,7 +127,7 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (error.status === 429 && mutation.meta?.handlesRateLimit === true) return;
         // «Reintentar» repite la misma mutación con lo mismo: la clave idempotente se conserva ante red y 5xx, y
         // corren otra vez sus callbacks, así que la pantalla termina igual que si hubiera salido bien la primera vez.
-        toastGenericError(error, () => { void mutation.execute(variables).catch(() => undefined); });
+        toastGenericError(client, error, () => { void mutation.execute(variables).catch(() => undefined); });
       },
     }),
     defaultOptions,
@@ -133,4 +135,5 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
   return client;
 }
 
+/** Cliente compartido de la aplicación para mantener lecturas y avisos en una misma sesión. */
 export const queryClient = createQueryClient();
