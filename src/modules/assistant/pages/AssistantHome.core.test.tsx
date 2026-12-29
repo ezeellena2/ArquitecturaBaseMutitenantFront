@@ -47,7 +47,8 @@ async function expectCore() {
   const areas = await screen.findByRole("navigation", { name: "Áreas de la organización" });
   expect(within(areas).getByRole("link", { name: /^Usuarios/ })).toHaveAttribute("href", "/org/usuarios");
   expect(within(areas).getByRole("link", { name: /^Auditoría/ })).toHaveAttribute("href", "/org/auditoria");
-  const pending = screen.getByRole("region", { name: "Para resolver" });
+  // La tabla se carga al llegar pendientes y puede terminar después de las tarjetas.
+  const pending = await screen.findByRole("region", { name: "Para resolver" });
   expect(within(pending).getByText("Borrador", { exact: true })).toBeVisible();
   expect(within(pending).getByRole("link", { name: "Ver" })).toHaveAttribute("href", "/org/pagina");
   return areas;

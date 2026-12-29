@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { compile } from "tailwindcss";
 import { brands } from "./shared/lib/brand";
+import palette from "./shared/brand/palette.json";
 import { describe, expect, it } from "vitest";
 
 const srcDir = import.meta.dirname;
@@ -420,12 +421,21 @@ describe("tema aprobado", () => {
     }
   });
 
+  it("la marca de fábrica reproduce los valores y alias de index.css", () => {
+    for (const [name, value] of Object.entries(palette.factory)) {
+      const original = token(name).replace(/^#(.)(.)(.)$/, "#$1$1$2$2$3$3");
+      expect(value.toLowerCase(), name).toBe(original.toLowerCase());
+    }
+  });
+
   it("usa los nombres del tema en lugar de colores literales", () => {
     const sourceFiles = filesIn(srcDir).filter(
       (file) => /\.(?:ts|tsx|css)$/.test(file) && !/\.test\.(?:ts|tsx)$/.test(file) && !file.endsWith("index.css"),
     );
     // En una clase de Tailwind, `_` separa los valores (`shadow-[0_8px_oklch(...)]`) y es carácter de palabra: `\b` no lo ve.
-    const literalColor = /#[\da-f]{3,8}\b|(?<![a-z\d-])(?:oklch|rgba?|hsla?)\s*\(/i;
+    // En CSS la función es color(…), no la palabra «color» seguida de una aclaración entre paréntesis.
+    const literalColor = /#[\da-f]{3,8}\b|(?<![a-z\d-])(?:(?:oklch|oklab|lab|lch|hwb|rgba?|hsla?)\s*|color)\(/i;
+    for (const name of ["oklab", "lab", "lch", "hwb", "color"]) expect(name + "(...)").toMatch(literalColor);
     expect("shadow-[0_8px_24px_-12px_oklch(0.24_0.012_60/0.25)]").toMatch(literalColor);
     const paletteClass = new RegExp(`(?:^|[^\\w-])${colorUtility}-(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3})(?=[^\\w-]|$)`);
     expect("hover:decoration-red-500 to-white/40").toMatch(paletteClass);

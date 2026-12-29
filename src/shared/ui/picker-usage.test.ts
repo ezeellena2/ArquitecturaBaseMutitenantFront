@@ -9,6 +9,7 @@ const srcRoot = path.resolve(import.meta.dirname, "../..");
 // un segmentado, los ítems de radio o de casilla de un menú, un `<select>` ni un `<input type="radio">`. Una casilla queda
 // para un sí o no suelto (`CheckboxField`). El segmentado queda solo para dos vistas de lo mismo, cada una con su porqué.
 const twoViews = new Map([
+  ["areas/business/brand/pages/BrandPage.tsx", "«Nueva | La de ahora» compara dos vistas de la misma marca (MO-Editor)"],
   ["areas/platform/jobs/components/JobsOverview.tsx", "«Horarios | Qué está trabado» muestra dos vistas de los trabajos de Plataforma (ARQ-Horarios y ARQ-Resumen)"],
   ["modules/assistant/settings/ModelEditorDialog.tsx", "«Modelo | Capacidades | Límites»: las tres partes del mismo modelo (V2G-Editor)"],
   ["modules/assistant/usage/AssistantUsageRows.tsx", "«Por día | Por persona»: dos vistas del mismo uso"],

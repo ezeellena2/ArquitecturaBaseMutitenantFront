@@ -542,6 +542,16 @@
         "complete": "Consultó seguridad",
         "failed": "No se pudo consultar seguridad."
       },
+      "org_brand": {
+        "running": "Consultando la marca…",
+        "complete": "Consultó la marca",
+        "failed": "No se pudo consultar la marca."
+      },
+      "org_brand_preview": {
+        "running": "Simulando la marca…",
+        "complete": "Simuló la marca",
+        "failed": "No se pudo simular la marca."
+      },
       "org_roles": {
         "running": "Consultando roles…",
         "complete": "Consultó Roles",
@@ -996,6 +1006,26 @@
           "target": "Catálogo",
           "noPermission": "Ya no tenés el permiso «Administrar catálogos».",
           "noTarget": "El catálogo ya no está en la organización."
+        }
+      },
+      "brand": {
+        "edit": {
+          "name": "Cambio de marca",
+          "open": "Revisar en Marca",
+          "applied": "Marca actualizada",
+          "appliedLink": "Ver la marca",
+          "target": "Organización",
+          "noPermission": "Ya no tenés el permiso «Cambiar la configuración».",
+          "noTarget": "Esta organización ya no está disponible.",
+          "fields": {
+            "primary": "Color principal",
+            "menu": "Menú",
+            "menuAccent": "Acento del menú",
+            "topBar": "Barra de arriba",
+            "header": "Encabezados",
+            "alternateRow": "Filas alternadas",
+            "font": "Letra"
+          }
         }
       },
       "modules": {

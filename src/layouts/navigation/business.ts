@@ -1,4 +1,4 @@
-import { BuildingIcon, ClipboardIcon, GlobeIcon, GridIcon, HomeIcon, KeyIcon, ShieldCheckIcon, SlidersHorizontalIcon, UsersIcon } from "@/shared/ui/icons";
+import { BuildingIcon, ClipboardIcon, GlobeIcon, GridIcon, HomeIcon, KeyIcon, PaletteIcon, ShieldCheckIcon, SlidersHorizontalIcon, UsersIcon } from "@/shared/ui/icons";
 import type { AppRoute, NavigationConfig } from "./types";
 import { homeOf } from "@/tenancy/access";
 
@@ -17,6 +17,7 @@ export const businessRoutes = {
   company: { path: "/org/empresas/:companyId", permission: "companies.read", companyPermission: "company.members.read" },
   settings: { path: "/org/configuracion", permission: "settings.read", moduleOrganizationSettings: true, labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
   modules: { path: "/org/modulos", permission: "modules.read", labelKey: "navigation.modules", icon: GridIcon },
+  brand: { path: "/org/marca", permission: "settings.read", labelKey: "navigation.brand", icon: PaletteIcon },
   publicPage: { path: "/org/pagina", permission: "publicpage.manage", labelKey: "navigation.publicPage", icon: GlobeIcon },
   audit: { path: "/org/auditoria", permission: "audit.read", labelKey: "navigation.audit", icon: ClipboardIcon, afterModuleGroups: true },
 } as const satisfies Record<string, AppRoute>;
@@ -27,7 +28,7 @@ export const businessNavigation: NavigationConfig = {
   administration: {
     labelKey: "navigation.administration",
     icon: ShieldCheckIcon,
-    links: [businessRoutes.companies, businessRoutes.settings, businessRoutes.modules, businessRoutes.publicPage, businessRoutes.audit],
+    links: [businessRoutes.companies, businessRoutes.settings, businessRoutes.modules, businessRoutes.brand, businessRoutes.publicPage, businessRoutes.audit],
     sections: [{ labelKey: "navigation.userManagement", icon: UsersIcon, links: [businessRoutes.users, businessRoutes.roles] }],
   },
 };

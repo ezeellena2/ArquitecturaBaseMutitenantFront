@@ -1,15 +1,13 @@
-// Pasada visual de cierre: una vista por pantalla de `pantallas-cierre.json`, en las cuatro marcas y los cuatro anchos.
+// Pasada visual de cierre: una vista por pantalla de `pantallas-cierre.json`, en las ocho marcas y los cuatro anchos.
 // Los controles no frenan la corrida: quedan listados arriba de la hoja .local/cierre/index.html.
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
-import { currentUsers } from "../../src/test/mocks/currentUsers.ts";
 import { scheduledJobsFixture, scheduledRunsFixture, stuckWorkFixture, technicalWorkFixture } from "../../src/test/mocks/platformJobFixtures.ts";
-import { buildVersion, prepare, sample, sampleContext } from "./prueba-usuarios.mjs";
+import { accountOf, buildVersion, closureThemes as themes, prepare, sample, sampleContext } from "./prueba-usuarios.mjs";
 import { resources, visualFindings } from "./controles-visuales.mjs";
-import { themes } from "./catalogo.mjs";
 
 const home = ".local/cierre";
 export const widths = [1440, 768, 390, 320];
@@ -18,7 +16,7 @@ const tallest = 16000;
 export const list = JSON.parse(readFileSync(new URL("./pantallas-cierre.json", import.meta.url), "utf8"));
 const reference = value => { const cut = value.indexOf(":"); return [value.slice(0, cut), value.slice(cut + 1)]; };
 
-/// Las capturas de la pasada: cada pantalla en las cuatro marcas y los cuatro anchos, y en inglés solo donde se cortan los textos.
+/// Las capturas de la pasada: cada pantalla en las ocho marcas y los cuatro anchos, y en inglés solo donde se cortan los textos.
 export function plan(screens, { marca, ancho } = {}) {
   const spanish = themes.flatMap(({ id }) => widths.map(width => ({ brand: id, width, language: "es" })));
   const english = [768, 320].map(width => ({ brand: "generico", width, language: "en" }));
@@ -27,23 +25,15 @@ export function plan(screens, { marca, ancho } = {}) {
     .map(v => ({ screen, ...v, key: [screen.id, v.brand, v.language, v.width].join("_") })));
 }
 
-/// Abrir la pantalla es lo que más tarda. Una misma apertura sirve para las cuatro marcas, que se cambian con el selector de la
-/// app, y para los dos teléfonos, que solo cambian de ancho. En el teléfono el selector no está: ahí se abre una vez por marca.
+/// Cada apertura recibe su propia marca con /api/me. Sólo se reutiliza para cambiar entre los dos anchos del teléfono.
 export function openings(shots) {
   const groups = new Map();
   for (const shot of shots) {
-    const key = [shot.screen.id, shot.language, ...(shot.width < 768 ? ["telefono", shot.brand] : [shot.width])].join("|");
+    const key = [shot.screen.id, shot.language, shot.brand, shot.width < 768 ? "telefono" : shot.width].join("|");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(shot);
   }
   return [...groups.values()];
-}
-
-/// Los datos de la persona que mira, para cambiarlos en este caso sin tocar los compartidos.
-function accountOf(app) {
-  let account = app.responses.find(r => r.path === "/api/me" && r.method === "GET");
-  if (!account && currentUsers[app.userFixture]) app.responses.push(account = { method: "GET", path: "/api/me", status: 200, body: structuredClone(currentUsers[app.userFixture]) });
-  return account?.body;
 }
 
 /// El caso de la galería que muestra la pantalla en ese ancho. En el teléfono manda su pareja `m-`, si existe.
@@ -189,20 +179,9 @@ async function settle(page, width, loading) {
   return left;
 }
 
-/// Elige la marca con el selector de la app, sin volver a cargarla. Devuelve si pudo.
-async function changeBrand(page, brand) {
-  const changed = await page.evaluate(id => {
-    const button = document.querySelector(`.brand-swatch[data-swatch="${id}"]`)?.closest("button");
-    button?.click();
-    return Boolean(button);
-  }, brand);
-  if (changed) await page.waitForFunction(id => document.documentElement.dataset.brand === id, brand);
-  return changed;
-}
-
 const firstLine = error => error.message.split("\n")[0].slice(0, 220);
 
-/// Saca las capturas de una apertura. Devuelve las que necesitan abrir la pantalla de nuevo.
+/// Saca las capturas de una apertura con la marca de esta organización.
 async function capture(browser, shots, saved, { dir, started, version }) {
   const [{ screen, brand, width, language }] = shots;
   // Si esta vez no se puede sacar, la hoja lo dice y no muestra la captura anterior.
@@ -234,8 +213,7 @@ async function capture(browser, shots, saved, { dir, started, version }) {
     }
     if (width === 768 && !screen.abrir768) await openPanel(page);
     const { height } = page.viewportSize();
-    for (const [index, shot] of shots.entries()) {
-      if (shot.brand !== brand && !await changeBrand(page, shot.brand)) return shots.slice(index);
+    for (const shot of shots) {
       if (shot.width !== page.viewportSize().width) await page.setViewportSize({ width: shot.width, height });
       const left = await settle(page, shot.width, Boolean(entry.app.hang));
       const problems = [...troubles, ...left ? [`La captura no llega al final de la pantalla: faltan ${left} px`] : []];
@@ -244,7 +222,6 @@ async function capture(browser, shots, saved, { dir, started, version }) {
       writeFileSync(`${dir}/${shot.key}.json`, JSON.stringify({ findings, note, started, version, ...page.viewportSize() }));
       saved(findings.length > 0);
     }
-    return [];
   } finally { await context.close(); }
 }
 
@@ -317,7 +294,7 @@ if (import.meta.main) {
   async function next() {
     while (queue.length) {
       const opening = queue.shift();
-      try { queue.push(...(await capture(browser, opening, saved, run)).map(shot => [shot])); }
+      try { await capture(browser, opening, saved, run); }
       catch (error) {
         // Con la PC cargada una pestaña puede cerrarse sola: lo que falta se intenta una vez más.
         const missing = opening.filter(({ key }) => !existsSync(`${dir}/${key}.json`));

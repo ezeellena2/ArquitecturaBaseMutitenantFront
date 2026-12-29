@@ -16,6 +16,7 @@ import { loadAssistantJourneyDefinitions } from "./recorrido-usuario-asistente.m
 import { e11Definitions, e11ManualChecks, runE11Journey } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, runE9Journey } from "./recorrido-usuario-e9.mjs";
 import { base12Definitions, base12ManualChecks, runBase12Journey } from "./recorrido-usuario-base12.mjs";
+import { brandJourney } from "./recorrido-usuario-marca.mjs";
 import { usersJourney } from "./recorrido-usuario-v7b.mjs";
 import { accessJourney } from "./recorrido-usuario-v7c.mjs";
 import { jobsJourney } from "./recorrido-usuario-trabajos.mjs";
@@ -201,6 +202,7 @@ const definitions = [
 // y a 390 y repetido después de los arreglos, se llevaba más de dos horas de cada verificación). Una etapa con su recorrido
 // suma acá su clave, y lo que sus pasos necesiten antes, si es más que la Dueña y el operador.
 export const stageJourneys = Object.freeze([
+  brandJourney,
   usersJourney,
   accessJourney,
   jobsJourney,
@@ -833,7 +835,7 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
       console.info("Inicia entorno E2E aislado.");
       env = await createEnvironment({ build });
       const savedCookies = await env.oldSession();
-      const isolatedSession = stage === "v7b-usuarios" || stage === "v7c-accesos" || stage === "23-asistente" || stage === "24-varios-asistentes" || stage === "25-documentos";
+      const isolatedSession = stage === "marca" || stage === "v7b-usuarios" || stage === "v7c-accesos" || stage === "23-asistente" || stage === "24-varios-asistentes" || stage === "25-documentos";
       async function openContext(directory) {
         context = await chromium.launchPersistentContext(path.join(env.directory, directory), {
           headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),

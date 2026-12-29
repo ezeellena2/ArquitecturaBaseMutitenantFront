@@ -86,7 +86,9 @@ Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rut
 
 ## Pasada visual de cierre
 
-`node scripts/estudio-diseno/matriz-cierre.mjs` compila la app con datos ficticios y saca una vista por pantalla en las cuatro marcas, a 1440, 768, 390 y 320, y en inglés solo en Genérico a 768 y 320. Abrí `.local/cierre/index.html`: arriba está lo que marcaron los controles y abajo una fila por pantalla. La captura muestra la pantalla entera, sin tope de largo hasta 16.000 px, y, a 768, con un panel del menú abierto, que es cuando queda menos lugar.
+`node scripts/estudio-diseno/matriz-cierre.mjs` compila la app con datos ficticios y saca una vista por pantalla en ocho variantes, a 1440, 768, 390 y 320, y en inglés solo en Genérico a 768 y 320. Abrí `.local/cierre/index.html`. Arriba está lo que marcaron los controles y abajo una fila por pantalla. La captura muestra la pantalla entera, sin tope de largo hasta 16.000 px, y, a 768, con un panel del menú abierto, que es cuando queda menos lugar.
+
+Cada apertura de Empresa recibe `organizationBrand` en la respuesta simulada de `/api/me`. La galería usa la marca de fábrica, Lima, Noche y Cielo con los cuatro identificadores históricos del Estudio, más `amarillo`, `negro`, `gris` y `rojo`. Amarillo carga Poppins. En Personal y Plataforma se conserva el aspecto de fábrica. Al comparar con un tablero original, recordá que solo tiene las cuatro muestras históricas.
 
 - Los controles listan lo que se desplaza de costado, las palabras partidas, un texto o un botón encima de otro, lo que queda cortado a lo ancho o a lo alto, lo que se sale de su caja, un campo donde no se puede escribir, el texto que no se distingue del fondo, una clave sin traducir y los errores o pedidos sin respuesta simulada. No frenan la corrida. No ven todo: una pantalla sin borde rojo igual se mira.
 - Una captura que no salió figura primera en la lista, con su motivo, y el comando termina con error y muestra cómo repetirla. La hoja se rehace cada 100 capturas. Si la corrida se corta, avisa que no terminó.

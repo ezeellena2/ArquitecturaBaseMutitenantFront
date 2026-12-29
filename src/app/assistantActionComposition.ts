@@ -1,4 +1,5 @@
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
+import { brandAssistantActions } from "@/areas/business/brand/assistantActions";
 import { modulesAssistantActions } from "@/areas/business/modules/assistantActions";
 import { rolesAssistantActions } from "@/areas/business/roles/assistantActions";
 import { usersAssistantActions } from "@/areas/business/users/assistantActions";
@@ -11,5 +12,6 @@ import { moduleComposition } from "./moduleComposition";
  * módulo los quita.
  */
 export const assistantActionComposition: readonly AssistantActionAdapter[] = [
+  ...brandAssistantActions,
   ...modulesAssistantActions, ...usersAssistantActions, ...rolesAssistantActions, ...moduleComposition.flatMap((module) => module.assistantActions ?? []),
 ];

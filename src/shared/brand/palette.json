@@ -1,0 +1,106 @@
+{
+  "factory": {
+    "--borde-cab": "#DBE3EF",
+    "--cab": "#EDF2F9",
+    "--cab-acento": "#00695E",
+    "--cabecera-titulo": "#FFFFFF",
+    "--casilla-incluida": "oklch(0.78 0.06 140)",
+    "--detalle": "#84E3CE",
+    "--fila-alterna": "#F9FBFE",
+    "--fila-hover": "#EDF5F4",
+    "--foco": "#00695E",
+    "--foco-halo": "rgba(0, 105, 94, 0.22)",
+    "--lado-hover": "#E5F0EF",
+    "--lateral": "#232A32",
+    "--lateral-acento": "#A3C9C5",
+    "--lateral-activo": "#1C4948",
+    "--lateral-borde": "#434B55",
+    "--lateral-hover": "#343B42",
+    "--lateral-seleccion": "#E6FFFA",
+    "--lateral-separador": "#55626C",
+    "--lateral-tenue": "#C6C8CA",
+    "--lateral-texto": "#DEE0E2",
+    "--lateral-titulo": "#FFFFFF",
+    "--marca": "#00695E",
+    "--marca-boton": "#00695E",
+    "--marca-boton-borde": "rgba(0, 0, 0, 0)",
+    "--marca-boton-h": "#00584F",
+    "--marca-boton-tx": "#FFFFFF",
+    "--marca-h": "#00584F",
+    "--marca-t": "#E5F0EF",
+    "--marca-tx": "#00695E",
+    "--portada": "#072E35",
+    "--portada-fin": "#00695E",
+    "--sugerencia-tx": "oklch(0.3 0.06 140)",
+    "--t1": "#17253A",
+    "--t2": "#46556C",
+    "--t3": "#606D81",
+    "--s3": "#E7EDF6",
+    "--fondo": "#F6F8FC",
+    "--superficie": "#FFFFFF",
+    "--borde": "#DFE5ED",
+    "--s2": "#F6F8FB"
+  },
+  "stateInks": [
+    "#006533",
+    "#8E5400",
+    "#D32E34"
+  ],
+  "examples": {
+    "petroleum": {
+      "colors": {
+        "primary": null,
+        "menu": null,
+        "menuAccent": null,
+        "topBar": null,
+        "header": null,
+        "alternateRow": null
+      },
+      "font": "inter"
+    },
+    "lime": {
+      "colors": {
+        "primary": "#A3CE31",
+        "menu": "#222E27",
+        "menuAccent": null,
+        "topBar": null,
+        "header": null,
+        "alternateRow": null
+      },
+      "font": "inter"
+    },
+    "night": {
+      "colors": {
+        "primary": "#1B3A7A",
+        "menu": "#122256",
+        "menuAccent": "#FF9CC6",
+        "topBar": null,
+        "header": null,
+        "alternateRow": null
+      },
+      "font": "inter"
+    },
+    "sky": {
+      "colors": {
+        "primary": "#00529A",
+        "menu": "#FFFFFF",
+        "menuAccent": null,
+        "topBar": "#00529A",
+        "header": null,
+        "alternateRow": null
+      },
+      "font": "inter"
+    },
+    "terracotta": {
+      "colors": {
+        "primary": "#A4452C",
+        "menu": "#3B2A25",
+        "menuAccent": null,
+        "topBar": null,
+        "header": null,
+        "alternateRow": null
+      },
+      "font": "inter"
+    }
+  }
+}

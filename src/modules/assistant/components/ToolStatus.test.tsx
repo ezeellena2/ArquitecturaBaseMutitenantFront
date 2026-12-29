@@ -75,7 +75,9 @@ it.each(["es", "en"])("traduce el catálogo publicado completo y oculta identifi
   const published = Object.keys(es.tools.labels).map((key) => `Tool.${key}`);
   const app = await mount(published.map((key, index) => event(key, "running", `private-${index}`)), language);
   expect(screen.getAllByRole("status")).toHaveLength(published.length);
-  expect(published).toHaveLength(20);
+  expect(published).toHaveLength(22);
+  expect(screen.getByText(language === "es" ? "Consultando la marca…" : "Reading the brand…")).toBeVisible();
+  expect(screen.getByText(language === "es" ? "Simulando la marca…" : "Previewing the brand…")).toBeVisible();
   for (const key of published) expect(app.container.textContent).not.toContain(key);
   expect(app.container.textContent).not.toMatch(/private-|tools\.|Consultando información|Looking up information/);
   expect(screen.getByText(language === "es" ? "Consultando tus organizaciones…" : "Looking up your organizations…")).toBeVisible();
