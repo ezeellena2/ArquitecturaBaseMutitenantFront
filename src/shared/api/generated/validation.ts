@@ -2555,6 +2555,9 @@ export const validationConstraints = {
     "unread": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "missing": {
+      "maxItems": 50
     }
   },
   "OrganizationAssistantSettingsResponse": {
