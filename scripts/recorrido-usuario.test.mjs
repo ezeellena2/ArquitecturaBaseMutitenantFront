@@ -256,6 +256,23 @@ test("Los casos del asistente exige un canal aislado antes de iniciar", async ()
   await assert.rejects(() => whatsappJourney.runCasosAsistenteJourney({ env: { command: command(false) } }), /proveedor de canal simulado/u);
 });
 
+test("Fotos sin formulario exige simulación, comprueba la lista y conserva el control de Menú separado", async () => {
+  const journey = stageJourneyOf("fotos-whatsapp");
+  assert.ok(journey, "Falta el recorrido de Fotos sin formulario.");
+  assert.deepEqual(journey.definitions.map(({ id }) => id), ["FOTOS-01", "FOTOS-02", "FOTOS-03", "FOTOS-04"]);
+  const command = async (prefix, { id, kind }) => {
+    assert.equal(prefix, "assistant");
+    assert.equal(kind, "channelReady");
+    return { id, ok: true, data: { simulated: false, speechSimulated: true } };
+  };
+  await assert.rejects(journey.run({ env: { command } }), /simulado/u);
+  const { menuCustomer } = await import("./recorrido-usuario-menu-whatsapp.mjs");
+  for (const flags of [{ menuEnabled: true, photosEnabled: false }, { menuEnabled: false, photosEnabled: true }, { menuEnabled: true }]) {
+    const begin = async () => async () => ({ numberId: "aislado", ...flags });
+    await assert.rejects(menuCustomer({ whatsapp: { begin } }, 1440, "empresa", 0, true), /Fotos/u);
+  }
+});
+
 test("el menú de WhatsApp recorre los seis momentos y exige el entorno simulado antes de entrar", async () => {
   const stage = "menu-whatsapp";
   assert.deepEqual(parseJourneyArguments(["--etapa=menu-whatsapp"]), { stage, build: true, widths: [1440, 390] });

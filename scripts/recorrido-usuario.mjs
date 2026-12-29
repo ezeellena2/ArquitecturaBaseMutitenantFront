@@ -21,6 +21,7 @@ import { usersJourney } from "./recorrido-usuario-v7b.mjs";
 import { accessJourney } from "./recorrido-usuario-v7c.mjs";
 import { jobsJourney } from "./recorrido-usuario-trabajos.mjs";
 import { menuWhatsAppJourney } from "./recorrido-usuario-menu-whatsapp.mjs";
+import { photosWhatsAppJourney } from "./recorrido-usuario-fotos-whatsapp.mjs";
 import { base12bDefinitions, base12bManualChecks, runBase12bJourney } from "./recorrido-usuario-base12b.mjs";
 import { accionesDefinitions, accionesManualChecks, runAccionesJourney } from "./recorrido-usuario-acciones.mjs";
 import { formsDefinitions, formsManualChecks, runFormsJourney } from "./recorrido-usuario-forms.mjs";
@@ -208,6 +209,7 @@ export const stageJourneys = Object.freeze([
   accessJourney,
   jobsJourney,
   menuWhatsAppJourney,
+  photosWhatsAppJourney,
   // Solo la transición que comparte las dos pestañas del Asistente con E11-01. El resto de E11 sigue en 11-whatsapp.
   Object.freeze({ claves: Object.freeze(["8b-11-accesos"]), title: "8b y 11 · Volver a Empresa tras consultar el Asistente",
     definitions: [e11Definitions[0]], manual: e11ManualChecks,
@@ -837,7 +839,8 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
       console.info("Inicia entorno E2E aislado.");
       env = await createEnvironment({ build, stage });
       const savedCookies = await env.oldSession();
-      const isolatedSession = stage === "marca" || stage === "v7b-usuarios" || stage === "v7c-accesos" || stage === "23-asistente" || stage === "24-varios-asistentes" || stage === "25-documentos" || stage === "menu-whatsapp";
+      const isolatedSession = ["marca", "v7b-usuarios", "v7c-accesos", "23-asistente", "24-varios-asistentes",
+        "25-documentos", "menu-whatsapp", "fotos-whatsapp"].includes(stage);
       async function openContext(directory) {
         context = await chromium.launchPersistentContext(path.join(env.directory, directory), {
           headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),
