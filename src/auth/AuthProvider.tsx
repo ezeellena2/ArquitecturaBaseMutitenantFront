@@ -1,6 +1,6 @@
 import type { User } from "oidc-client-ts";
 import { useLayoutEffect, type ReactNode } from "react";
-import { AuthProvider as OidcProvider, useAuth, type AuthContextProps } from "react-oidc-context";
+import { AuthContext, AuthProvider as OidcProvider, useAuth, type AuthContextProps } from "react-oidc-context";
 import type { ApiError } from "@/shared/api/ApiError";
 import { configureHttpClient } from "@/shared/api/httpClient";
 import { organizationReloadRequired } from "@/shared/api/organizationAvailability";
@@ -113,17 +113,23 @@ function HttpClientBridge({ children }: { children: ReactNode }) {
     selectSession(auth.user?.profile);
     if (auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
     configureHttpClient(httpClientOptions);
-    return () => { session = undefined; };
   }, [auth]);
+
+  // Renovar el token repinta el puente. Solo al desmontarlo termina también la espera de sus pedidos.
+  useLayoutEffect(() => () => {
+    session = undefined;
+    outdated = undefined;
+    selectSession(undefined);
+  }, []);
 
   return <>{children}</>;
 }
 
 /** Vincula la sesión OIDC en memoria con los pedidos para que una pantalla pueda retomarlos solo en el perfil que los inició. */
-export function AppAuthProvider({ children }: { children: ReactNode }) {
-  return (
-    <OidcProvider {...authConfig} onSigninCallback={onSigninCallback}>
-      <HttpClientBridge>{children}</HttpClientBridge>
-    </OidcProvider>
-  );
+export function AppAuthProvider({ children, authContext }: { children: ReactNode; authContext?: AuthContextProps }) {
+  // En pruebas y galerías, la sesión inyectada también debe llegar al puente HTTP.
+  const content = <HttpClientBridge>{children}</HttpClientBridge>;
+  return authContext
+    ? <AuthContext.Provider value={authContext}>{content}</AuthContext.Provider>
+    : <OidcProvider {...authConfig} onSigninCallback={onSigninCallback}>{content}</OidcProvider>;
 }

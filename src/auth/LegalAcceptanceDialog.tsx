@@ -31,7 +31,8 @@ export function LegalAcceptanceDialog() {
     const access = parseAccess(profile?.access ?? cached?.access);
     const account = profile?.sub ?? cached?.id;
     if (!access || !account) return null;
-    const tenant = access === "business" ? profile?.tenant_id ?? cached?.activeTenantId : null;
+    // Personal también tiene un espacio activo. Solo Plataforma carece de él.
+    const tenant = access === "platform" ? null : profile?.tenant_id ?? cached?.activeTenantId;
     const signal = sessionSignal();
 
     const check = async (): Promise<LegalCheckOutcome> => {

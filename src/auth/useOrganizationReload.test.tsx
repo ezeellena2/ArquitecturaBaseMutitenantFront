@@ -3,11 +3,11 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import type { User } from "oidc-client-ts";
-import { useContext, useEffect, useState } from "react";
-import { AuthContext, type AuthContextProps, type AuthProviderProps } from "react-oidc-context";
+import { useEffect, useState } from "react";
+import type { AuthContextProps } from "react-oidc-context";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { toast } from "sonner";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/routes";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -23,14 +23,6 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-
-// Al cambiar de perfil, el puente HTTP y las pantallas reciben la misma sesión. Los demás casos usan el proveedor habitual.
-vi.mock("react-oidc-context", async (importOriginal) => {
-  const oidc = await importOriginal<typeof import("react-oidc-context")>();
-  return { ...oidc, AuthProvider: function AuthProvider(props: AuthProviderProps) {
-    return useContext(oidc.AuthContext) ? props.children : <oidc.AuthProvider {...props} />;
-  } };
-});
 
 const maintenance = "Tenancy.Tenant.Maintenance";
 const reloadRequired = "Tenancy.Tenant.ReloadRequired";
@@ -177,9 +169,9 @@ describe("de quién es el mantenimiento", () => {
           setUser(next);
           return next;
         } };
-      return <AuthContext.Provider value={auth as unknown as AuthContextProps}>
-        <AppProviders client={client}><RouterProvider router={router} /></AppProviders>
-      </AuthContext.Provider>;
+      return <AppProviders client={client} authContext={auth as unknown as AuthContextProps}>
+        <RouterProvider router={router} />
+      </AppProviders>;
     }
     render(<App />);
     const become = (...profile: Parameters<typeof me>) => { current = me(...profile); adopt(session()); };

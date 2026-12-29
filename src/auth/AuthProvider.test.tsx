@@ -15,6 +15,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { deliverPendingMessages, FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { AppAuthProvider } from "./AuthProvider";
 import { LegalAcceptanceDialog } from "./LegalAcceptanceDialog";
+import { announceLegalAccepted } from "./legalAcceptedChannel";
 import { SessionEndedDialog } from "./SessionEndedDialog";
 import { announceSignIn } from "./signInChannel";
 import { publicSiteHost } from "@/tenancy/publicSite";
@@ -111,6 +112,27 @@ describe("AppAuthProvider", () => {
       expect(check).toHaveBeenCalledTimes(same && status === 403 ? 1 : 0);
       expect(signinSilent).not.toHaveBeenCalled();
       expect(removeUser).not.toHaveBeenCalled();
+    });
+
+    it("al desmontar el puente deja pasar lecturas sin token y cancela el 401 aunque vuelva el mismo perfil", async () => {
+      const blocked = gate();
+      const post = vi.fn(async () => {
+        await blocked.promise;
+        return rejected(401);
+      });
+      server.use(http.post("/api/auth-provider", post), http.get("/api/auth-provider", ({ request }) =>
+        HttpResponse.json({ authorization: request.headers.get("authorization") })));
+      const app = <AppAuthProvider><div /></AppAuthProvider>;
+      const view = render(app);
+      const result = send().catch((error: unknown) => error);
+      await waitFor(() => expect(post).toHaveBeenCalledOnce());
+      view.unmount();
+      await expect(api.get("/api/auth-provider")).resolves.toEqual({ authorization: null });
+      render(app);
+      blocked.release();
+      await expect(result).resolves.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
+      expect(signinSilent).not.toHaveBeenCalled();
     });
 
     it("separa las renovaciones en curso de dos organizaciones aunque el cambio todavía no se haya pintado", async () => {
@@ -223,6 +245,59 @@ describe("AppAuthProvider", () => {
       expect(removeUser).not.toHaveBeenCalled();
       expect(hasUnsavedWork()).toBe(true);
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    const personalSpace = "dfe33fef-73a2-474c-9a04-29f5f973869f";
+
+    it.each([
+      { access: "consumer", tenant: personalSpace },
+      { access: "business", tenant: "org-delta" },
+      { access: "platform", tenant: undefined },
+    ])("tras el 403 en $access, aceptar términos reanuda una sola vez con el mismo cuerpo y clave", async ({ access, tenant }) => {
+      vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+      oidc.user = sessionOf("test-token", { access, tenant_id: tenant });
+      const me = { id: "lucia", access, activeTenantId: tenant ?? null };
+      let accepted = false;
+      const attempts: string[] = [];
+      server.use(
+        http.get("/api/me", () => HttpResponse.json(accepted ? me : {
+          ...me, pendingLegalDocuments: [{ id: "terms-v2", kind: "Terms", version: 2 }],
+        })),
+        http.post("/api/auth-provider", async ({ request }) => {
+          attempts.push(`${request.headers.get("idempotency-key")}:${await request.text()}`);
+          return accepted ? HttpResponse.json({ ok: true }) : rejected(403);
+        }),
+      );
+      open();
+      const result = send().catch((error: unknown) => error);
+      await screen.findByRole("dialog");
+      expect(attempts).toEqual(['alta:{"name":"Carpeta"}']);
+      accepted = true;
+      announceLegalAccepted(access, me.id);
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      await expect(result).resolves.toEqual({ ok: true });
+      expect(attempts).toEqual(['alta:{"name":"Carpeta"}', 'alta:{"name":"Carpeta"}']);
+      expect(queryClient.getQueryData(currentUserQueryKey)).toEqual(me);
+    });
+
+    it.each([
+      { change: "cuenta", mismatch: { id: "mateo" } },
+      { change: "espacio", mismatch: { activeTenantId: "0da22d0a-cf0a-438c-8042-d50502542cd0" } },
+    ])("en Personal un /me de otra cuenta o espacio ($change) no escribe la caché ni reenvía", async ({ mismatch }) => {
+      oidc.user = sessionOf("test-token", { access: "consumer", tenant_id: personalSpace });
+      const me = { id: "lucia", access: "consumer", activeTenantId: personalSpace };
+      const post = vi.fn(() => rejected(403));
+      server.use(http.post("/api/auth-provider", post), http.get("/api/me", () => HttpResponse.json({ ...me, ...mismatch })));
+      const changeProfile = open();
+      queryClient.setQueryData(currentUserQueryKey, me);
+      const write = vi.spyOn(queryClient, "setQueryData");
+      const result = send().catch((error: unknown) => error);
+      await screen.findByRole("dialog");
+      expect(write).not.toHaveBeenCalled();
+      expect(queryClient.getQueryData(currentUserQueryKey)).toEqual(me);
+      changeProfile(sessionOf("beta"));
+      await expect(result).resolves.toMatchObject({ name: "AbortError" });
+      expect(post).toHaveBeenCalledOnce();
     });
 
     it("si /me devuelve otra organización conserva la caché y espera una comprobación del perfil correcto", async () => {
