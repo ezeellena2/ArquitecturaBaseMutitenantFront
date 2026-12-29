@@ -45,14 +45,15 @@ async function copyTraceId(traceId: string): Promise<void> {
 /// Red, 5xx y 429, iguales para consultas y mutaciones («Criterio · Avisos»): sin conexión, «Reintentar» vuelve a
 /// pedir lo mismo; un 5xx ofrece copiar el código de seguimiento, que no se muestra; un 429 nunca se reintenta solo, y
 /// un tope diario dice el suyo (`rateLimitMessage`).
-function toastGenericError(error: ApiError, retry: () => void): void {
+function toastGenericError(error: ApiError, retry: () => void, isCurrent = () => true): void {
+  const guarded = (run: () => void) => () => isCurrent() ? run() : undefined;
   if (error.isNetworkError) {
-    toastError(apiErrorMessage(error, i18n.t), { action: { label: i18n.t("actions.retry"), onClick: retry } });
+    toastError(apiErrorMessage(error, i18n.t), { action: { label: i18n.t("actions.retry"), onClick: guarded(retry) } });
   } else if (error.status === 429) {
     toastError(rateLimitMessage(error, i18n.t));
   } else if (error.traceId) {
     const traceId = error.traceId;
-    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: () => copyTraceId(traceId) });
+    toastErrorWithCode(apiErrorMessage(error, i18n.t), { label: i18n.t("copyCode", { ns: "errors" }), onClick: guarded(() => copyTraceId(traceId)) });
   } else {
     toastError(apiErrorMessage(error, i18n.t));
   }
@@ -74,6 +75,15 @@ const appDefaults: DefaultOptions = {
 
 /// La app usa el cliente de abajo; los tests crean uno por render con los mismos avisos y sus propias opciones.
 export function createQueryClient(defaultOptions: DefaultOptions = appDefaults): QueryClient {
+  // Un aviso con acción puede durar más que la entrada en caché. El vencimiento individual
+  // conserva el reintento, pero clear() al cambiar de perfil invalida hasta los clics retenidos.
+  let sessionMutations = new WeakSet<object>();
+  class SessionMutationCache extends MutationCache {
+    override clear() {
+      sessionMutations = new WeakSet();
+      super.clear();
+    }
+  }
   const client: QueryClient = new QueryClient({
     queryCache: new QueryCache({
       onSuccess: (data, query) => {
@@ -103,16 +113,18 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         else toastError(apiErrorMessage(error, i18n.t));
       },
     }),
-    mutationCache: new MutationCache({
+    mutationCache: new SessionMutationCache({
       onError: (error, variables, _context, mutation) => {
         if (!(error instanceof ApiError)) return;
+        const origin = sessionMutations;
+        if (!origin.has(mutation)) return;
+        const isCurrent = () => sessionMutations === origin;
         // Los términos nuevos bloquean la app; un 403 de pérdida de permiso al guardar vuelve a leer permisos y pantalla (290).
         if (publishesAccessError(error, false)) publishAccessError(error);
         if (mutation.meta?.handlesError !== true && isPermissionLossError(error)) {
           if (isOrganizationUnavailableError(error) && typeof error.problem.organizationName === "string" && typeof error.problem.tenantId === "string") {
             const me = client.getQueryData<MeResponse>(currentUserQueryKey);
-            const isActiveMutation = client.getMutationCache().getAll().some((active) => active === mutation);
-            if (isActiveMutation && (!me?.activeTenantId || me.activeTenantId === error.problem.tenantId)) {
+            if (!me?.activeTenantId || me.activeTenantId === error.problem.tenantId) {
               publishAccessError(error);
             }
           }
@@ -125,10 +137,13 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (error.status === 429 && mutation.meta?.handlesRateLimit === true) return;
         // «Reintentar» repite la misma mutación con lo mismo: la clave idempotente se conserva ante red y 5xx, y
         // corren otra vez sus callbacks, así que la pantalla termina igual que si hubiera salido bien la primera vez.
-        toastGenericError(error, () => { void mutation.execute(variables).catch(() => undefined); });
+        toastGenericError(error, () => { void mutation.execute(variables).catch(() => undefined); }, isCurrent);
       },
     }),
     defaultOptions,
+  });
+  client.getMutationCache().subscribe(event => {
+    if (event.type === "added") sessionMutations.add(event.mutation);
   });
   return client;
 }
