@@ -3,11 +3,11 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import type { User } from "oidc-client-ts";
-import { useEffect, useState } from "react";
-import type { AuthContextProps } from "react-oidc-context";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext, type AuthContextProps, type AuthProviderProps } from "react-oidc-context";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { toast } from "sonner";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/routes";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -23,6 +23,14 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+
+// Al cambiar de perfil, el puente HTTP y las pantallas reciben la misma sesión. Los demás casos usan el proveedor habitual.
+vi.mock("react-oidc-context", async (importOriginal) => {
+  const oidc = await importOriginal<typeof import("react-oidc-context")>();
+  return { ...oidc, AuthProvider: function AuthProvider(props: AuthProviderProps) {
+    return useContext(oidc.AuthContext) ? props.children : <oidc.AuthProvider {...props} />;
+  } };
+});
 
 const maintenance = "Tenancy.Tenant.Maintenance";
 const reloadRequired = "Tenancy.Tenant.ReloadRequired";
@@ -149,7 +157,11 @@ describe("de quién es el mantenimiento", () => {
     const me = (access: MeResponse["access"], activeTenantId: string | null): MeResponse => ({ ...businessUser, access, activeTenantId,
       organizations: [...businessUser.organizations, { ...businessUser.organizations[0]!, ...sibling }] });
     let current = me("business", "empresa-a");
-    server.use(http.get("/api/me", () => HttpResponse.json(current)));
+    const credentials: (string | null)[] = [];
+    server.use(http.get("/api/me", ({ request }) => {
+      credentials.push(request.headers.get("authorization"));
+      return HttpResponse.json(current);
+    }));
     const client = createQueryClient({ queries: { retry: false } });
     const router = createMemoryRouter(routes, { initialEntries: ["/org"] });
     const session = () => ({ access_token: `${current.access}-${current.activeTenantId}`,
@@ -165,15 +177,17 @@ describe("de quién es el mantenimiento", () => {
           setUser(next);
           return next;
         } };
-      return <AppProviders client={client} authContext={auth as unknown as AuthContextProps}><RouterProvider router={router} /></AppProviders>;
+      return <AuthContext.Provider value={auth as unknown as AuthContextProps}>
+        <AppProviders client={client}><RouterProvider router={router} /></AppProviders>
+      </AuthContext.Provider>;
     }
     render(<App />);
     const become = (...profile: Parameters<typeof me>) => { current = me(...profile); adopt(session()); };
-    return { client, router, become, user: userEvent.setup() };
+    return { client, router, become, user: userEvent.setup(), credentials };
   }
 
   it("deja pasar a otra organización, donde ya no se ve, aunque llegue tarde una respuesta de la anterior", async () => {
-    const { client, router, user } = renderSwitching();
+    const { client, router, user, credentials } = renderSwitching();
     await home();
     let release = (): void => {};
     const late = new Promise<void>((resolve) => { release = resolve; });
@@ -185,6 +199,7 @@ describe("de quién es el mantenimiento", () => {
     await user.click(await screen.findByRole("button", { name: /Empresa B/ }));
     // Con la PC cargada el menú puede llegar a verse un instante con la anterior, hasta que se lee la sesión nueva.
     await waitFor(async () => expect(within(await home()).getByText("Empresa B")).toBeVisible());
+    expect(credentials.at(-1)).toBe("Bearer business-empresa-b");
     expect(router.state.location.pathname).toBe("/org");
     expect(screen.queryByRole("heading", { name: /mantenimiento/ })).not.toBeInTheDocument();
 
@@ -233,13 +248,14 @@ describe("de quién es el mantenimiento", () => {
   });
 
   it("deja pasar a Personal", async () => {
-    const { client, router, user } = renderSwitching();
+    const { client, router, user, credentials } = renderSwitching();
     await home();
     answer(maintenance);
     await settle(requests["una consulta"]!(client));
     await user.click(await screen.findByRole("button", { name: /Personal.*Tu perfil personal/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
     expect(await within(await home()).findByText("Personal")).toBeVisible();
+    expect(credentials.at(-1)).toBe("Bearer consumer-null");
     expect(screen.queryByRole("heading", { name: /mantenimiento/ })).not.toBeInTheDocument();
   });
 });
