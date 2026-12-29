@@ -12,6 +12,8 @@ interface CursorListOptions {
   /** Lo que la consulta le dice al manejo global de errores (`silent`, `blocksView`), como en `usePagedQuery`. */
   readonly meta?: QueryMeta;
   readonly enabled?: boolean;
+  /** Permite exigir una lectura nueva al volver a una combinación de filtros ya consultada. */
+  readonly staleTime?: number;
   /** Una lista privada de otro dueño nunca se usa como placeholder. Los filtros conservan el valor habitual. */
   readonly retainPreviousData?: boolean;
   /** Relee al abrir y a pedido, incluso con datos recientes. Retomar la pestaña o la conexión no pide nada. */
@@ -26,7 +28,7 @@ interface CursorListOptions {
 export function useCursorList<TPage extends CursorPage<unknown>>(
   queryKey: QueryKey,
   fetchPage: (after: string | null, signal: AbortSignal) => Promise<TPage>,
-  { meta, enabled, retainPreviousData = true, explicitRefresh }: CursorListOptions = {},
+  { meta, enabled, staleTime, retainPreviousData = true, explicitRefresh }: CursorListOptions = {},
 ) {
   const query = useInfiniteQuery({
     queryKey,
@@ -35,6 +37,7 @@ export function useCursorList<TPage extends CursorPage<unknown>>(
     getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextCursor ?? undefined : undefined,
     placeholderData: retainPreviousData ? keepPreviousData : undefined,
     enabled,
+    ...(staleTime !== undefined ? { staleTime } : {}),
     ...(explicitRefresh ? {
       refetchOnMount: "always" as const,
       refetchOnWindowFocus: false,

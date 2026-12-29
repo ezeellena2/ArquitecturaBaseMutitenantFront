@@ -22,6 +22,7 @@ import {
   AssistantActionRegistryProvider, AssistantProposalDialog, assistantActions, assistantProposalQueryKey, type AssistantActionAdapter,
 } from "@/shared/assistant-actions";
 import { server } from "@/test/mocks/server";
+import { chatProposalActions } from "@/test/utils/assistantProposals";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { AssistantActionCard } from "./AssistantActionCard";
 
@@ -434,8 +435,9 @@ describe("los textos de la tarjeta", () => {
   type Texts = Record<string, unknown>;
   const lookup = (resources: Texts, path: string): unknown => path.split(".").reduce<unknown>((node, key) => (node as Texts | undefined)?.[key], resources);
 
-  it.each([["es", es], ["en", en]] as const)("cada acción del contrato tiene su nombre, su botón, su estado aplicado y cada campo en %s", (_, resources) => {
-    const missing = assistantActions.flatMap((action) => {
+  it.each([["es", es], ["en", en]] as const)("cada propuesta de chat tiene su nombre, su botón, su estado aplicado y cada campo en %s", (_, resources) => {
+    expect(chatProposalActions.length).toBeGreaterThan(0);
+    const missing = chatProposalActions.flatMap((action) => {
       const base = `actionCard.actions.${action.id}`;
       const keys = ["name", "open", "applied", "noPermission"];
       if (action.target) keys.push("target", "noTarget");

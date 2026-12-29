@@ -14,6 +14,6 @@ export function platformPermissionsFixture(notGrantable: readonly string[] = [])
   return ["platform.tenants.read", "platform.tenants.manage", "platform.accounts.read", "platform.accounts.manage", "platform.recoveries.manage",
     "platform.legal.manage", "platform.operators.manage", "platform.audit.read", "platform.jobs.read", "platform.modules.read", "platform.modules.manage", "platform.whatsapp.manage", "platform.whatsapp.attend",
     "platform.formtemplates.manage", "platform.assistant.use", "platform.assistant.configure", "platform.assistant.read",
-    "platform.integrations.read", "platform.integrations.manage", "platform.settings.read", "platform.settings.manage"]
+    "platform.integrations.read", "platform.integrations.manage", "platform.helpdesk.read", "platform.settings.read", "platform.settings.manage"]
     .map((code) => ({ code, includes: includes[code] ?? [], grantable: !notGrantable.includes(code) }));
 }

@@ -10,7 +10,7 @@ import { invalidateOfferedForms } from "./resourceOptions";
 import { SseFrames } from "./sse";
 import type { MeResponse } from "./types";
 
-const topics = ["whatsapp", "assistant", "forms", "form-documents", "notifications"] as const;
+const topics = ["whatsapp", "assistant", "forms", "form-documents", "helpdesk", "notifications"] as const;
 type LiveNoticeTopic = typeof topics[number];
 
 export interface LiveNoticeScope {
@@ -44,6 +44,7 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
   const assistant = ["assistant", scope.access, scope.tenantId, scope.userId];
   const keys: Record<LiveNoticeTopic, readonly QueryKey[]> = {
     whatsapp: [["whatsapp", "chats"], ["whatsapp", "personal"], ["whatsapp", "untaken"], ["whatsapp", "platform", "untaken"]],
+    helpdesk: scope.access === "business" ? [["helpdesk", "organization"]] : scope.access === "platform" ? [["helpdesk", "platform"]] : [],
     assistant: ["state", "conversations", "detail"].map((part) => [...assistant, part]),
     forms: [["forms", "definitions"], ["forms", "folders"], ["forms", "entry", "list"],
       ["forms", "approvals", "pending"], ["forms", "catalogs", "list"]],

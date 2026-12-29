@@ -972,6 +972,88 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.helpdesk",
+    "access": "business",
+    "route": "/org/soporte",
+    "module": "helpdesk",
+    "permissions": [],
+    "anyOfPermissions": [
+      "helpdesk.request",
+      "helpdesk.readall"
+    ],
+    "helpTopics": [
+      "helpdesk.requests"
+    ],
+    "texts": {
+      "es": {
+        "name": "Pedidos de soporte",
+        "asks": [
+          "¿Cómo busco un pedido anterior?"
+        ]
+      },
+      "en": {
+        "name": "Support requests",
+        "asks": [
+          "How do I find an older request?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "business.helpdesk.detail",
+    "access": "business",
+    "route": "/org/soporte/{id}",
+    "module": "helpdesk",
+    "permissions": [],
+    "anyOfPermissions": [
+      "helpdesk.request",
+      "helpdesk.readall"
+    ],
+    "helpTopics": [
+      "helpdesk.requests"
+    ],
+    "texts": {
+      "es": {
+        "name": "Detalle del pedido de soporte",
+        "asks": [
+          "¿Dónde veo el estado del pedido?"
+        ]
+      },
+      "en": {
+        "name": "Support request details",
+        "asks": [
+          "Where can I see the status of my request?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "business.helpdesk.new",
+    "access": "business",
+    "route": "/org/soporte/nuevo",
+    "module": "helpdesk",
+    "permissions": [
+      "helpdesk.request"
+    ],
+    "helpTopics": [
+      "helpdesk.new"
+    ],
+    "texts": {
+      "es": {
+        "name": "Nuevo pedido de soporte",
+        "asks": [
+          "¿Quién puede ver mi pedido?"
+        ]
+      },
+      "en": {
+        "name": "New support request",
+        "asks": [
+          "Who can see my request?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.integrations",
     "access": "business",
     "route": "/org/configuracion/integraciones",
@@ -2374,6 +2456,81 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "platform.helpdesk",
+    "access": "platform",
+    "route": "/plataforma/soporte",
+    "permissions": [
+      "platform.helpdesk.read"
+    ],
+    "helpTopics": [
+      "helpdesk.inbox"
+    ],
+    "texts": {
+      "es": {
+        "name": "Bandeja de Soporte",
+        "asks": [
+          "¿Cómo filtro los pedidos por estado?"
+        ]
+      },
+      "en": {
+        "name": "Support inbox",
+        "asks": [
+          "How do I filter requests by status?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.helpdesk.detail",
+    "access": "platform",
+    "route": "/plataforma/soporte/{id}",
+    "permissions": [
+      "platform.helpdesk.read"
+    ],
+    "helpTopics": [
+      "helpdesk.inbox"
+    ],
+    "texts": {
+      "es": {
+        "name": "Pedido de soporte de una organización",
+        "asks": [
+          "¿Qué significa una entrega sin confirmar?"
+        ]
+      },
+      "en": {
+        "name": "Organization support request",
+        "asks": [
+          "What does an unconfirmed delivery mean?"
+        ]
+      }
+    }
+  },
+  {
+    "key": "platform.helpdesk.settings",
+    "access": "platform",
+    "route": "/plataforma/configuracion/soporte",
+    "permissions": [
+      "platform.settings.manage"
+    ],
+    "helpTopics": [
+      "helpdesk.settings"
+    ],
+    "texts": {
+      "es": {
+        "name": "Configuración de Soporte",
+        "asks": [
+          "¿A quiénes se aplican estos topes?"
+        ]
+      },
+      "en": {
+        "name": "Support settings",
+        "asks": [
+          "Who do these limits apply to?"
+        ]
+      }
+    }
+  },
+  {
     "key": "platform.jobs",
     "access": "platform",
     "route": "/plataforma/trabajos",
@@ -2946,6 +3103,9 @@ export const assistantScreenKeys = [
   "business.forms.rules",
   "business.forms.settings",
   "business.forms.suggestions",
+  "business.helpdesk",
+  "business.helpdesk.detail",
+  "business.helpdesk.new",
   "business.integrations",
   "business.integrations.connect",
   "business.integrations.detail",
@@ -2997,6 +3157,9 @@ export const assistantScreenKeys = [
   "platform.forms.templates.categories",
   "platform.forms.templates.detail",
   "platform.forms.templates.pdf",
+  "platform.helpdesk",
+  "platform.helpdesk.detail",
+  "platform.helpdesk.settings",
   "platform.jobs",
   "platform.jobs.detail",
   "platform.jobs.stuck",

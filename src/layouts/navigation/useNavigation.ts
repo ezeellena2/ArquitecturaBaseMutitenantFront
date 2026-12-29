@@ -32,6 +32,8 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
   const phoneOnlyLinks: NavigationLink[] = [];
   const phoneTail: BottomNavigationSection[] = [];
   const menu: NavigationLink[] = [];
+  const footer: NavigationLink[] = [];
+  const management: NavigationLink[] = [];
   const panels: NavigationModulePanel[] = [];
   const sections: NavigationSection[] = [];
   const administration: NavigationLink[] = [];
@@ -44,6 +46,14 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
     if (nav.placement === "phone") {
       phoneOnlyLinks.push(link);
       if (allowed) phoneOnly.push(phoneSection);
+      continue;
+    }
+    if (nav.placement === "footer") {
+      footer.push({ ...link, footer: true });
+      continue;
+    }
+    if (nav.placement === "management") {
+      management.push(link);
       continue;
     }
     if (nav.placement === "menu") {
@@ -69,10 +79,11 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
     : home ? [{ link: home, icon: AppHomeIcon }] : []);
   const phone = phoneOnly.length > 0 || phoneTail.length > 0;
   const allSections = phone ? [...existing.slice(0, 1), ...phoneOnly, ...existing.slice(1), ...phoneTail] : existing;
-  const more = [...(base.moreLinks ?? []).filter((link) => canOpen(link, permissions)), ...(access === "consumer" ? visible.links.filter((link) => link.feature) : []), ...allSections.slice(4).map((section) => section.link)];
+  const more = [...(base.moreLinks ?? []).filter((link) => canOpen(link, permissions)), ...(access === "consumer" ? visible.links.filter((link) => link.feature) : []), ...allSections.slice(4).map((section) => section.link), ...footer.filter(link => link.allowed)];
   return { ...base,
     // Las opciones de menú de los módulos van después del Inicio: «Inicio, Mensajes, Mi cuenta» (WA-Mensajes).
-    ...(menu.length ? { links: [...base.links.slice(0, 1), ...menu, ...base.links.slice(1)] } : {}),
+    ...(menu.length || footer.length ? { links: [...base.links.slice(0, 1), ...menu, ...base.links.slice(1), ...footer] } : {}),
+    ...(management.length && base.management ? { management: { ...base.management, links: [...base.management.links, ...management] } } : {}),
     ...(phoneOnlyLinks.length ? { phoneOnlyLinks } : {}),
     ...(panels.length ? { panels } : {}),
     ...(phone ? { bottomSections: allSections.slice(0, 4) } : {}),
@@ -85,6 +96,7 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
   };
 }
 
+/** Compone el menú del acceso actual únicamente con los destinos que puede abrir la cuenta. */
 export function useNavigation(access: Access): NavigationConfig {
   const { data: me } = useCurrentUser();
   const modules = useModuleRegistry();

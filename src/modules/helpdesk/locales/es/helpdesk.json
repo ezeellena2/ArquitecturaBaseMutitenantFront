@@ -1,0 +1,14 @@
+{
+  "title": "Soporte",
+  "platformPermissionArea": "Soporte de Plataforma",
+  "platformPermissions": {
+    "platform.helpdesk.read": {
+      "name": "Ver la bandeja de Soporte",
+      "description": "Ver los pedidos de las organizaciones y sus capturas, incluidos los pedidos privados."
+    }
+  },
+  "settings": "Configuración de Soporte",
+  "report": "Reportar el problema",
+  "created": "Ya lo tenemos. El número se agrega solo. No hace falta mandarlo de nuevo.",
+  "close": "Cerrar"
+}

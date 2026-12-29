@@ -111,7 +111,6 @@ src/layouts/components/BrandLogo.tsx
 src/layouts/components/BrandSelector.tsx
 src/layouts/lazyLayouts.tsx
 src/layouts/navigation/administration.ts
-src/layouts/navigation/useNavigation.ts
 src/layouts/navigation/visible.ts
 src/layouts/notifications/api.ts
 src/layouts/notifications/icons.tsx
@@ -359,7 +358,6 @@ src/shared/api/accessErrorStore.ts
 src/shared/api/conversationTopics.ts
 src/shared/api/errorMessage.ts
 src/shared/api/invitationContract.ts
-src/shared/api/queryClient.ts
 src/shared/api/recordFiles.ts
 src/shared/api/resourceOptions.ts
 src/shared/api/sse.ts
@@ -417,7 +415,6 @@ src/shared/ui/input.tsx
 src/shared/ui/label.tsx
 src/shared/ui/pickerRows.ts
 src/shared/ui/skeleton.tsx
-src/shared/ui/sonner.tsx
 src/shared/ui/switch.tsx
 src/shared/ui/tableSort.ts
 src/shared/ui/textarea.tsx

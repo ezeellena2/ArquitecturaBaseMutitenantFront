@@ -366,7 +366,8 @@ describe("Cuentas de Plataforma", () => {
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await user.click(await screen.findByRole("button", { name: "Invitar operador" }));
     await user.type(screen.getByRole("textbox", { name: "Correo" }), "new@example.com");
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / });
-    expect(areas).toHaveLength(13);
+    expect(areas).toHaveLength(14);
+    expect(areas).toContain(screen.getByRole("button", { name: "Abrir o cerrar Soporte de Plataforma" }));
     expect(areas).toContain(screen.getByRole("button", { name: "Abrir o cerrar Módulos" }));
     for (const area of areas) expect(area).toHaveAttribute("aria-expanded", "false");
     await user.click(screen.getByRole("button", { name: "Abrir o cerrar Cuentas" })); await user.click(screen.getByRole("button", { name: "Abrir o cerrar WhatsApp" }));
@@ -647,7 +648,8 @@ describe("Cuentas de Plataforma", () => {
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / }); expect(await axe(document.body)).toHaveNoViolations();
     for (const area of areas) await user.click(area);
     const permissions = screen.getAllByRole("checkbox").filter((box) => !box.getAttribute("aria-label")?.startsWith("Todos los permisos de"));
-    expect(permissions).toHaveLength(21);
+    expect(permissions).toHaveLength(22);
+    expect(screen.getByRole("checkbox", { name: "Ver la bandeja de Soporte" })).toHaveAccessibleDescription("Ver los pedidos de las organizaciones y sus capturas, incluidos los pedidos privados.");
     expect(screen.getByRole("checkbox", { name: "Ver módulos" })).toHaveAccessibleDescription("Consultar el catálogo y los pedidos de las organizaciones.");
     expect(screen.getByRole("checkbox", { name: "Administrar módulos" })).toHaveAccessibleDescription("Cambiar la oferta de módulos y aprobar o rechazar pedidos.");
     for (const permission of permissions) expect(permission).not.toHaveAccessibleDescription("");

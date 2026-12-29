@@ -251,7 +251,7 @@ describe("Ficha de Cuenta de Plataforma", () => {
     await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Trabajos" }));
     expect(within(table).getByRole("checkbox", { name: "Ver trabajos" })).toBeVisible();
     await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Trabajos" }));
-    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "Trabajos", "Módulos", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"].map((name) => "Abrir o cerrar " + name));
+    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "Trabajos", "Módulos", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Soporte de Plataforma", "Configuración"].map((name) => "Abrir o cerrar " + name));
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Organizaciones" })).toHaveAttribute("aria-expanded", "true");
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" })).toHaveAttribute("aria-expanded", "false");
     await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" }));

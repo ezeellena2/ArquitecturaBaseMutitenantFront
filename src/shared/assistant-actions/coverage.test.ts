@@ -2,20 +2,18 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { assistantActionComposition } from "@/app/assistantActionComposition";
-import { assistantActions, type AssistantActionContract } from "@/shared/api/generated/assistant-actions";
-import { assistantActionKey, findAssistantActionAdapter, withAssistantProposal, type AssistantActionAdapter } from "./registry";
+import { assistantActions } from "@/shared/api/generated/assistant-actions";
+import { chatProposalActions, keyOf, proposalActions, type Channel, type ContractAction } from "@/test/utils/assistantProposals";
+import { findAssistantActionAdapter, withAssistantProposal, type AssistantActionAdapter } from "./registry";
 
-// ADR 0068: el front comprueba un adaptador por acción del contrato. Lee las acciones de los tipos que genera
-// `npm run contracts` desde `assistant-actions.json` y los adaptadores que compone la app: una acción sin adaptador no se
-// podría confirmar en ninguna pantalla. Tampoco una cuyo botón lleva a una pantalla que no lee la propuesta: por eso además
-// busca en el código quién la lee. Es el único archivo de la carpeta que mira la composición (`boundaries.test.ts`).
+// ADR 0068: cada propuesta de chat necesita un adaptador y una pantalla que la lea. Las acciones exclusivas de MCP
+// se aprueban por ese canal. Cruzamos ambos contratos por versión para que una omisión nunca quite cobertura.
 
-type ContractAction = Pick<AssistantActionContract, "id" | "version">;
 type Adapter = Pick<AssistantActionAdapter, "action">;
 
 /** Lo que rompe «un adaptador por acción»: una acción sin adaptador, una con dos, o un adaptador de una acción que no está. */
 function coverageProblems(actions: readonly ContractAction[], adapters: readonly Adapter[]): string[] {
-  const keys = actions.map((action) => assistantActionKey(action.id, action.version));
+  const keys = actions.map(keyOf);
   const count = (key: string) => adapters.filter((adapter) => adapter.action === key).length;
   return [
     ...keys.filter((key) => count(key) === 0).map((key) => `${key} no tiene adaptador`),
@@ -60,9 +58,28 @@ describe("la cobertura de las acciones del asistente", () => {
     ]);
   });
 
-  it("cada acción de assistant-actions.json tiene un adaptador, y uno solo", () => {
+  it("solo excluye una acción exclusiva de MCP con los dos canales de chat deshabilitados y justificados", () => {
+    const action = { id: "users.invite", version: 1 };
+    const channels = [
+      { channel: "assistant", on: false, reason: "Requiere aprobación en la integración" },
+      { channel: "whatsapp", on: false, reason: "Requiere aprobación en la integración" },
+      { channel: "mcp", on: true },
+    ];
+    const selected = (entries: Channel[]) => proposalActions([action], [{ ...action, channels: entries }]);
+    expect(selected(channels)).toEqual([]);
+    expect(selected([{ channel: "assistant", on: true }, ...channels.slice(1)])).toEqual([action]);
+    expect(selected([channels[0], { channel: "whatsapp", on: true }, channels[2]])).toEqual([action]);
+    expect(() => proposalActions([action], [])).toThrow(/listas de acciones/);
+    expect(() => proposalActions([action], [{ ...action, version: 2, channels }])).toThrow(/Matriz/);
+    expect(() => selected(channels.slice(1))).toThrow(/Matriz/);
+    expect(() => selected([channels[0], channels[0], channels[2]])).toThrow(/Matriz/);
+    expect(() => selected([{ channel: "assistant", on: false }, ...channels.slice(1)])).toThrow(/Matriz/);
+    expect(() => selected([...channels.slice(0, 2), { channel: "mcp", on: false, reason: "Deshabilitado" }])).toThrow(/Sin canal/);
+  });
+
+  it("cada propuesta de chat tiene un adaptador, y uno solo, y ninguna acción exclusiva de MCP lo tiene", () => {
     expect(assistantActions.length).toBeGreaterThan(0);
-    expect(coverageProblems(assistantActions, assistantActionComposition)).toEqual([]);
+    expect(coverageProblems(chatProposalActions, assistantActionComposition)).toEqual([]);
   });
 
   it("distingue una acción que una pantalla lee de una que solo tiene adónde ir", () => {
@@ -75,9 +92,9 @@ describe("la cobertura de las acciones del asistente", () => {
     expect([...read].sort()).toEqual(["topics.dismiss@1", "users.edit@1", "users.invite@1"]);
   });
 
-  it("cada acción del contrato la lee la pantalla o el diálogo donde se confirma", () => {
+  it("las pantallas y los diálogos leen exactamente las propuestas habilitadas en el contrato", () => {
     const read = readActions(sourcesIn(srcRoot));
-    expect(assistantActions.map((action) => assistantActionKey(action.id, action.version)).filter((key) => !read.has(key))).toEqual([]);
+    expect(assistantActions.map(keyOf).filter((key) => read.has(key))).toEqual(chatProposalActions.map(keyOf));
   });
 
   it("lleva la propuesta de Formularios a la pantalla de revisión", () => {

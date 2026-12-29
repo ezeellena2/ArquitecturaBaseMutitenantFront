@@ -1,0 +1,210 @@
+/** Contrasta los dos accesos con los ejemplos publicados por K1 y comprueba las partes privadas del envío. */
+import { File as FetchFile } from "node:buffer";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { http, HttpResponse } from "msw";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+import { schemaEnums } from "@/shared/api/generated/validation";
+import { server } from "@/test/mocks/server";
+import {
+  createHelpdeskRequest, fetchHelpdeskCapture, fetchHelpdeskLimits, fetchHelpdeskRequest, fetchHelpdeskRequests,
+  fetchHelpdeskSettings, fetchPlatformHelpdeskRequests, helpdeskUserOptions, platformHelpdeskOrganizations,
+  requestDescriptionLimit, requestTitleLimit,
+  sameHelpdeskOperation, updateHelpdeskSettings,
+} from "./helpdesk";
+import type {
+  CreateHelpdeskRequest, HelpdeskCreatedResponse, HelpdeskLimitsResponse, HelpdeskRequestDetailResponse,
+  HelpdeskRequestListItemResponse, HelpdeskRequestPageResponse, HelpdeskSettingsResponse, PlatformHelpdeskPageResponse,
+  PlatformHelpdeskRequestDetailResponse, UpdateHelpdeskSettingsHttpRequest,
+} from "./types";
+
+const organization = "/api/organization/helpdesk";
+const platform = "/api/platform/helpdesk";
+const settingsPath = `${platform}/settings`;
+type Content = Record<string, {
+  schema: { properties: Record<string, { maxLength?: number }> };
+  examples: Record<string, { value: Record<string, unknown> }>;
+}>;
+interface Operation {
+  requestBody?: { content: Content };
+  responses: Record<string, { content: Content }>;
+}
+const contractPath = process.env.CONTRACT_OPENAPI_PATH
+  ?? path.resolve(import.meta.dirname, "../../../../../ArquitecturaBaseMutitenant/docs/contracts/openapi.json");
+const contract: { paths: Record<string, Record<string, Operation>> } = JSON.parse(readFileSync(contractPath, "utf8"));
+
+function example(route: string, method = "get") {
+  return contract.paths[route][method].responses[method === "post" ? "202" : "200"].content["application/json"].examples.s1.value;
+}
+
+const integer = z.number().int().nonnegative();
+const limits = { requestsPerHour: integer, maxCaptures: integer, maxCaptureMegabytes: integer };
+const retention = { closedRetentionDays: integer, inactiveRetentionDays: integer, version: integer };
+const settings = z.strictObject({ ...limits, ...retention }) satisfies z.ZodType<HelpdeskSettingsResponse>;
+const created = z.strictObject({
+  id: z.guid(), title: z.string(), status: z.enum(schemaEnums.HelpdeskRequestStatus),
+}) satisfies z.ZodType<HelpdeskCreatedResponse>;
+const common = created.extend({
+  number: z.string().nullish(), type: z.enum(schemaEnums.HelpdeskRequestType), isPrivate: z.boolean(),
+});
+const row = common.extend({
+  statusChangedAtUtc: z.iso.datetime(), createdAtUtc: z.iso.datetime(), requestedBy: z.string().nullish(),
+}) satisfies z.ZodType<HelpdeskRequestListItemResponse>;
+const page = z.strictObject({
+  items: z.array(row), nextCursor: z.string().nullish(), hasMore: z.boolean(), totalCount: integer, totalCapped: z.boolean(),
+}) satisfies z.ZodType<HelpdeskRequestPageResponse>;
+const detail = z.strictObject({
+  request: row, description: z.string(), origin: z.enum(schemaEnums.HelpdeskRequestOrigin), screen: z.string().nullish(),
+  captures: z.array(z.strictObject({ fileId: z.guid(), position: integer })),
+  can: z.strictObject({ viewCaptures: z.boolean() }),
+}) satisfies z.ZodType<HelpdeskRequestDetailResponse>;
+const platformDetail = detail.extend({
+  organizationName: z.string(), deliveryState: z.enum(schemaEnums.HelpdeskDeliveryState), jiraLink: z.string().nullish(),
+}) satisfies z.ZodType<PlatformHelpdeskRequestDetailResponse>;
+const inbox = z.strictObject({
+  openCount: integer, openCapped: z.boolean(), pendingDeliveryCount: integer, pendingDeliveryCapped: z.boolean(),
+  requests: page.extend({ items: z.array(common.extend({
+    organizationId: z.guid(), organizationName: z.string(), receivedAtUtc: z.iso.datetime(),
+    deliveryState: z.enum(schemaEnums.HelpdeskDeliveryState), jiraLink: z.string().nullish(),
+  })) }),
+}) satisfies z.ZodType<PlatformHelpdeskPageResponse>;
+
+const multipart = contract.paths[`${organization}/requests`].post.requestBody!.content["multipart/form-data"];
+const input = z.strictObject({
+  type: z.enum(schemaEnums.HelpdeskRequestType), title: z.string(), description: z.string(),
+  visibility: z.enum(["Private", "Shared"]), screen: z.string(),
+}).parse(multipart.examples.sinCapturas.value) satisfies CreateHelpdeskRequest;
+
+describe("Soporte S1 · contrato web", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("consulta topes y separa Míos de De todos sin filtrar por autor en la primera ruta", async () => {
+    const seen: unknown[] = [];
+    const filters = { search: "A & B", type: "Problem", status: "Open", after: "opaco+/=", limit: 10,
+      createdFromUtc: "2026-12-20T00:00:00Z", createdToUtc: "2026-12-28T00:00:00Z" } as const;
+    const query = { ...filters, requestedByUserId: "11000000-0000-4000-8000-000000000008" };
+    const limitsPath = `${organization}/limits`;
+    const schema = z.strictObject({
+      ...limits, captureTypes: z.array(z.string()), storageAvailable: z.boolean(),
+    }) satisfies z.ZodType<HelpdeskLimitsResponse>;
+    server.use(http.get(limitsPath, () => HttpResponse.json(example(limitsPath))),
+      ...["own-requests", "requests"].map((suffix) => http.get(`${organization}/${suffix}`, ({ request }) => {
+        seen.push(Object.fromEntries(new URL(request.url).searchParams));
+        return HttpResponse.json(example(`${organization}/${suffix}`));
+      })));
+    expect(schema.parse(await fetchHelpdeskLimits())).toEqual(example(limitsPath));
+    expect(page.parse(await fetchHelpdeskRequests("own", query))).toEqual(example(`${organization}/own-requests`));
+    expect(page.parse(await fetchHelpdeskRequests("all", query))).toEqual(example(`${organization}/requests`));
+    const expected = { ...filters, limit: "10" };
+    expect(seen).toEqual([expected, { ...expected, requestedByUserId: query.requestedByUserId }]);
+  });
+
+  it("separa las opciones de autor por sesión y filtra por cuenta en lugar de membresía", async () => {
+    const source = helpdeskUserOptions("a");
+    expect(source.queryKeyRoot).not.toEqual(helpdeskUserOptions("b").queryKeyRoot);
+    let params: unknown;
+    server.use(http.get("/api/users/paged", ({ request }) => {
+      params = Object.fromEntries(new URL(request.url).searchParams);
+      return HttpResponse.json({ items: [{ userId: "cuenta", memberId: "miembro" }], page: 2, pageSize: 10, totalCount: 11 });
+    }));
+    const users = await source.queryFn({ page: 2, pageSize: 10, search: "Ana" });
+    expect(params).toEqual({ page: "2", pageSize: "10", search: "Ana", sort: "displayName" });
+    expect(source.id(users.items[0])).toBe("cuenta");
+  });
+
+  it("conserva los filtros de la bandeja y los totales independientes de la página", async () => {
+    const source = platformHelpdeskOrganizations("operador");
+    expect(source.queryKeyRoot).not.toEqual(platformHelpdeskOrganizations("otro").queryKeyRoot);
+    server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json({
+      items: [{ id: "11000000-0000-4000-8000-000000000003" }], page: 1, pageSize: 10, totalCount: 1,
+    })));
+    const options = await source.queryFn({ page: 1, pageSize: 10 });
+    const route = `${platform}/requests`;
+    const filters = { organizationId: source.id(options.items[0]), status: "Open", deliveryState: "Pending",
+      sort: "-receivedAt", after: "otra+tanda/=", limit: 10, search: "SOP-1" } as const;
+    let received: unknown;
+    server.use(http.get(route, ({ request }) => {
+      received = Object.fromEntries(new URL(request.url).searchParams);
+      return HttpResponse.json(example(route));
+    }));
+    expect(inbox.parse(await fetchPlatformHelpdeskRequests(filters))).toEqual(example(route));
+    expect(received).toEqual({ ...filters, limit: "10" });
+  });
+
+  it.each(["organization", "platform"] as const)("pide por separado la ficha y la captura de %s", async (access) => {
+    const route = `/api/${access}/helpdesk/requests/{id}`;
+    const response = access === "platform" ? platformDetail : detail;
+    const expected = response.parse(example(route));
+    const id = expected.request.id;
+    const fileId = expected.captures[0].fileId;
+    const binary = contract.paths[`${route}/captures/{fileId}`].get.responses["200"].content;
+    const calls: string[] = [];
+    const url = route.replace("{id}", id);
+    server.use(
+      http.get(url, () => HttpResponse.json(expected)),
+      http.get(`${url}/captures/${fileId}`, ({ request }) => {
+        calls.push(request.headers.get("accept") ?? "");
+        return new HttpResponse("imagen", { headers: { "Content-Type": "image/png" } });
+      }),
+    );
+    expect(response.parse(await fetchHelpdeskRequest(access, id))).toEqual(expected);
+    expect(calls).toHaveLength(0);
+    const blob = await (await fetchHelpdeskCapture(access, id, fileId)).blob();
+    expect(blob.type).toBe("image/png");
+    expect(calls).toHaveLength(1);
+    expect(calls[0].split(/,\s*/u).sort()).toEqual(Object.keys(binary).sort());
+  });
+
+  it("mantiene los largos del formulario en línea con la parte multipart del contrato", () => {
+    expect(requestTitleLimit).toBe(multipart.schema.properties.title.maxLength);
+    expect(requestDescriptionLimit).toBe(multipart.schema.properties.description.maxLength);
+  });
+
+  it("envía solo los campos previstos, cada captura como files[] y la clave del intento", async () => {
+    const native = await new Request("http://localhost/", {
+      method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: "a=b",
+    }).formData();
+    vi.stubGlobal("FormData", native.constructor);
+    vi.stubGlobal("File", FetchFile);
+    const route = `${organization}/requests`;
+    const key = "11000000-0000-4000-8000-000000000009";
+    const fields = { ...input, screenPath: "/org/formularios", lastTraceId: "abc123" };
+    const names = ["uno.jpg", "dos.png"];
+    const received: unknown[] = [];
+    server.use(http.post(route, async ({ request }) => {
+      const body = await request.formData();
+      received.push(request.headers.get("idempotency-key"), [...body].map(([field, value]) =>
+        [field, typeof value === "string" ? value : value.name]));
+      return HttpResponse.json(example(route, "post"), { status: 202 });
+    }));
+    const variables = { ...fields, files: names.map((name) => new File([name], name)), extra: "privado" };
+    expect(created.parse(await createHelpdeskRequest(variables, key))).toEqual(example(route, "post"));
+    expect(received).toEqual([key, [...Object.entries(fields), ...names.map((name) => ["files[]", name])]]);
+  });
+
+  it("renueva la operación al corregir el pedido, la privacidad o el contexto enviado", () => {
+    expect(sameHelpdeskOperation(input, { ...input })).toBe(true);
+    for (const change of [
+      { type: "Improvement" }, { title: "Otro" }, { description: "Diferente" }, { visibility: "Shared" },
+      { screen: "Roles" }, { screenPath: "/org/roles" }, { lastTraceId: "abc123" },
+    ] as const) expect(sameHelpdeskOperation(input, { ...input, ...change })).toBe(false);
+  });
+
+  it("guarda la configuración con motivo y versión, y recibe la nueva versión", async () => {
+    const update = settings.extend({ reason: z.string() }) satisfies z.ZodType<UpdateHelpdeskSettingsHttpRequest>;
+    const body = update.parse(contract.paths[settingsPath].put.requestBody!.content["application/json"].examples.s1.value);
+    let received: unknown;
+    server.use(
+      http.get(settingsPath, () => HttpResponse.json(example(settingsPath))),
+      http.put(settingsPath, async ({ request }) => {
+        received = await request.json();
+        return HttpResponse.json(example(settingsPath, "put"));
+      }),
+    );
+    const current = settings.parse(await fetchHelpdeskSettings());
+    expect(current.version).toBe(body.version);
+    expect(settings.parse(await updateHelpdeskSettings(body))).toEqual(example(settingsPath, "put"));
+    expect(received).toEqual(body);
+  });
+});

@@ -47,9 +47,10 @@ export interface ModuleRouteNavigation {
    * - `panel`: una opción del panel propio del módulo (`panel`). En el teléfono, una sección de la barra si `phone`;
    *   si no, una fila del grupo del módulo en Más, junto con su Administración (Chats y Contactos van en la barra;
    *   Difusiones, en Más › WhatsApp).
+   * - `footer`: al pie, encima de Administración, y en Más. `management`: dentro de Gestión.
    * - `administration`: una opción de Administración, en el grupo `section` si lo tiene.
    */
-  placement: "phone" | "menu" | "panel" | "administration";
+  placement: "phone" | "menu" | "panel" | "administration" | "footer" | "management";
   section?: { labelKey: string; icon: IconComponent };
   panel?: ModuleNavigationPanel;
   /** Grupo dentro del panel propio del módulo (275): una línea sin título separa dos grupos consecutivos visibles. */
@@ -217,7 +218,15 @@ export interface ModuleSidePanel {
   readonly Content: ComponentType<ModuleSidePanelProps>;
 }
 
+/** Datos que el marco le entrega a la acción de un error sin incluir formularios ni mensajes internos. */
+export interface ModuleErrorProps {
+  readonly traceId: string | undefined;
+  readonly returnFocus: HTMLElement | null;
+  readonly onClose: () => void;
+}
+
 export interface ModuleRegistration {
+  serverError?: { guard: ModuleGuard; labelKey: string; Content: ComponentType<ModuleErrorProps> };
   id: string;
   /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
    *  que i18n llama al pedir ese namespace. Nunca un import estático ni un glob con `eager`: `registration.ts` entra en la

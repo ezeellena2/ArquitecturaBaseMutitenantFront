@@ -1,0 +1,94 @@
+{
+  "title": "Soporte",
+  "summary": "Pedidos de las organizaciones",
+  "requests_one": "{{n}} pedido",
+  "requests_other": "{{n}} pedidos",
+  "openCount_one": "{{n}} abierto",
+  "openCount_other": "{{n}} abiertos",
+  "openCapped": "más de {{n}} abiertos",
+  "pendingCount_one": "{{n}} falta pasarlo a Jira",
+  "pendingCount_other": "{{n}} faltan pasar a Jira",
+  "pendingCapped": "más de {{n}} faltan pasar a Jira",
+  "request": "Pedido",
+  "organization": "Organización",
+  "status": "Estado",
+  "type": "Tipo",
+  "received": "Llegó",
+  "deliveryState": "Jira",
+  "private": "Privado",
+  "privacy": "Este pedido es privado. No lo comentes con otras personas de la organización.",
+  "open": "Abrir {{number}}",
+  "openJira": "Abrir en Jira",
+  "empty": "Todavía no llegó ningún pedido",
+  "emptyDetail": "Acá vas a ver lo que cada organización le manda a soporte.",
+  "emptyFiltered": "No hay pedidos con esos filtros",
+  "filters": {
+    "label": "Filtros",
+    "search": "Buscar por título o número",
+    "type": "Tipo: todos",
+    "status": "Estado: todos",
+    "deliveryState": "Jira: todos",
+    "organization": "Organización: todas",
+    "allOrganizations": "Todas las organizaciones",
+    "allDeliveries": "Todas las entregas"
+  },
+  "delivery": {
+    "Pending": "Falta pasarlo a Jira",
+    "Uncertain": "Sin confirmar",
+    "Stopped": "Frenado",
+    "Delivered": "En Jira"
+  },
+  "deliveryInfo": {
+    "Pending": "Todavía no se pudo pasar a Jira. Se vuelve a intentar solo. Quien lo pidió lo ve como recibido.",
+    "Uncertain": "Todavía no se confirmó si llegó a Jira.",
+    "Stopped": "Se frenó el envío a Jira."
+  },
+  "settings": {
+    "title": "Configuración de Soporte",
+    "summary": "Topes para todas las organizaciones",
+    "groups": {
+      "requests": "Pedidos",
+      "captures": "Capturas",
+      "retention": "Conservación"
+    },
+    "labels": {
+      "requestsPerHour": "Pedidos por hora",
+      "maxCaptures": "Capturas por pedido",
+      "maxCaptureMegabytes": "Tamaño de cada una",
+      "closedRetentionDays": "Después de cerrado",
+      "inactiveRetentionDays": "Sin cambios"
+    },
+    "hints": {
+      "requestsPerHour": "De cada persona o integración, desde cualquier canal. De {{min}} a {{max}}.",
+      "maxCaptures": "Con {{min}} no se pueden sumar. De {{min}} a {{max}}.",
+      "maxCaptureMegabytes": "De {{min}} a {{max}} MB.",
+      "closedRetentionDays": "Pasado este plazo se borra el pedido con sus capturas. De {{min}} a {{max}}.",
+      "inactiveRetentionDays": "También vale para los pedidos abiertos. De {{min}} a {{max}}."
+    },
+    "units": {
+      "requestsPerHour_one": "pedido",
+      "requestsPerHour_other": "pedidos",
+      "maxCaptures_one": "captura",
+      "maxCaptures_other": "capturas",
+      "maxCaptureMegabytes": "MB",
+      "closedRetentionDays": "días",
+      "inactiveRetentionDays": "días"
+    },
+    "range": "Elegí un número entero entre {{min}} y {{max}}.",
+    "order": "Tiene que ser igual o mayor que «Después de cerrado».",
+    "discard": "Descartar cambios",
+    "review": "Revisar cambios",
+    "confirm": "¿Guardar estos topes?",
+    "scope": "Valen para todas las organizaciones.",
+    "reason": "Motivo",
+    "save": "Guardar cambios",
+    "saved": "Se guardaron los topes de Soporte.",
+    "change": "De {{before}} a {{after}} {{unit}}",
+    "warnings": {
+      "closedRetentionDays": "Los pedidos cerrados hace más de {{days}} días se borran en la próxima limpieza, con sus capturas. No se pueden recuperar.",
+      "inactiveRetentionDays": "Los pedidos que llevan más de {{days}} días sin cambios se borran en la próxima limpieza, con sus capturas. No se pueden recuperar."
+    },
+    "conflict": "Otra persona cambió la configuración de Soporte mientras la editabas. Tus cambios siguen acá.",
+    "reload": "Volver a leer"
+  }
+}

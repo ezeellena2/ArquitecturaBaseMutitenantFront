@@ -2434,6 +2434,65 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "HelpdeskCaptureResponse": {
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "HelpdeskLimitsResponse": {
+    "requestsPerHour": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxCaptures": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxCaptureMegabytes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "captureTypes": {
+      "maxItems": 2
+    }
+  },
+  "HelpdeskRequestDetailResponse": {
+    "captures": {
+      "maxItems": 10
+    }
+  },
+  "HelpdeskRequestPageResponse": {
+    "items": {
+      "maxItems": 100
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "HelpdeskSettingsResponse": {
+    "requestsPerHour": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxCaptures": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxCaptureMegabytes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "closedRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "inactiveRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "HomeCompanyCard": {
     "memberCount": {
       "minimum": -2147483648,
@@ -4305,6 +4364,30 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PlatformHelpdeskPageResponse": {
+    "openCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pendingDeliveryCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PlatformHelpdeskRequestDetailResponse": {
+    "captures": {
+      "maxItems": 10
+    }
+  },
+  "PlatformHelpdeskRequestsResponse": {
+    "items": {
+      "maxItems": 100
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PlatformLegalDocumentGroupResponse": {
     "currentVersion": {
       "minimum": -2147483648,
@@ -4953,6 +5036,31 @@ export const validationConstraints = {
   "UpdateFormTemplateCategoryHttpRequest": {
     "name": {
       "maxLength": 40
+    },
+    "reason": {
+      "maxLength": 500
+    }
+  },
+  "UpdateHelpdeskSettingsHttpRequest": {
+    "requestsPerHour": {
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxCaptures": {
+      "minimum": 0,
+      "maximum": 10
+    },
+    "maxCaptureMegabytes": {
+      "minimum": 1,
+      "maximum": 10
+    },
+    "closedRetentionDays": {
+      "minimum": 30,
+      "maximum": 365
+    },
+    "inactiveRetentionDays": {
+      "minimum": 180,
+      "maximum": 730
     },
     "reason": {
       "maxLength": 500
@@ -6605,6 +6713,41 @@ export const schemaEnums = {
     "Corrected",
     "Voided"
   ],
+  "HelpdeskDeliveryState": [
+    "Pending",
+    "Uncertain",
+    "Delivered",
+    "Stopped"
+  ],
+  "HelpdeskRequestOrigin": [
+    "Web",
+    "Assistant",
+    "WhatsApp",
+    "Mcp"
+  ],
+  "HelpdeskRequestStatus": [
+    "Received",
+    "InProgress",
+    "Resolved",
+    "Deleted"
+  ],
+  "HelpdeskRequestType": [
+    "Problem",
+    "Improvement"
+  ],
+  "HelpdeskStatusFilter": [
+    "Open",
+    "Received",
+    "InProgress",
+    "Resolved",
+    "Deleted",
+    null
+  ],
+  "HelpdeskVisibility": [
+    "Private",
+    "Shared",
+    null
+  ],
   "HomePublicPageState": [
     "Published",
     "Draft",
@@ -6770,6 +6913,11 @@ export const schemaEnums = {
   "RoleScopeFilter": [
     "Organization",
     "Company",
+    null
+  ],
+  "StoredFileVariant": [
+    "Content",
+    "Thumbnail",
     null
   ],
   "StructuredFormAudience": [

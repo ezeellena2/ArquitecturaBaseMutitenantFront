@@ -1,0 +1,94 @@
+{
+  "title": "Support",
+  "summary": "Requests from organizations",
+  "requests_one": "{{n}} request",
+  "requests_other": "{{n}} requests",
+  "openCount_one": "{{n}} open",
+  "openCount_other": "{{n}} open",
+  "openCapped": "more than {{n}} open",
+  "pendingCount_one": "{{n}} not sent to Jira",
+  "pendingCount_other": "{{n}} not sent to Jira",
+  "pendingCapped": "more than {{n}} not sent to Jira",
+  "request": "Request",
+  "organization": "Organization",
+  "status": "Status",
+  "type": "Type",
+  "received": "Received",
+  "deliveryState": "Jira",
+  "private": "Private",
+  "privacy": "This request is private. Don’t discuss it with others at the organization.",
+  "open": "Open {{number}}",
+  "openJira": "Open in Jira",
+  "empty": "No requests yet",
+  "emptyDetail": "Requests from each organization will appear here.",
+  "emptyFiltered": "No requests match these filters",
+  "filters": {
+    "label": "Filters",
+    "search": "Search by title or number",
+    "type": "Type: all",
+    "status": "Status: all",
+    "deliveryState": "Jira: all",
+    "organization": "Organization: all",
+    "allOrganizations": "All organizations",
+    "allDeliveries": "All delivery statuses"
+  },
+  "delivery": {
+    "Pending": "Not sent to Jira",
+    "Uncertain": "Unconfirmed",
+    "Stopped": "Stopped",
+    "Delivered": "In Jira"
+  },
+  "deliveryInfo": {
+    "Pending": "This request hasn’t reached Jira yet. It will be retried automatically. The requester sees it as received.",
+    "Uncertain": "Delivery to Jira has not been confirmed yet.",
+    "Stopped": "Delivery to Jira has stopped."
+  },
+  "settings": {
+    "title": "Support settings",
+    "summary": "Limits for every organization",
+    "groups": {
+      "requests": "Requests",
+      "captures": "Screenshots",
+      "retention": "Retention"
+    },
+    "labels": {
+      "requestsPerHour": "Requests per hour",
+      "maxCaptures": "Screenshots per request",
+      "maxCaptureMegabytes": "Size per screenshot",
+      "closedRetentionDays": "After closure",
+      "inactiveRetentionDays": "Without changes"
+    },
+    "hints": {
+      "requestsPerHour": "Per person or integration, from any channel. From {{min}} to {{max}}.",
+      "maxCaptures": "Set to {{min}} to disable screenshots. From {{min}} to {{max}}.",
+      "maxCaptureMegabytes": "From {{min}} to {{max}} MB.",
+      "closedRetentionDays": "After this period the request and its screenshots are deleted. From {{min}} to {{max}}.",
+      "inactiveRetentionDays": "This also applies to open requests. From {{min}} to {{max}}."
+    },
+    "units": {
+      "requestsPerHour_one": "request",
+      "requestsPerHour_other": "requests",
+      "maxCaptures_one": "screenshot",
+      "maxCaptures_other": "screenshots",
+      "maxCaptureMegabytes": "MB",
+      "closedRetentionDays": "days",
+      "inactiveRetentionDays": "days"
+    },
+    "range": "Choose a whole number from {{min}} to {{max}}.",
+    "order": "It must be greater than or equal to “After closure”.",
+    "discard": "Discard changes",
+    "review": "Review changes",
+    "confirm": "Save these limits?",
+    "scope": "They apply to every organization.",
+    "reason": "Reason",
+    "save": "Save changes",
+    "saved": "Support limits saved.",
+    "change": "From {{before}} to {{after}} {{unit}}",
+    "warnings": {
+      "closedRetentionDays": "Requests closed more than {{days}} days ago will be deleted with their screenshots during the next cleanup. They cannot be recovered.",
+      "inactiveRetentionDays": "Requests unchanged for more than {{days}} days will be deleted with their screenshots during the next cleanup. They cannot be recovered."
+    },
+    "conflict": "Someone else changed the support settings while you were editing them. Your changes are still here.",
+    "reload": "Reload"
+  }
+}

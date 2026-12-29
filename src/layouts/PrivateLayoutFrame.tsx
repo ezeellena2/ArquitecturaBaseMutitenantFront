@@ -2,6 +2,7 @@ import { Suspense, useCallback, useEffect, useEffectEvent, useMemo, useRef, useS
 import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLiveNotices } from "@/auth/useLiveNotices";
+import { ModuleErrorHost } from "./components/ModuleErrorHost";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { accountIdentity } from "@/auth/accountIdentity";
 import { usePermissions } from "@/auth/usePermissions";
@@ -374,6 +375,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
           )}>
             {children ?? <Outlet />}
           </main>
+          {user && !isSigningOut && !sidePanelOpen && <ModuleErrorHost key={pathname} />}
           {sidePanelOpen && sidePanel ? (
             <div ref={sidePanelRef} data-slot="module-panel" className={cn(
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",
