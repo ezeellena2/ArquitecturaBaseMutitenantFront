@@ -256,6 +256,27 @@ test("Los casos del asistente exige un canal aislado antes de iniciar", async ()
   await assert.rejects(() => whatsappJourney.runCasosAsistenteJourney({ env: { command: command(false) } }), /proveedor de canal simulado/u);
 });
 
+test("el menú de WhatsApp recorre los seis momentos y exige el entorno simulado antes de entrar", async () => {
+  const stage = "menu-whatsapp";
+  assert.deepEqual(parseJourneyArguments(["--etapa=menu-whatsapp"]), { stage, build: true, widths: [1440, 390] });
+  const journey = stageJourneyOf(stage);
+  assert.deepEqual(journey.definitions.map(({ id }) => id), ["T23-01", "T23-02", "T23-03", "T23-04", "T23-05", "T23-06"]);
+  const command = async (prefix, { id, kind }) => {
+    assert.equal(prefix, "assistant");
+    assert.equal(kind, "channelReady");
+    return { id, ok: true, data: { simulated: false, speechSimulated: true } };
+  };
+  await assert.rejects(journey.run({ env: { command } }), /simulado/u);
+  const { menuCustomer } = await import("./recorrido-usuario-menu-whatsapp.mjs");
+  for (const flags of [{ menuEnabled: false, photosEnabled: false }, { menuEnabled: true, photosEnabled: true }, { menuEnabled: true }]) {
+    const begin = async () => async (kind) => {
+      assert.equal(kind, "orgNumber");
+      return { numberId: "aislado", ...flags };
+    };
+    await assert.rejects(menuCustomer({ whatsapp: { begin } }, 1440, "empresa", 0), /Fotos/u);
+  }
+});
+
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
   const report = { date: "2026-10-11", widths: [390], finished: true, cleanup: "apagado", steps: Array.from({ length: 55 }, (_, index) => ({ id: String(index + 1), title: "Paso", expected: "Guardas del guion", results: [{ width: 390, status: "passed", actual: "Pasó" }] })) };
   const html = renderIndex(report);

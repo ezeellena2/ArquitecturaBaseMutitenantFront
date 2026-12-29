@@ -15,6 +15,8 @@ const primaryName = "Asistente de Grupo Delta";
 const attentionPath = "/api/organization/whatsapp/attention";
 const formName = "Pedido de service E23";
 const answer = "Sí, hacemos envíos a Córdoba.";
+export const missingAnswer = "No tengo ese dato confirmado. Podés darme más detalles o hacer otra pregunta.";
+export const channelFailure = "No pude consultar ese dato. Podés elegir otra opción o pedir ayuda.";
 const burst = [answer, "Podés consultar por tu pedido.", "Gracias por escribir a Grupo Delta."];
 const phonesByWidth = Object.freeze({ 1440: [33, 34, 35, 36, 37, 38, 39], 390: [43, 44, 45, 46, 47, 48, 49] });
 const definition = (id, title, expected) => Object.freeze({ id: `E23-${id}`, recorrido: "los-casos-del-asistente", title, expected });
@@ -24,9 +26,9 @@ const button = (scope, name) => role(scope, "button", name);
 export const casosAsistenteDefinitions = Object.freeze([
   definition("01", "Lucía configura y prueba", "Guarda el perfil y un caso; Probar muestra qué haría y dice que no hubo un envío."),
   definition("02", "Una ráfaga con tres acciones", "La bandeja muestra las tres respuestas automáticas de un turno de Martina."),
-  definition("03", "Una pregunta sin respuesta", "El chat pasa a una persona y deja visible el estado de atención."),
+  definition("03", "Una pregunta sin respuesta", "El Asistente reconoce que falta el dato y conserva la atención."),
   definition("04", "Sale el formulario", "La oferta habilitada sale por el canal y la bandeja la muestra como formulario."),
-  definition("05", "Llega al tope de ofrecimientos", "El segundo intento del mismo chat deriva con el motivo y el tope de un ofrecimiento."),
+  definition("05", "Llega al tope de ofrecimientos", "El segundo intento orienta sin pasar el chat a una persona ni repetir el formulario."),
   definition("06", "Tres personas escriben a la vez", "Cada chat recibe su respuesta y conserva su identificador independiente."),
   definition("07", "Un audio en la bandeja", "El webhook recibe el Opus, la bandeja muestra la transcripción y se entrega la respuesta."),
   definition("08", "Una regla desde un texto", "La propuesta queda en edición y la revisión del servidor permanece intacta."),
@@ -175,11 +177,13 @@ export async function runCasosAsistenteJourney(ctx) {
     async () => {
       const contact = await customer(1);
       const id = await runTurn(contact, "E23:desconocido. ¿Pueden confirmar el valor de un repuesto nuevo?");
-      const result = await waitConversation(id, ({ conversation }) => conversation.needsPerson != null, "El turno no derivó a una persona.");
-      assert.equal(result.conversation.attentionMode, "Person");
-      await contact.send("orgDeliver");
-      await show(id, "Te paso con una persona del equipo.");
-      return "El estado del chat pasó a atención por una persona y salió el mensaje fijo de derivación.";
+      const result = await waitConversation(id, ({ messages }) => messages.items.some(({ text }) => text === missingAnswer),
+        "El Asistente no reconoció que falta el dato.");
+      assert.equal(result.conversation.attentionMode, "Assistant");
+      assert.ok(result.conversation.needsPerson == null);
+      assert.equal((await contact.send("orgDeliver")).delivered, 1);
+      await show(id, missingAnswer);
+      return "Se entregó una aclaración y el chat siguió con el Asistente.";
     },
     async () => {
       const agent = await cargarWebApi(page, target.path);
@@ -206,11 +210,17 @@ export async function runCasosAsistenteJourney(ctx) {
     async () => {
       await inbound(offerCustomer, "E23:servicio. Quiero cargar otro pedido de service.");
       await offerCustomer.send("orgProcess");
-      const result = await waitConversation(offerChat, ({ conversation }) => conversation.needsPerson?.reason === "DailyOfferLimit", "El segundo intento no mostró el límite de ofrecimientos.");
-      assert.equal(result.conversation.needsPerson.limit, 1);
-      assert.equal((await offerCustomer.send("orgDeliver")).flowsCount, 1);
-      await show(offerChat, "Te paso con una persona del equipo.");
-      return "El segundo intento quedó derivado por el tope de un ofrecimiento. El despachador conserva una única salida de formulario.";
+      const result = await waitConversation(offerChat, ({ messages }) => messages.items.some(({ text }) => text === channelFailure),
+        "El segundo intento no orientó al alcanzar el tope de ofrecimientos.");
+      assert.equal((await cargarWebApi(page, target.path)).limits.customers.formOffersPerDay, 1);
+      assert.equal(result.conversation.attentionMode, "Assistant");
+      assert.ok(result.conversation.needsPerson == null);
+      assert.equal(result.messages.items.filter(({ kind }) => kind === "Form").length, 1);
+      const delivery = await offerCustomer.send("orgDeliver");
+      assert.equal(delivery.delivered, 1);
+      assert.equal(delivery.flowsCount, 1);
+      await show(offerChat, channelFailure);
+      return "Al alcanzar el tope de una oferta llegó una orientación. El chat conserva un único formulario y sigue con el Asistente.";
     },
     async () => {
       const contacts = [];
