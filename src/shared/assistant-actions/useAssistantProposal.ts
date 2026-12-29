@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router";
+import { sessionSignal } from "@/auth/sessionScope";
 import { ApiError } from "@/shared/api/ApiError";
 import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
 import {
@@ -121,18 +122,27 @@ export function useAssistantProposal<TForm>(
     return { formValues, changes: assistantProposalChanges(contract, base, next), doubtOf: (field: string, item?: string) => doubts.get(doubtKey(field, item)) };
   }, [data, matches, published, contract, current, toFormValues]);
 
-  const markApplied = useCallback(async (version?: number) => {
-    if (!proposalId) return;
+  // La pantalla puede conservar estas funciones mientras guarda. Cada referencia pertenece al perfil
+  // que la recibió, aunque el puente de sesión cambie de perfil después de renderizar a sus hijos.
+  const session = useSyncExternalStore((notify) => {
+    const selected = sessionSignal();
+    selected.addEventListener("abort", notify);
+    return () => selected.removeEventListener("abort", notify);
+  }, sessionSignal);
+
+  const markApplied = useCallback(async (version?: number, signal = session) => {
+    if (!proposalId || signal.aborted) return;
     const queryKey = assistantProposalQueryKey(proposalId);
     try {
-      client.setQueryData(queryKey, await markAssistantProposalApplied(proposalId, version));
+      const applied = await markAssistantProposalApplied(proposalId, version);
+      if (!signal.aborted) client.setQueryData(queryKey, applied);
     } catch {
       // Lo guardado ya quedó: la tarjeta se entera en la próxima lectura (el servidor lo comprueba con la clave o la versión).
-      await client.invalidateQueries({ queryKey });
+      if (!signal.aborted) await client.invalidateQueries({ queryKey });
     }
-  }, [client, proposalId]);
+  }, [client, proposalId, session]);
 
-  // Como useIdempotentMutation: cerrar la pantalla corta la espera de un Request.InProgress.
+  // Crear conserva la sesión y la pantalla desde el primer intento de obtener la clave hasta el marcado.
   const lifetimeRef = useRef<AbortController | null>(null);
   useEffect(() => {
     const lifetime = new AbortController();
@@ -142,25 +152,34 @@ export function useAssistantProposal<TForm>(
 
   const send = useCallback(async <T,>(save: (idempotencyKey: string) => Promise<T>): Promise<T> => {
     if (!proposalId || contract?.kind !== "create") throw new Error("La clave de la propuesta es solo para crear.");
-    const signal = lifetimeRef.current?.signal;
-    if (!signal) throw new DOMException("", "AbortError");
+    const lifetime = lifetimeRef.current?.signal;
+    if (!lifetime) throw new DOMException("", "AbortError");
+    const signal = AbortSignal.any([lifetime, session]);
     let reused: { readonly key: string; readonly error: ApiError } | undefined;
     for (;;) {
+      signal.throwIfAborted();
       let key: string;
       try {
         key = (await requestAssistantProposalAttempt(proposalId)).idempotencyKey;
       } catch (error) {
-        if (assistantProposalAlreadySaved(error)) await client.invalidateQueries({ queryKey: assistantProposalQueryKey(proposalId) });
+        if (!signal.aborted && assistantProposalAlreadySaved(error)) {
+          await client.invalidateQueries({ queryKey: assistantProposalQueryKey(proposalId) });
+        }
+        signal.throwIfAborted();
         throw error;
       }
+      signal.throwIfAborted();
       // La misma clave después de un 422 no es otro intento: se muestra el 422 de siempre.
       if (reused?.key === key) throw reused.error;
       try {
         // Dos pestañas usan la misma clave: mientras la otra guarda, se espera como en useIdempotentMutation.
         const result = await retryWhileInProgress(() => save(key), signal);
-        await markApplied();
+        signal.throwIfAborted();
+        await markApplied(undefined, signal);
+        signal.throwIfAborted();
         return result;
       } catch (error) {
+        signal.throwIfAborted();
         // El 422 no prueba que se guardó (la clave guarda también un 4xx): se le vuelve a preguntar a la propuesta, una vez.
         if (!reused && error instanceof ApiError && error.status === 422 && error.code === keyReusedCode) {
           reused = { key, error };
@@ -169,7 +188,7 @@ export function useAssistantProposal<TForm>(
         throw error;
       }
     }
-  }, [client, contract, markApplied, proposalId]);
+  }, [client, contract, markApplied, proposalId, session]);
 
   if (!proposalId) return { status: "none" };
   if (query.isPending) return { status: "loading", proposalId };
