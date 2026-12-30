@@ -1,2 +1,0 @@
-Vista común de acciones del panel y del cliente externo. Recibe la revisión y las opciones autorizadas por el adaptador. No decide permisos, no navega y no ejecuta escrituras.
-Leé [formularios](../../../docs/rules/formularios.md) y [textos](../../../docs/rules/textos-y-traducciones.md). Reutilizá [FormField](../ui/FormField.tsx) y [las operaciones de propuestas](../assistant-actions/operations.ts).

@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AppProviders } from "@/app/providers";
 import { queryClient } from "@/shared/api/queryClient";
+import { referenceDataFixture } from "@/test/mocks/handlers";
+import { ActionDetails } from "./ActionDetails";
 import { ActionView } from "./ActionView";
 import type { ActionState, Proposal, ViewMessages } from "./view";
 
@@ -11,6 +13,7 @@ const copy: ViewMessages = {
   unavailable: "Acción no disponible", editRows: "Corregí en la aplicación", invalid: "Dato inválido",
   cancel: "Cancelar", open: "Abrir en la aplicación", review: "Revisar", refresh: "Revisar cambios",
   pending: "Enviando…", before: "Antes", after: "Ahora", changes: "Qué cambia",
+  operations: { add: "Se agrega", remove: "Se quita", change: "Se modifica" },
   done: "Hecha", unconfirmed: "Sin confirmar", check: "Verificá en la aplicación",
   remaining: (seconds) => `Esperá ${seconds} s`,
   reasons: { accessLost: "Sin permiso", expired: "Conexión vencida", moduleOff: "Módulo apagado",
@@ -116,6 +119,82 @@ it("al cambiar de empresa pide limpiar sus roles en la misma edición", async ()
   await user.click(screen.getByRole("button", { name: /^Empresa/ }));
   await user.click(await screen.findByRole("option", { name: /Norte/ }));
   expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: "n", clear: ["companyRoles"] });
+});
+
+it("elegir la misma empresa conserva sus roles y elegir Ninguna los limpia", async () => {
+  const user = userEvent.setup();
+  const proposal = { ...invite, values: [
+    { field: "company", value: "n" },
+    { field: "companyRoles", value: { op: "add", id: "r" }, label: "Lectura" },
+  ] };
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "ready", proposal }}
+    controls={{ company: { options: [{ value: "n", label: "Norte" }], noneLabel: "Ninguna" } }}
+    onEdit={edit} onIntent={intent} /></AppProviders>);
+  const company = screen.getByRole("button", { name: "Empresa Norte" });
+  await user.click(company);
+  await user.click(await screen.findByRole("option", { name: /Norte/ }));
+  expect(edit).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Roles Lectura" })).toBeEnabled();
+  await user.click(company);
+  await user.click(await screen.findByRole("option", { name: /Ninguna/ }));
+  expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: null, clear: ["companyRoles"] });
+});
+
+it("Invitar con roles muestra los permisos concedidos sin repetirlos como cambios", () => {
+  const proposal = { ...invite, values: [
+    ...invite.values,
+    { field: "company", value: "n", label: "Norte" },
+    { field: "companyRoles", value: { op: "add", id: "r" }, label: "Lectura" },
+  ] };
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "ready", proposal }}
+    kind="create" onEdit={edit} onIntent={intent} /></AppProviders>);
+  expect(screen.getByText("Responder formularios")).toBeVisible();
+  expect(screen.queryByText(copy.changes)).toBeNull();
+});
+
+it("Editar rol distingue altas y bajas aunque el antes coincida con el nombre o falte", () => {
+  const proposal: Proposal = { ...role,
+    fields: [{ name: "permissions", type: "choices", fieldName: "Permisos", required: true }],
+    values: [
+      { field: "permissions", value: { op: "remove", id: "a" }, label: "Administrar", before: "Administrar" },
+      { field: "permissions", value: { op: "add", id: "b" }, label: "Consultar" },
+    ],
+  };
+  render(view({ viewVersion: 1, state: "ready", proposal }));
+  expect(screen.getByText(copy.operations.remove).nextElementSibling).toHaveTextContent("Administrar");
+  expect(screen.getByText(copy.operations.add).nextElementSibling).toHaveTextContent("Consultar");
+  expect(screen.queryByText(copy.after)).toBeNull();
+  expect(screen.queryByText(copy.before)).toBeNull();
+});
+
+it("identifica el cambio de fila con la etiqueta autorizada y sin mostrar la clave", () => {
+  const proposal: Proposal = { ...role,
+    fields: [{ name: "rows", type: "items", fieldName: "Filas", required: true, itemKey: "code",
+      itemFields: [{ name: "name", fieldName: "Nombre", type: "text", required: true }] }],
+    values: [{ field: "rows", value: { op: "change", key: "privada", row: { name: "Nueva" } }, label: "Sede", before: "Sede" }],
+  };
+  render(view({ viewVersion: 1, state: "ready", proposal }));
+  expect(screen.getByText(copy.operations.change).nextElementSibling).toHaveTextContent("Sede");
+  expect(screen.queryByText("privada")).toBeNull();
+});
+
+it("la comparación espera el formato de ambos teléfonos y oculta identificaciones sin tipo", async () => {
+  const proposal: Proposal = { ...role, fields: [
+    { name: "phone", type: "phone", fieldName: "Teléfono", required: true },
+    { name: "number", type: "taxId", fieldName: "Documento", required: true },
+  ], values: [
+    { field: "phone", before: "+5491123456788", value: "+5491123456789" },
+    { field: "number", before: "20123456786", value: "30712345671" },
+  ] };
+  const { rerender } = render(<AppProviders><ActionDetails messages={copy} proposal={proposal} /></AppProviders>);
+  expect(screen.queryAllByText(/2345-?678[89]/)).toHaveLength(0);
+  expect(await screen.findByText("011 15-2345-6789")).toBeVisible();
+  expect(screen.getByText("011 15-2345-6788")).toBeVisible();
+  expect(screen.queryByText("Documento")).toBeNull();
+  rerender(<AppProviders><ActionDetails messages={copy} proposal={proposal}
+    controls={{ number: { taxType: referenceDataFixture().taxIdTypes[0] } }} /></AppProviders>);
+  expect(screen.getByText("20-12345678-6")).toBeVisible();
+  expect(screen.getByText("30-71234567-1")).toBeVisible();
 });
 
 it("distingue una pérdida de acceso de los permisos concedidos", () => {

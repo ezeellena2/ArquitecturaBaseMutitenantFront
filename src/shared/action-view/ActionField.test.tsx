@@ -102,6 +102,20 @@ describe("F1 · controles de la vista", () => {
     expect(screen.queryByText("internal")).toBeNull();
   });
 
+  it("en las filas espera el formato del teléfono y exige la referencia fiscal de la columna", async () => {
+    const field: Partial<FieldDefinition> = { itemKey: "code", itemFields: [
+      { name: "phone", type: "phone", fieldName: "Teléfono", required: true },
+      { name: "tax", type: "taxId", fieldName: "Documento", required: true },
+    ] };
+    const value = { op: "add", key: "x", row: { phone: "+5491123456789", tax: "20123456786" } };
+    const { rerender } = render(<AppProviders>{control("items", value, {}, field)}</AppProviders>);
+    expect(screen.queryAllByText(/23456789|20123456786/)).toHaveLength(0);
+    expect(screen.getByText(messages.unavailable)).toBeVisible();
+    rerender(<AppProviders>{control("items", value, { rowTaxTypes: { tax: referenceDataFixture().taxIdTypes[0]! } }, field)}</AppProviders>);
+    expect(await screen.findByText("20-12345678-6")).toBeVisible();
+    expect(await screen.findByText("011 15-2345-6789")).toBeVisible();
+  });
+
   it("oculta referencias sin etiqueta y rechaza tipos desconocidos", () => {
     render(<AppProviders>{control("items", { op: "add", key: "x", row: { r: "privado" } }, {},
       { itemKey: "r", itemFields: [{ name: "r", fieldName: "Rol", type: "record", required: false }] })}

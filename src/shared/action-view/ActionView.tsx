@@ -11,19 +11,19 @@ function Frame({ title, icon, subtitle, review, busy, children, footer }: {
   const id = useId();
   return <div className="@container min-w-0 text-sm text-[var(--t1)] [color-scheme:light] [overflow-wrap:anywhere]">
     <section aria-labelledby={id} aria-busy={busy}
-      className="rounded-2xl border border-[var(--borde)] bg-[var(--superficie)] shadow-sm">
-      <header className="flex flex-wrap items-center gap-3 border-b border-[var(--borde)] p-4 @min-[531px]:px-[22px]">
+      className="rounded-2xl border border-[var(--borde)] bg-[var(--superficie)]">
+      <header className="flex flex-wrap items-center gap-3 border-b border-[var(--borde)] p-4 @min-[33.1875rem]:px-[1.375rem]">
         <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)]">{icon}</span>
         <div className="min-w-0 flex-1">
-          <h2 id={id} className="text-base leading-tight font-semibold tracking-tight @min-[531px]:text-lg">{title}</h2>
+          <h2 id={id} className="text-base leading-tight font-semibold tracking-tight @min-[33.1875rem]:text-lg">{title}</h2>
           {subtitle && <p className="text-[0.8125rem] text-[var(--t2)]">{subtitle}</p>}
         </div>
         {review && <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--alerta-t)] px-2 py-1 text-xs font-semibold text-[var(--alerta-tx)]">
-          <CircleAlert size={15} aria-hidden="true" />{review}
+          <CircleAlert className="size-4" aria-hidden="true" />{review}
         </span>}
       </header>
-      <div className="grid min-w-0 gap-4 p-4 @min-[531px]:px-[22px] @min-[531px]:py-5">{children}</div>
-      {footer && <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--borde)] p-4 @min-[531px]:px-[22px]">
+      <div className="grid min-w-0 gap-4 p-4 @min-[33.1875rem]:px-[1.375rem] @min-[33.1875rem]:py-5">{children}</div>
+      {footer && <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--borde)] p-4 @min-[33.1875rem]:px-[1.375rem]">
         {footer}
       </footer>}
     </section>
@@ -32,7 +32,7 @@ function Frame({ title, icon, subtitle, review, busy, children, footer }: {
 
 function Fields({ proposal, model, messages, controls, onEdit }: ActionViewProps & { proposal: Proposal }) {
   const issues = model.state === "review" ? model.issues : [];
-  return <div className="grid min-w-0 grid-cols-1 gap-4 @min-[531px]:grid-cols-2">
+  return <div className="grid min-w-0 grid-cols-1 gap-4 @min-[33.1875rem]:grid-cols-2">
     {proposal.fields.map((field) => {
       const parent = field.dependsOn;
       const paired = parent || proposal.fields.some((other) => other.dependsOn === field.name);
@@ -77,9 +77,9 @@ export function ActionView(props: ActionViewProps) {
   const initials = connection?.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("");
   const footer = <>
     {connection && <span className="flex min-w-0 items-center gap-2 text-xs text-[var(--t2)]">
-      <Link2 size={14} aria-hidden="true" />{connection}
+      <Link2 className="size-3.5" aria-hidden="true" />{connection}
     </span>}
-    <div className="ml-auto flex w-full min-w-0 flex-col gap-2 @min-[531px]:w-auto @min-[531px]:flex-row @min-[531px]:flex-wrap @min-[531px]:justify-end">
+    <div className="ml-auto flex w-full min-w-0 flex-col gap-2 @min-[33.1875rem]:w-auto @min-[33.1875rem]:flex-row @min-[33.1875rem]:flex-wrap @min-[33.1875rem]:justify-end">
       {!busy && open}
       <Button type="button" variant="outline" disabled={busy} onClick={() => onIntent("cancel")}>{m.cancel}</Button>
       <Button type="button" variant={props.destructive ? "destructive" : "default"} disabled pending={busy} pendingLabel={m.pending}>{proposal.button}</Button>
@@ -97,7 +97,7 @@ export function ActionView(props: ActionViewProps) {
       {proposal.target.detail && <p>{proposal.target.detail}</p>}
     </div>}
     {proposal.fields.length > 0 && <Fields key={proposal.id + "@" + proposal.version} {...props} proposal={proposal} />}
-    <ActionDetails proposal={proposal} messages={m} destructive={props.destructive} />
-    {proposal.effect && <p className="flex gap-2 text-[0.8125rem] text-[var(--t2)]"><Info aria-hidden="true" size={16} className="shrink-0" />{proposal.effect}</p>}
+    <ActionDetails proposal={proposal} messages={m} kind={props.kind} destructive={props.destructive} controls={props.controls} />
+    {proposal.effect && <p className="flex gap-2 text-[0.8125rem] text-[var(--t2)]"><Info aria-hidden="true" className="size-4 shrink-0" />{proposal.effect}</p>}
   </Frame>;
 }

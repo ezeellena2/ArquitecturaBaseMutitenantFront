@@ -27,11 +27,13 @@ export type Edit = string | number | boolean | MoneyValue | PhoneDraft | null
   | readonly { op: "add" | "remove"; id: string }[];
 
 export interface FieldContext {
+  readonly noneLabel?: string;
   readonly options?: readonly PickerOption[];
   readonly selected?: readonly PickerOption[];
   readonly remote?: RemoteOptions;
   readonly onOpenChange?: (open: boolean) => void;
   readonly taxType?: TaxIdTypeReference;
+  readonly rowTaxTypes?: Readonly<Record<string, TaxIdTypeReference>>;
   readonly consent?: boolean;
   readonly phoneDraft?: PhoneDraft | null;
 }

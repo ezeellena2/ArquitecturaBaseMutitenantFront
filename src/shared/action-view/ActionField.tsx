@@ -41,7 +41,14 @@ function picker(props: FieldProps) {
   if ([...ids].some((id) => !labels.get(id)?.trim())) return null;
   const choices = [...ids].map((value) => ({ value, label: labels.get(value)! }));
   const common = { disabled, options, remote, onOpenChange, selectedOptions: choices };
-  if (!multiple) return <Picker {...common} value={choices[0]?.value ?? null} onChange={onChange} />;
+  if (!multiple) {
+    const current = choices[0]?.value ?? null;
+    const first = !field.required && props.noneLabel ? { value: "", label: props.noneLabel } : undefined;
+    return <Picker {...common} first={first} value={current} onChange={(value) => {
+      const next = value === first?.value ? null : value;
+      if (next !== current) onChange(next);
+    }} />;
+  }
   return <Picker {...common} multiple max={field.maxItems} value={[...ids]} onChange={(next) => {
     const after = new Set(next);
     onChange([
@@ -110,7 +117,9 @@ export function ActionField(props: FieldProps) {
       checked={props.consent === true} onCheckedChange={onChange} />;
   const currencies = field.type === "money" ? format.referenceData?.currencies
     .filter((item) => item.isEnabled && item.minorUnits != null).map((item) => item.code) : undefined;
-  const control = input(props, currencies ?? []);
+  const control = field.type === "phone" && format.isLoading
+    ? input({ ...props, phoneDraft: null }, [])
+    : input(props, currencies ?? []);
   if (!control) return <p role="alert">{messages.unavailable}</p>;
   return <FormField label={label} help={help} error={error} required={field.required}>{control}</FormField>;
 }

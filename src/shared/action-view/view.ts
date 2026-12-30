@@ -1,4 +1,5 @@
 /** Proyección K1 ya autorizada y textos localizados por el canal. No transporta claves, enlaces ni comprobantes. */
+import type { AssistantActionContract } from "@/shared/api/generated/assistant-actions";
 import type { Edit, FieldContext, FieldDefinition, FieldProps, FieldValue } from "./fields";
 
 export interface Proposal {
@@ -41,6 +42,7 @@ export type ViewMessages = FieldProps["messages"] & {
   before: string;
   after: string;
   changes: string;
+  operations: Record<"add" | "remove" | "change", string>;
   detailsTitle?: string;
   done: string;
   unconfirmed: string;
@@ -52,6 +54,7 @@ export type ViewMessages = FieldProps["messages"] & {
 export interface ActionViewProps {
   readonly model: ActionState;
   readonly messages: ViewMessages;
+  readonly kind?: AssistantActionContract["kind"];
   /** Lo indica la definición de la acción, nunca el texto de la propuesta. */
   readonly destructive?: boolean;
   readonly controls?: Readonly<Record<string, FieldContext>>;
