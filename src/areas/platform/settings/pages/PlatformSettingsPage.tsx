@@ -1,5 +1,6 @@
 import { Building2, Mail, MailOpen, Settings2, ShieldCheck } from "lucide-react";
 import { SettingsNavigation } from "../components/SettingsNavigation";
+import { JiraConnection } from "../components/JiraConnection";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,7 +10,7 @@ import { useController, useWatch, type Control } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { z } from "zod";
-import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
@@ -89,6 +90,7 @@ function revealOutboxConflict(container: HTMLDivElement | null) {
   container?.querySelector('[role="alert"]')?.scrollIntoView({ block: "center" });
 }
 
+/// Edición de parámetros de Plataforma e integraciones con guardado independiente.
 export function PlatformSettingsPage() {
   const { t } = useTranslation(["platformSettings", "common"]);
   const { canPlatform } = usePermissions();
@@ -103,6 +105,9 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   // «Confirmá que sos vos» (Config-Plat): «Para guardar la configuración, …».
   useRecentAuthenticationPurpose(t("platformSettings:reauthPurpose"));
   const canManage = canPlatform("platform.settings.manage");
+  const { data: operator } = useCurrentUser();
+  const [jiraDirty, setJiraDirty] = useState(false);
+  const retireJira = useRef<(() => void) | null>(null);
   const format = useFormat();
   const schema = useMemo(() => settingsFormSchema(t, format), [t, format]);
   const { form, version, resetTo, wrote } = useEditForm({ read: settings, toValues: valuesFromSettings, resolver: zodResolver(schema) });
@@ -156,7 +161,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   };
   const coreDirty = canManage && form.formState.isDirty;
   const isDirty = coreDirty || (canManage && Object.values(handles).some((part) => part.isDirty));
-  const edit = useEditPage({ isDirty, error: failure?.error, onNavigationAttempt: closeReason, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
+  const leave = useCallback(() => {
+    closeReason();
+    retireJira.current?.();
+  }, [closeReason]);
+  const edit = useEditPage({ isDirty: isDirty || jiraDirty, error: failure?.error, onNavigationAttempt: leave, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
 
   function changed(field: SettingsField) { abandon(); form.clearErrors(field); setFailure(undefined); }
   function discard() {
@@ -296,7 +305,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         <p role="status">{partial.coreSaved ? t("platformSettings:partial") : t("platformSettings:partialModules")}</p> : null}
       {canManage ? null : <p role="status" className="text-sm text-[var(--t2)]">{t("platformSettings:readOnly")}</p>}
       <form ref={formRef} id="platform-settings-editor" noValidate aria-label={t("platformSettings:title")} onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-3.5 [&_[data-settings-section]]:scroll-mt-24 max-md:[&_[data-settings-section]]:scroll-mt-40">
-        <SettingsNavigation modules={moduleParts.filter((part) => part.placement === "section")} />
+        <SettingsNavigation integrations={canManage} modules={moduleParts.filter((part) => part.placement === "section")} />
         <fieldset disabled={savingParts} className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
         <fieldset disabled={!canManage} className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
         <div {...section("registration")}><Section headingIcon={<Building2 className="size-4" />} title={t("platformSettings:signupTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
@@ -341,6 +350,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         <div {...section("outbox")}><OutboxValiditySection key={outboxFieldsKey} control={form.control} canManage={canManage}
           serverSupportsOutbox={Boolean(settings.outboxValidity)} errors={errors.outboxValidity}
           onChange={(field) => changed(`outboxValidity.${field}`)} /></div>
+        {canManage && operator && <div {...section("integrations")} onKeyDown={event => {
+          if (event.key === "Enter" && event.target instanceof HTMLInputElement) event.preventDefault();
+        }}>
+          <JiraConnection key={operator.id} ref={retireJira} operator={operator.id} onDirty={setJiraDirty} />
+        </div>}
         {partsAt("section")}
         <fieldset {...section("limits")} disabled={!canManage} className="m-0 min-w-0 border-0 p-0">
         <RateLimitsSection control={form.control} errors={errors.rateLimits} onChange={(profile) => { abandon(); form.clearErrors(`rateLimits.${profile}`); setFailure(undefined); }} />

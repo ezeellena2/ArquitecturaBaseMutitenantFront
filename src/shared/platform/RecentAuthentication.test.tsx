@@ -56,6 +56,24 @@ async function savePermissions(user: ReturnType<typeof userEvent.setup>) {
 const typeCode = (code: string) => fireEvent.change(screen.getByRole("textbox", { name: "Código 1" }), { target: { value: code } });
 
 describe("Confirmá que sos vos", () => {
+  it("mantiene el código de verificación fuera de la caché incluso durante el envío", async () => {
+    permissionsApi();
+    const user = userEvent.setup();
+    const { queryClient } = renderRouteWithProviders(`/plataforma/cuentas/${laura.id}`, { as: "platform-operator" });
+    let exposed = false;
+    const unsubscribe = queryClient.getMutationCache().subscribe(({ mutation }) => {
+      if (JSON.stringify(mutation?.state.variables)?.includes("918273")) exposed = true;
+    });
+    try {
+      await savePermissions(user);
+      const confirm = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+      typeCode("918273");
+      await user.click(within(confirm).getByRole("button", { name: "Confirmar" }));
+      await screen.findByText("Cambiamos los permisos de Laura Díaz.");
+      expect(exposed).toBe(false);
+    } finally { unsubscribe(); }
+  });
+
   it("reemplaza a «Cambiar permisos» y, confirmado, repite el mismo guardado con la misma clave", async () => {
     const { writes, proofs } = permissionsApi();
     const user = userEvent.setup(); const { container } = renderRouteWithProviders(`/plataforma/cuentas/${laura.id}`, { as: "platform-operator" });
