@@ -1,4 +1,4 @@
-import { cleanup } from "@testing-library/react";
+import { cleanup, waitFor } from "@testing-library/react";
 import { toast } from "sonner";
 import { dismissLegalHold } from "@/auth/legalHold";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
@@ -9,9 +9,20 @@ import { clearAccessError } from "@/shared/api/accessErrorStore";
 ///   de nuevo;
 /// - los avisos: sonner los guarda fuera de React y, al montar el Toaster de la prueba siguiente, vuelve a mostrar los
 ///   que siguen abiertos (los rojos no se van solos y los demás duran más que una prueba).
-export function resetBetweenTests(): void {
-  dismissLegalHold();
-  cleanup();
-  clearAccessError();
-  toast.dismiss();
+export async function resetBetweenTests(): Promise<void> {
+  // Sonner termina de retirar cada aviso con un temporizador que sobrevive al desmontaje.
+  // Esperamos solo los que ya están saliendo, con el Toaster y la ventana todavía disponibles.
+  const exiting = '[data-sonner-toast][data-removed="true"]';
+  try {
+    if (document.querySelector(exiting)) {
+      await waitFor(() => {
+        if (document.querySelector(exiting)) throw new Error("Sonner todavía está retirando un aviso.");
+      });
+    }
+  } finally {
+    dismissLegalHold();
+    cleanup();
+    clearAccessError();
+    toast.dismiss();
+  }
 }
