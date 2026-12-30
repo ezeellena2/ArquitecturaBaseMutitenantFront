@@ -32,7 +32,7 @@ export const helpdeskRegistration: ModuleRegistration = {
       notifications: () => import("./locales/en/notifications.json").then(module => module.default),
     },
   },
-  permissions: { organization: ["helpdesk.request", "helpdesk.readall"], platform: ["platform.helpdesk.read"] },
+  permissions: { organization: ["helpdesk.request", "helpdesk.readall", "helpdesk.delete"], platform: ["platform.helpdesk.read"] },
   notifications: [{
     kind: "helpdeskDeliveryDelayed",
     guard: platformHelpdeskAccess,
