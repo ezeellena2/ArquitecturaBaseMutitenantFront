@@ -2440,6 +2440,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "HelpdeskConfirmationHttpRequest": {
+    "text": {
+      "maxLength": 3985
+    }
+  },
   "HelpdeskLimitsResponse": {
     "requestsPerHour": {
       "minimum": -2147483648,
@@ -2457,6 +2462,16 @@ export const validationConstraints = {
       "maxItems": 2
     }
   },
+  "HelpdeskMessagePageResponse": {
+    "items": {
+      "maxItems": 100
+    }
+  },
+  "HelpdeskReplyHttpRequest": {
+    "text": {
+      "maxLength": 4000
+    }
+  },
   "HelpdeskRequestDetailResponse": {
     "captures": {
       "maxItems": 10
@@ -2467,6 +2482,10 @@ export const validationConstraints = {
       "maxItems": 100
     },
     "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "unseen": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -2489,6 +2508,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "inactiveRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "confirmationDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -4699,6 +4722,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "SaveJiraConnectionHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "SaveWhatsAppAgentHttpRequest": {
     "cases": {
       "maxItems": 51
@@ -4818,6 +4846,17 @@ export const validationConstraints = {
     "older": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "TestJiraConnectionHttpRequest": {
+    "site": {
+      "maxLength": 2048
+    },
+    "email": {
+      "maxLength": 254
+    },
+    "apiKey": {
+      "maxLength": 4096
     }
   },
   "TestWhatsAppAgentHttpRequest": {
@@ -5064,6 +5103,10 @@ export const validationConstraints = {
     },
     "reason": {
       "maxLength": 500
+    },
+    "confirmationDays": {
+      "minimum": 1,
+      "maximum": 90
     }
   },
   "UpdateIntegrationCredentialHttpRequest": {
