@@ -39,6 +39,7 @@
     "invalidKey": "Enter the API key without spaces.",
     "failure": "We couldn’t complete the operation. Please try again.",
     "saveFailed": "We couldn’t save the connection. Test the connection again.",
+    "editConflict": "The settings changed or the test expired.",
     "conflict": "The settings changed or the test expired. Reload the settings and run a new test.",
     "reload": "Reload",
     "revoked": "You no longer have permission to configure Jira."
