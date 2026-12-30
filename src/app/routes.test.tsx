@@ -75,7 +75,7 @@ describe("rutas de ingreso 3a", () => {
     await waitFor(() => expect(business.router.state.location.pathname).toBe("/org"));
   });
 
-  it("monta portada, registro, callback y páginas legales como rutas públicas", async () => {
+  it("monta portada, registro y páginas legales como rutas públicas", async () => {
     const landing = renderRouteWithProviders("/");
     expect(await screen.findByRole("heading", { name: /Para vos y para tu empresa/i })).toBeVisible();
     expect(screen.getByRole("link", { name: "Términos" })).toHaveAttribute("href", "/terminos");
@@ -85,14 +85,36 @@ describe("rutas de ingreso 3a", () => {
     expect(await screen.findByRole("heading", { name: "Creá tu cuenta" })).toBeVisible();
     signup.unmount();
 
-    const callback = renderRouteWithProviders("/auth/callback");
-    expect(await screen.findByRole("heading", { name: "Iniciando sesión…" })).toBeVisible();
-    callback.unmount();
-
     server.use(http.get("/api/legal/terms", () => HttpResponse.json({ id: "terms", kind: "Terms", version: 1, effectiveAtUtc: "2026-09-01T15:00:00Z", culture: "es-AR", text: "Texto vigente" })));
     const legal = renderRouteWithProviders("/terminos");
     expect(await screen.findByRole("heading", { name: "Términos y condiciones" })).toBeVisible();
     legal.unmount();
+  });
+
+  it("/auth/callback muestra el inicio de sesión mientras carga y sin sesión reemplaza la ruta por la portada", async () => {
+    const router = createMemoryRouter(routes, { initialEntries: ["/auth/callback"] });
+    const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
+    const anonymous = {
+      ...fixtureAuth("consumer-empty"),
+      isAuthenticated: false,
+      user: undefined,
+      signinSilent: async () => { throw new Error("login_required"); },
+    };
+    const app = (isLoading: boolean) => (
+      <AppProviders client={client} authContext={{ ...anonymous, isLoading }}>
+        <RouterProvider router={router} />
+      </AppProviders>
+    );
+
+    const view = render(app(true));
+    expect(await screen.findByRole("heading", { name: "Iniciando sesión…" })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/auth/callback");
+
+    view.rerender(app(false));
+    expect(await screen.findByRole("heading", { name: /Para vos y para tu empresa/i })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/");
+    expect(router.state.historyAction).toBe("REPLACE");
+    expect(screen.queryByRole("heading", { name: "Iniciando sesión…" })).not.toBeInTheDocument();
   });
 
   it("Módulos abre con solo lectura y sin ningún módulo habilitado", async () => {
