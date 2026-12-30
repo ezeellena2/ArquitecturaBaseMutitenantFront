@@ -49,7 +49,10 @@ function setup(allowed = true, dialog = false, phone = false) {
   return { queryClient, fail, router, user: userEvent.setup() };
 }
 
-beforeEach(() => server.use(http.get("/api/organization/helpdesk/limits", () => HttpResponse.json(limits))));
+beforeEach(() => server.use(
+  http.get("/api/organization/helpdesk/limits", () => HttpResponse.json(limits)),
+  http.post("/api/organization/helpdesk/requests/similar/search", () => HttpResponse.json({ items: [] })),
+));
 afterEach(() => dismissToast());
 
 const profiles = [

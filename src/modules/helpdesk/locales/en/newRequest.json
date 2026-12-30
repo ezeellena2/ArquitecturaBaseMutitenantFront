@@ -1,4 +1,18 @@
 {
+  "similar": {
+    "heading": "Similar requests",
+    "detail": "Request details",
+    "also": "I have this problem too",
+    "share": "What you share",
+    "disclosure": "A note is added when you join. Your comment appears in the shared conversation and is sent to Support. Your description and screenshots stay in your draft.",
+    "comment": "Optional comment",
+    "join": "Join request",
+    "joined": "You joined the request.",
+    "closed": "This request is no longer open.",
+    "unavailable": "This request is no longer available.",
+    "changed": "This request changed. Reopen it to check whether you can join.",
+    "back": "Back to draft"
+  },
   "heading": "New request",
   "back": "Back to Support",
   "request": "Request",

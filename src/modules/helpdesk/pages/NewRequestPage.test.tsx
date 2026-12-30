@@ -22,7 +22,10 @@ const received = { id: "11000000-0000-4000-8000-000000000001", title: "Mi pedido
 const title = () => screen.findByRole("textbox", { name: "Título" });
 
 beforeEach(() => {
-  server.use(http.get(api + "/limits", () => HttpResponse.json(limits)));
+  server.use(
+    http.get(api + "/limits", () => HttpResponse.json(limits)),
+    http.post(api + "/requests/similar/search", () => HttpResponse.json({ items: [] })),
+  );
 });
 
 function open(panel = false, phone = false) {

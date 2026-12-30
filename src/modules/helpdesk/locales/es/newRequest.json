@@ -1,4 +1,18 @@
 {
+  "similar": {
+    "heading": "Pedidos parecidos",
+    "detail": "Detalle del pedido",
+    "also": "A mí también me pasa",
+    "share": "Se comparte",
+    "disclosure": "Se agrega un aviso de que te sumaste. El comentario queda en la conversación compartida y se envía a Soporte. Tu descripción y tus capturas siguen en el borrador.",
+    "comment": "Comentario opcional",
+    "join": "Sumarme",
+    "joined": "Te sumaste al pedido.",
+    "closed": "El pedido ya no está abierto.",
+    "unavailable": "El pedido ya no está disponible.",
+    "changed": "El pedido cambió. Volvé a abrirlo para revisar si podés sumarte.",
+    "back": "Volver al borrador"
+  },
   "heading": "Nuevo pedido",
   "back": "Volver a Soporte",
   "request": "El pedido",
