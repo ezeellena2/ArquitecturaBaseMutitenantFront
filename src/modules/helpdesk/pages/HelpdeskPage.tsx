@@ -37,6 +37,8 @@ import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
 import { helpdeskPath, newRequestPath, requestPath } from "../paths";
 
 const filterKeys = ["type", "status", "from", "to", "requestedByUserId"] as const;
+// K2 cuenta Míos antes de filtrar. El valor siguiente al corte indica que quedan más pedidos.
+const exactUnseenLimit = 1_000;
 type RequestRow = HelpdeskRequestListItemResponse;
 
 /** El alcance se decide con los permisos de la sesión. La dirección solo elige entre las vistas habilitadas. */
@@ -150,7 +152,8 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   return <Page title={title} phoneBody="gray" cover={{ leading: <MessageCircle className="size-5" />, phoneAction: create }}
     actions={phone ? undefined : create}
     summary={data ? [t(data.totalCapped ? "cappedCount" : "count", countOf(format, data.totalCount)),
-      unseen > 0 && t("conversation.unseenTotal", { n: format.formatInteger(unseen) })].filter(Boolean).join(" · ") : error ? null : undefined}>
+      unseen > 0 && t(unseen > exactUnseenLimit ? "conversation.unseenCapped" : "conversation.unseenTotal",
+        { n: format.formatInteger(Math.min(unseen, exactUnseenLimit)) })].filter(Boolean).join(" · ") : error ? null : undefined}>
     <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
       {canSwitch && <div className="px-4 pt-4">
         <SegmentedControl aria-label={t("scope")} options={[

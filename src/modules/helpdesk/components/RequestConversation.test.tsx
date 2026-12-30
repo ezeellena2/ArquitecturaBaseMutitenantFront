@@ -50,9 +50,27 @@ beforeEach(async () => {
 });
 afterEach(() => { vi.restoreAllMocks(); });
 
-it("refresca la campana con la señal común y solo acusa al mostrar la conversación", async () => {
-  const restore = atWidth(390);
-  const notice = { id: "helpdeskUpdates:1:2:3", kind: "helpdeskUpdates", params: { title: "Reservado" },
+it.each([390, 1440])("distingue el corte de novedades de Míos del total filtrado en %i px", async width => {
+  const restore = atWidth(width);
+  try {
+    let unseen = 1000;
+    server.use(http.get(root + "/own-requests", () => HttpResponse.json({
+      items: [{ ...detail.request, unseen: true }], hasMore: false, totalCount: 1, totalCapped: false, unseen,
+    })));
+    const { queryClient } = renderRouteWithProviders("/org/soporte?status=Open", { as: "business-admin", me });
+    await screen.findByText(/Con novedades \(1\.000\) en Míos/);
+    unseen++;
+    await act(async () => { await queryClient.invalidateQueries({ type: "active" }); });
+    await screen.findByText(/Con novedades \(más de 1\.000\) en Míos/);
+    expect(screen.queryByText(/1\.001/)).toBeNull();
+    expect(seen).not.toHaveBeenCalled();
+  } finally { restore(); }
+});
+
+it.each([390, 1440])("refresca la campana con la señal común y solo acusa al mostrar la conversación en %i px", async width => {
+  const restore = atWidth(width);
+  const notice = { id: "helpdeskUpdates:" + id.replaceAll("-", "") + ":00000000000040008000000000000002:3",
+    kind: "helpdeskUpdates", params: {},
     occurredAtUtc: createdAtUtc, link: "/org/soporte/" + id, read: false };
   let visible = false;
   const read = vi.fn();
@@ -61,14 +79,18 @@ it("refresca la campana con la señal común y solo acusa al mostrar la conversa
     http.post("/api/notifications/:id/read", () => { read(); return new HttpResponse(null, { status: 204 }); }),
   );
   try {
-    const { queryClient } = renderRouteWithProviders("/avisos", { as: "business-admin", me });
-    await screen.findByRole("heading", { name: "Avisos" });
+    const phone = width === 390;
+    const { queryClient } = renderRouteWithProviders(phone ? "/avisos" : "/org/soporte", { as: "business-admin", me });
+    if (phone) await screen.findByRole("heading", { name: "Avisos" });
+    else await screen.findByRole("button", { name: "Avisos" });
     visible = true;
     await act(async () => {
-      await invalidateLiveNotices(queryClient, { access: "business", tenantId: me.activeTenantId ?? null, userId: me.id }, "notifications");
+      await invalidateLiveNotices(queryClient, { access: "business", tenantId: me.activeTenantId ?? null, userId: me.id }, "helpdesk");
     });
+    if (!phone) await userEvent.setup().click(await screen.findByRole("button", { name: "Avisos: 1" }));
     const link = await screen.findByText("Hay novedades en un pedido de soporte.");
-    expect(screen.queryByText("Reservado")).toBeNull();
+    expect(link.closest("a")).not.toHaveTextContent(detail.request.title);
+    expect(read).not.toHaveBeenCalled();
     expect(seen).not.toHaveBeenCalled();
     await userEvent.setup().click(link);
     await screen.findByText(message.text);

@@ -36,6 +36,28 @@ afterEach(() => {
 });
 
 describe("avisos en vivo", () => {
+  it.each([business, platform])("la señal helpdesk actualiza las consultas de $access y la campana solo en Organización", async scope => {
+    const stream = streaming();
+    stubFetch(stream.response);
+    const client = new QueryClient();
+    const own = ["helpdesk", "organization", "list"];
+    const inbox = ["helpdesk", "platform", "list"];
+    const notices = ["notifications"];
+    const keys = [own, inbox, notices];
+    remember(client, scope);
+    for (const key of keys) client.setQueryData(key, {});
+    const stop = watchLiveNotices(client, scope);
+    try {
+      await vi.waitFor(() => expect(client.getQueryState(notices)?.isInvalidated).toBe(true));
+      for (const key of keys) client.setQueryData(key, {});
+      stream.send('event: notice\ndata: {"topic":"helpdesk","id":"opaque"}\n\n');
+      const org = scope.access === "business";
+      await vi.waitFor(() => expect(client.getQueryState(org ? own : inbox)?.isInvalidated).toBe(true));
+      expect(client.getQueryState(org ? inbox : own)?.isInvalidated).toBe(false);
+      expect(client.getQueryState(notices)?.isInvalidated).toBe(org);
+    } finally { stop(); client.clear(); }
+  });
+
   it("lee mensajes fraccionados y actualiza solo las consultas del tema admitido", async () => {
     const stream = streaming();
     const fetch = stubFetch(stream.response);
