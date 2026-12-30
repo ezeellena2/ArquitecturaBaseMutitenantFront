@@ -157,6 +157,20 @@ function revisarRecorrido(n,marcar) {
   marcar(n,"tests","Verificá que la API responda de verdad en el recorrido. Reservá las simulaciones para proveedores externos.",true);
 }
 
+// El teardown compartido desmonta Sonner una sola vez. Un segundo cierre deja otra salida en curso.
+function revisarCierreDeAvisos(n, marcar) {
+  if (!ts.isCallExpression(n) || n.expression.getText() !== "afterEach") return;
+  const callback = n.arguments[0];
+  if (!callback) return;
+  function visitarCierre(node) {
+    const fn = ts.isCallExpression(node) ? node.expression : node === callback ? node : null;
+    if (fn && /^(?:dismissToast|toast\.dismiss)$/.test(fn.getText()))
+      marcar(node,"tests","Dejá el cierre de los avisos a resetBetweenTests. Cerrarlos otra vez en afterEach duplica el temporizador de Sonner.");
+    ts.forEachChild(node,visitarCierre);
+  }
+  visitarCierre(callback);
+}
+
 export function revisarFuente({ruta,texto,antes,lineas,retiro,retiros,retirosPrimary,nuevo},salida,copias) {
   const recorrido = ruta.startsWith("scripts/");
   const test = /\.(test|spec)\.tsx?$/.test(ruta);
@@ -188,6 +202,7 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,retiros,retirosPri
     }
     if (recorrido) revisarRecorrido(n,marcar);
     else if (test) {
+      revisarCierreDeAvisos(n,marcar);
       revisarSnapshot(n,marcar);
       revisarTestId(n,marcar);
       if (ts.isPropertyAccessExpression(n) && /^(it|test|describe|suite)(\.(concurrent|sequential))?\.(only|skip)$/.test(n.getText()))
