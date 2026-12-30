@@ -34,6 +34,10 @@ export const helpdeskRegistration: ModuleRegistration = {
   },
   permissions: { organization: ["helpdesk.request", "helpdesk.readall"], platform: ["platform.helpdesk.read"] },
   notifications: [{
+    kind: "helpdeskUpdates",
+    guard: requestAccess,
+    describe: (_item, t) => ({ text: t("notifications:helpdeskUpdates"), tone: "waiting" }),
+  }, {
     kind: "helpdeskDeliveryDelayed",
     guard: platformHelpdeskAccess,
     describe: (_item, t) => ({ text: t("notifications:helpdeskDeliveryDelayed"), tone: "waiting" }),

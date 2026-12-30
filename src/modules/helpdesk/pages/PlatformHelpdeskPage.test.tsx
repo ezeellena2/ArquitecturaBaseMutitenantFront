@@ -248,6 +248,31 @@ async function submitReason(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("Topes de Soporte", () => {
+  it("valida la confirmación de una solución y conserva el plazo al editar otro tope", async () => {
+    const data = { ...limits, confirmationDays: 12 };
+    const put = vi.fn();
+    server.use(http.get(settings, () => HttpResponse.json(data)),
+      http.put(settings, async ({ request }) => {
+        put(await request.json());
+        return HttpResponse.json({ ...data, confirmationDays: 90, version: 42 });
+      }));
+    const { user } = renderOperator(platformHelpdeskSettingsPath, "platform.settings.manage");
+    const label = "Esperar la confirmación";
+    expect(await screen.findByRole("textbox", { name: label })).toHaveValue("12");
+    for (const value of ["0", "91"]) {
+      await changeLimit(user, label, value);
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      expect(screen.getByRole("textbox", { name: label })).toHaveAttribute("aria-invalid", "true");
+    }
+    await changeLimit(user, label, "90");
+    await submitReason(user);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await changeLimit(user, "Pedidos por hora", "100");
+    await submitReason(user);
+    await waitFor(() => expect(put).toHaveBeenCalledTimes(2));
+    expect(put.mock.calls[1][0]).toEqual({ ...data, requestsPerHour: 100, confirmationDays: 90, version: 42, reason: "Ajuste de prueba" });
+  });
+
   it("envía el cero y al volver a editar usa la versión devuelta al confirmar", async () => {
     const { user } = startSettings();
     const put = vi.fn();

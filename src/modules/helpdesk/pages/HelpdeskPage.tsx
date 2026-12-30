@@ -83,6 +83,7 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   const origin = useListOrigin(!!data && !result.isFetching);
   const title = t("title");
   const all = view === "all";
+  const unseen = !all && data && "unseen" in data && typeof data.unseen === "number" ? data.unseen : 0;
   const selectView = (next: "own" | "all") => {
     if (next !== view) update({ scope: next === "all" ? "all" : undefined, page: undefined, requestedByUserId: undefined });
   };
@@ -123,7 +124,11 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
         <Icon className="size-4" aria-hidden="true" />
       </span>}
       title={<>{row.title}{reference && <span className="block text-xs font-normal text-[var(--t2)]">{reference}</span>}</>}
-      status={row.isPrivate && <span className="sr-only">{t("private")}</span>}
+      status={<>
+        {row.isPrivate && <span className="sr-only">{t("private")}</span>}
+        {!all && "unseen" in row && row.unseen === true &&
+          <span className="text-xs font-semibold text-[var(--marca-tx)]">{t("conversation.unseen")}</span>}
+      </>}
       onOpen={() => void navigate(requestPath(row.id) + search, { state: origin(row.id), replace: !!id, preventScrollReset: true })} />;
   }
   const status = (row: RequestRow) => <RequestStatus status={row.status} />;
@@ -144,7 +149,8 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   </Button>;
   return <Page title={title} phoneBody="gray" cover={{ leading: <MessageCircle className="size-5" />, phoneAction: create }}
     actions={phone ? undefined : create}
-    summary={data ? t(data.totalCapped ? "cappedCount" : "count", countOf(format, data.totalCount)) : error ? null : undefined}>
+    summary={data ? [t(data.totalCapped ? "cappedCount" : "count", countOf(format, data.totalCount)),
+      unseen > 0 && t("conversation.unseenTotal", { n: format.formatInteger(unseen) })].filter(Boolean).join(" · ") : error ? null : undefined}>
     <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
       {canSwitch && <div className="px-4 pt-4">
         <SegmentedControl aria-label={t("scope")} options={[

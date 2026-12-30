@@ -47,11 +47,13 @@
     "title": "Configuración de Soporte",
     "summary": "Topes para todas las organizaciones",
     "groups": {
+      "resolved": "Pedidos resueltos",
       "requests": "Pedidos",
       "captures": "Capturas",
       "retention": "Conservación"
     },
     "labels": {
+      "confirmationDays": "Esperar la confirmación",
       "requestsPerHour": "Pedidos por hora",
       "maxCaptures": "Capturas por pedido",
       "maxCaptureMegabytes": "Tamaño de cada una",
@@ -59,6 +61,7 @@
       "inactiveRetentionDays": "Sin cambios"
     },
     "hints": {
+      "confirmationDays": "Tiempo para responder si se arregló el problema. De {{min}} a {{max}}.",
       "requestsPerHour": "De cada persona o integración, desde cualquier canal. De {{min}} a {{max}}.",
       "maxCaptures": "Con {{min}} no se pueden sumar. De {{min}} a {{max}}.",
       "maxCaptureMegabytes": "De {{min}} a {{max}} MB.",
@@ -66,6 +69,8 @@
       "inactiveRetentionDays": "También vale para los pedidos abiertos. De {{min}} a {{max}}."
     },
     "units": {
+      "confirmationDays_one": "día",
+      "confirmationDays_other": "días",
       "requestsPerHour_one": "pedido",
       "requestsPerHour_other": "pedidos",
       "maxCaptures_one": "captura",
