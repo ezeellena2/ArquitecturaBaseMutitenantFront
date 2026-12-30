@@ -9,7 +9,7 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormError } from "@/shared/ui/FormError";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/shared/ui/Sheet";
+import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/shared/ui/Sheet";
 import type { RecordingState } from "../lib/screenRecording";
 
 type Choose = (source: "camera" | "gallery" | "file") => void;
@@ -28,7 +28,7 @@ function RecordingNotice({ onStart }: { onStart: () => void }) {
 }
 
 function PhoneVideo({ onChoose }: { onChoose: Choose }) {
-  const { t } = useTranslation("helpdeskRequests");
+  const { t } = useTranslation(["helpdeskRequests", "common"]);
   const [open, setOpen] = useState(false);
   function choose(source: "camera" | "gallery") {
     setOpen(false);
@@ -38,8 +38,8 @@ function PhoneVideo({ onChoose }: { onChoose: Choose }) {
     <SheetTrigger asChild>
       <Button type="button" variant="outline"><Video />{t("recording.attach")}</Button>
     </SheetTrigger>
-    <SheetContent aria-describedby={undefined}>
-      <SheetHeader><SheetTitle>{t("recording.attach")}</SheetTitle></SheetHeader>
+    <SheetContent aria-describedby={undefined} showCloseButton={false}>
+      <SheetHeader><SheetTitle>{t("recording.attachTitle")}</SheetTitle></SheetHeader>
       <div className="grid gap-2 p-4">
         <Button type="button" variant="outline" size="lg" onClick={() => choose("camera")}>
           <Camera />{t("recording.camera")}
@@ -48,6 +48,9 @@ function PhoneVideo({ onChoose }: { onChoose: Choose }) {
           <Image />{t("recording.gallery")}
         </Button>
       </div>
+      <SheetFooter>
+        <SheetClose asChild><Button type="button" variant="outline">{t("common:actions.cancel")}</Button></SheetClose>
+      </SheetFooter>
     </SheetContent>
   </Sheet>;
 }
@@ -91,19 +94,30 @@ interface RecordingBarProps {
   state: RecordingState;
   onCancel: () => void;
   onStop: () => void;
+  onSwitchOrganization?: () => void;
 }
 
-export function RecordingBar({ state, onCancel, onStop }: RecordingBarProps) {
+export function RecordingBar({ state, onCancel, onStop, onSwitchOrganization }: RecordingBarProps) {
   const { t } = useTranslation(["helpdeskRequests", "common"]);
   if (state.phase === "stopping") return <p role="status">{t("recording.stopping")}</p>;
   if (state.phase !== "recording" && state.phase !== "requesting") return null;
-  return <div className="sticky top-0 z-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-[var(--borde)] bg-[var(--superficie)] px-3 py-2 text-sm font-semibold text-[var(--t1)]">
+  // BottomNav y los pies de acción ya publican el espacio ocupado, incluso cuando crecen a 320 px.
+  return <div className="fixed z-40 flex flex-wrap items-center gap-x-3.5 gap-y-2 max-md:inset-x-2.5 md:left-1/2 md:w-max md:max-w-[95%] md:-translate-x-1/2
+    bottom-[calc(max(4.6rem+env(safe-area-inset-bottom),var(--sobre-el-pie,0px),var(--sobre-los-avisos,0px))+1rem)]
+    md:bottom-[calc(max(var(--sobre-el-pie,0px),var(--sobre-los-avisos,0px))+1.4rem)]
+    rounded-2xl border border-[var(--borde2)] bg-[var(--t1)] p-4 text-sm font-semibold text-[var(--superficie)] md:p-5 print:hidden
+    max-md:[&_button]:min-h-11 [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-[var(--superficie)]">
     {state.phase === "recording" ? <>
-      <span role="status" className="inline-flex items-center gap-2">
-        <Circle aria-hidden="true" className="size-2 fill-current text-[var(--peligro)]" />{t("recording.active")}
+      <span className="inline-flex flex-wrap items-center gap-x-1">
+        <span role="status" className="inline-flex items-center gap-2">
+          <Circle aria-hidden="true" className="size-2 fill-current text-[var(--franja-mal)]" />{t("recording.active")}
+        </span>
+        <span aria-hidden="true">{"·"}</span>
+        <Elapsed key={state.startedAt} {...state} />
       </span>
-      <Elapsed key={state.startedAt} {...state} />
-      <Button type="button" variant="danger" onClick={onStop}><Square />{t("recording.stop")}</Button>
+      <Button type="button" variant="outline" onClick={onStop}><Square />{t("recording.stop")}</Button>
+      {onSwitchOrganization && <Button type="button" variant="link" className="text-[var(--superficie)]"
+        onClick={onSwitchOrganization}>{t("recording.switchOrganization")}</Button>}
     </> : <>
       <span role="status">{t("recording.requesting")}</span>
       <Button type="button" variant="outline" onClick={onCancel}>{t("common:actions.cancel")}</Button>

@@ -1,5 +1,5 @@
 // V3F-Grabacion. El selector y los medios son dobles. Ninguna prueba solicita permisos del equipo.
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { monotonicNow } from "@/shared/time/serverClock";
@@ -21,6 +21,40 @@ function show(state: RecordingState = { phase: "idle" }, phone = false) {
 }
 
 const button = (name: string) => screen.getByRole("button", { name });
+
+it("barra V3F delega el cambio de organización solo si el marco lo ofrece durante la grabación", async () => {
+  const user = userEvent.setup();
+  const state = { phase: "recording", startedAt: monotonicNow(), durationMs: 120000 } as const;
+  const onSwitchOrganization = vi.fn(), onCancel = vi.fn(), onStop = vi.fn();
+  const bar = (next: RecordingState, change?: () => void) =>
+    <RecordingBar state={next} onCancel={onCancel} onStop={onStop} onSwitchOrganization={change} />;
+  const { rerender } = renderWithProviders(bar(state), { as: "business-admin" });
+  const switchOrg = { name: "Cambiar organización" };
+  expect(await screen.findByRole("button", { name: "Detener" })).toBeVisible();
+  expect(screen.queryByRole("button", switchOrg)).not.toBeInTheDocument();
+  rerender(bar(state, onSwitchOrganization));
+  await user.click(screen.getByRole("button", switchOrg));
+  expect(onSwitchOrganization).toHaveBeenCalledTimes(1);
+  expect(onCancel).not.toHaveBeenCalled();
+  expect(onStop).not.toHaveBeenCalled();
+  expect(button("Detener")).toBeVisible();
+  rerender(bar({ phase: "requesting" }, onSwitchOrganization));
+  expect(screen.queryByRole("button", switchOrg)).not.toBeInTheDocument();
+});
+
+it("hoja V3F permite cancelar sin elegir video y devuelve el foco a la entrada", async () => {
+  const user = userEvent.setup();
+  const { onChoose, onStart } = show({ phase: "idle" }, true);
+  const trigger = await screen.findByRole("button", { name: "Adjuntar video" });
+  await user.click(trigger);
+  const sheet = within(screen.getByRole("dialog", { name: "Adjuntar un video" }));
+  expect(sheet.queryByRole("button", { name: "Cerrar" })).not.toBeInTheDocument();
+  await user.click(sheet.getByRole("button", { name: "Cancelar" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  await waitFor(() => expect(trigger).toHaveFocus());
+  expect(onChoose).not.toHaveBeenCalled();
+  expect(onStart).not.toHaveBeenCalled();
+});
 
 it("explica qué se captura, permite cancelar y solo pide permiso al confirmar", async () => {
   const user = userEvent.setup();

@@ -95,6 +95,7 @@
     "notice": "Hide private information and notifications. When you select Record, choose what to share in your browser. Your screen is recorded without audio. You can stop recording from the bar and review the video before sending your request.",
     "start": "Record",
     "attach": "Attach video",
+    "attachTitle": "Attach a video",
     "camera": "Camera",
     "gallery": "Gallery",
     "denied": "You didn’t give permission to record your screen. You can continue with the request.",
@@ -107,6 +108,7 @@
     "stopping": "Finishing recording…",
     "requesting": "Choose what to share in your browser.",
     "active": "Recording",
+    "switchOrganization": "Switch organization",
     "stop": "Stop"
   }
 }
