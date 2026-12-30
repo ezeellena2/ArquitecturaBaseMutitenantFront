@@ -1,4 +1,4 @@
-/** Contrasta los dos accesos con los ejemplos publicados por K1 y comprueba las partes privadas del envío. */
+/** Contrasta los dos accesos con los ejemplos publicados por K2 y comprueba las partes privadas del envío. */
 import { File as FetchFile } from "node:buffer";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -41,7 +41,7 @@ function example(route: string, method = "get") {
 const integer = z.number().int().nonnegative();
 const limits = { requestsPerHour: integer, maxCaptures: integer, maxCaptureMegabytes: integer };
 const retention = { closedRetentionDays: integer, inactiveRetentionDays: integer, version: integer };
-const settings = z.strictObject({ ...limits, ...retention }) satisfies z.ZodType<HelpdeskSettingsResponse>;
+const settings = z.strictObject({ ...limits, ...retention, confirmationDays: integer }) satisfies z.ZodType<HelpdeskSettingsResponse>;
 const created = z.strictObject({
   id: z.guid(), title: z.string(), status: z.enum(schemaEnums.HelpdeskRequestStatus),
 }) satisfies z.ZodType<HelpdeskCreatedResponse>;
@@ -49,22 +49,29 @@ const common = created.extend({
   number: z.string().nullish(), type: z.enum(schemaEnums.HelpdeskRequestType), isPrivate: z.boolean(),
 });
 const row = common.extend({
+  unseen: z.boolean(),
   statusChangedAtUtc: z.iso.datetime(), createdAtUtc: z.iso.datetime(), requestedBy: z.string().nullish(),
 }) satisfies z.ZodType<HelpdeskRequestListItemResponse>;
-const page = z.strictObject({
+const pageFields = z.strictObject({
   items: z.array(row), nextCursor: z.string().nullish(), hasMore: z.boolean(), totalCount: integer, totalCapped: z.boolean(),
-}) satisfies z.ZodType<HelpdeskRequestPageResponse>;
-const detail = z.strictObject({
+});
+const page = pageFields.extend({ unseen: integer }) satisfies z.ZodType<HelpdeskRequestPageResponse>;
+const detailFields = z.strictObject({
   request: row, description: z.string(), origin: z.enum(schemaEnums.HelpdeskRequestOrigin), screen: z.string().nullish(),
   captures: z.array(z.strictObject({ fileId: z.guid(), position: integer })),
-  can: z.strictObject({ viewCaptures: z.boolean() }),
+  can: z.strictObject({
+    viewCaptures: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
+  }),
+});
+const detail = detailFields.extend({
+  version: z.uint32(), resolution: z.guid().nullish(), confirmUntilUtc: z.iso.datetime().nullish(),
 }) satisfies z.ZodType<HelpdeskRequestDetailResponse>;
-const platformDetail = detail.extend({
+const platformDetail = detailFields.extend({
   organizationName: z.string(), deliveryState: z.enum(schemaEnums.HelpdeskDeliveryState), jiraLink: z.string().nullish(),
 }) satisfies z.ZodType<PlatformHelpdeskRequestDetailResponse>;
 const inbox = z.strictObject({
   openCount: integer, openCapped: z.boolean(), pendingDeliveryCount: integer, pendingDeliveryCapped: z.boolean(),
-  requests: page.extend({ items: z.array(common.extend({
+  requests: pageFields.extend({ items: z.array(common.extend({
     organizationId: z.guid(), organizationName: z.string(), receivedAtUtc: z.iso.datetime(),
     deliveryState: z.enum(schemaEnums.HelpdeskDeliveryState), jiraLink: z.string().nullish(),
   })) }),

@@ -20,7 +20,7 @@ const path = "/org/soporte";
 const id = "00000000-0000-4000-8000-000000000084";
 const fileId = "00000000-0000-4000-8000-000000000017";
 const row: HelpdeskRequestListItemResponse = {
-  id, number: "SOP-284", title: "No puedo guardar el formulario", type: "Problem", status: "Received",
+  id, unseen: false, number: "SOP-284", title: "No puedo guardar el formulario", type: "Problem", status: "Received",
   isPrivate: true, statusChangedAtUtc: "2026-12-10T13:30:00Z", createdAtUtc: "2026-12-10T13:30:00Z",
 };
 const detail: HelpdeskRequestDetailResponse = {
@@ -36,7 +36,7 @@ const reader = member("helpdesk.request", "helpdesk.readall");
 const old = { ...row, id: "00000000-0000-4000-8000-000000000001", number: "SOP-1",
   title: "Cambio de dirección", createdAtUtc: "2024-01-01T00:00:00Z" };
 const page = (...items: HelpdeskRequestListItemResponse[]) => HttpResponse.json({
-  items, nextCursor: null, hasMore: false, totalCount: items.length, totalCapped: false,
+  items, nextCursor: null, hasMore: false, totalCount: items.length, totalCapped: false, unseen: 0,
 });
 const render = (suffix = "", me = mine) => renderRouteWithProviders(path + suffix, { as: "business-admin", me });
 
