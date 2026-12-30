@@ -8,6 +8,8 @@ function organizationGuard(...permissions: string[]): ModuleGuard {
 }
 export const requestAccess = organizationGuard("helpdesk.request");
 export const readAllAccess = organizationGuard("helpdesk.readall");
+// Determina cuándo releer capacidades. El autor también puede borrar si la ficha lo permite.
+export const deleteOthersAccess = organizationGuard("helpdesk.delete");
 export const helpdeskAccess = organizationGuard("helpdesk.request", "helpdesk.readall");
 
 function operatorGuard(permission: string, configure = false): ModuleGuard {

@@ -22,6 +22,24 @@ const guard = (path: string, me: MeResponse) => moduleComposition.flatMap(module
   .find(route => route.path === path)?.guard(me);
 
 describe("Soporte · navegación según acceso", () => {
+  it("el permiso de borrar y leer todos no da acceso a la campana de participante", () => {
+    const helpdesk = moduleComposition.find(module => module.id === "helpdesk");
+    const notice = helpdesk?.notifications?.find(item => item.kind === "helpdeskUpdates");
+    expect(notice?.guard?.(business("helpdesk.delete", "helpdesk.readall"))).toBe("forbidden");
+  });
+
+  it("restringe novedades a quien puede pedir ayuda y omite toda información privada en ambos idiomas", () => {
+    const row = { id: "helpdeskUpdates:1:2:3", kind: "helpdeskUpdates", params: { title: "Título reservado" },
+      occurredAtUtc: "2026-12-29T13:00:00Z", link: "/org/soporte/1", read: false };
+    const notice = moduleComposition.flatMap(module => module.notifications ?? []).find(item => item.kind === row.kind);
+    expect(notice?.guard?.(business("helpdesk.request"))).toBe("allowed");
+    expect(notice?.guard?.(business("helpdesk.readall"))).toBe("forbidden");
+    expect(notice?.guard?.({ ...business("helpdesk.request"), features: [] })).toBe("unavailable");
+    expect(notice?.guard?.(platformOperator)).toBe("forbidden");
+    expect(notice?.describe(row, i18n.getFixedT("es"), String).text).toBe("Hay novedades en un pedido de soporte.");
+    expect(notice?.describe(row, i18n.getFixedT("en"), String).text).toBe("There are updates on a support request.");
+  });
+
   it("avisa la demora sin contenido privado solo a quien puede consultar la bandeja", () => {
     const row = { id: "helpdeskDeliveryDelayed:1", kind: "helpdeskDeliveryDelayed", params: { title: "Texto reservado" },
       occurredAtUtc: "2026-12-29T13:00:00Z", link: "/plataforma/soporte/1", read: false };

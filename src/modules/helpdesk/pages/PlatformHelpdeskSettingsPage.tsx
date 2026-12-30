@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleHelp, Clock, Paperclip, SlidersHorizontal } from "lucide-react";
+import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -26,17 +26,19 @@ import { platformSettingsAccess } from "../access";
 import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings } from "../api/helpdesk";
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
 
-type Limits = Omit<HelpdeskSettingsResponse, "version">;
+type Settings = HelpdeskSettingsResponse & { confirmationDays?: number };
+type Limits = Omit<Settings, "version">;
 type Limit = keyof Limits;
-type Draft = { [Key in Limit]: number | null };
+type Draft = { [Key in keyof Limits]: number | null };
 const groups = [
   { title: "requests", icon: CircleHelp, fields: ["requestsPerHour"] },
   { title: "captures", icon: Paperclip, fields: ["maxCaptures", "maxCaptureMegabytes"] },
+  { title: "resolved", icon: CircleCheck, fields: ["confirmationDays"] },
   { title: "retention", icon: Clock, fields: ["closedRetentionDays", "inactiveRetentionDays"] },
 ] as const;
-const keys: Limit[] = groups.flatMap(({ fields }) => [...fields]);
-// Intervalos del contrato S1. Los valores vigentes y la versión se leen siempre del servidor.
-const bounds = validationConstraints.UpdateHelpdeskSettingsHttpRequest;
+// K2 durante la convivencia con S1. Al regenerar el contrato prevalece el intervalo generado.
+const bounds = Object.assign({ confirmationDays: { minimum: 1, maximum: 90 } },
+  validationConstraints.UpdateHelpdeskSettingsHttpRequest);
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
 
 function toDraft({ version: _version, ...values }: HelpdeskSettingsResponse): Draft {
@@ -68,7 +70,9 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   const client = useQueryClient();
   const mounted = useMountedRef();
   const { form, version, resetTo } = useEditForm({ read, toValues: toDraft });
-  const [base, setBase] = useState(read);
+  const [base, setBase] = useState<Settings>(read);
+  const visible = groups.filter(group => group.title !== "resolved" || base.confirmationDays != null);
+  const keys: Limit[] = visible.flatMap(({ fields }) => [...fields]);
   const [review, setReview] = useState<Draft>();
   const [reason, setReason] = useState("");
   const [failure, setFailure] = useState<unknown>(null);
@@ -110,7 +114,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
     for (const key of keys) {
       const { minimum: min, maximum: max } = bounds[key];
       const value = values[key];
-      const message = value === null || !Number.isInteger(value) || value < min || value > max
+      const message = value == null || !Number.isInteger(value) || value < min || value > max
         ? t("settings.range", { min: format.formatInteger(min), max: format.formatInteger(max) })
         : key === "inactiveRetentionDays" && values.closedRetentionDays !== null && value < values.closedRetentionDays
           ? t("settings.order") : undefined;
@@ -132,14 +136,14 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       </>}>
       <form id="support-limits" noValidate aria-label={t("settings.title")} className="flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"
         onSubmit={form.handleSubmit(reviewDraft)}>
-        {groups.map(({ title, icon: Icon, fields }) => <Section key={title} title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
+        {visible.map(({ title, icon: Icon, fields }) => <Section key={title} title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
           <div className="@container">
             {fields.map(key => <Controller key={key} name={key} control={form.control} render={({ field, fieldState }) => {
               const { minimum: min, maximum: max } = bounds[key];
               const id = "support-" + key;
               return <div className="grid items-center gap-x-4 gap-y-1 border-b border-[var(--borde)] px-4 py-3 last:border-none @md:grid-cols-[minmax(0,1fr)_12rem] [&>div]:contents [&>div>p]:col-span-full [&_input]:w-20 [&_input]:text-right">
                 <FormField label={label(key)} htmlFor={id} describedBy={id + "-hint"} error={fieldState.error?.message}>
-                  <NumberField key={revision} value={field.value} name={key} unit={t(`settings.units.${key}`, { count: field.value ?? 0 })}
+                  <NumberField key={revision} value={field.value ?? null} name={key} unit={t(`settings.units.${key}`, { count: field.value ?? 0 })}
                     disabled={save.isPending} onChange={value => {
                       field.onChange(value);
                       form.clearErrors(key);
@@ -162,15 +166,18 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
         if (review && reason.trim() && edit.canAct() && !save.isPending) save.mutate({ ...review, version, reason: reason.trim() });
       }}
       notice={review && <>
-        <DetailGrid layout="summary" aria-label={t("settings.review")} items={changed.map(key => ({
-          key, label: label(key), value: t("settings.change", {
-            before: format.formatInteger(base[key]), after: format.formatInteger(review[key] ?? base[key]),
-            unit: t(`settings.units.${key}`, { count: review[key] ?? 0 }),
-          }),
-        }))} />
+        <DetailGrid layout="summary" aria-label={t("settings.review")} items={changed.flatMap(key => {
+          const before = base[key];
+          const after = review[key];
+          if (before == null || after == null) return [];
+          return [{ key, label: label(key), value: t("settings.change", {
+            before: format.formatInteger(before), after: format.formatInteger(after),
+            unit: t(`settings.units.${key}`, { count: after }),
+          }) }];
+        })} />
         {changed.map(key => {
           const after = review[key];
-          return (key === "closedRetentionDays" || key === "inactiveRetentionDays") && after !== null && after < base[key]
+          return (key === "closedRetentionDays" || key === "inactiveRetentionDays") && after != null && after < base[key]
             ? <Banner key={key} tone="warning">{t(`settings.warnings.${key}`, { days: format.formatInteger(after) })}</Banner> : null;
         })}
         <FormField label={t("settings.reason")} required>

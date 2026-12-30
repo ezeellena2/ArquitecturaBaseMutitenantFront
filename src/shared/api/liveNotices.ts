@@ -54,7 +54,9 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
   };
   const requests = (topic ? [topic] : topics).flatMap((affected) => keys[affected].map((queryKey) => refresh(client, queryKey, signal)));
   if (!topic || topic === "forms") requests.push(invalidateOfferedForms(client));
-  if (topic === "form-documents") requests.push(refresh(client, notificationsQueryKey, signal));
+  if (topic === "form-documents" || (topic === "helpdesk" && scope.access === "business")) {
+    requests.push(refresh(client, notificationsQueryKey, signal));
+  }
   // «Para resolver» del Inicio cambia con lo mismo. Al conectarse no: volvería a pedir el Inicio que se está abriendo.
   if (topic === "notifications") {
     const home = scope.access === "platform" ? platformPendingQueryKey(scope.userId, "modules") : homeQueryKey;

@@ -62,7 +62,7 @@ it("SP-01 conserva el borrador y la clave si no se confirmó el envío, sin dupl
   await fill();
   await user.click(screen.getByRole("checkbox", { name: "Privado" }));
   expect(screen.getByText(/quienes pueden ver los pedidos de todos/)).toBeVisible();
-  expect(screen.getByText(/Después de enviarlo no se puede cambiar ni borrar/)).toBeVisible();
+  expect(screen.getByText(/Solo podés borrarlo cuando esté cerrado y tengas permiso/)).toBeVisible();
   await user.dblClick(screen.getByRole("button", { name: "Enviar" }));
   release();
   await screen.findByRole("alert");

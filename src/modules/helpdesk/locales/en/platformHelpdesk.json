@@ -47,11 +47,13 @@
     "title": "Support settings",
     "summary": "Limits for every organization",
     "groups": {
+      "resolved": "Resolved requests",
       "requests": "Requests",
       "captures": "Screenshots",
       "retention": "Retention"
     },
     "labels": {
+      "confirmationDays": "Wait for confirmation",
       "requestsPerHour": "Requests per hour",
       "maxCaptures": "Screenshots per request",
       "maxCaptureMegabytes": "Size per screenshot",
@@ -59,6 +61,7 @@
       "inactiveRetentionDays": "Without changes"
     },
     "hints": {
+      "confirmationDays": "Time to confirm whether the issue was fixed. From {{min}} to {{max}}.",
       "requestsPerHour": "Per person or integration, from any channel. From {{min}} to {{max}}.",
       "maxCaptures": "Set to {{min}} to disable screenshots. From {{min}} to {{max}}.",
       "maxCaptureMegabytes": "From {{min}} to {{max}} MB.",
@@ -66,6 +69,8 @@
       "inactiveRetentionDays": "This also applies to open requests. From {{min}} to {{max}}."
     },
     "units": {
+      "confirmationDays_one": "day",
+      "confirmationDays_other": "days",
       "requestsPerHour_one": "request",
       "requestsPerHour_other": "requests",
       "maxCaptures_one": "screenshot",
