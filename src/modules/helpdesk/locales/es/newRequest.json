@@ -25,7 +25,7 @@
   "path": "Ruta",
   "code": "Código de la falla",
   "included": "Incluido",
-  "immutable": "Después de enviarlo no se puede cambiar ni borrar.",
+  "immutable": "Después de enviarlo no podés editar el pedido. Solo podés borrarlo cuando esté cerrado y tengas permiso.",
   "review": "Revisar envío",
   "reviewTitle": "Revisá el envío",
   "edit": "Volver a editar",

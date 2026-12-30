@@ -25,7 +25,7 @@
   "path": "Path",
   "code": "Error code",
   "included": "Included",
-  "immutable": "Once sent, the request can’t be changed or deleted.",
+  "immutable": "You can’t edit a request once you send it. You can only delete it when it’s closed and you have permission.",
   "review": "Review request",
   "reviewTitle": "Review your request",
   "edit": "Back to editing",

@@ -16,10 +16,12 @@ import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { Page } from "@/shared/ui/Page";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Spinner } from "@/shared/ui/Spinner";
-import { helpdeskAccess, platformHelpdeskAccess, readAllAccess } from "../access";
+import { deleteOthersAccess, helpdeskAccess, platformHelpdeskAccess, readAllAccess } from "../access";
 import { fetchHelpdeskCapture, fetchHelpdeskRequest, helpdeskQueryRoot, platformHelpdeskQueryRoot } from "../api/helpdesk";
 import type { HelpdeskCaptureResponse, HelpdeskRequestDetailResponse, PlatformHelpdeskRequestDetailResponse } from "../api/types";
 import { RequestStatus, RequestType } from "./RequestLabels";
+import { RequestConversation } from "./RequestConversation";
+import type { ConversationDetail } from "../api/conversation";
 
 function hasDelivery(detail: HelpdeskRequestDetailResponse): detail is PlatformHelpdeskRequestDetailResponse {
   return "organizationName" in detail && "deliveryState" in detail;
@@ -40,7 +42,7 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
   const { data: me } = useCurrentUser();
   const access = platform ? "platform" : "organization";
   const allowed = me && (platform ? platformHelpdeskAccess : helpdeskAccess)(me) === "allowed";
-  const scope = [me?.id, me?.activeTenantId, me && readAllAccess(me)];
+  const scope = [me?.id, me?.activeTenantId, me && readAllAccess(me), me && deleteOthersAccess(me)];
   const key = [...(platform ? platformHelpdeskQueryRoot : helpdeskQueryRoot), "detail", ...scope, id];
   const query = useQuery({
     queryKey: key, queryFn: ({ signal }) => fetchHelpdeskRequest(access, id, signal),
@@ -50,7 +52,7 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
   });
   if (!allowed) return null;
   // Un enlace puede apuntar a un pedido compartido que nunca figuró en «Míos». La fila no autoriza su detalle.
-  const detail = query.isSuccess && query.isFetchedAfterMount && query.data.request.id === id ? query.data : undefined;
+  const detail: ConversationDetail | undefined = query.isSuccess && query.isFetchedAfterMount && query.data.request.id === id ? query.data : undefined;
   const label = t("detail");
   const body = detail ? <div className="grid min-w-0 gap-4 max-md:p-4">
     <RequestFacts detail={detail} platform={platform} />
@@ -58,6 +60,8 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
       captures={detail.captures} source={fileId => ({
         queryKey: [...key, "capture", fileId], load: signal => fetchHelpdeskCapture(access, id, fileId, signal),
       })} />}
+    {!platform && detail.version != null && <RequestConversation key={JSON.stringify([...key, "messages"])}
+      detail={detail} scope={JSON.stringify(key)} onClose={onClose} />}
     {platform && <p className="text-sm text-[var(--t2)]">{t("audit")}</p>}
     {platform && hasDelivery(detail) && children?.(detail)}
   </div> : query.isPending || query.isFetching ? <FormSkeleton /> : <FormError message={<>
