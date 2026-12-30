@@ -51,7 +51,6 @@ src/areas/platform/recoveries/pages/RecoveriesPage.tsx
 src/areas/platform/settings/api/platformSettings.ts
 src/areas/platform/settings/lib/outboxValidity.ts
 src/areas/platform/settings/lib/rules.ts
-src/areas/platform/settings/pages/PlatformSettingsPage.tsx
 src/areas/platform/tenants/api/tenants.ts
 src/areas/platform/tenants/columns.tsx
 src/areas/platform/tenants/pages/OrganizationPage.tsx

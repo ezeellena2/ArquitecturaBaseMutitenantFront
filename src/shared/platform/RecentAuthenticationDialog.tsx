@@ -51,8 +51,14 @@ function RecentAuthenticationDialog({ id, purpose }: PendingRecentAuthentication
   const [recovery, setRecovery] = useState("");
   const [incomplete, setIncomplete] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
-  const verify = useIdempotentMutation(confirm, { meta: { handlesError: true },
-    sameOperation: (previous, next) => previous.method === next.method && previous.code === next.code });
+  // La caché de mutaciones sólo ve la revisión. El código queda en el diálogo durante el intento.
+  const attempt = useRef<{ body: Attempt; revision: number } | null>(null);
+  useEffect(() => () => { attempt.current = null; }, []);
+  const verify = useIdempotentMutation((revision: number, key) => {
+    const current = attempt.current;
+    if (current?.revision !== revision) throw new DOMException("", "AbortError");
+    return confirm(current.body, key);
+  }, { meta: { handlesError: true }, gcTime: 0, sameOperation: (previous, next) => previous === next });
   const app = method === "authenticator";
   // El bloqueo de la cuenta (Identity.Account.LockedOut) dura lo que dice su Retry-After: mientras corre, todo va apagado.
   const lock = useRetryAfterCountdown();
@@ -64,7 +70,12 @@ function RecentAuthenticationDialog({ id, purpose }: PendingRecentAuthentication
     if (app ? value.length !== codeLength : !recoveryPattern.test(value)) { setIncomplete(true); return; }
     setError(null);
     try {
-      await verify.mutateAsync({ method, code: value });
+      const previous = attempt.current;
+      if (!previous || previous.body.method !== method || previous.body.code !== value) {
+        attempt.current = { body: { method, code: value }, revision: (previous?.revision ?? 0) + 1 };
+      }
+      await verify.mutateAsync(attempt.current!.revision);
+      attempt.current = null;
       settleRecentAuthentication(true, id);
     } catch (caught) {
       if (!(caught instanceof ApiError)) return;

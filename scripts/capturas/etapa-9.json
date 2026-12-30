@@ -5797,6 +5797,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 200,
@@ -5964,6 +5973,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {
@@ -6149,6 +6167,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 200,
@@ -6316,6 +6343,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {
@@ -6508,6 +6544,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 200,
@@ -6688,6 +6733,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 409,
@@ -6834,6 +6888,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {
@@ -7004,6 +7067,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {
@@ -7196,6 +7268,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 200,
@@ -7363,6 +7444,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {
@@ -7555,6 +7645,15 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
+            }
+          },
+          {
             "method": "PUT",
             "path": "/api/platform/settings",
             "status": 200,
@@ -7735,6 +7834,15 @@
                   "windowSeconds": 60
                 }
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings/integrations/jira",
+            "status": 200,
+            "body": {
+              "version": 0,
+              "configured": false
             }
           },
           {

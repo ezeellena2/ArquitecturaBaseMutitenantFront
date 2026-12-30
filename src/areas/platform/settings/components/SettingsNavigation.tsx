@@ -7,7 +7,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { useFormat } from "@/shared/format/useFormat";
 
 // V2D y A11. Una sola edición continua, con acceso directo a las secciones que existen para este operador.
-export function SettingsNavigation({ modules }: { modules: { key: string; nameKey?: string }[] }) {
+export function SettingsNavigation({ modules, integrations }: { modules: { key: string; nameKey?: string }[]; integrations: boolean }) {
   const { t } = useTranslation("platformSettings");
   const { phone } = useAppChrome();
   const format = useFormat();
@@ -20,6 +20,7 @@ export function SettingsNavigation({ modules }: { modules: { key: string; nameKe
     { value: "mail", label: t("navigation.mail") },
     { value: "privacy", label: t("navigation.privacy") },
     { value: "outbox", label: t("navigation.outbox") },
+    ...(integrations ? [{ value: "integrations", label: t("jira.section") }] : []),
     ...modules.map(({ key, nameKey }) => ({ value: key, label: nameKey ? t(nameKey) : t("navigation.module") })),
     { value: "limits", label: t("navigation.limits") },
   ];
