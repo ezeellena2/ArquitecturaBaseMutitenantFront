@@ -13,7 +13,7 @@
   "sender": "Número de Plataforma",
   "active": "Activo",
   "inactive": "No disponible",
-  "onlyDisable": "Solo podés desactivar avisos. Si acababas de activar alguno, vuelve a quedar apagado.",
+  "onlyDisable": "Solo podés desactivar avisos.",
   "phone": "Falta verificar el número.",
   "unavailable": "WhatsApp no está disponible. Conservás los avisos en la campana.",
   "template": "Falta una plantilla aprobada para enviar fuera de la ventana de 24 horas. Te avisamos en la campana.",

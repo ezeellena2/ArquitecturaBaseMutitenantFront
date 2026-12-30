@@ -10,6 +10,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { atWidth } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { noticePreferencesRoot } from "../api/noticePreferences";
 
 const path = "/org/avisos/preferencias";
 const url = "/api/organization/helpdesk/notice-preferences";
@@ -82,13 +83,61 @@ it("404 al guardar que llega tarde no retira las preferencias de otra organizaci
   expect(save()).toBeEnabled();
 });
 
-it.each(["404", "red"])("corte durante el envío con fallo posterior de %s en la misma organización", async failure => {
+it.each(["sin canal", "sin canal en la base", "versión posterior", "otra organización"])("éxito demorado tras releer %s", async scenario => {
+  const saved = { ...original, reopening: true, version: 1 };
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
   const writes = vi.fn();
   server.use(http.put(url, async ({ request }) => {
     writes(await request.json());
     await pending;
+    return HttpResponse.json(saved);
+  }));
+  const { queryClient } = render();
+  fireEvent.click(await screen.findByRole("switch", { name: "Reapertura" }));
+  fireEvent.click(save());
+  await waitFor(() => expect(writes).toHaveBeenCalledExactlyOnceWith({
+    reply: true, resolution: true, reopening: true, version: 0,
+  }));
+
+  const another = scenario === "otra organización";
+  const fresh = scenario.startsWith("sin canal") ? { ...saved, whatsappAvailable: false }
+    : { ...original, resolution: false, version: 2 };
+  const read = vi.fn(() => HttpResponse.json(scenario === "sin canal en la base" ? { ...original, whatsappAvailable: false } : fresh));
+  server.use(http.get(url, read));
+  if (another) {
+    act(() => { queryClient.setQueryData(currentUserQueryKey, { ...me, activeTenantId: "otra" }); });
+    await waitFor(() => expect(screen.getByRole("switch", { name: "Resolución" })).not.toBeChecked());
+    fireEvent.click(await reply());
+  } else {
+    await act(async () => { await queryClient.refetchQueries({ queryKey: noticePreferencesRoot }); });
+    if (!fresh.whatsappAvailable) await screen.findByText(/WhatsApp no está disponible/);
+  }
+  release();
+  await waitFor(() => expect(queryClient.isMutating()).toBe(0));
+  expect(writes).toHaveBeenCalledOnce();
+  expect(read).toHaveBeenCalledTimes(scenario === "versión posterior" ? 2 : 1);
+  expect(queryClient.getQueryData([...noticePreferencesRoot, "own", me.id, another ? "otra" : me.activeTenantId])).toEqual(fresh);
+  expect(screen.getByRole("switch", { name: "Reapertura" })).toHaveAttribute("aria-checked", String(fresh.reopening));
+  expect(screen.getByRole("switch", { name: "Resolución" })).toHaveAttribute("aria-checked", String(fresh.resolution));
+  if (!fresh.whatsappAvailable) {
+    expect(screen.getByText(/WhatsApp no está disponible/)).toBeVisible();
+    expect(screen.getByText("Solo podés desactivar avisos.")).toBeVisible();
+  }
+  if (another) {
+    expect(await reply()).not.toBeChecked();
+    expect(save()).toBeEnabled();
+  } else expect(save()).toBeDisabled();
+});
+
+it.each(["404", "409", "red"])("corte durante el envío con fallo posterior de %s en la misma organización", async failure => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const writes = vi.fn();
+  server.use(http.put(url, async ({ request }) => {
+    writes(await request.json());
+    await pending;
+    if (failure === "409") return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 });
     return failure === "404" ? new HttpResponse(null, { status: 404 }) : HttpResponse.error();
   }));
   const { queryClient } = render();
@@ -108,6 +157,13 @@ it.each(["404", "red"])("corte durante el envío con fallo posterior de %s en la
   if (failure === "404") {
     expect(await screen.findByText("No encontramos esta página")).toBeVisible();
     expect(screen.queryAllByRole("switch")).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
+  } else if (failure === "409") {
+    await waitFor(() => expect(queryClient.isMutating()).toBe(0));
+    expect(screen.getByRole("button", { name: "Ver lo nuevo" })).toBeVisible();
+    expect(await reply()).not.toBeChecked();
+    expect(await reply()).toBeDisabled();
+    expect(reopening).not.toBeChecked();
     expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
   } else {
     await waitFor(() => expect(mutation.state.status).toBe("error"));

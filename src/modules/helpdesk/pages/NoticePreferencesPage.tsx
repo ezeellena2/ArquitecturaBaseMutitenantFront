@@ -9,7 +9,7 @@ import { z } from "zod";
 import { sessionSignal } from "@/auth/sessionScope";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
-import { isConcurrencyConflict, isNotFoundError } from "@/shared/api/errorMessage";
+import { isConcurrencyConflict, isGenericApiError, isNotFoundError, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -73,7 +73,7 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
   const origin = useRef(sessionSignal());
   const sending = useRef<Submission | null>(null);
   // El aviso de red puede sobrevivir al intento. Sólo conserva su vigencia hasta la próxima edición o salida.
-  const latest = useRef<{ sent: Submission; retired: boolean } | null>(null);
+  const latest = useRef<{ sent: Submission; initial: NoticePreferences; retired: boolean } | null>(null);
   const available = read.whatsappAvailable && read.phoneVerified;
   // Si el canal se cae, se retiran las altas sin guardar antes de pintar. Las bajas y la versión original se conservan.
   useLayoutEffect(() => {
@@ -108,34 +108,48 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
   function owns(sent: Submission) {
     return latest.current?.sent === sent && current() && edit.canAct();
   }
-  function isCurrent(sent: Submission) {
-    return owns(sent) && !latest.current?.retired;
-  }
-  const action = useResourceAction<Submission>({ isCurrent });
+  const action = useResourceAction<Submission>({ isCurrent: owns });
   const save = useMutation<NoticePreferences, Error, Submission>({
     mutationFn: submission => action.guarded(async sent => {
+      // El corte impide reenviar un alta. No invalida la respuesta del PUT que ya llegó al servidor.
+      if (latest.current?.retired) throw new DOMException("", "AbortError");
       try {
         return await saveNoticePreferences(sent);
       } catch (error) {
-        // Al caer el canal caduca el reintento, pero un 404 del envío en curso aún retira esta ficha.
         if (isNotFoundError(error) && owns(sent)) onLost();
+        // Solo se retira el reintento de red o 5xx. El conflicto, la revocación y la espera siguen vigentes.
+        if (latest.current?.retired && isGenericApiError(error) && !isRateLimitError(error))
+          throw new DOMException("", "AbortError");
         throw error;
       }
     })(submission),
     gcTime: 0, retry: false,
     meta: { ...action.meta, handlesRateLimit: true },
     onSuccess: async (value, sent) => {
-      if (!isCurrent(sent)) return;
+      if (!owns(sent)) return;
       await client.cancelQueries({ queryKey, exact: true });
-      if (!isCurrent(sent)) return;
+      if (!owns(sent)) return;
+      const cached = client.getQueryData<NoticePreferences>(queryKey);
+      let saved = value;
+      if (cached?.version === value.version) {
+        // La lectura ya vio la escritura y puede traer otro estado del canal.
+        saved = cached;
+      } else if (cached && cached.version !== sent.version) {
+        // Otra sesión escribió. Al concluir esta edición, releer sin pisar su versión en caché.
+        saved = await refresh() ?? value;
+        if (!owns(sent)) return;
+      } else {
+        if (cached && cached !== latest.current?.initial)
+          saved = { ...cached, ...toValues(value), version: value.version };
+        client.setQueryData(queryKey, saved);
+      }
       latest.current = null;
-      client.setQueryData(queryKey, value);
-      resetTo(value);
+      resetTo(saved);
       setFailure(undefined);
       toastSuccess(t("saved"));
     },
     onError: (error, sent) => {
-      if (!isCurrent(sent)) return;
+      if (!owns(sent) || error.name === "AbortError") return;
       if (!(error instanceof ApiError && error.isNetworkError)) latest.current = null;
       setFailure(error);
     },
@@ -152,7 +166,7 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
     if (!current() || !edit.canAct() || busy || !isDirty || sending.current || choices.some(key => values[key] && !canEnable(key))) return;
     const sent = { ...values, version };
     sending.current = sent;
-    latest.current = { sent, retired: false };
+    latest.current = { sent, initial: read, retired: false };
     setFailure(undefined);
     save.mutate(sent);
   }

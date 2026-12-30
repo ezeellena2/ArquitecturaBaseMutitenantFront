@@ -13,7 +13,7 @@
   "sender": "Platform number",
   "active": "Active",
   "inactive": "Unavailable",
-  "onlyDisable": "You can only turn notifications off. Any notification you just turned on stays off.",
+  "onlyDisable": "You can only turn notifications off.",
   "phone": "The number needs verification.",
   "unavailable": "WhatsApp is unavailable. You still get in-app notifications.",
   "template": "An approved template is required outside the 24-hour window. You still get in-app notifications.",
