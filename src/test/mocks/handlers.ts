@@ -74,6 +74,7 @@ export const handlers: RequestHandler[] = [
   // Los permisos de un operador con lo que incluye cada uno (260); quien pide los tiene todos.
   http.get("/api/platform/modules/requests/paged", () => HttpResponse.json({ page: 1, items: [], totalCount: 0 })),
   http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture())),
+  http.get("/api/platform/settings/integrations/jira", () => HttpResponse.json({ version: 0, configured: false })),
   // La sección «WhatsApp» de Plataforma › Configuración, que el módulo suma a la pantalla del núcleo.
   http.get("/api/platform/whatsapp/settings", () => HttpResponse.json(platformWhatsAppSettingsFixture)),
   // Como el back de hoy, sin el módulo de WhatsApp: se entra con correo y con Google.
