@@ -67225,6 +67225,7 @@ export interface components {
             unread: number;
             missing?: string[];
         };
+        /** @description Presenta los límites y modelos de la organización sin exponer las credenciales del proveedor. */
         OrganizationAssistantSettingsResponse: {
             mode: components["schemas"]["AssistantMode"];
             /** Format: uuid */
@@ -67247,6 +67248,7 @@ export interface components {
             providerIssue?: null | string;
             /** @description El proveedor guardado no lo conoce esta versión: la conexión queda pausada; guardar sin clave lo descarta (ADR 0064 §6). */
             unsupportedProvider: boolean;
+            employeeWhatsAppEnabled?: boolean;
         };
         OrganizationAuditActorResponse: {
             /** Format: uuid */
@@ -70437,6 +70439,7 @@ export interface components {
             version?: null | number;
             reason?: null | string;
         };
+        /** @description Recibe los cambios de configuración de la organización y oculta la clave al registrar el pedido. */
         UpdateOrganizationAssistantSettingsHttpRequest: {
             mode?: null | components["schemas"]["AssistantMode"];
             /** Format: uuid */
@@ -70449,6 +70452,7 @@ export interface components {
             apiKey?: null | string;
             /** Format: uint32 */
             version?: null | number;
+            employeeWhatsAppEnabled?: null | boolean;
         };
         /** @description Entrada HTTP para actualizar los colores y la letra de la marca de la organización. */
         UpdateOrganizationBrandHttpRequest: {
