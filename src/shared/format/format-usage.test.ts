@@ -37,6 +37,10 @@ function violations(relative: string, source: string): string[] {
   if (!inTime && /\bDate\s*\.\s*(?:now|parse)\s*\(/.test(source)) {
     found.push("reloj o parsing de fecha fuera de shared/time");
   }
+  // Las fracciones son opcionales en la API. Como texto, 12:00:00.1Z queda antes de 12:00:00Z.
+  if (/\b\w+Utc\s*(?:[<>]=?|\??\.\s*localeCompare\s*\()\s*(?:\w+\s*\??\.\s*)*\w+Utc\b/.test(source)) {
+    found.push("orden textual de instantes UTC");
+  }
   if (!inFormat && !inPhone && /(?:from\s*["']libphonenumber-js|import\s*\(["']libphonenumber-js)/.test(source)) {
     found.push("libphonenumber-js fuera de shared/format y shared/phone");
   }
@@ -62,6 +66,24 @@ function violations(relative: string, source: string): string[] {
 }
 
 describe("uso exclusivo de formatos y catálogos", () => {
+  it("rechaza ordenar instantes UTC como texto sin prohibir fechas civiles ni comparaciones numéricas", () => {
+    const file = "areas/business/events.ts";
+    for (const source of [
+      "a.createdAtUtc < b.createdAtUtc",
+      "a.startsAtUtc >= b.endsAtUtc",
+      "a.atUtc.localeCompare(b.atUtc)",
+      "previousUtc <= row.message.createdAtUtc",
+      "a.createdAtUtc?.localeCompare(b?.createdAtUtc)",
+    ]) expect(violations(file, source)).toContain("orden textual de instantes UTC");
+    for (const source of [
+      "a.date < b.date",
+      "a.date.localeCompare(b.date)",
+      "a.name.localeCompare(b.name)",
+      "a.createdAtUtc === b.createdAtUtc",
+      "parseUtcInstant(a.atUtc).getTime() < parseUtcInstant(b.atUtc).getTime()",
+    ]) expect(violations(file, source)).toEqual([]);
+  });
+
   it("detecta formatos, importaciones telefónicas y listas fijas de prueba", () => {
     expect(violations("areas/business/companies/columns.tsx", "Date.now(); Date.parse(value)")).not.toEqual([]);
     expect(violations("shared/format/formatters.ts", "Date.now()")).not.toEqual([]);

@@ -44,17 +44,17 @@
 - LoginMethodText conserva máscaras recibidas; un Phone completo delega en PhoneText sin enlace ni reconstrucción.
 - defineStatusTones exige un tono por enum; StatusMark presenta solo el punto. Colores y tonos salen del [tema](../architecture/tema.md).
 - formatTimeZone obtiene offset con cultura fija de Intl; la ciudad viene traducida, sin interpretar texto localizado del navegador.
-- Fechas usan time con dateTime ISO; montos con símbolo ambiguo llevan código monetario en aria-label.
+- Usá time con dateTime ISO para fechas y aria-label con el código monetario para símbolos ambiguos. Al acumular páginas, conservá el orden y desempate de la API. Para invertirlo, usá una copia como en `chronological` de WhatsApp.
 - Sumar cultura agrega fila, traducciones, i18n y casos; expected/error del contrato manda sobre variantes de librerías.
 ## Prohibido
-- toLocaleString, toLocaleDateString, toFixed, Intl o new Date para mostrar fuera de shared/format y shared/time.
-- Date.now y Date.parse fuera de shared/time.
+- toLocaleString, toLocaleDateString, toFixed, Intl o new Date para mostrar fuera de shared/format y shared/time. Date.now y Date.parse fuera de shared/time.
+- Ordenar instantes UTC como texto. Las fracciones de segundo tienen longitud variable y `12:00:00.1Z` quedaría antes de `12:00:00Z`. Esta restricción no alcanza a las fechas civiles.
 - libphonenumber-js fuera de shared/phone y shared/format; nombres de países con Intl.DisplayNames.
 - Arrays/switch de monedas, culturas, países, zonas o tipos fiscales; calcular dinero/reglas de negocio en el front.
 - Sustituir null por N/A, guion corto, cadena vacía o cero; enums sin traducir; formatos sueltos en JSX; cortar un texto con «…» (`truncate`, `text-ellipsis`, `line-clamp`) o partir un código en sus guiones (174).
 ## Copiá de
 - `src/areas/business/roles/columns.tsx` (E4), `src/shared/ui/format/` y `src/shared/ui/fields/` (E1).
 ## Lo verifica
-- `format-usage.test.ts` (E1) detecta listas y switch con códigos fijos. El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa por códigos literales en listas de referencia, incluidas opciones con `value`, `id` o `code`. También verifican `statusTones.test.ts` (E7) y `countdown.test.ts` (E12).
+- `format-usage.test.ts` (E1) detecta listas y switch con códigos fijos y comparaciones directas entre campos `Utc` con operadores de orden o `localeCompare`. `conversation.test.ts` (E11) cubre empates y fracciones. Revisá a mano alias y paginado. El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa por códigos literales en listas de referencia, incluidas opciones con `value`, `id` o `code`. También verifican `statusTones.test.ts` (E7) y `countdown.test.ts` (E12).
 ## Detalle
 [Datos de referencia](../../../ArquitecturaBaseMutitenant/docs/architecture/datos-de-referencia.md) y [números y moneda](../../../ArquitecturaBaseMutitenant/docs/rules/numeros-y-moneda.md).

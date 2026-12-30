@@ -1,3 +1,4 @@
+/** Prepara el hilo y el estado de atención para que las vistas de WhatsApp respeten el orden de la API y la ventana de respuesta. */
 import type { FormatState } from "@/shared/format/useFormat";
 import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { isPast } from "@/shared/time/serverClock";
@@ -161,11 +162,11 @@ export function rowAssignment(row: WhatsAppConversationRowResponse, untaken: str
 }
 
 /**
- * CC15: la página 1 trae los mensajes más recientes primero. El hilo va del más viejo al más nuevo, como WhatsApp;
- * a igual hora, se da vuelta el orden del contrato.
+ * CC15. Las páginas acumuladas conservan el orden descendente de la API por instante e id.
+ * Invertir la copia preserva el desempate y toda la precisión de las fracciones de segundo.
  */
 export function chronological(messages: readonly WhatsAppChatMessageResponse[]): WhatsAppChatMessageResponse[] {
-  return [...messages].reverse().sort((a, b) => (a.createdAtUtc < b.createdAtUtc ? -1 : a.createdAtUtc > b.createdAtUtc ? 1 : 0));
+  return [...messages].reverse();
 }
 
 /** El último mensaje que mandó la otra parte, para decir cuándo escribió por última vez (aviso de las 24 h). Recibe el hilo en orden. */

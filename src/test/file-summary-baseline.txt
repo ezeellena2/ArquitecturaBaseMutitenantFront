@@ -321,7 +321,6 @@ src/modules/whatsapp/chats/components/SendAttachmentDialog.tsx
 src/modules/whatsapp/chats/components/SendFormDialog.tsx
 src/modules/whatsapp/chats/components/TransferMenu.tsx
 src/modules/whatsapp/chats/lib/chatAttachments.ts
-src/modules/whatsapp/chats/lib/conversation.ts
 src/modules/whatsapp/components/icons.tsx
 src/modules/whatsapp/contacts/api/contacts.ts
 src/modules/whatsapp/contacts/columns.tsx
