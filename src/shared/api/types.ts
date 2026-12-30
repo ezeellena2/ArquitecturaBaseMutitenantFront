@@ -23,6 +23,8 @@ export interface NeutralAssistantProposalContracts {
     value: unknown;
     label?: null | string;
     doubt?: null | string;
+    fieldName?: null | string;
+    before?: null | string;
   };
   readonly AssistantProposalResponse: {
     id: string;
@@ -41,6 +43,11 @@ export interface NeutralAssistantProposalContracts {
     };
     baseVersion?: null | number;
     appliedLocation?: null | string;
+    title?: null | string;
+    button?: null | string;
+    effect?: null | string;
+    confirmIn?: null | string;
+    expiresAtUtc?: null | string;
   };
   readonly AssistantProposalAttemptResponse: {
     idempotencyKey: string;

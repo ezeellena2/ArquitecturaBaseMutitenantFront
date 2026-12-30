@@ -61442,6 +61442,12 @@ export interface components {
             /** Format: uint32 */
             baseVersion?: null | number;
             appliedLocation?: null | string;
+            title?: null | string;
+            button?: null | string;
+            effect?: null | string;
+            confirmIn?: null | string;
+            /** Format: date-time */
+            expiresAtUtc?: null | string;
         };
         /** @enum {string} */
         AssistantProposalState: "new" | "replaced" | "applied" | "unconfirmed" | "unavailable";
@@ -61462,6 +61468,8 @@ export interface components {
             value: components["schemas"]["JsonElement"];
             label?: null | string;
             doubt?: null | string;
+            fieldName?: null | string;
+            before?: null | string;
         };
         /** @enum {string} */
         AssistantProvider: "Anthropic" | "OpenAI";
