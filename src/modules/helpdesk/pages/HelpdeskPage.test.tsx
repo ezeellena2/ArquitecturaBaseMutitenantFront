@@ -210,6 +210,44 @@ describe("Pedidos de soporte", () => {
     expect(screen.queryByRole("button", { name: "Ver más" })).toBeNull();
   });
 
+  it.each([false, true])("SP-13 la respuesta tardía de la ficha solo se muestra a la cuenta que la pidió (cambia %s)", async change => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    let started = 0;
+    let returned = false;
+    server.use(
+      http.get(base + "/own-requests", () => page()),
+      http.get(base + "/requests/" + id, async () => {
+        if (++started > 1) return HttpResponse.json(
+          { code: "Helpdesk.Request.NotFound", detail: "No encontramos el pedido." }, { status: 404 },
+        );
+        await pending;
+        returned = true;
+        return HttpResponse.json(detail);
+      }),
+    );
+    const { queryClient } = render("/" + id);
+    try {
+      await waitFor(() => expect(started).toBe(1));
+      if (change) {
+        act(() => { queryClient.setQueryData(currentUserQueryKey, { ...mine, id: "otra-cuenta" }); });
+        await screen.findByText("No encontramos el pedido.");
+      }
+    } finally { release(); }
+    await waitFor(() => expect(returned).toBe(true));
+    await waitFor(() => expect(queryClient.isFetching({ queryKey: ["helpdesk"] })).toBe(0));
+    expect(started).toBe(change ? 2 : 1);
+    if (change) {
+      expect(screen.queryByText(row.title)).toBeNull();
+      expect(screen.queryByText(detail.description)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Ver captura 1" })).toBeNull();
+      expect(screen.getByText("No encontramos el pedido.")).toBeVisible();
+    } else {
+      expect(await screen.findByText(detail.description)).toBeVisible();
+      expect(screen.getByRole("button", { name: "Ver captura 1" })).toBeVisible();
+    }
+  });
+
   it("SP-03 al cambiar de organización descarta la captura abierta y vuelve a autorizar el enlace", async () => {
     const create = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:captura");
     const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
