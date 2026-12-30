@@ -91,7 +91,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
   }
 
   function showConflict(concurrent = false) {
-    // El 409 puede llegar antes que la otra versión. En ambos órdenes la elección es de quien edita.
+    // El 409 puede anticipar otra versión o indicar que venció la prueba sin que cambiara la versión.
     reset(editing && (concurrent || read.version !== version) ? "editConflict" : "conflict");
   }
 
@@ -213,7 +213,8 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
       {readError != null && <Banner tone="warning" role="alert"
         action={<Button type="button" variant="link" disabled={readWait.isRunning} onClick={retry}>
           {readWait.label || t("common:actions.retry")}</Button>}>{t("jira.readFailed")}</Banner>}
-      {step === "editConflict" && <ConcurrencyBanner conflict isDirty onContinueEditing={() => setStep("edit")} onSeeNew={seeNew} />}
+      {step === "editConflict" && <ConcurrencyBanner conflict isDirty message={t("jira.editConflict")}
+        onContinueEditing={() => setStep("edit")} onSeeNew={seeNew} />}
       {failure && <Banner tone="warning" role="alert">{wait.label || t(step === "review" ? "jira.saveFailed" : "jira.failure")}</Banner>}
       {step === "status" && <div className="flex min-w-0 flex-wrap items-center gap-3">
         {rotate ? <>

@@ -411,18 +411,57 @@ it("409 antes de la relectura de Jira conserva el motivo al llegar la versión a
   expect(saves).not.toHaveBeenCalled();
 });
 
-it("no usa el código ni el comprobante de una prueba obsoleta tras 409", async () => {
+async function saveWithConflict() {
   server.use(http.put(url, async ({ request }) => {
     if (!recent) return challenge();
     saves(await request.json());
-    return new HttpResponse(null, { status: 409 });
+    return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 });
   }));
-  open();
+  const { queryClient } = open();
   const jira = await prepare();
   fireEvent.click(jira.getByRole("button", { name: "Probar conexión" }));
   const proof = await verify(jira);
   fireEvent.click(proof.getByRole("button", { name: "Confirmar" }));
   const reload = await jira.findByRole("button", { name: "Ver lo nuevo" });
+  return { jira, reload, queryClient };
+}
+
+it("PUT 409 por prueba vencida sin cambio de versión permite probar otra clave sin atribuir el conflicto", async () => {
+  const { jira, queryClient } = await saveWithConflict();
+  await act(async () => { await queryClient.refetchQueries({ queryKey }); });
+  expect(queryClient.getQueryData(queryKey)).toMatchObject({ configured: false, version: 0 });
+  const alert = jira.getByRole("alert");
+  expect(alert).toHaveTextContent("La configuración cambió o la prueba venció.");
+  expect(alert).not.toHaveTextContent(/otra persona/i);
+  expect(jira.getByLabelText(/Sitio de Jira/)).toHaveValue(site);
+  expect(jira.getByLabelText(/Correo de la cuenta técnica/)).toHaveValue(email);
+  expect(jira.getByLabelText(/Clave de API/)).toHaveValue("");
+  expect(screen.queryByLabelText("Código 1")).toBeNull();
+  expect(jira.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
+  fireEvent.click(jira.getByRole("button", { name: "Seguir editando" }));
+
+  const newTestId = "00000000-0000-4000-8000-000000000002";
+  server.use(http.post(url + "/test", async ({ request }) => {
+    requests(await request.json(), request.headers.get("Idempotency-Key"));
+    return HttpResponse.json({ ...ok, testId: newTestId });
+  }), http.put(url, async ({ request }) => {
+    saves(await request.json());
+    return HttpResponse.json(connected);
+  }));
+  fireEvent.change(jira.getByLabelText(/Clave de API/), { target: { value: "otra-simulada" } });
+  fireEvent.click(jira.getByRole("button", { name: "Probar conexión" }));
+  await jira.findByText("Prueba correcta");
+  expect(requests).toHaveBeenLastCalledWith({ site, email, apiKey: "otra-simulada", version: 0 }, expect.any(String));
+  expect(jira.getByLabelText(/^Motivo/)).toHaveValue(reason);
+  expect(saves).toHaveBeenCalledExactlyOnceWith({ version: 0, testId, reason });
+  fireEvent.click(jira.getByRole("button", { name: "Revisar y guardar" }));
+  await jira.findByText("Conectada");
+  expect(saves).toHaveBeenCalledTimes(2);
+  expect(saves).toHaveBeenLastCalledWith({ version: 0, testId: newTestId, reason });
+});
+
+it("no usa el código ni el comprobante de una prueba obsoleta tras 409", async () => {
+  const { reload } = await saveWithConflict();
   server.use(http.get(url, () => HttpResponse.json(connected)));
   fireEvent.click(reload);
   const discard = within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" }));
@@ -454,7 +493,7 @@ it("al volver a editar exige otra prueba aunque el sitio sea el mismo", async ()
   expect(within(screen.getByRole("form", { name: /Configuración/ })).queryByDisplayValue(secret)).toBeNull();
 });
 
-it("la relectura vuelve a habilitar una prueba vencida aun si la versión sigue en cero", async () => {
+it("ante un 410 defensivo permite volver a leer aun si la versión sigue en cero", async () => {
   server.use(http.put(url, () => recent ? new HttpResponse(null, { status: 410 }) : challenge()));
   open();
   const jira = await prepare();
