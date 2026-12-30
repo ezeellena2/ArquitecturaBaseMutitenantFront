@@ -140,6 +140,39 @@ it("elegir la misma empresa conserva sus roles y elegir Ninguna los limpia", asy
   expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: null, clear: ["companyRoles"] });
 });
 
+const company = { value: "n", label: "Norte" };
+const userEdit: Proposal = { ...invite, id: "users.edit", title: "Editar persona", fields: invite.fields.slice(1), values: [] };
+
+it("al editar sin operación de empresa usa la selección vigente y solo limpia al cambiar", async () => {
+  const user = userEvent.setup();
+  const options = [company, { value: "s", label: "Sur" }];
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "ready", proposal: userEdit }}
+    controls={{ company: { selected: [company], options } }} kind="edit" onEdit={edit} onIntent={intent} /></AppProviders>);
+  const current = screen.getByRole("button", { name: "Empresa Norte" });
+  expect(screen.getByRole("button", { name: /^Roles/ })).toBeEnabled();
+  await user.click(current);
+  await user.click(await screen.findByRole("option", { name: /Norte/ }));
+  expect(edit).not.toHaveBeenCalled();
+  await user.click(current);
+  await user.click(await screen.findByRole("option", { name: /Sur/ }));
+  expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: "s", clear: ["companyRoles"] });
+});
+
+it.each([
+  { reason: "nula", value: null },
+  { reason: "sin resolver", value: "privada" },
+  { reason: "con error", value: "n", error: "Ya no está disponible" },
+  { reason: "con duda", value: "n", doubt: "Hay dos empresas" },
+])("al editar bloquea Roles si la empresa está $reason", ({ value, error, doubt }) => {
+  const proposal = { ...userEdit, values: [{ field: "company", value, doubt }] };
+  const issues = error ? [{ field: "company", code: "Unavailable", message: error }] : [];
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "review", proposal, issues }}
+    controls={{ company: { selected: [company] } }} kind="edit" onEdit={edit} onIntent={intent} /></AppProviders>);
+  expect(screen.getByRole("button", { name: /^Roles/ })).toBeDisabled();
+  if (value !== "n") expect(screen.queryByRole("button", { name: "Empresa Norte" })).toBeNull();
+  expect(screen.queryByText(/privada/)).toBeNull();
+});
+
 it("Invitar con roles muestra los permisos concedidos sin repetirlos como cambios", () => {
   const proposal = { ...invite, values: [
     ...invite.values,
@@ -152,19 +185,34 @@ it("Invitar con roles muestra los permisos concedidos sin repetirlos como cambio
   expect(screen.queryByText(copy.changes)).toBeNull();
 });
 
-it("Editar rol distingue altas y bajas aunque el antes coincida con el nombre o falte", () => {
-  const proposal: Proposal = { ...role,
+function editPermissions(values: Proposal["values"]) {
+  const proposal: Proposal = { ...role, values,
     fields: [{ name: "permissions", type: "choices", fieldName: "Permisos", required: true }],
-    values: [
-      { field: "permissions", value: { op: "remove", id: "a" }, label: "Administrar", before: "Administrar" },
-      { field: "permissions", value: { op: "add", id: "b" }, label: "Consultar" },
-    ],
   };
-  render(view({ viewVersion: 1, state: "ready", proposal }));
+  const controls = { permissions: { selected: [{ value: "id-actual", label: "Administrar" }] } };
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "ready", proposal }}
+    controls={controls} kind="edit" onEdit={edit} onIntent={intent} /></AppProviders>);
+}
+
+it.each([undefined, "Administrar", "Obsoleto"])("Editar rol identifica la baja por su etiqueta vigente aunque reciba %s", (label) => {
+  editPermissions([
+    { field: "permissions", value: { op: "remove", id: "id-actual" }, label, before: label },
+    { field: "permissions", value: { op: "add", id: "id-nuevo" }, label: "Consultar" },
+  ]);
   expect(screen.getByText(copy.operations.remove).nextElementSibling).toHaveTextContent("Administrar");
   expect(screen.getByText(copy.operations.add).nextElementSibling).toHaveTextContent("Consultar");
+  expect(screen.queryByText(/id-actual|id-nuevo|Obsoleto/)).toBeNull();
   expect(screen.queryByText(copy.after)).toBeNull();
   expect(screen.queryByText(copy.before)).toBeNull();
+});
+
+it.each([
+  { op: "add", id: "id-actual", label: "Administrar" },
+  { op: "remove", id: "id-ausente", label: "Consultar" },
+])("Editar rol omite $op de $id cuando no cambia el conjunto", ({ op, id, label }) => {
+  editPermissions([{ field: "permissions", value: { op, id }, label }]);
+  expect(screen.getByRole("button", { name: "Permisos Administrar" })).toBeVisible();
+  expect(screen.queryByText(copy.changes)).toBeNull();
 });
 
 it("identifica el cambio de fila con la etiqueta autorizada y sin mostrar la clave", () => {

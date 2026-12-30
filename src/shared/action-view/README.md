@@ -9,3 +9,9 @@ Usá `ActionView.test.tsx` y `ActionField.test.tsx` con los proveedores de prueb
 5. Con referencias simuladas, comprobá que el importe use la precisión de su moneda y que las filas y los cambios muestren teléfonos y datos fiscales con el formato correspondiente. Probá también sin la referencia fiscal. El número sin máscara debe quedar oculto.
 
 El adaptador conserva el borrador y entrega referencias, traducciones y datos ya autorizados para la revisión vigente. Al cambiar de propuesta o de acceso debe desmontar la anterior, descartar selecciones y respuestas anteriores y pedir otra revisión. Nunca pasa comprobantes a la tarjeta.
+
+## Casos de edición
+
+- En una edición sin cambio de empresa, pasá Norte en `controls.company.selected`. El selector y los roles deben usar la misma empresa. Probá también una baja explícita, una referencia sin resolver y una empresa con error o duda. En esos casos los roles quedan bloqueados.
+- Entregá en `selected` los permisos iniciales con sus nombres autorizados. Agregar uno vigente o quitar uno ausente no debe aparecer como cambio. Al quitar uno vigente por identificador debe verse su nombre.
+- Agregá a una fila una columna de tipo desconocido. Tanto con valor como con `null` debe rechazarse la fila entera.

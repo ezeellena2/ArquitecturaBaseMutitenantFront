@@ -18,30 +18,15 @@ import { taxIdValidationMessage } from "@/shared/ui/fields/taxIdValidation";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { ActionRows } from "./ActionRows";
-import { asMoney, isObject, withinLimits, type FieldProps } from "./fields";
+import { asMoney, effectiveSelection, withinLimits, type FieldProps } from "./fields";
 
 function picker(props: FieldProps) {
-  const { field, values, selected = [], options = [], remote, onOpenChange, disabled, onChange } = props;
-  const ids = new Set(selected.map((item) => item.value));
-  const labels = new Map([...selected, ...options].map((item) => [item.value, item.label]));
-  const multiple = field.type === "choices";
-  if (!multiple && values.length) ids.clear();
-  for (const { value, label } of values) {
-    if (value == null) continue;
-    if (multiple && isObject(value) && value.op === "remove" && typeof value.id === "string") {
-      ids.delete(value.id);
-      continue;
-    }
-    if (multiple && (!isObject(value) || value.op !== "add")) return null;
-    const id = multiple && isObject(value) ? value.id : value;
-    if (typeof id !== "string" || !(labels.get(id) || label)?.trim()) return null;
-    if (label && !labels.has(id)) labels.set(id, label);
-    ids.add(id);
-  }
-  if ([...ids].some((id) => !labels.get(id)?.trim())) return null;
-  const choices = [...ids].map((value) => ({ value, label: labels.get(value)! }));
+  const { field, values, options = [], remote, onOpenChange, disabled, onChange } = props;
+  const selection = effectiveSelection(field, values, props);
+  if (!selection) return null;
+  const { ids, choices } = selection;
   const common = { disabled, options, remote, onOpenChange, selectedOptions: choices };
-  if (!multiple) {
+  if (field.type !== "choices") {
     const current = choices[0]?.value ?? null;
     const first = !field.required && props.noneLabel ? { value: "", label: props.noneLabel } : undefined;
     return <Picker {...common} first={first} value={current} onChange={(value) => {

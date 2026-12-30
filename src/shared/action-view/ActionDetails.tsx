@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import type { ActionViewProps, Proposal } from "./view";
 import { useFormat } from "@/shared/format/useFormat";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
-import { isObject } from "./fields";
+import { effectiveSelection, isObject } from "./fields";
 import { displayBefore, displayCell } from "./displayCell";
 
 /** El antes llega como texto autorizado. Si no hay etiqueta visible, nunca se compara contra una clave interna. */
@@ -13,9 +13,10 @@ export function ActionDetails({ proposal, messages, kind, destructive, controls 
     const field = proposal.fields.find((item) => item.name === entry.field);
     if (!field || entry.doubt) return null;
     const name = entry.fieldName || field.fieldName;
-    if (field.type === "items" || field.type === "choices") {
+    if (field.type === "choices") return null;
+    if (field.type === "items") {
       const op = isObject(entry.value) && entry.value.op;
-      if (op !== "add" && op !== "remove" && !(op === "change" && field.type === "items")) return null;
+      if (op !== "add" && op !== "remove" && op !== "change") return null;
       return <DetailGrid key={index} layout="summary" aria-label={name} items={[
         { key: op, label: messages.operations[op], value: entry.label || name },
       ]} />;
@@ -34,9 +35,26 @@ export function ActionDetails({ proposal, messages, kind, destructive, controls 
       ]} />
     </div>;
   });
+  const choiceChanges = kind === "create" ? [] : proposal.fields.map((field) => {
+    if (field.type !== "choices") return null;
+    const values = proposal.values.filter((entry) => entry.field === field.name && !entry.doubt);
+    if (!values.length) return null;
+    const context = controls?.[field.name];
+    const after = effectiveSelection(field, values, context);
+    if (!after) return null;
+    const before = context?.selected ?? [];
+    const previous = new Set(before.map((item) => item.value));
+    const added = after.choices.filter((item) => !previous.has(item.value));
+    const removed = before.filter((item) => !after.ids.has(item.value) && item.label.trim());
+    if (!added.length && !removed.length) return null;
+    return <DetailGrid key={field.name} layout="summary" aria-label={field.fieldName} items={[
+      ...added.map(({ value, label }) => ({ key: value, label: messages.operations.add, value: label })),
+      ...removed.map(({ value, label }) => ({ key: value, label: messages.operations.remove, value: label })),
+    ]} />;
+  });
   return <>
-    {changes.some(Boolean) && <div className="grid min-w-0 gap-2 rounded-xl bg-[var(--s2)] p-4">
-      <h3 className="font-semibold">{messages.changes}</h3>{changes}
+    {(changes.some(Boolean) || choiceChanges.some(Boolean)) && <div className="grid min-w-0 gap-2 rounded-xl bg-[var(--s2)] p-4">
+      <h3 className="font-semibold">{messages.changes}</h3>{changes}{choiceChanges}
     </div>}
     {!!proposal.details?.length && <div className={destructive
       ? "rounded-xl bg-[var(--peligro-t)] p-4 text-[var(--peligro-tx)]"

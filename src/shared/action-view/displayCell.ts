@@ -33,8 +33,13 @@ export function displayCell(format: FormatState, column: FieldDefinition, value:
   return text === undefined ? undefined : { text, node: text };
 }
 
+// K1 solo admite columnas simples. Un nulo tampoco vuelve compatible un tipo nuevo.
+const nullableColumns = new Set<FieldDefinition["type"]>([
+  "text", "longText", "email", "phone", "taxId", "integer", "decimal", "money", "date", "boolean", "record", "choice",
+]);
+
 function displayText(format: FormatState, column: FieldDefinition, value: unknown, label?: string) {
-  if (value === null) return format.formatEmpty();
+  if (value === null) return nullableColumns.has(column.type) ? format.formatEmpty() : undefined;
   switch (column.type) {
     case "record": case "choice": return typeof label === "string" && label.trim() ? label : undefined;
     case "integer": return typeof value === "number" ? format.formatInteger(value) : undefined;

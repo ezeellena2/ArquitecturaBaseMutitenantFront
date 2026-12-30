@@ -3,6 +3,7 @@ import { Check, CircleAlert, Info, Link2, LockKeyhole } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { ActionField } from "./ActionField";
 import { ActionDetails } from "./ActionDetails";
+import { effectiveSelection } from "./fields";
 import type { ActionViewProps, Proposal } from "./view";
 
 function Frame({ title, icon, subtitle, review, busy, children, footer }: {
@@ -32,12 +33,19 @@ function Frame({ title, icon, subtitle, review, busy, children, footer }: {
 
 function Fields({ proposal, model, messages, controls, onEdit }: ActionViewProps & { proposal: Proposal }) {
   const issues = model.state === "review" ? model.issues : [];
+  function resolved(name: string) {
+    const field = proposal.fields.find((item) => item.name === name);
+    const values = proposal.values.filter((entry) => entry.field === name);
+    if (!field || issues.some((issue) => issue.field === name) || values.some((entry) => entry.doubt)) return false;
+    if (field.type === "record" || field.type === "choice" || field.type === "choices")
+      return !!effectiveSelection(field, values, controls?.[name])?.ids.size;
+    return values.some((entry) => entry.value != null && entry.value !== "");
+  }
   return <div className="grid min-w-0 grid-cols-1 gap-4 @min-[33.1875rem]:grid-cols-2">
     {proposal.fields.map((field) => {
       const parent = field.dependsOn;
       const paired = parent || proposal.fields.some((other) => other.dependsOn === field.name);
-      const disabled = model.state === "sending" || (!!parent && (issues.some((issue) => issue.field === parent)
-        || !proposal.values.some((v) => v.field === parent && v.value != null && v.value !== "" && !v.doubt)));
+      const disabled = model.state === "sending" || (!!parent && !resolved(parent));
       // K1 trae mensajes de revisión ya localizados por el adaptador, no excepciones HTTP.
       const fieldIssues = issues.filter((issue) => issue.field === field.name);
       const values = proposal.values.filter((entry) => entry.field === field.name);

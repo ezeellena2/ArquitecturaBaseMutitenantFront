@@ -124,6 +124,18 @@ describe("F1 · controles de la vista", () => {
     expect(screen.queryByText("privado")).toBeNull();
   });
 
+  it.each([null, "privado"])("VM-10 rechaza la fila completa ante una columna desconocida con valor %s", (value) => {
+    const row = { name: "Sede", other: value };
+    render(<AppProviders>{control("items", { op: "add", key: "x", row }, {}, {
+      itemKey: "name", itemFields: [
+        { name: "name", fieldName: "Nombre", type: "text", required: true },
+        { name: "other", fieldName: "Otro", type: "future" as FieldDefinition["type"], required: false },
+      ],
+    })}</AppProviders>);
+    expect(screen.getByText(messages.unavailable)).toBeVisible();
+    expect(screen.queryByText(/Sede|privado/)).toBeNull();
+  });
+
   it("no inventa la moneda de un importe ajeno al catálogo, ni siquiera dentro de una fila", async () => {
     const amount = { currency: "ZZZ", amount: 230 };
     render(<AppProviders>{control("money", amount)}

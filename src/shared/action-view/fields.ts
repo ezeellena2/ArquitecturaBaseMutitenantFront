@@ -51,6 +51,28 @@ export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** El selector, sus dependientes y el resumen usan la misma selección con nombres autorizados. */
+export function effectiveSelection(field: FieldDefinition, values: readonly FieldValue[], { selected = [], options = [] }: FieldContext = {}) {
+  const multiple = field.type === "choices";
+  const labels = new Map([...selected, ...options].map((item) => [item.value, item.label]));
+  const ids = new Set(multiple || !values.length ? selected.map((item) => item.value) : []);
+  for (const { value, label } of values) {
+    if (value == null) continue;
+    if (multiple && isObject(value) && value.op === "remove" && typeof value.id === "string") {
+      ids.delete(value.id);
+      continue;
+    }
+    if (multiple && (!isObject(value) || value.op !== "add")) return null;
+    const id = multiple && isObject(value) ? value.id : value;
+    if (typeof id !== "string") return null;
+    if (label && !labels.has(id)) labels.set(id, label);
+    ids.add(id);
+  }
+  if (!multiple && ids.size > 1) return null;
+  if ([...ids].some((id) => !id.trim() || !labels.get(id)?.trim())) return null;
+  return { ids, choices: [...ids].map((value) => ({ value, label: labels.get(value)! })) };
+}
+
 export function asMoney(value: unknown): MoneyValue | null {
   if (!isObject(value) || typeof value.currency !== "string") return null;
   const amount = typeof value.amount === "string" && value.amount.trim() ? Number(value.amount) : value.amount;
