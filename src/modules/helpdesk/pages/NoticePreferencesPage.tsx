@@ -19,6 +19,7 @@ import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
+import { ConcurrencyBanner } from "@/shared/ui/ConcurrencyBanner";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
@@ -67,6 +68,7 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
   const client = useQueryClient();
   const mounted = useMountedRef();
   const [failure, setFailure] = useState<unknown>();
+  const [needsReload, setNeedsReload] = useState(false);
   const wait = useRetryAfterOf(failure);
   const { form, version, resetTo } = useEditForm({ read, toValues });
   const { isDirty, defaultValues } = form.formState;
@@ -95,15 +97,20 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
     return mounted.current && !origin.current.aborted && active?.id === me.id
       && active.activeTenantId === me.activeTenantId && requestAccess(active) === "allowed";
   }
+  const conflictTexts = { message: t("conflict"), seeNew: t("reload") };
+  async function seeNew() {
+    latest.current = null;
+    const fresh = await refresh();
+    if (!fresh || !current() || !edit.canAct()) return;
+    resetTo(fresh);
+    setFailure(undefined);
+    setNeedsReload(false);
+  }
   const edit = useEditPage({
-    isDirty, error: failure, conflict: { message: t("conflict"), seeNew: t("reload") },
+    isDirty: isDirty && !needsReload, error: failure, conflict: conflictTexts,
     onNavigationAttempt: () => { latest.current = null; },
     onContinueEditing: () => setFailure(undefined),
-    onSeeNew: async () => {
-      latest.current = null;
-      const fresh = await refresh();
-      if (fresh && current() && edit.canAct()) { resetTo(fresh); setFailure(undefined); }
-    },
+    onSeeNew: seeNew,
   });
   function owns(sent: Submission) {
     return latest.current?.sent === sent && current() && edit.canAct();
@@ -136,8 +143,15 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
         saved = cached;
       } else if (cached && cached.version !== sent.version) {
         // Otra sesión escribió. Al concluir esta edición, releer sin pisar su versión en caché.
-        saved = await refresh() ?? value;
+        const fresh = await refresh();
         if (!owns(sent)) return;
+        if (!fresh) {
+          // El PUT terminó. Hasta revisar la otra versión se muestra solo la última lectura, sin habilitar escrituras.
+          latest.current = null;
+          setNeedsReload(true);
+          return;
+        }
+        saved = fresh;
       } else {
         if (cached && cached !== latest.current?.initial)
           saved = { ...cached, ...toValues(value), version: value.version };
@@ -155,7 +169,7 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
     },
     onSettled: (_value, _error, sent) => { if (sending.current === sent) sending.current = null; },
   });
-  const conflict = isConcurrencyConflict(failure);
+  const conflict = needsReload || isConcurrencyConflict(failure);
   const pending = action.isPending || save.isPending;
   const busy = pending || edit.isBlocked || conflict || wait.isRunning;
   const canEnable = (key: keyof Motives) => available || defaultValues?.[key] === true;
@@ -172,7 +186,9 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
   }
 
   return <>
-    <Page title={t("title")} summary={org} phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
+    <Page title={t("title")} summary={org} phoneBody="gray" footerActions banner={needsReload
+      ? <ConcurrencyBanner conflict isDirty={false} onSeeNew={seeNew} onContinueEditing={() => setFailure(undefined)} texts={conflictTexts} />
+      : <>{edit.banner}{edit.formError}</>}
       backTo={{ to: back, label: t("common:actions.cancel") }}
       actions={<>
         <Button variant="outline" type="button" disabled={pending} onClick={() => navigate(back)}>{t("common:actions.cancel")}</Button>
@@ -190,7 +206,7 @@ function Editor({ me, read, queryKey, onLost, refresh }: ModuleContentProps & {
               <label className="flex items-center gap-3 border-b border-[var(--borde)] px-4 py-3 text-sm last:border-none">
                 <span className="grow"><strong>{t(name)}</strong>
                   <span className="block text-[var(--t2)]">{t(`${name}Help`)}</span></span>
-                <Switch aria-label={t(name)} ref={field.ref} checked={field.value} onCheckedChange={value => {
+                <Switch aria-label={t(name)} ref={field.ref} checked={needsReload ? read[name] : field.value} onCheckedChange={value => {
                   latest.current = null;
                   field.onChange(value);
                 }}

@@ -1,7 +1,8 @@
 /** V3F-Preferencias. Las elecciones corresponden al acceso vigente y nunca conceden acceso a un teléfono. */
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeEach, expect, it, vi } from "vitest";
+import { toast } from "sonner";
+import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { changeCulture, configureI18n } from "@/shared/i18n";
@@ -83,7 +84,12 @@ it("404 al guardar que llega tarde no retira las preferencias de otra organizaci
   expect(save()).toBeEnabled();
 });
 
-it.each(["sin canal", "sin canal en la base", "versión posterior", "otra organización"])("éxito demorado tras releer %s", async scenario => {
+it.each([
+  "sin canal", "sin canal en la base", "versión posterior", "otra organización",
+  "relectura fallida por red", "relectura fallida por 503",
+])("éxito demorado tras releer %s", async scenario => {
+  const success = vi.spyOn(toast, "success");
+  onTestFinished(() => { success.mockRestore(); });
   const saved = { ...original, reopening: true, version: 1 };
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
@@ -103,7 +109,13 @@ it.each(["sin canal", "sin canal en la base", "versión posterior", "otra organi
   const another = scenario === "otra organización";
   const fresh = scenario.startsWith("sin canal") ? { ...saved, whatsappAvailable: false }
     : { ...original, resolution: false, version: 2 };
-  const read = vi.fn(() => HttpResponse.json(scenario === "sin canal en la base" ? { ...original, whatsappAvailable: false } : fresh));
+  const failed = scenario.startsWith("relectura fallida");
+  let attempts = 0;
+  const read = vi.fn(() => {
+    if (++attempts === 2 && failed)
+      return scenario.endsWith("503") ? new HttpResponse(null, { status: 503 }) : HttpResponse.error();
+    return HttpResponse.json(scenario === "sin canal en la base" ? { ...original, whatsappAvailable: false } : fresh);
+  });
   server.use(http.get(url, read));
   if (another) {
     act(() => { queryClient.setQueryData(currentUserQueryKey, { ...me, activeTenantId: "otra" }); });
@@ -116,7 +128,7 @@ it.each(["sin canal", "sin canal en la base", "versión posterior", "otra organi
   release();
   await waitFor(() => expect(queryClient.isMutating()).toBe(0));
   expect(writes).toHaveBeenCalledOnce();
-  expect(read).toHaveBeenCalledTimes(scenario === "versión posterior" ? 2 : 1);
+  expect(read).toHaveBeenCalledTimes(scenario === "versión posterior" || failed ? 2 : 1);
   expect(queryClient.getQueryData([...noticePreferencesRoot, "own", me.id, another ? "otra" : me.activeTenantId])).toEqual(fresh);
   expect(screen.getByRole("switch", { name: "Reapertura" })).toHaveAttribute("aria-checked", String(fresh.reopening));
   expect(screen.getByRole("switch", { name: "Resolución" })).toHaveAttribute("aria-checked", String(fresh.resolution));
@@ -124,7 +136,17 @@ it.each(["sin canal", "sin canal en la base", "versión posterior", "otra organi
     expect(screen.getByText(/WhatsApp no está disponible/)).toBeVisible();
     expect(screen.getByText("Solo podés desactivar avisos.")).toBeVisible();
   }
-  if (another) {
+  if (failed) {
+    expect(success).not.toHaveBeenCalled();
+    expect(await reply()).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+    await waitFor(() => expect(screen.getByRole("switch", { name: "Resolución" })).toBeEnabled());
+    expect(read).toHaveBeenCalledTimes(3);
+    expect(writes).toHaveBeenCalledOnce();
+    expect(success).not.toHaveBeenCalled();
+    expect(save()).toBeDisabled();
+  } else if (another) {
     expect(await reply()).not.toBeChecked();
     expect(save()).toBeEnabled();
   } else expect(save()).toBeDisabled();
