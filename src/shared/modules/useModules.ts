@@ -33,7 +33,7 @@ export function useModuleHome(access: Access) {
 }
 
 /** Las acciones que los módulos suman a la banda de una pantalla del núcleo, ya filtradas por su guarda. */
-export function useModulePageActions(page: "users") {
+export function useModulePageActions(page: "users" | "notifications") {
   const registry = useModuleRegistry();
   const { data: me } = useCurrentUser();
   return me ? registry.flatMap((module) => module.pageActions?.[page] ?? []).filter((action) => action.guard(me) === "allowed") : [];
