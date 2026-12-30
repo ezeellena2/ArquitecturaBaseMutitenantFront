@@ -65,18 +65,23 @@ beforeEach(async () => {
 });
 
 async function prepare() {
-  fireEvent.click(await button("Configurar conexión"));
-  fill(/Sitio de Jira/, site);
-  fill(/Correo de la cuenta técnica/, email);
-  fill(/Clave de API/, secret);
+  // La sección de carga se reemplaza al llegar la conexión. Usá la región del editor ya montado.
+  await screen.findByText("Configurar conexión");
+  const jira = within(screen.getByRole("region", { name: "Conexión con Jira" }));
+  fireEvent.click(jira.getByRole("button", { name: "Configurar conexión" }));
+  fireEvent.change(jira.getByLabelText(/Sitio de Jira/), { target: { value: site } });
+  fireEvent.change(jira.getByLabelText(/Correo de la cuenta técnica/), { target: { value: email } });
+  fireEvent.change(jira.getByLabelText(/Clave de API/), { target: { value: secret } });
+  return jira;
 }
 
-async function verify() {
-  await screen.findByText("Prueba correcta");
-  fill(/^Motivo/, reason);
-  fireEvent.click(await button("Revisar y guardar"));
-  await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
-  fill("Código 1", code);
+async function verify(jira = within(screen.getByRole("region", { name: "Conexión con Jira" }))) {
+  await jira.findByText("Prueba correcta");
+  fireEvent.change(jira.getByLabelText(/^Motivo/), { target: { value: reason } });
+  fireEvent.click(jira.getByRole("button", { name: "Revisar y guardar" }));
+  const proof = within(await screen.findByRole("dialog", { name: "Confirmá que sos vos" }));
+  fireEvent.change(proof.getByLabelText("Código 1"), { target: { value: code } });
+  return proof;
 }
 
 it.each([390, 1440])("alta sin Soporte a %i px, sin proyecto, reexposición ni escritura de los demás ajustes", async width => {
@@ -402,24 +407,24 @@ it("409 antes de la relectura de Jira conserva el motivo al llegar la versión a
 });
 
 it("no usa el código ni el comprobante de una prueba obsoleta tras 409", async () => {
-  server.use(http.put(url, () => {
+  server.use(http.put(url, async ({ request }) => {
     if (!recent) return challenge();
-    saves();
+    saves(await request.json());
     return new HttpResponse(null, { status: 409 });
   }));
   open();
-  await prepare();
-  fireEvent.click(await button("Probar conexión"));
-  await verify();
-  fireEvent.click(await button("Confirmar"));
-  const reload = await button("Ver lo nuevo");
+  const jira = await prepare();
+  fireEvent.click(jira.getByRole("button", { name: "Probar conexión" }));
+  const proof = await verify(jira);
+  fireEvent.click(proof.getByRole("button", { name: "Confirmar" }));
+  const reload = await jira.findByRole("button", { name: "Ver lo nuevo" });
   server.use(http.get(url, () => HttpResponse.json(connected)));
   fireEvent.click(reload);
-  await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
-  fireEvent.click(await button("Salir sin guardar"));
+  const discard = within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" }));
+  fireEvent.click(discard.getByRole("button", { name: "Salir sin guardar" }));
   await screen.findByText("Conectada");
   expect(screen.queryByLabelText("Código 1")).toBeNull();
-  expect(saves).toHaveBeenCalledTimes(1);
+  expect(saves).toHaveBeenCalledExactlyOnceWith({ version: 0, testId, reason });
 });
 
 it("una confirmación abierta pierde autoridad al retirar gestión, incluso antes del siguiente render", async () => {
@@ -447,11 +452,11 @@ it("al volver a editar exige otra prueba aunque el sitio sea el mismo", async ()
 it("la relectura vuelve a habilitar una prueba vencida aun si la versión sigue en cero", async () => {
   server.use(http.put(url, () => recent ? new HttpResponse(null, { status: 410 }) : challenge()));
   open();
-  await prepare();
-  fireEvent.click(await button("Probar conexión"));
-  await verify();
-  fireEvent.click(await button("Confirmar"));
-  fireEvent.click(await button("Volver a leer"));
+  const jira = await prepare();
+  fireEvent.click(jira.getByRole("button", { name: "Probar conexión" }));
+  const proof = await verify(jira);
+  fireEvent.click(proof.getByRole("button", { name: "Confirmar" }));
+  fireEvent.click(await jira.findByRole("button", { name: "Volver a leer" }));
   expect(await button("Configurar conexión")).toBeEnabled();
 });
 
