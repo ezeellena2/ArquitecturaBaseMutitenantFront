@@ -19,9 +19,12 @@ const path = root + "/requests/" + id;
 const createdAtUtc = "2026-12-21T13:00:00Z";
 const me = { ...businessUser, features: ["helpdesk"], permissions: ["helpdesk.request"],
   effectivePermissions: { ...businessUser.effectivePermissions, organization: ["helpdesk.request"] } };
+const requestRow = {
+  id, type: "Problem", title: "Pedido privado", isPrivate: true, createdAtUtc,
+  status: "Received", statusChangedAtUtc: createdAtUtc, unseen: true,
+} as const;
 const detail: ConversationDetail = {
-  request: { id, type: "Problem", title: "Pedido privado", isPrivate: true, createdAtUtc,
-    status: "Received", statusChangedAtUtc: createdAtUtc },
+  request: requestRow,
   origin: "Web", description: "Detalle reservado", captures: [{ fileId: id, position: 0 }], version: 2,
   can: { viewCaptures: true, reply: true, refresh: true },
 };

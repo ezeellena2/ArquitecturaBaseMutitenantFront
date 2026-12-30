@@ -13,11 +13,12 @@ import { RequestResolution } from "./RequestResolution";
 const id = "00000000-0000-4000-8000-000000000279";
 const url = "/api/organization/helpdesk/requests/" + id;
 const resolution = "00000000-0000-4000-8000-000000000001";
+const requestRow = {
+  id, title: "No abre el PDF", number: "SOP-279", status: "Resolved", isPrivate: true, type: "Problem", unseen: false,
+  createdAtUtc: "2026-12-14T13:30:00Z", statusChangedAtUtc: "2026-12-16T13:30:00Z",
+} as const;
 const detail: ConversationDetail = {
-  request: {
-    id, title: "No abre el PDF", number: "SOP-279", status: "Resolved", isPrivate: true, type: "Problem",
-    createdAtUtc: "2026-12-14T13:30:00Z", statusChangedAtUtc: "2026-12-16T13:30:00Z",
-  },
+  request: requestRow,
   origin: "Web", description: "Queda en blanco.", captures: [], version: 6, resolution,
   confirmUntilUtc: "2099-12-22T01:00:00Z", can: { viewCaptures: false, confirm: true, delete: false },
 };
