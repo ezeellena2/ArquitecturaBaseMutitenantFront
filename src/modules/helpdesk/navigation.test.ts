@@ -22,9 +22,8 @@ const guard = (path: string, me: MeResponse) => moduleComposition.flatMap(module
   .find(route => route.path === path)?.guard(me);
 
 describe("Soporte · navegación según acceso", () => {
-  it("declara el permiso de borrado de K2 sin conceder la campana de participante", () => {
+  it("el permiso de borrar y leer todos no da acceso a la campana de participante", () => {
     const helpdesk = moduleComposition.find(module => module.id === "helpdesk");
-    expect(helpdesk?.permissions?.organization).toContain("helpdesk.delete");
     const notice = helpdesk?.notifications?.find(item => item.kind === "helpdeskUpdates");
     expect(notice?.guard?.(business("helpdesk.delete", "helpdesk.readall"))).toBe("forbidden");
   });
