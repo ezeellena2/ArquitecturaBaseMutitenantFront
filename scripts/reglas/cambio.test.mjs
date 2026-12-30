@@ -11,6 +11,16 @@ const prueba = pagina.replace(".tsx", ".test.tsx");
 const archivo = (ruta, texto, antes = "") => ({ ruta, texto, antes });
 const temas = (...archivos) => revisarCambio(".", archivos).map(h => [h.tema, h.aviso]);
 
+test("el cierre de Sonner queda en el aislamiento común y no en otro afterEach", () => {
+  const ruta = "src/ejemplo.test.tsx";
+  for (const cierre of ["afterEach(() => dismissToast());", "afterEach(() => {\n  toast.dismiss();\n});",
+    "afterEach(dismissToast);", "afterEach(toast.dismiss);"]) {
+    assert.deepEqual(temas(archivo(ruta,cierre)), [["tests",false]],cierre);
+  }
+  assert.deepEqual(temas(archivo(ruta,'it("cierra", () => toast.dismiss());\nafterEach(() => vi.restoreAllMocks());')), []);
+  assert.deepEqual(temas({...archivo(ruta,"afterEach(() => dismissToast());\nconst n = 2;"),lineas:new Set([2])}), []);
+});
+
 test("controles por ficha, incluso con llamadas partidas y rutas relativas", () => {
   const cubiertas = new Set(["duplicacion"]);
   for (const [tema, texto, ruta = pagina, aviso = false] of [

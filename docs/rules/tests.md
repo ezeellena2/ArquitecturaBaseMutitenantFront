@@ -12,7 +12,7 @@ Para cerrar un error aplicá el [criterio común de corrección y regresión](..
 - `renderRouteWithProviders(path, { as: "business-admin" })` usa las rutas principales y providers reales. Para un host público, montar `routesForHost(host)` con `createMemoryRouter` y el provider de `PublicSiteHostContext`; el host incluye el puerto del issuer, sin cambiar `location` ni inventar un access/tenant. Los usuarios de prueba están en `test/mocks/currentUsers.ts`: persona sin organizaciones, persona con organizaciones, empresa admin, empresa sin permisos y operador.
 - MSW con `onUnhandledRequest: "error"`: toda llamada tiene su handler.
 - **Cada test entra en 5 s, también con la máquina cargada:** una prueba lenta primero se aliviana: la pantalla que la ruta carga con `lazyPage` se importa en un `beforeAll`, un texto largo se pega (`user.paste`) en vez de tipearse letra por letra y un recorrido largo se parte en dos; para salir de una pantalla con cambios se usa un enlace a una pantalla ya cargada («Inicio»). Si igual no entra, el límite se sube en ese test con un comentario que dice por qué.
-- Cada test empieza limpio: `resetBetweenTests` (`test/utils/isolation.ts`, en el setup) desmonta la pantalla, quita el bloqueo de la vista y cierra los avisos, que sonner guarda fuera de React y volvería a mostrar en el test siguiente.
+- Cada test empieza limpio. Si un aviso de Sonner ya está saliendo, `resetBetweenTests` (`test/utils/isolation.ts`) espera que termine antes de desmontar la pantalla. Después quita el bloqueo de la vista y cierra los avisos que Sonner guarda fuera de React. Dejá ese cierre al setup común. Repetirlo en un `afterEach` local puede programar un segundo retiro cuando la ventana de la prueba ya no existe.
 - **Por pantalla, probar solo los estados y recorridos que realmente le aplican:**
   - carga, vacío, sin coincidencias, error con reintento y sin permiso, cuando cada estado existe;
   - el recorrido de los diálogos presentes;
@@ -46,6 +46,8 @@ Para cerrar un error aplicá el [criterio común de corrección y regresión](..
 - `src/areas/business/roles/pages/RolesPage.test.tsx` y `RoleEditorPage.test.tsx` (E4) muestran el caso de carga con axe y la prueba en el teléfono. `src/areas/business/roles/lib/permissionPicker.test.ts` (E4) cubre la lógica de una feature sin pantalla.
 
 ## Lo verifica
+
+- `src/test/utils/isolation.test.tsx` comprueba la salida al pulsar Reportar y Cerrar antes del desmontaje. El arnés del cambio detecta `dismissToast` y `toast.dismiss` directos en un `afterEach` de las líneas tocadas. Revisá a mano los cierres indirectos mediante otros helpers.
 - El arnés del cambio recuerda revisar la cobertura cuando se agrega una ficha o cambian sus criterios. Quien hace el cambio comprueba que el test y el arnés detecten el incumplimiento.
 - `harness.test.ts` (E0): formato y referencias de la ficha. `scripts/tocado/*.test.mjs`: la selección, el reparto y la constancia.
 
