@@ -1,0 +1,149 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { AppProviders } from "@/app/providers";
+import { queryClient } from "@/shared/api/queryClient";
+import { ActionView } from "./ActionView";
+import type { ActionState, Proposal, ViewMessages } from "./view";
+
+const copy: ViewMessages = {
+  unavailable: "Acción no disponible", editRows: "Corregí en la aplicación", invalid: "Dato inválido",
+  cancel: "Cancelar", open: "Abrir en la aplicación", review: "Revisar", refresh: "Revisar cambios",
+  pending: "Enviando…", before: "Antes", after: "Ahora", changes: "Qué cambia",
+  done: "Hecha", unconfirmed: "Sin confirmar", check: "Verificá en la aplicación",
+  remaining: (seconds) => `Esperá ${seconds} s`,
+  reasons: { accessLost: "Sin permiso", expired: "Conexión vencida", moduleOff: "Módulo apagado",
+    clientDenied: "Claude no permitió continuar", secondPrompt: "No se puede pedir otro permiso", unsupported: "Vista incompatible" },
+};
+const intent = vi.fn();
+const edit = vi.fn();
+function view(state: ActionState) {
+  return <AppProviders><ActionView model={state} messages={copy} onIntent={intent} onEdit={edit} /></AppProviders>;
+}
+
+const invite: Proposal = {
+  id: "users.invite", version: 1, title: "Invitar usuario", button: "Invitar", effect: "Recibirá un correo.",
+  confirmIn: "chat", connectionName: "Don Domingo",
+  fields: [
+    { name: "email", fieldName: "Correo", type: "email", required: true },
+    { name: "company", fieldName: "Empresa", type: "record", required: false },
+    { name: "companyRoles", fieldName: "Roles", type: "choices", required: false, dependsOn: "company" },
+  ],
+  values: [{ field: "email", value: "ana@example.test" }], details: ["Responder formularios"],
+};
+const role: Proposal = {
+  id: "roles.edit", version: 1, title: "Editar rol", button: "Guardar cambios", effect: "", confirmIn: "screen",
+  fields: [{ name: "name", fieldName: "Nombre", type: "text", required: true }],
+  values: [{ field: "name", value: "Nuevo", before: "Original" }],
+};
+const remove: Proposal = {
+  id: "users.remove", version: 1, title: "Quitar persona", button: "Quitar", effect: "Conserva su cuenta personal.",
+  target: { label: "Ana", detail: "Norte" }, confirmIn: "screen", fields: [], values: [], details: ["Pierde los accesos"],
+};
+const cases = [
+  { proposal: invite, issue: { code: "Rejected", field: "companyRoles", message: "No podés asignar Dueño" } },
+  { proposal: role, issue: { code: "Repeated", field: "name", message: "El nombre ya existe" } },
+  { proposal: remove, issue: { code: "Conflict", message: "Los accesos cambiaron" } },
+];
+
+beforeEach(() => { queryClient.clear(); localStorage.clear(); intent.mockClear(); edit.mockClear(); });
+
+describe.each(cases)("$proposal.id", ({ proposal, issue }) => {
+  it("preparada solo permite revisar y abrir la aplicación", async () => {
+    render(view({ viewVersion: 1, state: "ready", proposal }));
+    expect(screen.getByRole("button", { name: proposal.button })).toBeDisabled();
+    expect(intent).not.toHaveBeenCalled();
+    const open = screen.getByRole("button", { name: copy.open });
+    open.focus();
+    await userEvent.setup().keyboard("{Enter}");
+    expect(intent).toHaveBeenCalledExactlyOnceWith("open");
+  });
+  it("revisar bloquea la acción y conserva Cancelar hasta recibir otra revisión", () => {
+    const { rerender } = render(view({ viewVersion: 1, state: "review", proposal, issues: [issue] }));
+    expect(screen.getByText(issue.message)).toBeVisible();
+    expect(screen.getByRole("button", { name: proposal.button })).toBeDisabled();
+    expect(screen.getByRole("button", { name: copy.cancel })).toBeEnabled();
+    rerender(view({ viewVersion: 1, state: "ready", proposal }));
+    expect(screen.queryByText(issue.message)).toBeNull();
+    expect(intent).not.toHaveBeenCalled();
+  });
+  it("enviando impide el segundo toque", () => {
+    render(view({ viewVersion: 1, state: "sending", proposal }));
+    expect(screen.getByRole("region", { name: proposal.title })).toHaveAttribute("aria-busy", "true");
+    for (const button of screen.getAllByRole("button")) {
+      expect(button).toBeDisabled();
+      fireEvent.click(button);
+    }
+    expect(intent).not.toHaveBeenCalled();
+  });
+  it("hecha solo muestra el resultado autorizado", () => {
+    const { rerender } = render(view({ viewVersion: 1, state: "sending", proposal }));
+    rerender(view({ viewVersion: 1, state: "done", summary: "Resultado comprobado" }));
+    expect(screen.getByText("Resultado comprobado")).toBeVisible();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("el bloqueo retira los datos y el botón", () => {
+    const { rerender } = render(view({ viewVersion: 1, state: "ready", proposal }));
+    rerender(view({ viewVersion: 1, state: "blocked", reason: "accessLost" }));
+    expect(screen.getByText(copy.reasons.accessLost)).toBeVisible();
+    expect(screen.queryByText(proposal.title)).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("sin confirmar no indica éxito ni ofrece reenvío", () => {
+    const { rerender } = render(view({ viewVersion: 1, state: "sending", proposal }));
+    rerender(view({ viewVersion: 1, state: "unconfirmed", currentSummary: "Estado actual" }));
+    expect(screen.getByText(copy.unconfirmed)).toBeVisible();
+    expect(screen.queryByText(copy.done)).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(intent).not.toHaveBeenCalled();
+  });
+});
+
+it.each(["clientDenied", "secondPrompt"] as const)("ante %s solo deja abrir la aplicación", (reason) => {
+  render(view({ viewVersion: 1, state: "blocked", reason }));
+  expect(screen.getByText(copy.reasons[reason])).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: copy.open }));
+  expect(intent).toHaveBeenCalledExactlyOnceWith("open");
+});
+
+it("al cambiar de empresa pide limpiar sus roles en la misma edición", async () => {
+  const user = userEvent.setup();
+  render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "ready", proposal: invite }}
+    controls={{ company: { options: [{ value: "n", label: "Norte" }] } }} onEdit={edit} onIntent={intent} /></AppProviders>);
+  expect(screen.getByRole("button", { name: /^Roles/ })).toBeDisabled();
+  await user.click(screen.getByRole("button", { name: /^Empresa/ }));
+  await user.click(await screen.findByRole("option", { name: /Norte/ }));
+  expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: "n", clear: ["companyRoles"] });
+});
+
+it("distingue una pérdida de acceso de los permisos concedidos", () => {
+  render(<AppProviders><ActionView messages={{ ...copy, detailsTitle: "Qué pierde al salir" }}
+    model={{ viewVersion: 1, state: "ready", proposal: remove }} destructive onEdit={edit} onIntent={intent} /></AppProviders>);
+  expect(screen.getByRole("heading", { name: "Qué pierde al salir" })).toBeVisible();
+  expect(screen.getByText("Pierde los accesos").querySelector("svg")).toBeNull();
+});
+
+it("revisar una baja no quita a la persona", () => {
+  render(view({ viewVersion: 1, state: "review", proposal: remove, issues: [cases[2]!.issue] }));
+  fireEvent.click(screen.getByRole("button", { name: copy.refresh }));
+  expect(intent).toHaveBeenCalledExactlyOnceWith("review");
+});
+
+it("no infiere el valor anterior y oculta cambios idénticos", () => {
+  const { rerender } = render(view({ viewVersion: 1, state: "ready", proposal: role }));
+  expect(screen.getByText("Original")).toBeVisible();
+  for (const before of [null, "Nuevo"]) {
+    rerender(view({ viewVersion: 1, state: "ready", proposal: { ...role, values: [{ field: "name", value: "Nuevo", before }] } }));
+    expect(screen.queryByText(copy.before)).toBeNull();
+  }
+});
+
+it("la espera de cuota y el error son accesibles", async () => {
+  const { container } = render(view({ viewVersion: 1, state: "review", proposal: role,
+    issues: [{ code: "Quota", message: "Muchos pedidos", retryAfterSeconds: 12 }] }));
+  expect(screen.getByText(copy.remaining(12))).toBeVisible();
+  expect(screen.queryByRole("button", { name: copy.refresh })).toBeNull();
+  expect((await axe(container)).violations).toEqual([]);
+});

@@ -1,7 +1,11 @@
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { phoneDraftFromE164 } from "@/shared/phone/phoneInput";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
+import { Checkbox } from "@/shared/ui/checkbox";
+import { InfoTip } from "@/shared/ui/InfoTip";
+import { Label } from "@/shared/ui/label";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
 import { DateField } from "@/shared/ui/fields/DateField";
@@ -21,17 +25,20 @@ function picker(props: FieldProps) {
   const ids = new Set(selected.map((item) => item.value));
   const labels = new Map([...selected, ...options].map((item) => [item.value, item.label]));
   const multiple = field.type === "choices";
+  if (!multiple && values.length) ids.clear();
   for (const { value, label } of values) {
     if (value == null) continue;
     if (multiple && isObject(value) && value.op === "remove" && typeof value.id === "string") {
       ids.delete(value.id);
       continue;
     }
-    const id = multiple && isObject(value) && value.op === "add" ? value.id : value;
+    if (multiple && (!isObject(value) || value.op !== "add")) return null;
+    const id = multiple && isObject(value) ? value.id : value;
     if (typeof id !== "string" || !(labels.get(id) || label)?.trim()) return null;
     if (label && !labels.has(id)) labels.set(id, label);
     ids.add(id);
   }
+  if ([...ids].some((id) => !labels.get(id)?.trim())) return null;
   const choices = [...ids].map((value) => ({ value, label: labels.get(value)! }));
   const common = { disabled, options, remote, onOpenChange, selectedOptions: choices };
   if (!multiple) return <Picker {...common} value={choices[0]?.value ?? null} onChange={onChange} />;
@@ -73,10 +80,12 @@ function input(props: FieldProps, currencies: readonly string[]) {
 /** Dibuja una definición ya autorizada. Solo comunica ediciones locales y nunca propone un consentimiento. */
 export function ActionField(props: FieldProps) {
   const { field, values, messages, disabled, onChange } = props;
+  const id = useId();
   const format = useFormat();
   const { t } = useTranslation();
   const value = values[0]?.value;
-  const invalid = typeof value === "number" && !withinLimits(field, value);
+  const amount = field.type === "money" ? asMoney(value)?.amount : value;
+  const invalid = typeof amount === "number" && !withinLimits(field, amount);
   const taxError = field.type === "taxId" && typeof value === "string" && props.taxType
     ? taxIdValidationMessage(t, props.taxType, value) : undefined;
   const error = props.error || values.find((item) => item.doubt)?.doubt || taxError || (invalid ? messages.invalid : undefined);
@@ -84,9 +93,21 @@ export function ActionField(props: FieldProps) {
   const help = field.help ?? undefined;
   if (!label?.trim()) return <p role="alert">{messages.unavailable}</p>;
   if (field.type === "items") return <ActionRows {...props} error={error} />;
-  if (field.type === "boolean" || field.type === "consent")
+  if (field.type === "boolean") {
+    const description = [help && id + "-help", error && id + "-error"].filter(Boolean).join(" ");
+    return <div>
+      <div className="flex items-center gap-2">
+        <Checkbox id={id} disabled={disabled} aria-invalid={!!error} aria-describedby={description || undefined}
+          checked={typeof value === "boolean" ? value : "indeterminate"} onCheckedChange={(next) => onChange(next === true)} />
+        <Label htmlFor={id}>{label}</Label>
+        {help && <InfoTip id={id + "-help"} title={label} text={help} />}
+      </div>
+      {error && <p role="alert" id={id + "-error"} className="text-[var(--peligro)]">{error}</p>}
+    </div>;
+  }
+  if (field.type === "consent")
     return <CheckboxField label={label} help={help} error={error} disabled={disabled}
-      checked={field.type === "consent" ? props.consent === true : value === true} onCheckedChange={onChange} />;
+      checked={props.consent === true} onCheckedChange={onChange} />;
   const currencies = field.type === "money" ? format.referenceData?.currencies
     .filter((item) => item.isEnabled && item.minorUnits != null).map((item) => item.code) : undefined;
   const control = input(props, currencies ?? []);

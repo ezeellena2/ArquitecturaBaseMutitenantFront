@@ -1,24 +1,7 @@
+/** Valores visibles de una revisión, con formato del acceso y etiquetas autorizadas en las filas. */
+import { displayCell } from "./displayCell";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
-import { asMoney, isObject, type FieldDefinition, type FieldProps, type FieldValue } from "./fields";
-
-function cell(format: FormatState, column: FieldDefinition, value: unknown, label?: string) {
-  if (value === null) return format.formatEmpty();
-  switch (column.type) {
-    case "record": case "choice": return typeof label === "string" && label.trim() ? label : undefined;
-    case "integer": return typeof value === "number" ? format.formatInteger(value) : undefined;
-    case "decimal": return typeof value === "number" ? format.formatQuantity(value) : undefined;
-    case "date": return typeof value === "string" ? format.formatDate(value) : undefined;
-    case "boolean": return typeof value === "boolean" ? format.formatBoolean(value) : undefined;
-    case "money": {
-      const amount = asMoney(value);
-      return amount && format.referenceData?.currencies.some((c) => c.isEnabled && c.code === amount.currency && c.minorUnits != null)
-        ? format.formatMoney(amount) : undefined;
-    }
-    case "text": case "longText": case "email": case "phone": case "taxId":
-      return typeof value === "string" ? value : undefined;
-    default: return undefined;
-  }
-}
+import { isObject, type FieldDefinition, type FieldProps, type FieldValue } from "./fields";
 
 function displayRow(format: FormatState, field: FieldDefinition, entry: FieldValue) {
   const { value, rowLabels, label } = entry;
@@ -29,7 +12,7 @@ function displayRow(format: FormatState, field: FieldDefinition, entry: FieldVal
   for (const [key, data] of Object.entries(value.row)) {
     const column = field.itemFields.find((candidate) => candidate.name === key);
     if (!column?.fieldName) return;
-    const shown = cell(format, column, data, rowLabels?.[key]);
+    const shown = displayCell(format, column, data, rowLabels?.[key]);
     if (shown === undefined) return;
     cells.push(<div key={key} className="flex flex-wrap justify-between gap-x-3">
       <dt className="text-[var(--t2)]">{column.fieldName}</dt><dd>{shown}</dd>

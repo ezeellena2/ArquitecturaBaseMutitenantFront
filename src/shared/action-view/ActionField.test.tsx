@@ -34,6 +34,18 @@ describe("F1 · controles de la vista", () => {
     expect(change).toHaveBeenCalledWith(true);
   });
 
+  it("un booleano ausente se distingue del falso explícito", () => {
+    render(<AppProviders>{control("boolean", null)}</AppProviders>);
+    expect(screen.getByRole("checkbox")).toBePartiallyChecked();
+  });
+
+  it("una referencia corregida reemplaza a la selección anterior", () => {
+    render(<AppProviders>{control("record", "b", {
+      selected: [{ value: "a", label: "Anterior" }], options: [{ value: "b", label: "Actual" }],
+    })}</AppProviders>);
+    expect(screen.getByRole("button", { name: "Ejemplo Actual" })).toBeVisible();
+  });
+
   it("distingue un falso explícito y bloquea un segundo cambio durante el envío", () => {
     render(<AppProviders>{control("boolean", false, { disabled: true })}</AppProviders>);
     const box = screen.getByRole("checkbox");

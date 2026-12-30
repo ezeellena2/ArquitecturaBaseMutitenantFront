@@ -1,0 +1,10 @@
+# Probar la tarjeta con dobles
+
+Usá `ActionView.test.tsx` y `ActionField.test.tsx` con los proveedores de prueba. El componente no está montado en la aplicación. Todavía no se puede confirmar desde el cliente externo.
+
+1. Entregá la propuesta autorizada y los textos del idioma activo. En Invitar, omití Dueño de las opciones y dejá el rol vacío con el motivo si se pidió. Al cambiar empresa, aplicá también `clear` y reemplazá las opciones dependientes.
+2. En Editar rol, compará el nombre con y sin `before`. Solo debe aparecer la diferencia que llegó con permiso. En Quitar, pasá `destructive` desde la definición y el título de las consecuencias en `messages.detailsTitle`.
+3. Pasá cada ejemplo por Preparada, Revisar, Enviando, Hecha, No puede y Sin confirmar. Comprobá que Revisar cambios solo pide otra revisión, que una espera impide repetirla y que una revocación retira el contenido. Un resultado incierto nunca permite reenviar.
+4. A 320 y 720 píxeles recorré los controles con Tab y usá Enter para abrir la aplicación simulada. Registrá las intenciones con un doble. No envíes pedidos ni uses credenciales.
+
+El adaptador conserva el borrador y entrega referencias, traducciones y datos ya autorizados para la revisión vigente. Al cambiar de propuesta o de acceso debe desmontar la anterior, descartar selecciones y respuestas anteriores y pedir otra revisión. Nunca pasa comprobantes a la tarjeta.
