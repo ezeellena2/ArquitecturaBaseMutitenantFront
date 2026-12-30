@@ -293,31 +293,36 @@ it("mantiene Revisar acceso si se cancela la renovación de la vigente con prueb
 });
 
 it("seguir editando conserva los campos de Jira y retira clave y prueba hasta la salida efectiva", async () => {
-  const { router } = open();
+  // Con solo Configuración, el Inicio de Plataforma redirige al mismo editor.
+  server.use(http.get("/api/platform/legal-documents", () => HttpResponse.json([])));
+  const { router } = open({ ...manage, effectivePermissions: {
+    ...manage.effectivePermissions, platform: [...manage.effectivePermissions.platform, "platform.legal.manage"],
+  } });
+  const jira = await prepare();
   async function leave(choice: string) {
-    await act(async () => { await router.navigate("/plataforma"); });
+    await act(async () => { await router.navigate("/plataforma/legales"); });
     const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
     fireEvent.click(within(dialog).getByRole("button", { name: choice }));
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Salir sin guardar?" })).toBeNull());
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
   }
-  await prepare();
+  async function testAgain() {
+    const key = jira.getByLabelText(/Clave de API/);
+    expect(key).toHaveValue("");
+    fireEvent.change(key, { target: { value: secret } });
+    fireEvent.click(jira.getByRole("button", { name: "Probar conexión" }));
+    await jira.findByText("Prueba correcta");
+  }
   await leave("Seguir editando");
-  expect(screen.getByLabelText(/Sitio de Jira/)).toHaveValue(site);
-  expect(screen.getByLabelText(/Correo de la cuenta técnica/)).toHaveValue(email);
-  expect(screen.getByLabelText(/Clave de API/)).toHaveValue("");
-  fill(/Clave de API/, secret);
-  fireEvent.click(await button("Probar conexión"));
-  await screen.findByText("Prueba correcta");
-  fill(/^Motivo/, reason);
+  expect(jira.getByLabelText(/Sitio de Jira/)).toHaveValue(site);
+  expect(jira.getByLabelText(/Correo de la cuenta técnica/)).toHaveValue(email);
+  await testAgain();
+  fireEvent.change(jira.getByLabelText(/^Motivo/), { target: { value: reason } });
   await leave("Seguir editando");
-  expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
-  expect(screen.getByLabelText(/Clave de API/)).toHaveValue("");
-  fill(/Clave de API/, secret);
-  fireEvent.click(await button("Probar conexión"));
-  await screen.findByText("Prueba correcta");
-  expect(screen.getByLabelText(/^Motivo/)).toHaveValue(reason);
+  expect(jira.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
+  await testAgain();
+  expect(jira.getByLabelText(/^Motivo/)).toHaveValue(reason);
   await leave("Salir sin guardar");
-  await waitFor(() => expect(router.state.location.pathname).not.toBe("/plataforma/configuracion"));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/plataforma/legales"));
   expect(saves).not.toHaveBeenCalled();
 });
 
