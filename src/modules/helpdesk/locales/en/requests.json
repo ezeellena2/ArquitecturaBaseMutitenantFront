@@ -89,5 +89,24 @@
     "Assistant": "Assistant",
     "WhatsApp": "WhatsApp",
     "Mcp": "Integration"
+  },
+  "recording": {
+    "screen": "Record screen",
+    "notice": "Hide private information and notifications. When you select Record, choose what to share in your browser. Your screen is recorded without audio. You can stop recording from the bar and review the video before sending your request.",
+    "start": "Record",
+    "attach": "Attach video",
+    "camera": "Camera",
+    "gallery": "Gallery",
+    "denied": "You didn’t give permission to record your screen. You can continue with the request.",
+    "failed": "We couldn’t finish recording. Your request is still a draft.",
+    "tooLarge": "The recording exceeded the size limit. Try a shorter one.",
+    "unsupported": "This browser doesn’t support screen recording.",
+    "unavailable": "Video is unavailable. You can send the request with the description.",
+    "progress": "{{elapsed}} / {{limit}}",
+    "time": "Elapsed time and limit",
+    "stopping": "Finishing recording…",
+    "requesting": "Choose what to share in your browser.",
+    "active": "Recording",
+    "stop": "Stop"
   }
 }
