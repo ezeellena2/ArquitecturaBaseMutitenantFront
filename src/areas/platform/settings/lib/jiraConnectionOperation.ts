@@ -15,11 +15,11 @@ import {
 type Body = { test: JiraTest } | { save: JiraSave };
 type Handle = { signal: AbortSignal; currentVersion?: number };
 
-export function useJiraConnectionOperation(operator: string, tested: (result: JiraTestResult) => Promise<void>,
+export function useJiraConnectionOperation(operator: string, tested: (result: JiraTestResult) => void,
   saved: (result: JiraStatus) => void, failed: (error: ApiError) => void) {
   const client = useQueryClient();
   const pending = useRef<{
-    handle: Handle; body: Body; controller: AbortController; deliver?: () => void | Promise<void>;
+    handle: Handle; body: Body; controller: AbortController; deliver?: () => void;
   } | null>(null);
 
   useLayoutEffect(() => () => {

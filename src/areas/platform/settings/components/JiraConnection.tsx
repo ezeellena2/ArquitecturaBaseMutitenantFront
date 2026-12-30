@@ -74,9 +74,17 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
     if (next !== "edit") form.reset(defaultValues);
   }
 
-  async function tested(result: JiraTestResult) {
+  function tested(result: JiraTestResult) {
     // Una prueba de la vigente registra el resultado y puede cambiar la versión aun si falla.
-    if (testingSaved.current) { await reload(); return; }
+    if (testingSaved.current) {
+      client.setQueryData<JiraStatus>(jiraQueryKey(operator), current => current?.version === status.version
+        ? { ...current, version: result.version, lastTestSucceeded: result.success, lastTestedAtUtc: result.testedAtUtc }
+        : undefined);
+      if (result.version === status.version) reset(result.success ? "status" : "rejected");
+      return;
+    }
+    // El comprobante de una candidata solo sirve para la versión que se envió a probar.
+    if (result.version !== status.version) { reset("conflict"); return; }
     if (!result.success) { reset("rejected"); return; }
     if (!result.testId || result.site.replace(/\/$/, "").toLowerCase() !== form.getValues("site").trim().replace(/\/$/, "").toLowerCase()
       || result.email.toLowerCase() !== form.getValues("email").toLowerCase()) {

@@ -15,12 +15,12 @@ const origin = z.string().refine(value => {
     && (value.toLowerCase() === parsed.origin || value.toLowerCase() === parsed.origin + "/");
 });
 const status = z.object({
-  configured: z.boolean(), version: z.number().int().nonnegative(), site: origin.nullish(), email: z.string().nullish(),
+  configured: z.boolean(), version: z.uint32(), site: origin.nullish(), email: z.string().nullish(),
   lastTestedAtUtc: z.iso.datetime().nullish(), lastTestSucceeded: z.boolean().nullish(),
   changedAtUtc: z.iso.datetime().nullish(), changedBy: z.string().nullish(),
 });
 const tested = z.object({
-  success: z.boolean(), site: origin, email: z.string(), testedAtUtc: z.iso.datetime(), testId: z.guid().nullish(),
+  version: z.uint32(), success: z.boolean(), site: origin, email: z.string(), testedAtUtc: z.iso.datetime(), testId: z.guid().nullish(),
 });
 export type JiraStatus = z.infer<typeof status>;
 export type JiraTestResult = z.infer<typeof tested>;

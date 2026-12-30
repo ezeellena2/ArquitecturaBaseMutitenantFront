@@ -18,7 +18,7 @@ const site = "https://equipo.atlassian.net";
 const email = "tecnica@example.test";
 const testedAtUtc = "2026-12-30T13:00:00Z";
 const testId = "00000000-0000-4000-8000-000000000001";
-const ok = { site, email, success: true, testedAtUtc, testId };
+const ok = { site, email, success: true, testedAtUtc, testId, version: 0 };
 const connected = { site, email, version: 3, configured: true, lastTestedAtUtc: testedAtUtc,
   lastTestSucceeded: true, changedAtUtc: testedAtUtc, changedBy: "Ana Ruiz" };
 const manage = { ...platformOperator, moduleCapabilities: [], features: [],
@@ -114,30 +114,35 @@ it("no ofrece gestión ni pide el estado con permiso de lectura", async () => {
   expect(get).not.toHaveBeenCalled();
 });
 
-it("prueba la conexión vigente por versión y renueva solo la clave con otro comprobante", async () => {
-  server.use(http.get(url, () => HttpResponse.json({ ...connected, version: requests.mock.calls.length ? 4 : 3 })),
+it.each([true, false])("renueva sin releer con la versión de la prueba vigente (éxito %s)", async success => {
+  const get = vi.fn();
+  server.use(http.get(url, () => { get(); return HttpResponse.json(connected); }),
     http.post(url + "/test", async ({ request }) => {
       requests(await request.json(), request.headers.get("Idempotency-Key"));
-      return HttpResponse.json({ ...ok, testId: requests.mock.calls.length === 1 ? null : testId });
+      return HttpResponse.json(requests.mock.calls.length === 1
+        ? { ...ok, success, testId: null, version: 9 } : { ...ok, version: 9 });
     }));
   open();
   fireEvent.click(await button("Probar conexión"));
   await waitFor(() => expect(requests).toHaveBeenCalledTimes(1));
   expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
-  fireEvent.click(await button("Renovar clave"));
+  const edit = success ? "Renovar clave" : "Revisar conexión";
+  await waitFor(() => expect(screen.getByRole("button", { name: edit })).toBeEnabled());
+  fireEvent.click(await button(edit));
   fill(/Nueva clave de API/, secret);
   fill(/^Motivo/, reason);
   fireEvent.click(await button("Probar nueva clave"));
   await verify();
   fireEvent.click(await button("Confirmar"));
-  await waitFor(() => expect(saves).toHaveBeenCalledExactlyOnceWith({ version: 4, testId, reason }));
-  expect(requests.mock.calls.map(call => call[0])).toEqual([{ version: 3 }, { version: 4, apiKey: secret }]);
+  await waitFor(() => expect(saves).toHaveBeenCalledExactlyOnceWith({ version: 9, testId, reason }));
+  expect(requests.mock.calls.map(call => call[0])).toEqual([{ version: 3 }, { version: 9, apiKey: secret }]);
+  expect(get).toHaveBeenCalledTimes(1);
   expect(requests.mock.calls[0][1]).not.toBe(requests.mock.calls[1][1]);
 });
 
 it("rechazo al renovar mantiene la configuración anterior y obliga a indicar otra clave", async () => {
   server.use(http.get(url, () => HttpResponse.json(connected)),
-    http.post(url + "/test", () => HttpResponse.json({ ...ok, success: false, testId: null })));
+    http.post(url + "/test", () => HttpResponse.json({ ...ok, success: false, testId: null, version: 3 })));
   open();
   fireEvent.click(await button("Renovar clave"));
   fill(/Nueva clave de API/, secret);
@@ -206,7 +211,7 @@ it("respeta la demora y la misma clave al reintentar una prueba de la vigente tr
         requests(await request.json(), request.headers.get("Idempotency-Key"));
         if (requests.mock.calls.length === 1) return HttpResponse.json({ code: "Request.InProgress", retryAfter: 8 }, { status: 409 });
         if (requests.mock.calls.length === 2) return new HttpResponse(null, { status: 503 });
-        return HttpResponse.json({ ...ok, testId: null });
+        return HttpResponse.json({ ...ok, testId: null, version: 4 });
       }));
     open();
     fireEvent.click(await button("Probar conexión"));
@@ -229,6 +234,27 @@ it.each(["http://equipo.atlassian.net", site + "/otro", site + "?a=1", site + ":
   fireEvent.click(await button("Probar conexión"));
   await screen.findByText(/Ingresá solo la dirección/);
   expect(requests).not.toHaveBeenCalled();
+});
+
+it("descarta el comprobante de una candidata emitido para otra versión", async () => {
+  server.use(http.post(url + "/test", () => HttpResponse.json({ ...ok, version: 1 })));
+  open();
+  await prepare();
+  fireEvent.click(await button("Probar conexión"));
+  expect(await button("Volver a leer")).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
+  expect(saves).not.toHaveBeenCalled();
+});
+
+it.each([undefined, -1, 1.5, 4_294_967_296])("descarta la prueba con versión ausente o inválida (%s)", async version => {
+  server.use(http.post(url + "/test", () => HttpResponse.json({ ...ok, version })));
+  open();
+  await prepare();
+  fireEvent.click(await button("Probar conexión"));
+  await screen.findByRole("alert");
+  expect(screen.queryByDisplayValue(secret)).toBeNull();
+  expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
+  expect(saves).not.toHaveBeenCalled();
 });
 
 it("no admite guardar una prueba sin comprobante", async () => {
