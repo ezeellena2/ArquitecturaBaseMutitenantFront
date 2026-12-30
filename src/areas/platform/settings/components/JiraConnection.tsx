@@ -1,12 +1,13 @@
 /** Una sola conexión de Plataforma. El permiso de configuración es independiente de los módulos consumidores. */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link2 } from "lucide-react";
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
+import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
 import { useRetryAfterCountdown, useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
+import { useEditForm } from "@/shared/hooks/useEditForm";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConcurrencyBanner } from "@/shared/ui/ConcurrencyBanner";
@@ -23,7 +24,7 @@ import {
 import { useJiraConnectionOperation } from "../lib/jiraConnectionOperation";
 
 type Props = { operator: string; onDirty: (dirty: boolean) => void; ref: Ref<() => void> };
-type Step = "status" | "edit" | "review" | "rejected" | "conflict" | "denied";
+type Step = "status" | "edit" | "editConflict" | "review" | "rejected" | "conflict" | "denied";
 const actions = "flex min-w-0 flex-wrap justify-end gap-2 max-md:justify-start";
 
 export function JiraConnection({ operator, onDirty, ref }: Props) {
@@ -34,8 +35,10 @@ export function JiraConnection({ operator, onDirty, ref }: Props) {
     gcTime: 0, staleTime: 0, retry: false, meta: { silent: true },
   });
   const wait = useRetryAfterOf(query.error);
-  if (query.isSuccess && query.isFetchedAfterMount) {
-    return <ConnectionEditor key={JSON.stringify([query.data.version, revision])} operator={operator} onDirty={onDirty} ref={ref} status={query.data}
+  const denied = query.error instanceof ApiError && [401, 403, 404].includes(query.error.status);
+  if (query.data && query.isFetchedAfterMount && !denied) {
+    return <ConnectionEditor key={revision} operator={operator} onDirty={onDirty} ref={ref} read={query.data}
+      readError={query.error} retry={() => void query.refetch()}
       reload={() => query.refetch().then(result => { if (result.isSuccess) setRevision(value => value + 1); })} />;
   }
   return <Section title={t("jira.title")} headingIcon={<Link2 className="size-4" />} phone="inset">
@@ -46,9 +49,13 @@ export function JiraConnection({ operator, onDirty, ref }: Props) {
   </Section>;
 }
 
-function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { status: JiraStatus; reload: () => Promise<void> }) {
+function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, reload }: Props & {
+  read: JiraStatus; readError: unknown; retry: () => void; reload: () => Promise<void>;
+}) {
   const { t } = useTranslation(["platformSettings", "common"]);
   const client = useQueryClient();
+  const [status, setStatus] = useState(read);
+  const readWait = useRetryAfterOf(readError);
   const rotate = status.configured;
   const currentFailed = status.lastTestSucceeded === false;
   const [step, setStep] = useState<Step>(currentFailed ? "rejected" : "status");
@@ -58,12 +65,14 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
   const proof = useRef<string | null>(null);
   const testingSaved = useRef(false);
   const wait = useRetryAfterCountdown();
-  const defaultValues = { site: status.site ?? "", email: status.email ?? "", reason: "" };
-  const form = useForm({ defaultValues });
+  const { form, version, resetTo } = useEditForm({
+    read, toValues: value => ({ site: value.site ?? "", email: value.email ?? "", reason: "" }),
+  });
   const { errors } = form.formState;
-  const editing = step === "edit" || step === "review";
+  const entering = step === "edit" || step === "editConflict";
+  const editing = entering || step === "review";
 
-  function reset(next: Step) {
+  function reset(next: Step, source = status) {
     proof.current = null;
     setStep(next);
     setFailure(undefined);
@@ -71,20 +80,37 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
     if (apiKey.current) apiKey.current.value = "";
     form.clearErrors();
     // Sin valores explícitos, react-hook-form restablece también el formulario general que contiene este bloque.
-    if (next !== "edit") form.reset(defaultValues);
+    if (next !== "edit" && next !== "editConflict" && next !== "conflict") {
+      setStatus(source);
+      resetTo(source);
+    }
+  }
+
+  function adopt(saved: JiraStatus) {
+    reset(saved.lastTestSucceeded === false ? "rejected" : "status", saved);
+  }
+
+  function showConflict(concurrent = false) {
+    // El 409 puede llegar antes que la otra versión. En ambos órdenes la elección es de quien edita.
+    reset(editing && (concurrent || read.version !== version) ? "editConflict" : "conflict");
+  }
+
+  function publish(saved: JiraStatus) {
+    // Una lectura anterior a la escritura no puede devolver la pantalla a la versión previa.
+    const queryKey = jiraQueryKey(operator);
+    void client.cancelQueries({ queryKey, exact: true });
+    client.setQueryData(queryKey, saved);
+    adopt(saved);
   }
 
   function tested(result: JiraTestResult) {
     // Una prueba de la vigente registra el resultado y puede cambiar la versión aun si falla.
     if (testingSaved.current) {
-      client.setQueryData<JiraStatus>(jiraQueryKey(operator), current => current?.version === status.version
-        ? { ...current, version: result.version, lastTestSucceeded: result.success, lastTestedAtUtc: result.testedAtUtc }
-        : undefined);
-      if (result.version === status.version) reset(result.success ? "status" : "rejected");
+      publish({ ...status, version: result.version, lastTestSucceeded: result.success, lastTestedAtUtc: result.testedAtUtc });
       return;
     }
     // El comprobante de una candidata solo sirve para la versión que se envió a probar.
-    if (result.version !== status.version) { reset("conflict"); return; }
+    if (result.version !== version) { showConflict(); return; }
     if (!result.success) { reset("rejected"); return; }
     if (!result.testId || result.site.replace(/\/$/, "").toLowerCase() !== form.getValues("site").trim().replace(/\/$/, "").toLowerCase()
       || result.email.toLowerCase() !== form.getValues("email").toLowerCase()) {
@@ -95,14 +121,28 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
     setStep("review");
   }
 
-  const operation = useJiraConnectionOperation(operator, tested, saved => {
-    proof.current = null;
-    client.setQueryData(jiraQueryKey(operator), saved);
-  }, error => {
-    if (error.status === 409 || error.status === 410) reset("conflict");
+  const operation = useJiraConnectionOperation(operator, tested, publish, error => {
+    if (error.status === 409 || error.status === 410) showConflict(error.status === 409);
     else if ([401, 403, 404].includes(error.status)) reset("denied");
     else { wait.startFromError(error); setFailure(ApiError.client(error.status, "Jira.Unavailable")); }
   });
+  // Una lectura de fondo no decide por quien edita. Retirá la clave y la prueba antes de mostrar la elección.
+  const receiveRead = useEffectEvent((next: JiraStatus, error: unknown) => {
+    if (!error && next.version === version) return;
+    operation.cancel();
+    if (editing) reset(next.version !== version ? "editConflict" : "edit");
+    else if (!error) adopt(next);
+  });
+  useLayoutEffect(() => { receiveRead(read, readError); }, [read, readError]);
+
+  function seeNew() {
+    operation.cancel();
+    if (read.version !== version) adopt(read);
+    else {
+      reset("conflict");
+      void reload();
+    }
+  }
   const blocked = operation.busy || wait.isRunning;
   // El intento de salir retira la clave y el comprobante aunque el operador elija seguir editando.
   useImperativeHandle(ref, () => () => {
@@ -124,7 +164,7 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
     if (blocked) return;
     testingSaved.current = saved;
     setFailure(undefined);
-    if (saved) { operation.start({ test: { version: status.version } }); return; }
+    if (saved) { operation.start({ test: { version } }); return; }
     const { site, email } = form.getValues();
     form.clearErrors();
     if (!rotate && !jiraSite.safeParse(site.trim()).success) {
@@ -144,13 +184,13 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
     if (rotate && !validReason()) return;
     const value = field.value;
     field.value = "";
-    operation.start({ test: { version: status.version, apiKey: value, ...(rotate ? {} : { site: site.trim(), email }) } });
+    operation.start({ test: { version, apiKey: value, ...(rotate ? {} : { site: site.trim(), email }) } });
   }
 
   function save() {
     if (blocked || step !== "review" || !proof.current || !validReason()) return;
     setFailure(undefined);
-    operation.start({ save: { version: status.version, testId: proof.current, reason: form.getValues("reason").trim() } });
+    operation.start({ save: { version, testId: proof.current, reason: form.getValues("reason").trim() } });
   }
 
   const label = step === "rejected" || step === "denied" || step === "conflict" ? "check"
@@ -164,12 +204,16 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
       onChangeCapture={() => form.clearErrors("reason")} disabled={operation.busy} />
   </FormField>;
   const cancel = <Button type="button" variant="outline" disabled={operation.busy}
-    onClick={() => reset(currentFailed ? "rejected" : "status")}>{t("common:actions.cancel")}</Button>;
+    onClick={() => adopt(read)}>{t("common:actions.cancel")}</Button>;
 
   return <Section title={t("jira.title")} headingIcon={<Link2 className="size-4" />} phone="inset"
     meta={<span className="rounded-full bg-[var(--marca-t)] px-2 py-1 text-xs font-semibold text-[var(--marca-tx)]">
       {t(`jira.${label}`)}</span>}>
     <SectionFields className="grid min-w-0 gap-3 text-sm" >
+      {readError != null && <Banner tone="warning" role="alert"
+        action={<Button type="button" variant="link" disabled={readWait.isRunning} onClick={retry}>
+          {readWait.label || t("common:actions.retry")}</Button>}>{t("jira.readFailed")}</Banner>}
+      {step === "editConflict" && <ConcurrencyBanner conflict isDirty onContinueEditing={() => setStep("edit")} onSeeNew={seeNew} />}
       {failure && <Banner tone="warning" role="alert">{wait.label || t(step === "review" ? "jira.saveFailed" : "jira.failure")}</Banner>}
       {step === "status" && <div className="flex min-w-0 flex-wrap items-center gap-3">
         {rotate ? <>
@@ -191,7 +235,7 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
           <Button type="button" onClick={() => reset("edit")}>{t("jira.configure")}</Button>
         </>}
       </div>}
-      {step === "edit" && <>
+      {entering && <>
         {rotate ? <>{identity}<Banner>{t("jira.rotateHelp")}</Banner></> : <p>{t("jira.account")}</p>}
         <div className="grid min-w-0 gap-3 lg:grid-cols-2">
           {!rotate && <>
@@ -228,7 +272,10 @@ function ConnectionEditor({ status, operator, onDirty, ref, reload }: Props & { 
       </>}
       {step === "rejected" && <>
         {rotate && identity}
-        <Banner tone="warning"><strong>{t("jira.rejected")}</strong><span className="block">{t("jira.retryHelp")} {rotate && t("jira.unchanged")}</span></Banner>
+        <Banner tone="warning"><strong>{t("jira.rejected")}</strong>
+          <span className="block">{t("jira.retryHelp")}</span>
+          {rotate && <span className="block">{t("jira.unchanged")}</span>}
+        </Banner>
         <div className={actions}>
           {rotate && <Button type="button" variant="outline" pending={operation.busy} disabled={wait.isRunning}
             onClick={() => test(true)}>{t("jira.testAgain")}</Button>}

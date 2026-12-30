@@ -11,6 +11,7 @@ import { platformSettingsFixture } from "@/test/mocks/platformSettings";
 import { server } from "@/test/mocks/server";
 import { atWidth } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { jiraQueryKey } from "../api/jiraConnection";
 
 const core = "/api/platform/settings";
 const url = core + "/integrations/jira";
@@ -140,7 +141,117 @@ it.each([true, false])("renueva sin releer con la versión de la prueba vigente 
   expect(requests.mock.calls[0][1]).not.toBe(requests.mock.calls[1][1]);
 });
 
-it("rechazo al renovar mantiene la configuración anterior y obliga a indicar otra clave", async () => {
+const queryKey = jiraQueryKey(manage.id);
+
+it.each(["prueba rechazada", "guardado"])("relectura de Jira en vuelo no pisa el resultado de %s", async action => {
+  const test = action === "prueba rechazada";
+  const stale = test ? connected : { configured: false, version: 0 };
+  server.use(http.get(url, () => HttpResponse.json(stale)));
+  const { queryClient } = open();
+  if (test) {
+    await button("Probar conexión");
+    server.use(http.post(url + "/test", () => HttpResponse.json({ ...ok, success: false, testId: null, version: 9 })));
+  } else {
+    await prepare();
+    fireEvent.click(await button("Probar conexión"));
+    await verify();
+  }
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  let signal: AbortSignal | undefined;
+  server.use(http.get(url, async ({ request }) => {
+    signal = request.signal;
+    await held;
+    return HttpResponse.json(stale);
+  }));
+  const read = queryClient.refetchQueries({ queryKey });
+  try {
+    await waitFor(() => expect(signal).toBeDefined());
+    fireEvent.click(await button(test ? "Probar conexión" : "Confirmar"));
+    await screen.findByText(test ? "Revisar acceso" : "Conectada");
+  } finally {
+    await act(async () => { release(); await read; });
+  }
+  expect(queryClient.getQueryData(queryKey)).toMatchObject(test ? { version: 9, lastTestSucceeded: false } : connected);
+  expect(signal?.aborted).toBe(true);
+  expect(screen.getByText(test ? "Revisar acceso" : "Conectada")).toBeVisible();
+});
+
+it.each(["otra versión", "error temporal"])("relectura de Jira con %s conserva el motivo y la versión inicial sin la clave", async result => {
+  server.use(http.get(url, () => HttpResponse.json(connected)));
+  const { queryClient } = open();
+  fireEvent.click(await button("Renovar clave"));
+  fill(/Nueva clave de API/, secret);
+  fill(/^Motivo/, reason);
+  server.use(http.get(url, () => result === "otra versión"
+    ? HttpResponse.json({ ...connected, version: 8, email: "otra@example.test" })
+    : new HttpResponse(null, { status: 503 })));
+  await act(async () => { await queryClient.refetchQueries({ queryKey }); });
+  await waitFor(() => expect(screen.queryByDisplayValue(secret)).toBeNull());
+  expect(screen.getByLabelText(/^Motivo/)).toHaveValue(reason);
+  expect(screen.getByText(email)).toBeVisible();
+  if (result === "otra versión") {
+    fireEvent.click(await button("Seguir editando"));
+    server.use(http.post(url + "/test", async ({ request }) => {
+      requests(await request.json());
+      return new HttpResponse(null, { status: 409 });
+    }));
+  }
+  fill(/Nueva clave de API/, secret);
+  fireEvent.click(await button("Probar nueva clave"));
+  await waitFor(() => expect(requests).toHaveBeenCalledTimes(1));
+  expect(requests.mock.calls[0][0]).toEqual({ version: 3, apiKey: secret });
+  if (result === "otra versión") {
+    expect(await button("Ver lo nuevo")).toBeVisible();
+    expect(screen.getByLabelText(/^Motivo/)).toHaveValue(reason);
+    expect(screen.getByLabelText(/Nueva clave de API/)).toHaveValue("");
+  }
+});
+
+it("relectura de Jira retira el comprobante de alta ante otro cambio y conserva lo no sensible hasta descartar", async () => {
+  const { queryClient } = open();
+  await prepare();
+  fireEvent.click(await button("Probar conexión"));
+  await screen.findByText("Prueba correcta");
+  fill(/^Motivo/, reason);
+  server.use(http.get(url, () => HttpResponse.json(connected)));
+  await act(async () => { await queryClient.refetchQueries({ queryKey }); });
+  fireEvent.click(await button("Ver lo nuevo"));
+  const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Seguir editando" }));
+  expect(screen.getByLabelText(/Sitio de Jira/)).toHaveValue(site);
+  expect(screen.getByLabelText(/Correo de la cuenta técnica/)).toHaveValue(email);
+  expect(screen.getByLabelText(/Clave de API/)).toHaveValue("");
+  expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
+  fireEvent.click(await button("Ver lo nuevo"));
+  fireEvent.click(await button("Salir sin guardar"));
+  expect(await button("Renovar clave")).toBeEnabled();
+  expect(saves).not.toHaveBeenCalled();
+});
+
+it("relectura de Jira sin acceso retira el editor aunque hubiera cambios", async () => {
+  const { queryClient } = open();
+  await prepare();
+  server.use(http.get(url, () => new HttpResponse(null, { status: 403 })));
+  await act(async () => { await queryClient.refetchQueries({ queryKey }); });
+  await waitFor(() => expect(screen.queryByDisplayValue(secret)).toBeNull());
+  expect(screen.queryByDisplayValue(email)).toBeNull();
+  expect(screen.queryByRole("button", { name: "Probar conexión" })).toBeNull();
+});
+
+it("rechazo de Jira en el alta indica cómo probar otra clave sin ofrecer la guardada", async () => {
+  server.use(http.post(url + "/test", () => HttpResponse.json({ ...ok, success: false, testId: null })));
+  open();
+  await prepare();
+  fireEvent.click(await button("Probar conexión"));
+  await screen.findByText(/No pudimos verificar el acceso/);
+  expect(screen.queryByRole("button", { name: "Volver a probar" })).toBeNull();
+  expect(screen.getByText(/Revisar conexión.*volvé a ingresar la clave/)).toBeVisible();
+  fireEvent.click(await button("Revisar conexión"));
+  expect(screen.getByLabelText(/Clave de API/)).toHaveValue("");
+});
+
+it("rechazo de Jira al renovar mantiene la configuración anterior y obliga a indicar otra clave", async () => {
   server.use(http.get(url, () => HttpResponse.json(connected)),
     http.post(url + "/test", () => HttpResponse.json({ ...ok, success: false, testId: null, version: 3 })));
   open();
@@ -151,6 +262,8 @@ it("rechazo al renovar mantiene la configuración anterior y obliga a indicar ot
   await screen.findByText(/No pudimos verificar el acceso/);
   expect(screen.queryByDisplayValue(secret)).toBeNull();
   expect(screen.getByText(new RegExp(email))).toBeVisible();
+  expect(screen.getByText(/Volver a probar.*solo la clave guardada/)).toBeVisible();
+  expect(screen.getByText(/Revisar conexión.*volvé a ingresar la clave/)).toBeVisible();
   fireEvent.click(await button("Revisar conexión"));
   expect(screen.getByLabelText(/Nueva clave de API/)).toHaveValue("");
   fireEvent.click(await button("Cancelar"));
@@ -266,6 +379,28 @@ it("no admite guardar una prueba sin comprobante", async () => {
   expect(screen.queryByRole("button", { name: "Revisar y guardar" })).toBeNull();
 });
 
+it("409 antes de la relectura de Jira conserva el motivo al llegar la versión ajena", async () => {
+  server.use(http.get(url, () => HttpResponse.json(connected)),
+    http.post(url + "/test", () => new HttpResponse(null, { status: 409 })));
+  const { queryClient } = open();
+  fireEvent.click(await button("Renovar clave"));
+  fill(/Nueva clave de API/, secret);
+  fill(/^Motivo/, reason);
+  fireEvent.click(await button("Probar nueva clave"));
+  await screen.findByRole("alert");
+  server.use(http.get(url, () => HttpResponse.json({ ...connected, version: 9, email: "otra@example.test" })));
+  await act(async () => { await queryClient.refetchQueries({ queryKey }); });
+  expect(queryClient.getQueryData(queryKey)).toMatchObject({ version: 9 });
+  expect(screen.getByLabelText(/^Motivo/)).toHaveValue(reason);
+  expect(screen.getByLabelText(/Nueva clave de API/)).toHaveValue("");
+  expect(screen.getByText(email)).toBeVisible();
+  fireEvent.click(await button("Ver lo nuevo"));
+  await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+  fireEvent.click(await button("Salir sin guardar"));
+  expect(await screen.findByText("otra@example.test")).toBeVisible();
+  expect(saves).not.toHaveBeenCalled();
+});
+
 it("no usa el código ni el comprobante de una prueba obsoleta tras 409", async () => {
   server.use(http.put(url, () => {
     if (!recent) return challenge();
@@ -277,9 +412,11 @@ it("no usa el código ni el comprobante de una prueba obsoleta tras 409", async 
   fireEvent.click(await button("Probar conexión"));
   await verify();
   fireEvent.click(await button("Confirmar"));
-  const reload = await button("Volver a leer");
+  const reload = await button("Ver lo nuevo");
   server.use(http.get(url, () => HttpResponse.json(connected)));
   fireEvent.click(reload);
+  await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+  fireEvent.click(await button("Salir sin guardar"));
   await screen.findByText("Conectada");
   expect(screen.queryByLabelText("Código 1")).toBeNull();
   expect(saves).toHaveBeenCalledTimes(1);
