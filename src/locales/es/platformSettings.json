@@ -39,6 +39,7 @@
     "invalidKey": "Ingresá la clave de API sin espacios.",
     "failure": "No pudimos completar la operación. Volvé a intentarlo.",
     "saveFailed": "No pudimos guardar la conexión. Volvé a probar la conexión.",
+    "editConflict": "La configuración cambió o la prueba venció.",
     "conflict": "La configuración cambió o la prueba venció. Volvé a leer los datos y hacé otra prueba.",
     "reload": "Volver a leer",
     "revoked": "Ya no tenés permiso para configurar Jira."
