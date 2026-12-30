@@ -14,7 +14,7 @@ const copy: ViewMessages = {
   cancel: "Cancelar", open: "Abrir en la aplicación", review: "Revisar", refresh: "Revisar cambios",
   pending: "Enviando…", before: "Antes", after: "Ahora", changes: "Qué cambia",
   operations: { add: "Se agrega", remove: "Se quita", change: "Se modifica" },
-  done: "Hecha", unconfirmed: "Sin confirmar", check: "Verificá en la aplicación",
+  done: "Hecha", unconfirmed: "Sin confirmar", check: "Verificá en la aplicación", noChanges: "No se guardaron cambios.",
   remaining: (seconds) => `Esperá ${seconds} s`,
   reasons: { accessLost: "Sin permiso", expired: "Conexión vencida", moduleOff: "Módulo apagado",
     clientDenied: "Claude no permitió continuar", secondPrompt: "No se puede pedir otro permiso", unsupported: "Vista incompatible" },
@@ -49,6 +49,7 @@ const cases = [
   { proposal: role, issue: { code: "Repeated", field: "name", message: "El nombre ya existe" } },
   { proposal: remove, issue: { code: "Conflict", message: "Los accesos cambiaron" } },
 ];
+const company = { value: "n", label: "Norte" };
 
 beforeEach(() => { queryClient.clear(); localStorage.clear(); intent.mockClear(); edit.mockClear(); });
 
@@ -86,6 +87,15 @@ describe.each(cases)("$proposal.id", ({ proposal, issue }) => {
     expect(screen.getByText("Resultado comprobado")).toBeVisible();
     expect(screen.queryByRole("button")).toBeNull();
   });
+  it.each(["clientDenied", "secondPrompt"] as const)("ante %s previo al envío aclara que no se guardó y solo deja abrir la aplicación", (reason) => {
+    const { rerender } = render(view({ viewVersion: 1, state: "ready", proposal }));
+    rerender(view({ viewVersion: 1, state: "blocked", reason }));
+    expect(screen.getByText(copy.reasons[reason])).toBeVisible();
+    expect(screen.getByText(copy.noChanges)).toBeVisible();
+    expect(screen.queryByText(proposal.title)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: copy.open }));
+    expect(intent).toHaveBeenCalledExactlyOnceWith("open");
+  });
   it("el bloqueo retira los datos y el botón", () => {
     const { rerender } = render(view({ viewVersion: 1, state: "ready", proposal }));
     rerender(view({ viewVersion: 1, state: "blocked", reason: "accessLost" }));
@@ -99,16 +109,73 @@ describe.each(cases)("$proposal.id", ({ proposal, issue }) => {
     rerender(view({ viewVersion: 1, state: "unconfirmed", currentSummary: "Estado actual" }));
     expect(screen.getByText(copy.unconfirmed)).toBeVisible();
     expect(screen.queryByText(copy.done)).toBeNull();
+    expect(screen.queryByText(copy.noChanges)).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
     expect(intent).not.toHaveBeenCalled();
   });
 });
 
-it.each(["clientDenied", "secondPrompt"] as const)("ante %s solo deja abrir la aplicación", (reason) => {
+it.each(["accessLost", "expired", "moduleOff", "unsupported"] as const)("ante %s no asegura que no hubo cambios", (reason) => {
   render(view({ viewVersion: 1, state: "blocked", reason }));
   expect(screen.getByText(copy.reasons[reason])).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: copy.open }));
-  expect(intent).toHaveBeenCalledExactlyOnceWith("open");
+  expect(screen.queryByText(copy.noChanges)).toBeNull();
+});
+
+it.each(["ready", "review", "sending"] as const)("Invitar en %s distingue roles vacíos de no resueltos sin ocultar el error", (state) => {
+  const proposal: Proposal = { ...invite, fields: [...invite.fields,
+    { name: "roles", fieldName: "Roles de organización", type: "choices", required: false },
+  ] };
+  const issue = { ...cases[0]!.issue, field: "roles" };
+  const model: ActionState = state === "review"
+    ? { viewVersion: 1, state, proposal, issues: [issue] } : { viewVersion: 1, state, proposal };
+  const roles = { noneLabel: "Ninguno", options: [{ value: "r", label: "Lectura" }] };
+  const controls = { company: { selected: [company] }, companyRoles: roles, roles };
+  render(<AppProviders><ActionView model={model} messages={copy} controls={controls} onEdit={edit} onIntent={intent} /></AppProviders>);
+  const picker = screen.getByRole("button", { name: "Roles Ninguno" });
+  expect(picker).toHaveTextContent("Ninguno");
+  if (state === "sending") expect(picker).toBeDisabled();
+  else expect(picker).toBeEnabled();
+  if (state === "review") {
+    expect(screen.getByRole("button", { name: "Roles de organización Ninguno" })).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText(issue.message)).toBeVisible();
+    expect(screen.getByRole("button", { name: invite.button })).toBeDisabled();
+  }
+});
+
+it("Invitar no presume roles vacíos si falta la empresa, la marca del adaptador o las opciones", () => {
+  const options = [{ value: "r", label: "Lectura" }];
+  const remote = { search: "", onSearch: vi.fn(), onLoadMore: vi.fn(), onRetry: vi.fn(), hasMore: false, loading: true, error: null };
+  const { rerender } = render(view({ viewVersion: 1, state: "ready", proposal: invite }));
+  for (const controls of [
+    { company: {}, companyRoles: { noneLabel: "Ninguno", options } },
+    { company: { selected: [company] }, companyRoles: { options } },
+    { company: { selected: [company] }, companyRoles: { noneLabel: "Ninguno", options: [] } },
+    { company: { selected: [company] }, companyRoles: { noneLabel: "Ninguno", options, remote } },
+    { company: { selected: [company] }, companyRoles: { noneLabel: "Ninguno", options, remote: { ...remote, loading: false, error: new Error() } } },
+  ]) {
+    rerender(<AppProviders><ActionView model={{ viewVersion: 1, state: "ready", proposal: invite }}
+      messages={copy} controls={controls} onEdit={edit} onIntent={intent} /></AppProviders>);
+    expect(screen.getByRole("button", { name: /^Roles/ })).not.toHaveTextContent("Ninguno");
+  }
+});
+
+it("Quitar distingue homónimos con el detalle autorizado vigente y omite lo que falta", () => {
+  function member(detail?: string | null, targetDetailTitle?: string) {
+    const proposal = { ...remove, target: { label: "Ana", detail } };
+    return <AppProviders><ActionView model={{ viewVersion: 1, state: "ready", proposal }}
+      messages={{ ...copy, targetTitle: "Persona", targetDetailTitle }} destructive onEdit={edit} onIntent={intent} /></AppProviders>;
+  }
+  const { rerender } = render(member("Norte", "Empresas"));
+  expect(screen.getByText("Persona").nextElementSibling).toHaveTextContent("Ana");
+  expect(screen.getByText("Empresas").nextElementSibling).toHaveTextContent("Norte");
+  expect(screen.queryByText(/Correo|@|users\.remove/)).toBeNull();
+  const detail = "Correo · ana@example.test\nEmpresas · Sur";
+  rerender(member(detail));
+  expect(screen.getByText(/ana@example.test/).textContent).toBe(detail);
+  expect(screen.queryByText("Norte")).toBeNull();
+  rerender(member(null, "Empresas"));
+  expect(screen.getByText("Ana")).toBeVisible();
+  expect(screen.queryByText(/Correo|@|Empresas|Sur|users\.remove/)).toBeNull();
 });
 
 it("al cambiar de empresa pide limpiar sus roles en la misma edición", async () => {
@@ -140,7 +207,6 @@ it("elegir la misma empresa conserva sus roles y elegir Ninguna los limpia", asy
   expect(edit).toHaveBeenCalledExactlyOnceWith({ field: "company", value: null, clear: ["companyRoles"] });
 });
 
-const company = { value: "n", label: "Norte" };
 const userEdit: Proposal = { ...invite, id: "users.edit", title: "Editar persona", fields: invite.fields.slice(1), values: [] };
 
 it("al editar sin operación de empresa usa la selección vigente y solo limpia al cambiar", async () => {
@@ -167,8 +233,10 @@ it.each([
   const proposal = { ...userEdit, values: [{ field: "company", value, doubt }] };
   const issues = error ? [{ field: "company", code: "Unavailable", message: error }] : [];
   render(<AppProviders><ActionView messages={copy} model={{ viewVersion: 1, state: "review", proposal, issues }}
-    controls={{ company: { selected: [company] } }} kind="edit" onEdit={edit} onIntent={intent} /></AppProviders>);
+    controls={{ company: { selected: [company] }, companyRoles: { noneLabel: "Ninguno", options: [{ value: "r", label: "Lectura" }] } }}
+    kind="edit" onEdit={edit} onIntent={intent} /></AppProviders>);
   expect(screen.getByRole("button", { name: /^Roles/ })).toBeDisabled();
+  expect(screen.getByRole("button", { name: /^Roles/ })).not.toHaveTextContent("Ninguno");
   if (value !== "n") expect(screen.queryByRole("button", { name: "Empresa Norte" })).toBeNull();
   expect(screen.queryByText(/privada/)).toBeNull();
 });

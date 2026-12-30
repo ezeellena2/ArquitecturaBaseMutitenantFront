@@ -44,6 +44,9 @@ export type ViewMessages = FieldProps["messages"] & {
   changes: string;
   operations: Record<"add" | "remove" | "change", string>;
   detailsTitle?: string;
+  targetTitle?: string;
+  targetDetailTitle?: string;
+  noChanges: string;
   done: string;
   unconfirmed: string;
   check: string;

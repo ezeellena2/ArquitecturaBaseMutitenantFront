@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { Check, CircleAlert, Info, Link2, LockKeyhole } from "lucide-react";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { ActionField } from "./ActionField";
 import { ActionDetails } from "./ActionDetails";
 import { effectiveSelection } from "./fields";
@@ -45,12 +46,15 @@ function Fields({ proposal, model, messages, controls, onEdit }: ActionViewProps
     {proposal.fields.map((field) => {
       const parent = field.dependsOn;
       const paired = parent || proposal.fields.some((other) => other.dependsOn === field.name);
-      const disabled = model.state === "sending" || (!!parent && !resolved(parent));
+      const missingParent = !!parent && !resolved(parent);
+      const disabled = model.state === "sending" || missingParent;
+      const control = controls?.[field.name];
       // K1 trae mensajes de revisión ya localizados por el adaptador, no excepciones HTTP.
       const fieldIssues = issues.filter((issue) => issue.field === field.name);
       const values = proposal.values.filter((entry) => entry.field === field.name);
       return <div key={field.name} className={paired ? "min-w-0" : "col-span-full min-w-0"}>
-        <ActionField {...controls?.[field.name]} field={field} values={values} messages={messages}
+        <ActionField {...control} field={field} values={values} messages={messages}
+          noneLabel={missingParent && field.type === "choices" ? undefined : control?.noneLabel}
           error={fieldIssues.map((issue) => issue.message).join(" ") || undefined} disabled={disabled} onChange={(value) => {
             if (disabled) return;
             const clear = proposal.fields.filter((other) => other.dependsOn === field.name).map((other) => other.name);
@@ -67,9 +71,10 @@ export function ActionView(props: ActionViewProps) {
   const open = <Button type="button" variant="outline" onClick={() => onIntent("open")}>{m.open}</Button>;
   if (model.viewVersion !== 1 || model.state === "blocked") {
     const reason = model.viewVersion === 1 && model.state === "blocked" ? model.reason : "unsupported";
-    const allowOpen = reason === "clientDenied" || reason === "secondPrompt" || reason === "unsupported";
+    const deniedBeforeSend = reason === "clientDenied" || reason === "secondPrompt";
+    const allowOpen = deniedBeforeSend || reason === "unsupported";
     return <Frame title={m.unavailable} icon={<LockKeyhole />} footer={allowOpen && open}>
-      <p role="status">{m.reasons[reason]}</p>
+      <div role="status"><p>{m.reasons[reason]}</p>{deniedBeforeSend && <p>{m.noChanges}</p>}</div>
     </Frame>;
   }
   if (model.state === "done") return <Frame title={m.done} icon={<Check />}><p role="status">{model.summary}</p></Frame>;
@@ -77,6 +82,8 @@ export function ActionView(props: ActionViewProps) {
     <p role="status">{m.check}</p>{model.currentSummary && <p>{model.currentSummary}</p>}
   </Frame>;
   const { proposal } = model;
+  const { target } = proposal;
+  const detailTitle = m.targetTitle && m.targetDetailTitle;
   const busy = model.state === "sending";
   const issues = model.state === "review" ? model.issues : [];
   const waiting = issues.some((issue) => issue.retryAfterSeconds != null && issue.retryAfterSeconds > 0);
@@ -101,8 +108,14 @@ export function ActionView(props: ActionViewProps) {
     </div>}
     {issues.map((issue, index) => issue.retryAfterSeconds != null && issue.retryAfterSeconds > 0
       ? <p key={index} role="status">{m.remaining(issue.retryAfterSeconds)}</p> : null)}
-    {proposal.target && <div className="grid gap-1"><strong>{proposal.target.label}</strong>
-      {proposal.target.detail && <p>{proposal.target.detail}</p>}
+    {target && <div className="grid min-w-0 gap-2.5">
+      {m.targetTitle ? <DetailGrid layout="stacked"
+        className="[&>div]:grid [&>div]:gap-y-px @min-[33.1875rem]:[&>div]:grid-cols-[36%_1fr] [&>div]:gap-x-2.5 [&_dd]:font-medium [&_dd]:whitespace-pre-line"
+        items={[
+          { key: "target", label: m.targetTitle, value: target.label },
+          ...(target.detail && detailTitle ? [{ key: "detail", label: detailTitle, value: target.detail }] : []),
+        ]} /> : <strong>{target.label}</strong>}
+      {target.detail && !detailTitle && <p className="whitespace-pre-line">{target.detail}</p>}
     </div>}
     {proposal.fields.length > 0 && <Fields key={proposal.id + "@" + proposal.version} {...props} proposal={proposal} />}
     <ActionDetails proposal={proposal} messages={m} kind={props.kind} destructive={props.destructive} controls={props.controls} />

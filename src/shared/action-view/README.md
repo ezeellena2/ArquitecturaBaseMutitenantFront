@@ -15,3 +15,9 @@ El adaptador conserva el borrador y entrega referencias, traducciones y datos ya
 - En una edición sin cambio de empresa, pasá Norte en `controls.company.selected`. El selector y los roles deben usar la misma empresa. Probá también una baja explícita, una referencia sin resolver y una empresa con error o duda. En esos casos los roles quedan bloqueados.
 - Entregá en `selected` los permisos iniciales con sus nombres autorizados. Agregar uno vigente o quitar uno ausente no debe aparecer como cambio. Al quitar uno vigente por identificador debe verse su nombre.
 - Agregá a una fila una columna de tipo desconocido. Tanto con valor como con `null` debe rechazarse la fila entera.
+
+## Datos que debe entregar el adaptador
+
+- En Invitar, indicá «Ninguno» en `noneLabel` cuando ya se conoce la selección de roles y está vacía. Comprobá que se lea el motivo si se rechazó el rol solicitado. Una selección pendiente de resolver no equivale a una lista vacía.
+- Para Quitar, usá `target.label` como nombre autorizado y `target.detail` para distinguir personas con el mismo nombre. Si solo se recibieron empresas, usá los rótulos «Persona» y «Empresas». Si el área entrega un detalle ya rotulado en varias líneas, conservá el texto y omití el segundo rótulo. K1 no incluye un campo de correo separado. Nunca deduzcas un correo ni uses un identificador para completar el detalle.
+- Probá los tres ejemplos con rechazo definitivo antes del envío y ante un segundo pedido de permiso. Deben indicar que no se guardaron cambios y ofrecer abrir la aplicación. Si pudo haber efecto, entregá `unconfirmed`. En ese caso solo corresponde orientar a la persona para que compruebe el resultado.

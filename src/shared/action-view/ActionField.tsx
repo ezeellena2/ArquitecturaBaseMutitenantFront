@@ -34,7 +34,9 @@ function picker(props: FieldProps) {
       if (next !== current) onChange(next);
     }} />;
   }
-  return <Picker {...common} multiple max={field.maxItems} value={[...ids]} onChange={(next) => {
+  const resolvedEmpty = ids.size === 0 && options.length > 0 && !remote?.loading && !remote?.error && !values.some((item) => item.doubt);
+  const placeholder = resolvedEmpty ? props.noneLabel : undefined;
+  return <Picker {...common} multiple max={field.maxItems} placeholder={placeholder} value={[...ids]} onChange={(next) => {
     const after = new Set(next);
     onChange([
       ...next.filter((id) => !ids.has(id)).map((id) => ({ op: "add" as const, id })),
