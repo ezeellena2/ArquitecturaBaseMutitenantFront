@@ -1009,6 +1009,10 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
       "helpdesk.request",
       "helpdesk.readall"
     ],
+    "record": {
+      "type": "helpdeskRequest",
+      "requiredPermission": "helpdesk.request"
+    },
     "helpTopics": [
       "helpdesk.requests"
     ],
@@ -2487,6 +2491,10 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "permissions": [
       "platform.helpdesk.read"
     ],
+    "record": {
+      "type": "platformHelpdeskRequest",
+      "requiredPermission": "platform.helpdesk.read"
+    },
     "helpTopics": [
       "helpdesk.inbox"
     ],
