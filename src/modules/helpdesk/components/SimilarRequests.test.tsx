@@ -96,7 +96,9 @@ it.each([390, 1440])("permite leer y volver a los mismos datos sin enviar nada a
   const { user, field } = await review(width);
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).getByText(match.title)).toBeVisible();
-  expect(within(dialog).getByText(/El comentario queda/)).toBeVisible();
+  expect(within(dialog).getByText("Jira solo recibe un aviso de que alguien se sumó, sin identificarte. Si comentás, también recibe tu texto.")).toBeVisible();
+  expect(within(dialog).getByText("Soporte y quienes tienen acceso al pedido en tu organización pueden leer el comentario. Evitá incluir datos personales.")).toBeVisible();
+  expect(within(dialog).getByText("Tu identidad queda en la app. La descripción y las capturas quedan en tu borrador.")).toBeVisible();
   expect(await axe(dialog)).toHaveNoViolations();
   await user.click(await button("Volver al borrador"));
   expect(field).toHaveValue("Guardar cambios");
