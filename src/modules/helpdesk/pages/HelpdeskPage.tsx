@@ -30,8 +30,8 @@ import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { Surface } from "@/shared/ui/Surface";
 import { helpdeskAccess, readAllAccess, requestAccess } from "../access";
 import { fetchHelpdeskRequests, helpdeskQueryRoot, helpdeskUserOptions } from "../api/helpdesk";
-import { failureSummary, type RequestWithFailure } from "../api/incidents";
-import type { HelpdeskQuery } from "../api/types";
+import { failureSummary } from "../api/incidents";
+import type { HelpdeskQuery, HelpdeskRequestListItemResponse as RequestRow } from "../api/types";
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
 import { RequestPanel } from "../components/RequestPanel";
 import { SystemFailurePanel } from "../components/SystemFailurePanel";
@@ -41,7 +41,6 @@ import { helpdeskPath, newRequestPath, requestPath } from "../paths";
 const filterKeys = ["type", "status", "from", "to", "requestedByUserId"] as const;
 // K2 cuenta Míos antes de filtrar. El valor siguiente al corte indica que quedan más pedidos.
 const exactUnseenLimit = 1_000;
-type RequestRow = RequestWithFailure;
 
 function detailTarget(search: string, incident: boolean) {
   const params = new URLSearchParams(search);

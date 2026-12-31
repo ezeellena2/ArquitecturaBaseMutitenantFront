@@ -27,7 +27,7 @@ import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
 
 type Settings = HelpdeskSettingsResponse & { confirmationDays?: number };
-type Limits = Omit<Settings, "version">;
+type Limits = Omit<Settings, "version" | "dailyIncidentLimit">;
 type Limit = keyof Limits;
 type Draft = { [Key in keyof Limits]: number | null };
 const groups = [
@@ -41,7 +41,8 @@ const bounds = Object.assign({ confirmationDays: { minimum: 1, maximum: 90 } },
   validationConstraints.UpdateHelpdeskSettingsHttpRequest);
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
 
-function toDraft({ version: _version, ...values }: HelpdeskSettingsResponse): Draft {
+// El servidor conserva los topes opcionales que todavía no se revisan en este formulario.
+function toDraft({ version: _version, dailyIncidentLimit: _incidentLimit, ...values }: HelpdeskSettingsResponse): Draft {
   return values;
 }
 

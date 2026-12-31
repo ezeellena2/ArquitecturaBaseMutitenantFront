@@ -248,6 +248,22 @@ async function submitReason(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("Topes de Soporte", () => {
+  it("S6 · editar un tope visible no reenvía un límite de incidentes que no se revisó", async () => {
+    const put = vi.fn();
+    const current = { ...limits, confirmationDays: 12, dailyIncidentLimit: 27 };
+    server.use(http.get(settings, () => HttpResponse.json(current)),
+      http.put(settings, async ({ request }) => {
+        put(await request.json());
+        return HttpResponse.json({ ...current, requestsPerHour: 11, version: 42 });
+      }));
+    const { user } = renderOperator(platformHelpdeskSettingsPath, "platform.settings.manage");
+    await changeLimit(user, "Pedidos por hora", "11");
+    await submitReason(user);
+    await waitFor(() => expect(put).toHaveBeenCalledOnce());
+    expect(put.mock.calls[0][0]).not.toHaveProperty("dailyIncidentLimit");
+    expect(put.mock.calls[0][0]).toMatchObject({ requestsPerHour: 11, version: 41, reason: "Ajuste de prueba" });
+  });
+
   it("valida la confirmación de una solución y conserva el plazo al editar otro tope", async () => {
     const data = { ...limits, confirmationDays: 12 };
     const put = vi.fn();
