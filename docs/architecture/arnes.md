@@ -15,7 +15,7 @@ Para una pantalla, el **«Copiá de» es [su tablero aprobado](../design/lienzo/
 
 ## Reglas del cambio
 
-Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Los hooks se activan una vez, en las [carpetas principales](../../../ArquitecturaBaseMutitenant/scripts/hooks/README.md#instalación). En una copia ejecutá `node scripts/tocado.mjs` para las pruebas y reglas del cambio. No reproduce todos los hooks. Para comprobar el manual de cada commit como hace `commit-msg`, corré además `node ../ArquitecturaBaseMutitenant/scripts/docs-site/impacto.mjs front --ci <base> <punta>` antes de subir. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
+Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Los hooks se activan [en cada clon](../../../ArquitecturaBaseMutitenant/scripts/hooks/README.md#instalación) al preparar el entorno, instalar con npm o iniciar una sesión de IA con los hooks permitidos. Para comprobarlos ejecutá `node scripts/hooks/activar.mjs`. Antes de subir, ejecutá `node scripts/tocado.mjs` para las pruebas y reglas del cambio. No reproduce todos los hooks. Para comprobar el manual de cada commit como hace `commit-msg`, corré además `node ../ArquitecturaBaseMutitenant/scripts/docs-site/impacto.mjs front --ci <base> <punta>` antes de subir. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
 
 | Caso | Qué se inspecciona | Prueba |
 |---|---|---|

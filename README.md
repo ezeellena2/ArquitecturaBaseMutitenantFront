@@ -10,6 +10,10 @@ La aplicación React de la plantilla multitenant. Necesita el [back](https://git
 | ver los diseños | [Estudio de diseño](scripts/estudio-diseno/README.md) |
 | usar la aplicación | [El manual](https://arquitectura-base-multitenant.mintlify.site) |
 
+## Preparar Git
+
+Usá la [descarga guiada de ambos repositorios](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/despliegue/levantar-en-local.md#requisitos). En un clon existente, `npm ci` o `npm install` con scripts habilitados prepara los controles de este front. Para verificarlos sin instalar paquetes, ejecutá `node scripts/hooks/activar.mjs`. El control del manual en el commit requiere el back al lado. Los hooks propios se conservan y se avisa en la terminal.
+
 ## Probar
 
 ```powershell
