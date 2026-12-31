@@ -2445,6 +2445,11 @@ export const validationConstraints = {
       "maxLength": 3985
     }
   },
+  "HelpdeskJoinHttpRequest": {
+    "text": {
+      "maxLength": 4000
+    }
+  },
   "HelpdeskLimitsResponse": {
     "requestsPerHour": {
       "minimum": -2147483648,
@@ -2514,6 +2519,17 @@ export const validationConstraints = {
     "confirmationDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "HelpdeskSimilarHttpRequest": {
+    "title": {
+      "minLength": 3,
+      "maxLength": 120
+    }
+  },
+  "HelpdeskSimilarResponse": {
+    "items": {
+      "maxItems": 3
     }
   },
   "HomeCompanyCard": {
