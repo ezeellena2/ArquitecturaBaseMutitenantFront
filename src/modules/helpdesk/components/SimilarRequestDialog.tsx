@@ -114,13 +114,17 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
               : <>
                 <div className="grid gap-1">
                   <strong>{t("similar.share")}</strong>
-                  <p className="text-sm text-[var(--t2)]">{t("similar.disclosure")}</p>
+                  <div id={instance} className="grid gap-1 text-sm text-[var(--t2)]">
+                    <p>{t("similar.disclosure")}</p>
+                    <p>{t("similar.audience")}</p>
+                    <p>{t("similar.draft")}</p>
+                  </div>
                 </div>
                 <FormField label={t("similar.comment")}>
                   <Textarea value={text} maxLength={replyLimit} disabled={busy} onChange={event => setText(event.target.value)} />
                 </FormField>
                 {failure && <FormError message={apiErrorMessage(failure, t)} />}
-                <Button type="button" className="max-md:min-h-11" pending={busy} disabled={!ready || query.isFetching || wait.isRunning}
+                <Button type="button" className="max-md:min-h-11" aria-describedby={instance} pending={busy} disabled={!ready || query.isFetching || wait.isRunning}
                   onClick={submit}>{wait.label || t("similar.join")}</Button>
               </>)} />
         </>}

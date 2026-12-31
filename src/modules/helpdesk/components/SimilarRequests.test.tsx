@@ -105,6 +105,28 @@ it.each([390, 1440])("permite leer y volver a los mismos datos sin enviar nada a
   expect(requests).not.toHaveBeenCalled();
 });
 
+it.each([[390, true], [390, false], [1440, true], [1440, false]] as const)(
+  "privacidad de adhesión a %i px, con comentario %s", async (width, withComment) => {
+    const { user } = await review(width);
+    const submit = await button("Sumarme");
+    expect(requests).not.toHaveBeenCalled();
+    expect(submit).toHaveAccessibleDescription(/Jira solo recibe un aviso de que alguien se sumó, sin identificarte\. Si comentás, también recibe tu texto/);
+    expect(submit).toHaveAccessibleDescription(/Soporte y quienes tienen acceso al pedido en tu organización pueden leer el comentario/);
+    expect(submit).toHaveAccessibleDescription(/Tu identidad queda en la app/);
+    expect(submit).toHaveAccessibleDescription(/Evitá incluir datos personales/);
+    expect(submit).toHaveAccessibleDescription(/descripción y las capturas quedan en tu borrador/);
+    const comment = screen.getByRole("textbox", { name: "Comentario opcional" });
+    change(comment, "  También falla al guardar.  ");
+    if (!withComment) change(comment, "   ");
+    expect(requests).not.toHaveBeenCalled();
+    await user.click(submit);
+    await screen.findByText("Te sumaste al pedido.");
+    expect(requests).toHaveBeenCalledTimes(1);
+    expect(requests.mock.calls[0][0]).toStrictEqual(!withComment
+      ? { version: 3 } : { version: 3, text: "También falla al guardar." });
+  },
+);
+
 it("una sola adhesión al confirmar dos veces, con versión, clave y comentario, seguida de relectura", async () => {
   const { user } = await review();
   change(screen.getByRole("textbox", { name: "Comentario opcional" }), "Me pasa en el celular");
