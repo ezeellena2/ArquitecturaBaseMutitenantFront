@@ -1058,6 +1058,32 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     }
   },
   {
+    "key": "business.helpdesk.noticePreferences",
+    "access": "business",
+    "route": "/org/avisos/preferencias",
+    "module": "helpdesk",
+    "permissions": [
+      "helpdesk.request"
+    ],
+    "helpTopics": [
+      "helpdesk.requests"
+    ],
+    "texts": {
+      "es": {
+        "name": "Avisos de soporte por WhatsApp",
+        "asks": [
+          "¿Cómo silencio los avisos de un solo pedido?"
+        ]
+      },
+      "en": {
+        "name": "WhatsApp support notifications",
+        "asks": [
+          "How do I mute notifications for just one request?"
+        ]
+      }
+    }
+  },
+  {
     "key": "business.integrations",
     "access": "business",
     "route": "/org/configuracion/integraciones",
@@ -3114,6 +3140,7 @@ export const assistantScreenKeys = [
   "business.helpdesk",
   "business.helpdesk.detail",
   "business.helpdesk.new",
+  "business.helpdesk.noticePreferences",
   "business.integrations",
   "business.integrations.connect",
   "business.integrations.detail",

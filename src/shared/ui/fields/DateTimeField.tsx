@@ -7,6 +7,6 @@ const dateTimeReading: TextReading = {
 };
 
 /** El reloj escrito corresponde a la zona efectiva; el valor emitido es UTC. */
-export function DateTimeField(props: ParsedTextFieldProps) {
+export function DateTimeField(props: ParsedTextFieldProps & { inputMode?: "text" | "numeric" }) {
   return <ParsedTextField {...props} reading={dateTimeReading} />;
 }
