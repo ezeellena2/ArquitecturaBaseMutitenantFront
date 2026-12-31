@@ -8,7 +8,7 @@ import { monotonicNow } from "@/shared/time/serverClock";
 import { requestAccess } from "../access";
 
 type EndReason = "user" | "browser" | "duration" | "size";
-type Limits = Readonly<{ durationMs: number; maxBytes: number }>;
+type Limits = Readonly<{ durationMs: number; maxBytes: number; mimeType?: "video/mp4" }>;
 type Browser = { mediaDevices?: Pick<MediaDevices, "getDisplayMedia">; MediaRecorder?: typeof MediaRecorder };
 export type RecordingState =
   | { phase: "idle" | "requesting" | "denied" | "failed" | "tooLarge" | "unsupported" | "unavailable" | "discarded" }
@@ -37,6 +37,22 @@ function validLimits({ durationMs, maxBytes }: Limits) {
   // El temporizador del navegador admite retardos positivos de hasta 31 bits.
   return Number.isSafeInteger(durationMs) && durationMs > 0 && durationMs <= 0x7fffffff
     && Number.isSafeInteger(maxBytes) && maxBytes > 0;
+}
+
+export function recordingLimits(browser: Browser, video: {
+  mediaTypes: readonly string[]; maxDurationSeconds: number; maxBytes: number;
+}) {
+  const mimeType = "video/mp4" as const;
+  const limits = { durationMs: video.maxDurationSeconds * 1000, maxBytes: video.maxBytes, mimeType };
+  if (!Number.isSafeInteger(video.maxDurationSeconds) || !validLimits(limits)
+    || !video.mediaTypes.includes(mimeType) || !browser.mediaDevices?.getDisplayMedia
+    || !browser.MediaRecorder?.isTypeSupported?.(mimeType)) return;
+  return limits;
+}
+
+// Los navegadores pueden agregar parámetros de códec al tipo que se les pidió.
+function containerType(type: string) {
+  return type.split(";")[0].trim().toLowerCase();
 }
 
 export function createScreenRecording(client: QueryClient, profile: User["profile"], browser: Browser,
@@ -104,6 +120,7 @@ export function createScreenRecording(client: QueryClient, profile: User["profil
     recorder.addEventListener("dataavailable", ({ data }) => {
       if (!authorized()) return dispose();
       if (!data.size) return;
+      if (limits.mimeType && data.type && containerType(data.type) !== limits.mimeType) return reset("failed");
       capture.bytes += data.size;
       if (capture.bytes > limits.maxBytes) return reset("tooLarge");
       capture.chunks.push(data);
@@ -112,11 +129,13 @@ export function createScreenRecording(client: QueryClient, profile: User["profil
     recorder.addEventListener("stop", () => {
       if (!authorized()) return dispose();
       if (!capture.bytes) return reset("failed");
+      const type = recorder.mimeType || capture.chunks[0].type;
+      if (limits.mimeType && containerType(type) !== limits.mimeType) return reset("failed");
       capture.events.abort();
       release(capture);
       current = undefined;
       ready = true;
-      const video = new Blob(capture.chunks, { type: recorder.mimeType || capture.chunks[0].type });
+      const video = new Blob(capture.chunks, { type: limits.mimeType ?? type });
       capture.chunks.length = 0;
       changed({ phase: "ready", reason: capture.reason ?? "browser", video });
     }, options);
@@ -131,7 +150,7 @@ export function createScreenRecording(client: QueryClient, profile: User["profil
     if (!authorized()) return dispose();
     if (!validLimits(limits)) return changed({ phase: "unavailable" });
     const { mediaDevices, MediaRecorder } = browser;
-    if (!mediaDevices?.getDisplayMedia || !MediaRecorder) return changed({ phase: "unsupported" });
+    if (!mediaDevices?.getDisplayMedia || !MediaRecorder || (limits.mimeType && !MediaRecorder.isTypeSupported?.(limits.mimeType))) return changed({ phase: "unsupported" });
     const capture: Capture = { events: new AbortController(), chunks: [], bytes: 0 };
     current = capture;
     changed({ phase: "requesting" });
@@ -144,7 +163,8 @@ export function createScreenRecording(client: QueryClient, profile: User["profil
       if (!authorized()) return dispose();
       const tracks = stream.getTracks();
       if (tracks.length !== 1 || tracks[0].kind !== "video" || tracks[0].readyState !== "live") return reset("failed");
-      record(capture, new MediaRecorder(stream), tracks[0], limits);
+      const recorder = limits.mimeType ? new MediaRecorder(stream, { mimeType: limits.mimeType }) : new MediaRecorder(stream);
+      record(capture, recorder, tracks[0], limits);
     } catch (error) {
       if (capture !== current) return;
       if (!authorized()) return dispose();

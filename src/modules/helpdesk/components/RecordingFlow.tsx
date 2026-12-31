@@ -20,6 +20,7 @@ export interface RecordingDraft {
 
 export interface RecordingFlowProps {
   available?: boolean;
+  access?: AbortSignal;
   browser: Parameters<typeof createScreenRecording>[2];
   limits: Parameters<Controller["start"]>[0];
   onReturn: () => void;
@@ -30,7 +31,7 @@ export interface RecordingFlowProps {
 }
 
 // Montar una vez por borrador y acceso. La ruta puede cambiar mientras el navegador entrega el último bloque.
-export function RecordingFlow({ available = true, browser, limits, onReturn, onDiscard, onChoose, onSwitchOrganization, children }: RecordingFlowProps) {
+export function RecordingFlow({ available = true, access, browser, limits, onReturn, onDiscard, onChoose, onSwitchOrganization, children }: RecordingFlowProps) {
   const profile = useContext(AuthContext)?.user?.profile;
   const client = useQueryClient();
   const [{ state, removeVideo }, show] = useState<Pick<RecordingDraft, "state" | "removeVideo">>({
@@ -50,8 +51,16 @@ export function RecordingFlow({ available = true, browser, limits, onReturn, onD
     if (isCapturing(state.phase) || state.phase === "ready") controller.current.cancel();
   }, [available, state.phase]);
 
+  useLayoutEffect(() => {
+    if (!access) return;
+    const revoke = () => controller.current?.dispose();
+    if (access.aborted) revoke();
+    else access.addEventListener("abort", revoke, { once: true });
+    return () => access.removeEventListener("abort", revoke);
+  }, [access]);
+
   function start() {
-    if (!available || !profile) return;
+    if (!available || !profile || access?.aborted) return;
     if (!controller.current) {
       let previous: RecordingState["phase"] = "idle";
       const active = createScreenRecording(client, profile, browser, next => {
