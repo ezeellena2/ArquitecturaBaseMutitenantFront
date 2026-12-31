@@ -341,3 +341,51 @@ it("un lector general sin permiso de pedir ayuda no consulta preferencias", asyn
   await screen.findByText(/No tenés permiso|Sin permiso|Acceso denegado/);
   expect(read).not.toHaveBeenCalled();
 });
+
+// El enlace al contestar el aviso solo identifica el pedido. La participación se relee en cada vista.
+it.each([true, false])("un compartido resuelto desde el enlace del aviso conserva solo el silencio propio (participa: %s)", async participates => {
+  const id = "00000000-0000-4000-8000-000000000279";
+  const root = "/api/organization/helpdesk";
+  const detail = root + "/requests/" + id;
+  const date = "2026-12-21T13:00:00Z";
+  const row = { id, title: "Informe compartido", type: "Problem", status: "Resolved", isPrivate: false,
+    number: "SOP-279", createdAtUtc: date, statusChangedAtUtc: date, unseen: false };
+  const account = participates ? me : { ...me,
+    effectivePermissions: { ...me.effectivePermissions, organization: ["helpdesk.request", "helpdesk.readall"] } };
+  const saveMute = vi.fn();
+  const lookup = vi.fn();
+  server.use(
+    http.get(root + "/own-requests", () => HttpResponse.json({ items: [], totalCount: 0, totalCapped: false, hasMore: false, unseen: 0 })),
+    http.get(detail, () => HttpResponse.json({ request: row, description: "Se recuperó el informe.", version: 8, origin: "Web", captures: [],
+      can: { viewCaptures: true, join: false, reply: participates, confirm: false, delete: false, refresh: false } })),
+    http.get(detail + "/messages", () => HttpResponse.json({ items: [], hasMore: false })),
+    http.get(url, ({ request }) => {
+      const requestId = new URL(request.url).searchParams.get("requestId");
+      if (requestId === null) return HttpResponse.json(original);
+      lookup(requestId);
+      if (requestId !== id || !participates) return new HttpResponse(null, { status: 404 });
+      return HttpResponse.json({ ...original, muteVersion: saveMute.mock.calls.length ? 4 : 3,
+        mutedUntilUtc: saveMute.mock.calls.length ? null : "2099-09-28T17:35:00Z" });
+    }),
+    http.put(detail + "/mute", async ({ request }) => {
+      saveMute(await request.json());
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+  const { queryClient } = renderRouteWithProviders("/org/soporte/" + id, { as: "business-admin", me: account });
+  await screen.findByText("Se recuperó el informe.");
+  await waitFor(() => expect(lookup).toHaveBeenCalledWith(id));
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  if (!participates) {
+    expect(screen.queryByRole("button", { name: "Avisos del pedido" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "WhatsApp silenciado" })).toBeNull();
+    expect(saveMute).not.toHaveBeenCalled();
+    return;
+  }
+  fireEvent.click(await screen.findByRole("button", { name: "WhatsApp silenciado" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Avisos del pedido" }));
+  fireEvent.click(dialog.getByRole("button", { name: "Restablecer" }));
+  expect(await screen.findByRole("button", { name: "Avisos del pedido" })).toBeVisible();
+  expect(saveMute).toHaveBeenCalledExactlyOnceWith({ version: 3, untilUtc: null });
+  expect(screen.queryByRole("button", { name: "Se arregló" })).toBeNull();
+});

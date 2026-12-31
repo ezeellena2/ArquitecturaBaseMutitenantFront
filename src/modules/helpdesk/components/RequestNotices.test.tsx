@@ -123,3 +123,55 @@ it("una sesión que pierde el permiso no puede guardar desde el diálogo anterio
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(put).not.toHaveBeenCalled();
 });
+
+it.each([
+  { preferences: false, entry: "WhatsApp silenciado", next: "Avisos del pedido", interrupted: false },
+  { preferences: true, entry: "Restablecer", next: "Ajustar", interrupted: true },
+])("relectura tras 204 desde $entry impide reabrir con la versión anterior", async ({ preferences, entry, next, interrupted }) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const save = vi.fn();
+  const refreshing = vi.fn();
+  server.use(
+    http.get(read, async () => {
+      if (!save.mock.calls.length) return HttpResponse.json(muted);
+      if (!refreshing.mock.calls.length) {
+        refreshing();
+        await pending;
+        if (interrupted) return new HttpResponse(null, { status: 503 });
+      }
+      return HttpResponse.json({ ...initial, muteVersion: 5 });
+    }),
+    http.put(write, async ({ request }) => {
+      save(await request.json());
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+  show(preferences);
+  fireEvent.click(await button(entry));
+  const dialog = within(await screen.findByRole("dialog"));
+  fireEvent.click(dialog.getByRole("button", { name: "Restablecer" }));
+  try {
+    await waitFor(() => expect(refreshing).toHaveBeenCalledOnce());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    const stale = await button(entry);
+    act(() => { stale.click(); stale.click(); });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(stale).toBeDisabled();
+  } finally { release(); }
+  if (interrupted) {
+    const retry = await button("Reintentar");
+    expect(screen.queryByRole("button", { name: entry })).toBeNull();
+    fireEvent.click(retry);
+  }
+  fireEvent.click(await button(next));
+  const current = within(await screen.findByRole("dialog"));
+  expect(current.getByRole("checkbox", { name: "Silenciar WhatsApp" })).not.toBeChecked();
+  expect(save).toHaveBeenCalledExactlyOnceWith({ untilUtc: null, version: 4 });
+  fireEvent.click(current.getByRole("checkbox", { name: "Silenciar WhatsApp" }));
+  const input = current.getByRole("textbox", { name: /Silenciar hasta/ });
+  await waitFor(() => expect(input).toBeEnabled());
+  fireEvent.change(input, { target: { value: "28/09/2099, 14:35" } });
+  fireEvent.click(current.getByRole("button", { name: "Guardar" }));
+  await waitFor(() => expect(save).toHaveBeenNthCalledWith(2, { version: 5, untilUtc: until }));
+});

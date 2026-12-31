@@ -73,19 +73,20 @@ function Participant({ id, number, variant, me, org }: Props & { me: MeResponse;
   if (!query.isFetchedAfterMount || version == null) return null;
 
   const until = deadline && !isPast(deadline) ? deadline : null;
+  const refreshing = query.fetchStatus !== "idle";
   const open = () => setEditor({ version, until });
   return <>
     {variant ? <Section title={t("request.thisRequest")} headingIcon={<Bell />}>
       <SectionFields className="grid min-w-0 gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <strong>{number}</strong>
-          <Button type="button" variant="outline" onClick={open}>
+          <Button type="button" variant="outline" disabled={refreshing} onClick={open}>
             <SlidersHorizontal aria-hidden="true" />{t(until ? "request.reset" : "request.adjust")}
           </Button>
         </div>
         <p className="text-sm text-[var(--t2)]">{t(until ? "request.silenced" : "request.inherited")}</p>
       </SectionFields>
-    </Section> : <Button className="justify-self-start" type="button" variant="link" onClick={open}>
+    </Section> : <Button className="justify-self-start" type="button" variant="link" disabled={refreshing} onClick={open}>
       <Bell aria-hidden="true" />{t(until ? "request.muted" : "request.title")}
     </Button>}
     {editor && <RequestNoticesDialog id={id} me={me} heading={number ? `${org} · ${number}` : org}
