@@ -4,16 +4,11 @@ import { api } from "@/shared/api/httpClient";
 import { toSearch } from "@/shared/api/toSearch";
 import { helpdeskQueryRoot } from "./helpdesk";
 
-// F11 puede convivir con S2 hasta que B19 publique las rutas y sus tipos.
 type Schemas = components["schemas"];
-type Contract<Name extends string, Preview> = Name extends keyof Schemas ? Schemas[Name] : Preview;
-export type Motives = { reply: boolean; resolution: boolean; reopening: boolean };
-export type NoticePreferences = Contract<"HelpdeskNoticePreferencesResponse", Motives & {
-  version: number; phoneVerified: boolean; whatsappAvailable: boolean; windowOpen: boolean; templateAvailable: boolean;
-  mutedUntilUtc?: string | null; muteVersion?: number | null;
-}>;
-type Update = Contract<"UpdateHelpdeskNoticePreferencesRequest", Motives & { version: number }>;
-type Mute = Contract<"MuteHelpdeskRequest", { untilUtc: string | null; version: number }>;
+export type NoticePreferences = Schemas["HelpdeskNoticePreferencesResponse"];
+export type Motives = Pick<NoticePreferences, "reply" | "resolution" | "reopening">;
+type Update = Schemas["UpdateHelpdeskNoticePreferencesHttpRequest"];
+type Mute = Schemas["MuteHelpdeskHttpRequest"];
 
 const root = "/api/organization/helpdesk";
 const preferences = root + "/notice-preferences";
