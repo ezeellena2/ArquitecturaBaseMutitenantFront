@@ -18105,7 +18105,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Alcanza uno de los permisos. Sin lectura general se ven los propios del período actual y los compartidos abiertos. */
+        /** @description Alcanza uno de los permisos. Sin lectura general se ven los propios y seguidos del período actual y los compartidos abiertos. */
         get: {
             parameters: {
                 query?: never;
@@ -19027,6 +19027,251 @@ export interface paths {
             };
         };
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/helpdesk/requests/similar/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Busca por título hasta tres pedidos abiertos compartidos. No guarda el borrador. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HelpdeskSimilarHttpRequest"];
+                    "text/json": components["schemas"]["HelpdeskSimilarHttpRequest"];
+                    "application/*+json": components["schemas"]["HelpdeskSimilarHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HelpdeskSimilarResponse"];
+                        "application/json": components["schemas"]["HelpdeskSimilarResponse"];
+                        "text/json": components["schemas"]["HelpdeskSimilarResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/helpdesk/requests/{id}/joins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Suma a la persona al pedido compartido abierto en la versión que vio. Registra una sola respuesta. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HelpdeskJoinHttpRequest"];
+                    "text/json": components["schemas"]["HelpdeskJoinHttpRequest"];
+                    "application/*+json": components["schemas"]["HelpdeskJoinHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HelpdeskMessageResponse"];
+                        "application/json": components["schemas"]["HelpdeskMessageResponse"];
+                        "text/json": components["schemas"]["HelpdeskMessageResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed; Request.IdempotencyKeyRequired */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Request.InProgress */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -66590,6 +66835,12 @@ export interface components {
         };
         /** @enum {string} */
         HelpdeskDeliveryState: "Pending" | "Uncertain" | "Delivered" | "Stopped";
+        /** @description La persona confirma la versión que leyó y puede adjuntar una aclaración de texto. */
+        HelpdeskJoinHttpRequest: {
+            text?: null | string;
+            /** Format: uint32 */
+            version: number;
+        };
         /** @description Topes visibles al pedir ayuda, sin exponer la configuración del proveedor. */
         HelpdeskLimitsResponse: {
             /** Format: int32 */
@@ -66628,6 +66879,7 @@ export interface components {
         };
         HelpdeskRequestCapabilities: {
             viewCaptures: boolean;
+            join?: boolean;
             reply?: boolean;
             confirm?: boolean;
             delete?: boolean;
@@ -66710,6 +66962,21 @@ export interface components {
              * @default 7
              */
             confirmationDays: number;
+        };
+        /** @description Solo el título del borrador llega a la búsqueda de coincidencias. */
+        HelpdeskSimilarHttpRequest: {
+            title: string;
+        };
+        HelpdeskSimilarItem: {
+            /** Format: uuid */
+            id: string;
+            number?: null | string;
+            title: string;
+            status: components["schemas"]["HelpdeskRequestStatus"];
+        };
+        /** @description Hasta tres coincidencias sin descripción, autor, capturas ni términos de búsqueda. */
+        HelpdeskSimilarResponse: {
+            items: components["schemas"]["HelpdeskSimilarItem"][];
         };
         /** @enum {null|string} */
         HelpdeskStatusFilter: "Open" | "Received" | "InProgress" | "Resolved" | "Deleted" | null;

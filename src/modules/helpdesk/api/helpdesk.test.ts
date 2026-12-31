@@ -60,7 +60,7 @@ const detailFields = z.strictObject({
   request: row, description: z.string(), origin: z.enum(schemaEnums.HelpdeskRequestOrigin), screen: z.string().nullish(),
   captures: z.array(z.strictObject({ fileId: z.guid(), position: integer })),
   can: z.strictObject({
-    viewCaptures: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
+    viewCaptures: z.boolean(), join: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
   }),
 });
 const detail = detailFields.extend({
@@ -143,6 +143,7 @@ describe("Soporte S1 · contrato web", () => {
     const route = `/api/${access}/helpdesk/requests/{id}`;
     const response = access === "platform" ? platformDetail : detail;
     const expected = response.parse(example(route));
+    if (access === "platform") expect(expected.can.join).toBe(false);
     const id = expected.request.id;
     const fileId = expected.captures[0].fileId;
     const binary = contract.paths[`${route}/captures/{fileId}`].get.responses["200"].content;
