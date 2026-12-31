@@ -7,21 +7,35 @@ import { RecordingActions, RecordingBar } from "./RecordingControls";
 
 type Controller = ReturnType<typeof createScreenRecording>;
 
-interface RecordingFlowProps {
+function isCapturing(phase: RecordingState["phase"]) {
+  return phase === "requesting" || phase === "recording" || phase === "stopping";
+}
+
+export interface RecordingDraft {
+  actions: ReactNode;
+  capturing: boolean;
+  state: RecordingState;
+  removeVideo: () => void;
+}
+
+export interface RecordingFlowProps {
+  available?: boolean;
   browser: Parameters<typeof createScreenRecording>[2];
   limits: Parameters<Controller["start"]>[0];
   onReturn: () => void;
   onDiscard: () => void;
   onSwitchOrganization?: () => void;
   onChoose?: ComponentProps<typeof RecordingActions>["onChoose"];
-  children: (draft: { actions: ReactNode; state: RecordingState; removeVideo: () => void }) => ReactNode;
+  children: (draft: RecordingDraft) => ReactNode;
 }
 
 // Montar una vez por borrador y acceso. La ruta puede cambiar mientras el navegador entrega el último bloque.
-export function RecordingFlow({ browser, limits, onReturn, onDiscard, onChoose, onSwitchOrganization, children }: RecordingFlowProps) {
+export function RecordingFlow({ available = true, browser, limits, onReturn, onDiscard, onChoose, onSwitchOrganization, children }: RecordingFlowProps) {
   const profile = useContext(AuthContext)?.user?.profile;
   const client = useQueryClient();
-  const [state, setState] = useState<RecordingState>({ phase: "idle" });
+  const [{ state, removeVideo }, show] = useState<Pick<RecordingDraft, "state" | "removeVideo">>({
+    state: { phase: "idle" }, removeVideo: () => {},
+  });
   const controller = useRef<Controller | null>(null);
   const host = useRef({ onReturn, onDiscard });
   useLayoutEffect(() => { host.current = { onReturn, onDiscard }; });
@@ -31,25 +45,32 @@ export function RecordingFlow({ browser, limits, onReturn, onDiscard, onChoose, 
     active?.dispose();
   }, []);
 
+  useLayoutEffect(() => {
+    if (available || !controller.current) return;
+    if (isCapturing(state.phase) || state.phase === "ready") controller.current.cancel();
+  }, [available, state.phase]);
+
   function start() {
-    if (!profile) return;
+    if (!available || !profile) return;
     if (!controller.current) {
+      let previous: RecordingState["phase"] = "idle";
       const active = createScreenRecording(client, profile, browser, next => {
         if (controller.current !== active) return;
-        setState(next);
+        const returning = isCapturing(previous) && !isCapturing(next.phase);
+        previous = next.phase;
+        show({ state: next, removeVideo: active.cancel });
         if (next.phase === "discarded") host.current.onDiscard();
-        if (next.phase === "ready" || next.phase === "failed" || next.phase === "tooLarge") host.current.onReturn();
+        else if (returning) host.current.onReturn();
       });
       controller.current = active;
     }
     void controller.current.start(limits);
   }
 
-  const cancel = () => controller.current?.cancel();
-  const actions = <RecordingActions state={state} onStart={profile ? start : undefined} onChoose={onChoose} />;
+  const actions = available && <RecordingActions state={state} onStart={profile ? start : undefined} onChoose={onChoose} />;
   return <>
-    {children({ actions, state, removeVideo: cancel })}
-    <RecordingBar state={state} onCancel={cancel} onStop={() => controller.current?.stop()}
+    {children({ actions, state, capturing: isCapturing(state.phase), removeVideo })}
+    <RecordingBar state={state} onCancel={removeVideo} onStop={() => controller.current?.stop()}
       onSwitchOrganization={onSwitchOrganization} />
   </>;
 }

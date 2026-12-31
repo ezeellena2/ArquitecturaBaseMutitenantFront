@@ -58,6 +58,7 @@
   "noCaptures": "Sin capturas",
   "unavailable": "Los archivos no están disponibles. Podés enviar el texto del pedido.",
   "files": {
+    "video": "Todavía no se puede adjuntar el video. Quitá el video para enviar el pedido sin él.",
     "unavailable": "Las capturas ya no están disponibles. Quitalas para enviar el texto.",
     "format": "Elegí una imagen PNG o JPEG.",
     "size": "La captura debe tener contenido y pesar hasta {{size}} MB.",
