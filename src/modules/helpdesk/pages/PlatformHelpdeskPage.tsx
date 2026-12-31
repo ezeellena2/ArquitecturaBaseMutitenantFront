@@ -1,6 +1,6 @@
 import { CircleHelp, ExternalLink, LockKeyhole } from "lucide-react";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { z } from "zod";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -32,6 +32,7 @@ import { platformHelpdeskAccess } from "../access";
 import { fetchPlatformHelpdeskRequests, platformHelpdeskOrganizations, platformHelpdeskQueryRoot } from "../api/helpdesk";
 import type { PlatformHelpdeskQuery, PlatformHelpdeskRequestDetailResponse, PlatformHelpdeskRequestResponse as Ticket } from "../api/types";
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
+import { JiraIntervention } from "../components/JiraIntervention";
 import { RequestPanel } from "../components/RequestPanel";
 import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
 import { platformHelpdeskPath, platformRequestPath } from "../paths";
@@ -54,10 +55,14 @@ function DeliveryDetails({ row }: { row: PlatformHelpdeskRequestDetailResponse }
     <p className="text-sm font-semibold wrap-anywhere">{row.organizationName}</p>
     {row.request.isPrivate && <Banner>{t("privacy")}</Banner>}
     {row.deliveryState === "Delivered"
-      ? canOpen && <Button asChild><a href={url.href} rel="noopener noreferrer" target="_blank">
+      ? canOpen && <><Button asChild><a href={url.href} rel="noopener noreferrer" target="_blank">
         {row.request.number ? t("open", { number: row.request.number }) : t("openJira")}<ExternalLink aria-hidden="true" />
       </a></Button>
+        <p className="rounded-xl bg-[var(--marca-t)] p-4 text-sm text-[var(--marca-tx)]">
+          <Trans t={t} i18nKey="intervention.comment" components={{ tag: <strong /> }} />
+        </p></>
       : <Banner tone="warning">{t(`deliveryInfo.${row.deliveryState}`)}</Banner>}
+    {(row.deliveryState === "Stopped" || row.deliveryState === "Uncertain") && <JiraIntervention row={row} />}
   </>;
 }
 
