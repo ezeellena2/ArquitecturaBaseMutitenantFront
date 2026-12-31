@@ -298,7 +298,6 @@ src/modules/whatsapp/assistant/paths.ts
 src/modules/whatsapp/assistant/routes.ts
 src/modules/whatsapp/bot/api/bot.ts
 src/modules/whatsapp/bot/components/BotMessageFooter.tsx
-src/modules/whatsapp/bot/lib/botModel.ts
 src/modules/whatsapp/broadcasts/api/broadcasts.ts
 src/modules/whatsapp/broadcasts/columns.tsx
 src/modules/whatsapp/broadcasts/components/BroadcastPreview.tsx

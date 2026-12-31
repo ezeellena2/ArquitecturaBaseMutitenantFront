@@ -7119,7 +7119,8 @@ export const schemaEnums = {
   ],
   "WhatsAppBotAction": [
     "Team",
-    "Reply"
+    "Reply",
+    "Support"
   ],
   "WhatsAppBroadcastPauseReason": [
     "ChannelReconnectRequired",

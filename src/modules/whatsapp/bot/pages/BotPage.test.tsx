@@ -67,6 +67,16 @@ beforeEach(async () => {
 });
 
 describe("Bot de la organización", () => {
+  it("F13 · la organización no ofrece la acción de Plataforma", async () => {
+    handlers();
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/bot");
+    await user.click(await screen.findByRole("button", { name: "Agregar opción" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Agregar opción" }));
+    await user.click(dialog.getByRole("button", { name: pickerName("Qué hace") }));
+    expect(await screen.findByRole("option", { name: "Contesta un texto" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "Abre Soporte" })).toBeNull();
+  });
+
   it("muestra la configuración del número y el recorrido con el segmentado", async () => {
     handlers();
     const page = mountWhatsApp(whatsappOwner, "/org/whatsapp/bot");
