@@ -74,6 +74,10 @@
   "capture": "Captura {{n}}",
   "audit": "Queda registrado que abriste este pedido y cada captura que veas.",
   "systemFailure": {
+    "title": "Falla del sistema",
+    "source": "Sistema",
+    "missing": "No encontramos el reporte.",
+    "failed": "No pudimos consultar el reporte.",
     "report": "Reporte automático · {{organization}}",
     "reference": "Referencia",
     "summary": "Resumen",
