@@ -23,19 +23,21 @@ interface ConcurrencyBannerProps {
   isDirty: boolean;
   onSeeNew: () => void;
   onContinueEditing: () => void;
+  /** Cambia solo el mensaje y conserva las dos acciones cuando la causa es ambigua. */
+  message?: string;
   texts?: ConcurrencyTexts;
 }
 
 /// Con un conflicto se elige entre volver a cargar la ficha o conservar el draft. Por defecto lo dice el código de
 /// concurrencia.
-export function ConcurrencyBanner({ error, conflict = isConcurrencyConflict(error), isDirty, onSeeNew, onContinueEditing, texts }: ConcurrencyBannerProps) {
+export function ConcurrencyBanner({ error, conflict = isConcurrencyConflict(error), isDirty, onSeeNew, onContinueEditing, message: customMessage, texts }: ConcurrencyBannerProps) {
   const { t } = useTranslation("errors");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const { phone } = useAppChrome();
 
   if (!conflict) return null;
 
-  const message = texts?.message ?? t("concurrency.banner");
+  const message = texts?.message ?? customMessage ?? t("concurrency.banner");
   const seeNewLabel = texts?.seeNew ?? t("concurrency.seeNew");
   // Con el aviso propio de su tablero, la única salida es traer lo guardado.
   const continueEditing = texts ? null : t("concurrency.continueEditing");

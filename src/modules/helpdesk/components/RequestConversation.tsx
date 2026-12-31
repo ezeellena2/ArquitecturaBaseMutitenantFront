@@ -1,6 +1,6 @@
 /** La última página contigua acredita lo que se mostró. Una lectura en segundo plano no consume novedades. */
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionSignal } from "@/auth/sessionScope";
 import { ApiError } from "@/shared/api/ApiError";
@@ -110,8 +110,10 @@ function Message({ item }: { item: ConversationMessage }) {
   </li>;
 }
 
-export function RequestConversation({ detail, scope, onClose }: {
+export function RequestConversation({ detail, scope, onClose, preview }: {
   detail: ConversationDetail; scope: string; onClose: () => void;
+  /** En Similares se lee sin ofrecer acciones del autor. */
+  preview?: (complete: boolean) => ReactNode;
 }) {
   const { t } = useTranslation(["helpdeskRequests", "common"]);
   const { request: { id }, can } = detail;
@@ -148,7 +150,7 @@ export function RequestConversation({ detail, scope, onClose }: {
     </>} /> : <LoadMore hasMore={query.hasNextPage} isLoading={query.isFetching}
       onLoadMore={() => void query.fetchNextPage({ cancelRefetch: false })} />}
     <ReadReceipt id={id} page={page} onLost={close} reload={() => void query.refetch()} />
-    {loaded && <>
+    {preview ? preview(!!page && !page.hasMore) : loaded && <>
       <RequestResolution detail={detail} onRefresh={refresh} onClose={close} onLost={close} />
       <ConversationActions key={String(reply)} id={id} reply={reply} refresh={!!can.refresh}
         disabled={!page || page.hasMore} onRefresh={refresh} onLost={close} />

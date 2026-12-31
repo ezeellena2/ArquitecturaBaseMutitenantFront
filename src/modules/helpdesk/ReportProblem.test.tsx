@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { toast } from "sonner";
-import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
 import { serverErrorAction } from "@/shared/api/serverErrorAction";
@@ -15,7 +15,6 @@ import { asPhone } from "@/test/utils/phone";
 import { emulatedScreen } from "@/test/utils/printMedia";
 import { renderRouteWithProviders, renderWithProviders } from "@/test/utils/renderWithProviders";
 import { useHelpdesk } from "@/shared/hooks/useHelpdesk";
-import { dismissToast } from "@/shared/ui/sonner";
 
 const me = { ...businessUser, features: ["helpdesk"], effectivePermissions: { ...businessUser.effectivePermissions, organization: ["helpdesk.request"] } };
 const traceId = "00-aabbccddeeff00112233445566778899-0011223344556677-01";
@@ -49,8 +48,10 @@ function setup(allowed = true, dialog = false, phone = false) {
   return { queryClient, fail, router, user: userEvent.setup() };
 }
 
-beforeEach(() => server.use(http.get("/api/organization/helpdesk/limits", () => HttpResponse.json(limits))));
-afterEach(() => dismissToast());
+beforeEach(() => server.use(
+  http.get("/api/organization/helpdesk/limits", () => HttpResponse.json(limits)),
+  http.post("/api/organization/helpdesk/requests/similar/search", () => HttpResponse.json({ items: [] })),
+));
 
 const profiles = [
   { session: "otra organización", next: { ...me, activeTenantId: "empresa-b" } },

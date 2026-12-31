@@ -89,5 +89,26 @@
     "Assistant": "Asistente",
     "WhatsApp": "WhatsApp",
     "Mcp": "Integración"
+  },
+  "recording": {
+    "screen": "Grabar pantalla",
+    "notice": "Ocultá los datos privados y las notificaciones. Cuando toques Grabar, elegí en el navegador qué compartir. Se graba sin audio. Podés detener la grabación desde la barra y revisar el video antes de enviar el pedido.",
+    "start": "Grabar",
+    "attach": "Adjuntar video",
+    "attachTitle": "Adjuntar un video",
+    "camera": "Cámara",
+    "gallery": "Galería",
+    "denied": "No diste permiso para grabar la pantalla. Podés continuar con el pedido.",
+    "failed": "No pudimos completar la grabación. Tu pedido sigue en el borrador.",
+    "tooLarge": "La grabación superó el tamaño permitido. Probá con una más corta.",
+    "unsupported": "Este navegador no admite la grabación de pantalla.",
+    "unavailable": "El video no está disponible. Podés enviar el pedido con la descripción.",
+    "progress": "{{elapsed}} / {{limit}}",
+    "time": "Tiempo grabado y límite",
+    "stopping": "Finalizando la grabación…",
+    "requesting": "Elegí qué compartir en el navegador.",
+    "active": "Grabando",
+    "switchOrganization": "Cambiar organización",
+    "stop": "Detener"
   }
 }

@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useController } from "react-hook-form";
+import { useController, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
@@ -36,6 +36,7 @@ import {
 } from "../api/helpdesk";
 import type { CreateHelpdeskRequest, HelpdeskLimitsResponse } from "../api/types";
 import { captureBytes, captureIssue } from "../lib/captures";
+import { SimilarRequests } from "./SimilarRequests";
 import { RequestCaptures } from "./RequestCaptures";
 
 interface RequestFormProps {
@@ -107,6 +108,7 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
       private: z.boolean(),
     })),
   });
+  const title = useWatch({ control: form.control, name: "title" });
   const { field: kind } = useController({ control: form.control, name: "type" });
   const { field: privacy } = useController({ control: form.control, name: "private" });
   const { isDirty, errors } = form.formState;
@@ -206,9 +208,10 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
   </SectionFields></Section>;
   const captures = <RequestCaptures files={files} limits={limits} panel={!page} disabled={busy}
     error={errors.root?.files?.message} onChange={next => { form.clearErrors("root.files"); setFiles(next); }} />;
-  const editor = !page || phone ? <>{fields}{visibility}{captures}{recipient}</>
+  const similar = <SimilarRequests title={title} shared={!busy && !privacy.value} focusTitle={() => form.setFocus("title")} />;
+  const editor = !page || phone ? <>{fields}{visibility}{similar}{captures}{recipient}</>
     : <div className="grid items-start gap-4 xl:grid-cols-[3fr_2fr]">
-      <div className="flex min-w-0 flex-col gap-4">{fields}{captures}</div>
+      <div className="flex min-w-0 flex-col gap-4">{fields}{similar}{captures}</div>
       <div className="flex min-w-0 flex-col gap-4">{visibility}{recipient}</div>
     </div>;
   const body = <form id={id} noValidate className="flex min-w-0 flex-col gap-4" onSubmit={form.handleSubmit(submit)}>
