@@ -1,6 +1,8 @@
 import { Building2, Mail, MailOpen, Settings2, ShieldCheck } from "lucide-react";
 import { SettingsNavigation } from "../components/SettingsNavigation";
 import { JiraConnection } from "../components/JiraConnection";
+import { OpenRouterConnection } from "@/shared/openrouter/OpenRouterConnection";
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -108,6 +110,9 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const { data: operator } = useCurrentUser();
   const [jiraDirty, setJiraDirty] = useState(false);
   const retireJira = useRef<(() => void) | null>(null);
+  const [connectionDirty, setConnectionDirty] = useState(false);
+  const retireConnection = useRef<((mode?: "discard") => void) | null>(null);
+  const connectionKey = useMemo(() => createRequestUuid(), [operator?.id, canManage]);
   const format = useFormat();
   const schema = useMemo(() => settingsFormSchema(t, format), [t, format]);
   const { form, version, resetTo, wrote } = useEditForm({ read: settings, toValues: valuesFromSettings, resolver: zodResolver(schema) });
@@ -164,11 +169,13 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const leave = useCallback(() => {
     closeReason();
     retireJira.current?.();
+    retireConnection.current?.();
   }, [closeReason]);
-  const edit = useEditPage({ isDirty: isDirty || jiraDirty, error: failure?.error, onNavigationAttempt: leave, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
+  const edit = useEditPage({ isDirty: isDirty || jiraDirty || connectionDirty, error: failure?.error, onNavigationAttempt: leave, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
 
   function changed(field: SettingsField) { abandon(); form.clearErrors(field); setFailure(undefined); }
   function discard() {
+    retireConnection.current?.("discard");
     abandon(); setPartial(undefined); const own = ownRead.current;
     // La versión es un token opaco: sólo la misma instantánea previa requiere la respuesta propia.
     if (own && sameRead(settings, own.previous)) resetSettings(own.saved);
@@ -350,9 +357,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         <div {...section("outbox")}><OutboxValiditySection key={outboxFieldsKey} control={form.control} canManage={canManage}
           serverSupportsOutbox={Boolean(settings.outboxValidity)} errors={errors.outboxValidity}
           onChange={(field) => changed(`outboxValidity.${field}`)} /></div>
-        {canManage && operator && <div {...section("integrations")} onKeyDown={event => {
+        {canManage && operator && <div {...section("integrations")} className="grid min-w-0 gap-4" onKeyDown={event => {
           if (event.key === "Enter" && event.target instanceof HTMLInputElement) event.preventDefault();
         }}>
+          <OpenRouterConnection key={connectionKey} scope="platform" sessionKey={connectionKey}
+            onDirty={setConnectionDirty} ref={retireConnection} />
           <JiraConnection key={operator.id} ref={retireJira} operator={operator.id} onDirty={setJiraDirty} />
         </div>}
         {partsAt("section")}

@@ -2,7 +2,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Building2, Globe, Trash2 } from "lucide-react";
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -22,6 +22,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { OpenRouterConnection } from "@/shared/openrouter/OpenRouterConnection";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
@@ -53,6 +54,7 @@ import {
   type OrganizationDomainsQuery,
 } from "../api/settings";
 import { AddDomainDialog } from "../components/AddDomainDialog";
+import { OrganizationOpenRouterConnection } from "../components/OrganizationOpenRouterConnection";
 import { activeOrganization } from "@/tenancy/access";
 import type { ReactNode } from "react";
 import { useModuleOrganizationSettings } from "@/shared/modules/useModules";
@@ -82,24 +84,26 @@ export function SettingsPage() {
     <Content key={me.activeTenantId + ":" + me.id} me={me} />
   </Suspense>);
   // Una autorización nueva no recupera el borrador ni los diálogos de la autorización anterior.
-  return can("settings.read") ? <OrganizationSettingsRead key={can("settings.manage") ? "manage" : "read"}>{zones}</OrganizationSettingsRead>
+  const canManage = can("settings.manage");
+  return can("settings.read") ? <OrganizationSettingsRead key={canManage ? "manage" : "read"} canManage={canManage}>{zones}</OrganizationSettingsRead>
     : <Page title={t("title")}><div className="flex flex-col gap-4 max-md:gap-3.5">{zones}</div></Page>;
 }
 
-function OrganizationSettingsRead({ children }: { children: ReactNode }) {
+function OrganizationSettingsRead({ canManage, children }: { canManage: boolean; children: ReactNode }) {
   const { t } = useTranslation(["settings", "common"]);
   const settings = useQuery({ queryKey: organizationSettingsKey, queryFn: fetchOrganizationSettings, meta: { silent: true, blocksView: true } });
 
   // «Criterio · Avisos» (Pantalla de error): la configuración no cargó y no hay nada que mostrar.
   if (settings.isError && !settings.data) return <LoadErrorPage onRetry={() => { void settings.refetch(); }} />;
   if (!settings.data) return <Page title={t("settings:title")}><FormSkeleton zones={3} /></Page>;
-  return <SettingsEditor settings={settings.data} loadError={settings.error} reload={async () => (await settings.refetch()).data}>{children}</SettingsEditor>;
+  return <SettingsEditor settings={settings.data} canManage={canManage} loadError={settings.error} reload={async () => (await settings.refetch()).data}>{children}</SettingsEditor>;
 }
 
 /// Configuración (tableros Configuracion y M-Configuracion), como el editor de Roles: los datos con React Hook Form y zod,
 /// la versión de `useEditForm`, y el 409, la franja y «¿Salir sin guardar?» de `useEditPage`. Los dominios se guardan al
 /// momento, desde sus diálogos.
-function SettingsEditor({ settings, loadError, reload, children }: {
+function SettingsEditor({ settings, canManage, loadError, reload, children }: {
+  canManage: boolean;
   settings: OrganizationSettingsResponse;
   loadError: unknown;
   children: ReactNode;
@@ -109,8 +113,6 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const { data: currentUser } = useCurrentUser();
   const format = useFormat();
   const { data: referenceData } = useReferenceData();
-  const { can } = usePermissions();
-  const canManage = can("settings.manage");
   const organizationName = activeOrganization(currentUser)?.name ?? "";
   const { phone } = useAppChrome();
   const client = useQueryClient();
@@ -125,10 +127,13 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const currency = useController({ control: form.control, name: "defaultCurrency" });
   const [failure, setFailure] = useState<unknown>();
   const isDirty = canManage && form.formState.isDirty;
+  const [connectionDirty, setConnectionDirty] = useState(false);
+  const retireConnection = useRef<((mode?: "discard") => void) | null>(null);
   // Tableros Configuracion y Avisos: el 409 en su cartel, el error de guardado en la franja y «¿Salir sin guardar?» antes
   // de irse con cambios.
   const edit = useEditPage({
-    isDirty, error: failure,
+    isDirty: isDirty || connectionDirty, error: failure,
+    onNavigationAttempt: () => retireConnection.current?.(),
     onSeeNew: () => { void reload().then((fresh) => { if (fresh) resetTo(fresh); setFailure(undefined); }); },
     onContinueEditing: () => setFailure(undefined),
   });
@@ -197,6 +202,7 @@ function SettingsEditor({ settings, loadError, reload, children }: {
 
   // «Descartar cambios» vuelve a la última lectura de lo guardado, con su versión.
   function discard() {
+    retireConnection.current?.("discard");
     resetTo(settings);
     setFailure(undefined);
   }
@@ -270,6 +276,11 @@ function SettingsEditor({ settings, loadError, reload, children }: {
             </SectionFields>
           </form>
         </Section>
+
+        {canManage && <OrganizationOpenRouterConnection>
+          {(sessionKey) => <OpenRouterConnection scope="organization" sessionKey={sessionKey}
+            ref={retireConnection} onDirty={setConnectionDirty} />}
+        </OrganizationOpenRouterConnection>}
 
         <Section title={t("settings:domains.title")} headingIcon={<Globe className="size-4" />}
           action={canManage ? { label: t("settings:domains.add"), onClick: () => { setDomainTrigger(document.activeElement instanceof HTMLButtonElement ? document.activeElement : null); setAddingDomain(true); } } : undefined}>
