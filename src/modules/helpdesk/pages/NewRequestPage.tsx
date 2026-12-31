@@ -1,42 +1,52 @@
-import { useRef, useState } from "react";
+import { useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
-import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useEditPage, type EditPage } from "@/shared/hooks/useEditPage";
 import { useListReturn } from "@/shared/hooks/useListReturn";
+import type { ModuleContentProps } from "@/shared/modules/types";
 import { Page } from "@/shared/ui/Page";
 import { requestAccess } from "../access";
-import { RequestForm } from "../components/RequestForm";
+import { RequestForm, type RequestRecording } from "../components/RequestForm";
 import { helpdeskPath, requestPath } from "../paths";
 
 /** El alta tiene su propia guarda de salida. Un cambio de identidad retira también esa guarda. */
-export function NewRequestPage() {
+export function NewRequestPage({ recording }: Partial<ModuleContentProps> & { recording?: RequestRecording }) {
   const { data: me } = useCurrentUser();
   if (!me?.activeTenantId || requestAccess(me) !== "allowed") return null;
   const name = me.organizations.find(item => item.id === me.activeTenantId)?.name;
-  return <NewRequestEditor key={JSON.stringify([me.id, me.activeTenantId])} organization={name} />;
+  return <NewRequestEditor key={JSON.stringify([me.id, me.activeTenantId])} organization={name} recording={recording} />;
 }
 
-function NewRequestEditor({ organization }: { organization?: string }) {
+// El bloqueo solo pertenece a la superficie visible. Al navegar grabando, la ruta visitada puede usar su propia guarda.
+function DraftGuard({ dirty, cancel, target }: {
+  dirty: boolean; cancel: RefObject<(() => void) | null>; target: RefObject<EditPage | null>;
+}) {
+  const edit = useEditPage({
+    isDirty: dirty, error: null, onSeeNew: () => {}, onContinueEditing: () => {},
+    onNavigationAttempt: () => cancel.current?.(),
+  });
+  useImperativeHandle(target, () => edit, [edit]);
+  return edit.leaveDialog;
+}
+
+function NewRequestEditor({ organization, recording }: { organization?: string; recording?: RequestRecording }) {
   const { t } = useTranslation("helpdeskNew");
   const navigate = useNavigate();
   const back = useListReturn(helpdeskPath);
   const [isDirty, setDirty] = useState(false);
   const cancel = useRef<(() => void) | null>(null);
-  const edit = useEditPage({
-    isDirty, error: null, onSeeNew: () => {}, onContinueEditing: () => {},
-    onNavigationAttempt: () => cancel.current?.(),
-  });
-  return <RequestForm
+  const edit = useRef<EditPage | null>(null);
+  return <RequestForm recording={recording}
     onCancel={() => { void navigate(back.to, { state: back.state }); }}
     onCreated={id => {
-      if (!edit.canAct()) return;
-      edit.allowNextNavigation();
+      if (!edit.current?.canAct()) return;
+      edit.current.allowNextNavigation();
       void navigate(requestPath(id) + back.to.slice(helpdeskPath.length), { replace: true });
     }}
     page={{ setDirty, registerCancel: callback => { cancel.current = callback; }, render: (content, actions) => <>
       <Page title={t("heading")} backTo={{ ...back, label: t("back") }}
         summary={organization} phoneSubtitle={organization} actions={actions}>{content}</Page>
-      {edit.leaveDialog}
+      <DraftGuard dirty={isDirty} target={edit} cancel={cancel} />
     </> }} />;
 }

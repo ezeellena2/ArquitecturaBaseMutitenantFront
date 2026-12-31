@@ -8,6 +8,7 @@
     }
   },
   "settings": "Support settings",
+  "preferences": "Notification preferences",
   "report": "Report a problem",
   "created": "We received your request. Its number will be added automatically. You don’t need to send it again.",
   "close": "Close"
