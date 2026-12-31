@@ -237,7 +237,9 @@ function soporte(){
     "Volver al borrador": "Back to draft",
     "A mí también me pasa": "This happens to me too",
     "Se comparte": "Shared information",
-    "Tu nombre, correo, pantalla, versión y comentario con el proveedor. El comentario queda en la conversación compartida.": "The provider receives your name, email, screen, version and comment. The comment is part of the shared conversation.",
+    "Jira solo recibe un aviso de que alguien se sumó, sin identificarte. Si comentás, también recibe tu texto.": "Jira only receives a notice that someone joined, without identifying you. If you add a comment, Jira also receives your text.",
+    "Soporte y quienes tienen acceso al pedido en tu organización pueden leer el comentario. Evitá incluir datos personales.": "Support and anyone in your organization with access to this request can read the comment. Avoid including personal information.",
+    "Tu identidad queda en la app. La descripción y las capturas quedan en tu borrador.": "Your identity stays in the app. The description and screenshots stay in your draft.",
     "Comentario opcional": "Optional comment",
     "Sumarme": "Follow request",
     "Ya seguís el pedido. Lo vas a encontrar en Míos.": "You’re already following this request. Find it under Mine.",
@@ -660,7 +662,11 @@ function configureFollow(){
     if(is('Subiendo','Interrumpido','Permiso vencido','Conflicto'))return stack('<b>formulario.webm</b><progress value="64" max="100" aria-label="Carga del video"></progress>'+row(is('Subiendo')?spin+'Subiendo… 64 %':is('Conflicto')?'Cambió la carga. '+btn('resume','Revisar avance'):is('Permiso vencido')?'El permiso venció al 64 %. '+primary('resume','Renovar permiso'):'Carga interrumpida al 64 %. '+primary('resume','Reanudar')))
     return row(btn('play',thumb(),'').replace('<button','<button aria-label="Vista previa del video"')+'<div class="grow">formulario.webm<br><small>00:38 · 6,2 MB</small></div>'+ib('play','Play','Reproducir'))
   }
-  const join=()=>pop('A mí también me pasa',grid([['Pedido',selected[0]],['Organización',org],['Se comparte','Tu nombre, correo, pantalla, versión y comentario con el proveedor. El comentario queda en la conversación compartida.']])+field('comment','Comentario opcional','',4000,true),primary('join','Sumarme'))
+  const join=()=>pop('A mí también me pasa',grid([['Pedido',selected[0]],['Organización',org]])+
+    stack('<b>Se comparte</b><p>Jira solo recibe un aviso de que alguien se sumó, sin identificarte. Si comentás, también recibe tu texto.</p>'+
+      '<p>Soporte y quienes tienen acceso al pedido en tu organización pueden leer el comentario. Evitá incluir datos personales.</p>'+
+      '<p>Tu identidad queda en la app. La descripción y las capturas quedan en tu borrador.</p>')+
+    field('comment','Comentario opcional','',4000,true),primary('join','Sumarme'))
   function detail(){
     const sys=selected[6]==='system',oldCase=selected[6]==='old'||is('Privado ajeno'),deleted=is('Eliminación confirmada'),blocked=is('Acceso sin verificar','Envío pendiente'),follow=selected[6]==='follow'||is('Ya seguido'),colleague=at('Adhesion')&&!follow
     const res=at('Resolucion')||selected[5]==='Resuelto'

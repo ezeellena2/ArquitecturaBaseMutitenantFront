@@ -1,4 +1,20 @@
 {
+  "similar": {
+    "heading": "Similar requests",
+    "detail": "Request details",
+    "also": "I have this problem too",
+    "share": "What you share",
+    "disclosure": "Jira only receives a notice that someone joined, without identifying you. If you add a comment, Jira also receives your text.",
+    "audience": "Support and anyone in your organization with access to this request can read the comment. Avoid including personal information.",
+    "draft": "Your identity stays in the app. The description and screenshots stay in your draft.",
+    "comment": "Optional comment",
+    "join": "Join request",
+    "joined": "You joined the request.",
+    "closed": "This request is no longer open.",
+    "unavailable": "This request is no longer available.",
+    "changed": "This request changed. Reopen it to check whether you can join.",
+    "back": "Back to draft"
+  },
   "heading": "New request",
   "back": "Back to Support",
   "request": "Request",
@@ -42,6 +58,7 @@
   "noCaptures": "No screenshots",
   "unavailable": "Files are unavailable. You can send the text of your request.",
   "files": {
+    "video": "The video cannot be attached yet. Remove the video to send the request without it.",
     "unavailable": "Screenshots are no longer available. Remove them to send your text.",
     "format": "Choose a PNG or JPEG image.",
     "size": "Choose a nonempty screenshot of up to {{size}} MB.",

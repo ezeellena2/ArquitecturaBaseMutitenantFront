@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { cn } from "@/shared/lib/utils";
+import { useModulePageActions } from "@/shared/modules/useModules";
 import { Button } from "@/shared/ui/button";
 import { DateText } from "@/shared/ui/format/DateText";
 import { ChevronRightIcon, ClockIcon, ErrorIcon } from "@/shared/ui/icons";
@@ -62,6 +63,19 @@ export function NotificationList({ notifications, variant, onOpen }: {
   /** Después de tocar un aviso: la lista de la compu se cierra. */
   onOpen?: () => void;
 }) {
+  const actions = useModulePageActions("notifications");
+  const { t } = useTranslation("notifications");
+  const { pathname, state } = useLocation();
+  const from = variant === "page" && typeof state?.from === "string" ? state.from : pathname;
+  return <>
+    <Entries notifications={notifications} variant={variant} onOpen={onOpen} />
+    {actions.map(action => <Button key={action.to} asChild variant="link" className="min-h-11 w-full shrink-0 border-t border-[var(--borde)]">
+      <Link to={action.to} state={{ from }} onClick={onOpen}>{t(action.labelKey)}</Link>
+    </Button>)}
+  </>;
+}
+
+function Entries({ notifications, variant, onOpen }: { notifications: Notifications; variant: Variant; onOpen?: () => void }) {
   const { t } = useTranslation(["notifications", "common"]);
   const page = variant === "page";
   const { rows, status } = notifications;

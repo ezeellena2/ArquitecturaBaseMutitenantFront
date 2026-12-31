@@ -13,6 +13,7 @@ import {
   requestDescriptionLimit, requestTitleLimit,
   sameHelpdeskOperation, updateHelpdeskSettings,
 } from "./helpdesk";
+import { fetchNoticePreferences, saveNoticePreferences, saveRequestMute, type NoticePreferences } from "./noticePreferences";
 import type {
   CreateHelpdeskRequest, HelpdeskCreatedResponse, HelpdeskLimitsResponse, HelpdeskRequestDetailResponse,
   HelpdeskRequestListItemResponse, HelpdeskRequestPageResponse, HelpdeskSettingsResponse, PlatformHelpdeskPageResponse,
@@ -60,7 +61,7 @@ const detailFields = z.strictObject({
   request: row, description: z.string(), origin: z.enum(schemaEnums.HelpdeskRequestOrigin), screen: z.string().nullish(),
   captures: z.array(z.strictObject({ fileId: z.guid(), position: integer })),
   can: z.strictObject({
-    viewCaptures: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
+    viewCaptures: z.boolean(), join: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
   }),
 });
 const detail = detailFields.extend({
@@ -143,6 +144,7 @@ describe("Soporte S1 · contrato web", () => {
     const route = `/api/${access}/helpdesk/requests/{id}`;
     const response = access === "platform" ? platformDetail : detail;
     const expected = response.parse(example(route));
+    if (access === "platform") expect(expected.can.join).toBe(false);
     const id = expected.request.id;
     const fileId = expected.captures[0].fileId;
     const binary = contract.paths[`${route}/captures/{fileId}`].get.responses["200"].content;
@@ -213,5 +215,45 @@ describe("Soporte S1 · contrato web", () => {
     expect(current.version).toBe(body.version);
     expect(settings.parse(await updateHelpdeskSettings(body))).toEqual(example(settingsPath, "put"));
     expect(received).toEqual(body);
+  });
+
+  it("S2b contrasta los tres motivos y el fin del silencio con los ejemplos de B19", async () => {
+    const preferencesPath = organization + "/notice-preferences";
+    const mutePath = organization + "/requests/{id}/mute";
+    const id = "00000000-0000-4000-8000-000000000279";
+    const choices = z.strictObject({
+      reply: z.boolean(), resolution: z.boolean(), reopening: z.boolean(), version: z.uint32(),
+    });
+    const response = choices.extend({
+      phoneVerified: z.boolean(), whatsappAvailable: z.boolean(), windowOpen: z.boolean(), templateAvailable: z.boolean(),
+      muteVersion: z.uint32().nullish(), mutedUntilUtc: z.iso.datetime().nullish(),
+    }) satisfies z.ZodType<NoticePreferences>;
+    const mute = z.strictObject({ untilUtc: z.iso.datetime().nullable(), version: z.uint32() });
+    const updateBody = choices.parse(contract.paths[preferencesPath].put.requestBody!.content["application/json"].examples.s2.value);
+    const muteBody = mute.parse(contract.paths[mutePath].put.requestBody!.content["application/json"].examples.s2.value);
+    const received: unknown[] = [];
+    server.use(
+      http.get(preferencesPath, () => HttpResponse.json(example(preferencesPath))),
+      http.put(preferencesPath, async ({ request }) => {
+        received.push(await request.json());
+        return HttpResponse.json(example(preferencesPath, "put"));
+      }),
+      http.put(organization + "/requests/" + id + "/mute", async ({ request }) => {
+        received.push(await request.json());
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const signal = new AbortController().signal;
+    const current = response.parse(await fetchNoticePreferences(signal));
+    expect(current.version).toBe(updateBody.version);
+    expect(current.muteVersion ?? null).toBeNull();
+    const saved = response.parse(await saveNoticePreferences(updateBody));
+    expect(saved.version).not.toBe(current.version);
+    const { reply, resolution, reopening } = updateBody;
+    expect(saved).toMatchObject({ reply, resolution, reopening });
+    expect(contract.paths[mutePath].put.responses["204"]).toBeDefined();
+    expect(muteBody.untilUtc).toBeNull();
+    await saveRequestMute(id, muteBody, signal);
+    expect(received).toEqual([updateBody, muteBody]);
   });
 });

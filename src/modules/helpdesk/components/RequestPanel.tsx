@@ -16,10 +16,11 @@ import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { Page } from "@/shared/ui/Page";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Spinner } from "@/shared/ui/Spinner";
-import { deleteOthersAccess, helpdeskAccess, platformHelpdeskAccess, readAllAccess } from "../access";
+import { requestAccess, deleteOthersAccess, helpdeskAccess, platformHelpdeskAccess, readAllAccess } from "../access";
 import { fetchHelpdeskCapture, fetchHelpdeskRequest, helpdeskQueryRoot, platformHelpdeskQueryRoot } from "../api/helpdesk";
 import type { HelpdeskCaptureResponse, HelpdeskRequestDetailResponse, PlatformHelpdeskRequestDetailResponse } from "../api/types";
 import { RequestStatus, RequestType } from "./RequestLabels";
+import { RequestNotices } from "./RequestNotices";
 import { RequestConversation } from "./RequestConversation";
 import type { ConversationDetail } from "../api/conversation";
 
@@ -56,6 +57,8 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
   const label = t("detail");
   const body = detail ? <div className="grid min-w-0 gap-4 max-md:p-4">
     <RequestFacts detail={detail} platform={platform} />
+    {!platform && detail.version != null && me && requestAccess(me) === "allowed" &&
+      <RequestNotices key={JSON.stringify(key)} id={id} status={detail.request.status} number={detail.request.number} />}
     {detail.can.viewCaptures && detail.captures.length > 0 && <RequestCaptures key={JSON.stringify(key)}
       captures={detail.captures} source={fileId => ({
         queryKey: [...key, "capture", fileId], load: signal => fetchHelpdeskCapture(access, id, fileId, signal),

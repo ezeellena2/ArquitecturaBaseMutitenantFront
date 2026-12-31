@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useController } from "react-hook-form";
+import { useController, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
@@ -36,9 +36,17 @@ import {
 } from "../api/helpdesk";
 import type { CreateHelpdeskRequest, HelpdeskLimitsResponse } from "../api/types";
 import { captureBytes, captureIssue } from "../lib/captures";
+import { SimilarRequests } from "./SimilarRequests";
 import { RequestCaptures } from "./RequestCaptures";
+import { RecordingFlow, type RecordingDraft, type RecordingFlowProps } from "./RecordingFlow";
+
+/** Solo el anfitrión persistente del borrador puede aportar los medios, el regreso y la revisión del video. */
+export type RequestRecording = Omit<RecordingFlowProps, "available" | "children"> & {
+  renderVideo: (video: Blob, remove: () => void) => ReactNode;
+};
 
 interface RequestFormProps {
+  recording?: RequestRecording;
   onCancel: () => void;
   onCreated: (id: string) => void;
   reportProblem?: boolean;
@@ -71,7 +79,14 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
     meta: { silent: true, blocksView: Boolean(page), refreshesScreenOnForbidden: true },
   });
   const wait = useRetryAfterOf(limits.error);
-  if (limits.data && !isPermissionLossError(limits.error)) return <RequestDraft {...props} limits={limits.data} />;
+  if (limits.data && !isPermissionLossError(limits.error)) {
+    const options = props.recording;
+    if (!options) return <RequestDraft {...props} limits={limits.data} />;
+    return <RecordingFlow {...options} available={limits.data.storageAvailable}>
+      {video => video.state.phase === "discarded" ? null
+        : <RequestDraft {...props} limits={limits.data} video={video} />}
+    </RecordingFlow>;
+  }
   const body = limits.error ? <>
     <FormError message={apiErrorMessage(limits.error, t)} />
     <Button type="button" onClick={() => void limits.refetch()} disabled={wait.isRunning}>
@@ -87,8 +102,8 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
 
 type Draft = Pick<CreateHelpdeskRequest, "type" | "title" | "description"> & { private: boolean };
 
-function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
-  RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode }) {
+function RequestDraft({ me, limits, placeholder, video, recording, page, renderPanel, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
+  RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode; video?: RecordingDraft }) {
   const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
   const { phone } = useAppChrome();
   const format = useFormat();
@@ -107,6 +122,7 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
       private: z.boolean(),
     })),
   });
+  const title = useWatch({ control: form.control, name: "title" });
   const { field: kind } = useController({ control: form.control, name: "type" });
   const { field: privacy } = useController({ control: form.control, name: "private" });
   const { isDirty, errors } = form.formState;
@@ -118,7 +134,9 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
   });
   const wait = useRetryAfterOf(upload.error);
   const busy = upload.isUploading;
-  const dirty = isDirty || files.length > 0;
+  const capturing = video?.capturing;
+  const hasVideo = video?.state.phase === "ready";
+  const dirty = isDirty || files.length > 0 || hasVideo;
   const registerCancel = page?.registerCancel;
   const setDirty = page?.setDirty;
   useEffect(() => { setDirty?.(dirty); }, [setDirty, dirty]);
@@ -152,7 +170,11 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
   }
 
   async function submit(draft: Draft) {
-    if (!limits || busy || wait.isRunning || !current()) return;
+    if (!limits || busy || capturing || wait.isRunning || !current()) return;
+    if (hasVideo) {
+      setError("root.video", { message: t("files.video") });
+      return;
+    }
     // Si cambiaron los topes durante la revisión, volvé al campo que muestra el motivo.
     if (captureIssue(files, limits)) { setReview(undefined); return; }
     if (phone && !review) { setReview(draft); return; }
@@ -166,6 +188,8 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
     onCreated(result.id);
   }
 
+  // Solo se retira la superficie. El formulario y sus archivos permanecen en el acceso que inició la grabación.
+  if (capturing) return null;
   if (!limits) return renderPanel ? renderPanel(placeholder) : placeholder;
   if (isPermissionLossError(upload.error)) {
     const denied = <FormError message={apiErrorMessage(upload.error, t)} />;
@@ -204,11 +228,18 @@ function RequestDraft({ me, limits, placeholder, page, renderPanel, screen, scre
       disabled={busy} error={errors.private?.message} />
     {audience}
   </SectionFields></Section>;
-  const captures = <RequestCaptures files={files} limits={limits} panel={!page} disabled={busy}
-    error={errors.root?.files?.message} onChange={next => { form.clearErrors("root.files"); setFiles(next); }} />;
-  const editor = !page || phone ? <>{fields}{visibility}{captures}{recipient}</>
+  const captures = <>
+    <RequestCaptures files={files} limits={limits} panel={!page} disabled={busy}
+      error={errors.root?.files?.message} onChange={next => { form.clearErrors("root.files"); setFiles(next); }} />
+    {!busy && (video?.state.phase === "ready" ? <>
+      {recording?.renderVideo(video.state.video, () => { form.clearErrors("root.video"); video.removeVideo(); })}
+      <FormError message={errors.root?.video?.message} />
+    </> : video?.actions)}
+  </>;
+  const similar = <SimilarRequests title={title} shared={!busy && !privacy.value} focusTitle={() => form.setFocus("title")} />;
+  const editor = !page || phone ? <>{fields}{visibility}{similar}{captures}{recipient}</>
     : <div className="grid items-start gap-4 xl:grid-cols-[3fr_2fr]">
-      <div className="flex min-w-0 flex-col gap-4">{fields}{captures}</div>
+      <div className="flex min-w-0 flex-col gap-4">{fields}{similar}{captures}</div>
       <div className="flex min-w-0 flex-col gap-4">{visibility}{recipient}</div>
     </div>;
   const body = <form id={id} noValidate className="flex min-w-0 flex-col gap-4" onSubmit={form.handleSubmit(submit)}>

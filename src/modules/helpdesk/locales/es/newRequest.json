@@ -1,4 +1,20 @@
 {
+  "similar": {
+    "heading": "Pedidos parecidos",
+    "detail": "Detalle del pedido",
+    "also": "A mí también me pasa",
+    "share": "Se comparte",
+    "disclosure": "Jira solo recibe un aviso de que alguien se sumó, sin identificarte. Si comentás, también recibe tu texto.",
+    "audience": "Soporte y quienes tienen acceso al pedido en tu organización pueden leer el comentario. Evitá incluir datos personales.",
+    "draft": "Tu identidad queda en la app. La descripción y las capturas quedan en tu borrador.",
+    "comment": "Comentario opcional",
+    "join": "Sumarme",
+    "joined": "Te sumaste al pedido.",
+    "closed": "El pedido ya no está abierto.",
+    "unavailable": "El pedido ya no está disponible.",
+    "changed": "El pedido cambió. Volvé a abrirlo para revisar si podés sumarte.",
+    "back": "Volver al borrador"
+  },
   "heading": "Nuevo pedido",
   "back": "Volver a Soporte",
   "request": "El pedido",
@@ -42,6 +58,7 @@
   "noCaptures": "Sin capturas",
   "unavailable": "Los archivos no están disponibles. Podés enviar el texto del pedido.",
   "files": {
+    "video": "Todavía no se puede adjuntar el video. Quitá el video para enviar el pedido sin él.",
     "unavailable": "Las capturas ya no están disponibles. Quitalas para enviar el texto.",
     "format": "Elegí una imagen PNG o JPEG.",
     "size": "La captura debe tener contenido y pesar hasta {{size}} MB.",

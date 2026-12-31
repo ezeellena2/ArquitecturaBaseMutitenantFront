@@ -47,7 +47,7 @@ Para cerrar un error aplicá el [criterio común de corrección y regresión](..
 
 ## Lo verifica
 
-- `src/test/utils/isolation.test.tsx` comprueba la salida al pulsar Reportar y Cerrar antes del desmontaje. El arnés del cambio detecta `dismissToast` y `toast.dismiss` directos en un `afterEach` de las líneas tocadas. Revisá a mano los cierres indirectos mediante otros helpers.
+- `src/test/utils/isolation.test.tsx` (E7) comprueba la salida al pulsar Reportar y Cerrar antes del desmontaje. El arnés del cambio detecta `dismissToast` y `toast.dismiss` directos en un `afterEach` de las líneas tocadas. Revisá a mano los cierres indirectos mediante otros helpers.
 - El arnés del cambio recuerda revisar la cobertura cuando se agrega una ficha o cambian sus criterios. Quien hace el cambio comprueba que el test y el arnés detecten el incumplimiento.
 - `harness.test.ts` (E0): formato y referencias de la ficha. `scripts/tocado/*.test.mjs`: la selección, el reparto y la constancia.
 
