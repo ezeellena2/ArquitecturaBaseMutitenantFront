@@ -58,6 +58,7 @@
   "noCaptures": "No screenshots",
   "unavailable": "Files are unavailable. You can send the text of your request.",
   "files": {
+    "video": "The video cannot be attached yet. Remove the video to send the request without it.",
     "unavailable": "Screenshots are no longer available. Remove them to send your text.",
     "format": "Choose a PNG or JPEG image.",
     "size": "Choose a nonempty screenshot of up to {{size}} MB.",
