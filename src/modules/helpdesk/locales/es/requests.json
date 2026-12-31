@@ -73,6 +73,12 @@
   "viewCapture": "Ver captura {{n}}",
   "capture": "Captura {{n}}",
   "audit": "Queda registrado que abriste este pedido y cada captura que veas.",
+  "systemFailure": {
+    "report": "Reporte automático · {{organization}}",
+    "reference": "Referencia",
+    "summary": "Resumen",
+    "message": "No se pudo procesar la solicitud"
+  },
   "statuses": {
     "Open": "Abiertos",
     "Received": "Recibido",
