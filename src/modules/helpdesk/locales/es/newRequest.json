@@ -1,4 +1,27 @@
 {
+  "video": {
+    "title": "Video del pedido",
+    "preview": "Vista previa del video",
+    "playback": "Reproducción de {{name}}",
+    "play": "Reproducir video",
+    "retry": "Volver a solicitar acceso",
+    "remove": "Quitar video",
+    "upload": "Subir video",
+    "progress": "Carga del video",
+    "uploading": "Subiendo…",
+    "cancel": "Cancelar carga",
+    "canceled": "Carga cancelada",
+    "interrupted": "Carga interrumpida",
+    "resume": "Reanudar",
+    "expired": "El permiso venció.",
+    "renew": "Renovar permiso",
+    "conflict": "Cambió la carga.",
+    "review": "Revisar avance",
+    "complete": "Video listo para enviar",
+    "unsupported": "Este archivo no cumple el formato o el tamaño permitido. Elegí otro video.",
+    "invalid": "No se pudo leer el video o supera la duración permitida. Elegí otro video.",
+    "unavailable": "No se puede reproducir el video. Volvé a solicitar acceso."
+  },
   "similar": {
     "heading": "Pedidos parecidos",
     "detail": "Detalle del pedido",
