@@ -183,16 +183,34 @@ it("B14 · al retirarse el acceso en el PUT ya no muestra el motivo ni permite i
   expect(screen.queryByLabelText(/Código de verificación/)).toBeNull();
 });
 
-it("B14 · una versión rechazada exige releer y no vuelve a mandar la acción", async () => {
-  open("Resume");
-  const send = vi.fn(() => new HttpResponse(null, { status: 409 }));
+it.each([409, 503])("B14 · ante %i vuelve a leer y deja decidir sin repetir la intervención", async status => {
+  const unchanged = status === 503;
+  const { opened, read, verify } = open(unchanged ? "Link" : "Resume");
+  const send = vi.fn(() => new HttpResponse(null, { status }));
   server.use(http.put(intervention, send));
-  fireEvent.click(await reviewResume());
-  expect(await screen.findByText(/Cambió la entrega/)).toBeVisible();
-  expect(screen.queryByRole("button", { name: "Confirmar y reanudar" })).toBeNull();
+  if (unchanged) {
+    fireEvent.click(await screen.findByRole("radio", { name: /SOP-281/ }));
+    enter(/Motivo/, reason);
+    fireEvent.click(button("Revisar vínculo"));
+    enter(/Código de verificación/, auth);
+    fireEvent.click(button("Confirmar y vincular"));
+  } else {
+    fireEvent.click(await reviewResume());
+  }
+  expect(await screen.findByText(unchanged ? /No pudimos confirmar el resultado/ : /Cambió la entrega/)).toBeVisible();
+  expect(screen.queryByRole("button", { name: /Confirmar y/ })).toBeNull();
   expect(screen.getByText(reason)).toBeVisible();
-  server.use(http.get(intervention, () => HttpResponse.json({ version: 8, action: "Link", candidates })));
+  if (!unchanged) server.use(http.get(intervention, () => HttpResponse.json({ version: 8, action: "Link", candidates })));
   fireEvent.click(button("Volver a leer"));
+  await waitFor(() => expect(opened).toHaveBeenCalledTimes(2));
+  if (unchanged) await waitFor(() => expect(read).toHaveBeenCalledTimes(2));
   expect(await screen.findByRole("button", { name: "Revisar vínculo" })).toBeDisabled();
+  expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+  fireEvent.click(screen.getByRole("radio", { name: /SOP-279/ }));
+  enter(/Motivo/, reason);
+  fireEvent.click(button("Revisar vínculo"));
+  expect(screen.getByLabelText(/Código de verificación/)).toHaveValue("");
+  expect(button("Confirmar y vincular")).toBeDisabled();
+  expect(verify).toHaveBeenCalledOnce();
   expect(send).toHaveBeenCalledOnce();
 });

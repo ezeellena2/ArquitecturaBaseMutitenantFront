@@ -32,6 +32,7 @@ export function JiraIntervention({ row }: { row: Detail }) {
 function Offer({ operator, row }: { operator: string; row: Detail }) {
   const { t } = useTranslation(["platformHelpdesk", "common"]);
   const id = row.request.id;
+  const [revision, setRevision] = useState(0);
   const query = useQuery({
     queryKey: ["helpdesk-intervention", operator, id, row.deliveryState],
     queryFn: ({ signal }) => fetchIntervention(id, AbortSignal.any([signal, sessionSignal()])),
@@ -47,10 +48,14 @@ function Offer({ operator, row }: { operator: string; row: Detail }) {
     </Button>
   </>} />;
   if (!query.isFetchedAfterMount || !query.data) return null;
-  return <Review key={JSON.stringify(query.data)} operator={operator} row={row} offer={query.data} reload={() => void query.refetch()} />;
+  return <Review key={JSON.stringify([revision, query.data])} operator={operator} row={row} offer={query.data}
+    reload={restart => void query.refetch().then(result => {
+      // Tras «Volver a leer» la oferta puede seguir idéntica si el servidor no llegó a guardar.
+      if (restart && result.isSuccess && result.fetchStatus === "idle") setRevision(value => value + 1);
+    })} />;
 }
 
-function Review({ operator, row, offer, reload }: { operator: string; row: Detail; offer: Intervention; reload: () => void }) {
+function Review({ operator, row, offer, reload }: { operator: string; row: Detail; offer: Intervention; reload: (restart: boolean) => void }) {
   const { t } = useTranslation(["platformHelpdesk", "common"]);
   const client = useQueryClient();
   const mounted = useMountedRef();
@@ -92,7 +97,7 @@ function Review({ operator, row, offer, reload }: { operator: string; row: Detai
 
   async function refresh() {
     await client.invalidateQueries({ queryKey: platformHelpdeskQueryRoot });
-    if (mounted.current) reload();
+    if (mounted.current) reload(blocked);
   }
 
   async function confirm() {
