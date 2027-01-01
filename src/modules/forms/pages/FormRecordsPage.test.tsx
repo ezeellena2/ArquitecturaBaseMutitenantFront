@@ -168,6 +168,37 @@ beforeEach(() => {
 });
 
 describe("FormRecordsPage (E15 · F3)", () => {
+  it.each([false, true])("filtra dos estados y conserva la selección al volver del selector, teléfono %s", async (phone) => {
+    const restore = phone ? asPhone() : () => undefined;
+    const searches: SearchFormRecordsRequest[] = [];
+    const api = `/api/organization/forms/${formId}/records`;
+    server.use(
+      http.get(api + "/columns", () => HttpResponse.json({ ...columnsResponse, approvals: true })),
+      http.post(api + "/search", async ({ request }) => {
+        searches.push(await request.json() as SearchFormRecordsRequest);
+        return HttpResponse.json(makeRows(false));
+      }),
+      http.post("/api/organization/forms/documents/facets", () => HttpResponse.json({ total: 0, states: [], companies: [], forms: [] })),
+    );
+    try {
+      const { user, router } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+      await screen.findByText("VIS-000130");
+      if (phone) await user.click(screen.getByRole("button", { name: "Filtros de respuestas" }));
+      const filters = phone ? screen.getByRole("dialog", { name: "Filtros" }) : screen.getByRole("search");
+      await user.click(within(filters).getByRole("button", { name: /^Estado(?: Todos los estados)?$/ }));
+      await user.click(await screen.findByRole("option", { name: "Por aprobar" }));
+      await user.click(screen.getByRole("option", { name: "Aprobada" }));
+      await waitFor(() => expect(searches.at(-1)?.filters?.state).toEqual(["Approved", "PendingApproval"]));
+      await user.keyboard("{Escape}");
+      if (phone) await user.click(screen.getByRole("button", { name: "Volver" }));
+      await user.click(await screen.findByRole("button", { name: "Quitar Estado: Por aprobar" }));
+      await waitFor(() => expect(searches.at(-1)?.filters?.state).toEqual(["Approved"]));
+      expect(router.state.location.search).toBe("");
+    } finally {
+      restore();
+    }
+  });
+
   it("muestra la baja de las columnas y conserva la versión del historial al cambiar de idioma", async () => {
     const api = `/api/organization/forms/${formId}/records`;
     server.use(

@@ -37,7 +37,6 @@ import {
   buildRecordCompanyFilter,
   buildRecordFilterChips,
   buildRecordFilterDimensions,
-  selectedFilterLabel,
 } from "../lib/recordFilterChips";
 import { useFolderBreadcrumb, type FolderRouteState } from "../lib/folderNavigation";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
@@ -188,11 +187,12 @@ function FormRecordsView({ me, activeTab, folder, entryPanelOpen, onOpenEntryPan
   const cached = cachedFormSummary(queryClient, id, scope);
 
   const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
+  const [activeFacet, setActiveFacet] = useState<string>();
   const [companyOptionsOpen, setCompanyOptionsOpen] = useState(false);
   // «Exportar a Excel» abierto, con a quién vuelve el foco: el ⋮ de la banda en el teléfono, que se va con su hoja.
   const [exportOpener, setExportOpener] = useState<{ readonly returnFocusTo: HTMLElement | null } | null>(null);
 
-  const data = useFormRecordsData({ scopeKey, formId: id, view, activeTab, filtersMenuOpen, companyOptionsOpen });
+  const data = useFormRecordsData({ scopeKey, formId: id, view, activeTab, filtersMenuOpen, companyOptionsOpen, activeFacet });
   const { columnsQuery, dynamicColumns, activeVersionNumber, facetsMap, searchQuery, settledPage } = data;
   const savedNavigationRequest = { ...data.apiSort, filters: view.apiFilters };
   const savedNavigation = useQuery({
@@ -288,6 +288,7 @@ function FormRecordsView({ me, activeTab, folder, entryPanelOpen, onOpenEntryPan
       facetsError={data.facetsQuery.isError}
       chips={chips}
       onFiltersMenuOpenChange={setFiltersMenuOpen}
+      onActiveFacet={setActiveFacet}
       trailing={trailing}
       sort={sort}
     />
@@ -353,7 +354,7 @@ function FormRecordsView({ me, activeTab, folder, entryPanelOpen, onOpenEntryPan
   const exportFilterLabels = [
     ...(unresolvedOnly ? [t("forms:approval.unresolved")] : []),
     ...(appliedSearch ? [`${t("forms:records.filters.search")}: ${appliedSearch}`] : []),
-    ...(companyFilter.active ? [`${companyFilter.label}: ${selectedFilterLabel(companyFilter)}`] : []),
+    ...(companyFilter.selectedOptions ?? []).map((item) => `${companyFilter.label}: ${item.label}`),
     ...chips.map((chip) => chip.label),
   ];
   // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).

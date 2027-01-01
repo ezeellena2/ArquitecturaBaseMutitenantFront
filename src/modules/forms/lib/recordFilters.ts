@@ -243,16 +243,21 @@ export function buildFormRecordFilters(input: {
   const validConditions = input.conditions
     .filter(isActiveRecordCondition)
     .slice(0, maxRecordConditions)
-    .map((cond) => isRecordPresenceOperator(cond.operator) ? { ...cond, values: [] } : cond);
+    .map((cond) => {
+      if (isRecordPresenceOperator(cond.operator)) return { ...cond, values: [] };
+      if (cond.operator === "in" || cond.operator === "anyOf") return { ...cond, values: [...(cond.values ?? [])].sort() };
+      return cond;
+    });
 
   const filters: FormRecordFiltersRequest = {
     ...(trimmedSearch ? { search: trimmedSearch } : {}),
-    ...(input.companies.length > 0 ? { companies: [...input.companies] } : {}),
-    ...(input.respondents.length > 0 ? { respondents: [...input.respondents] } : {}),
-    ...(input.channels?.length ? { channel: [...input.channels] } : {}),
-    ...(input.states?.length ? { state: [...input.states] } : {}),
+    ...(input.companies.length > 0 ? { companies: [...input.companies].sort() } : {}),
+    ...(input.respondents.length > 0 ? { respondents: [...input.respondents].sort((a, b) =>
+      encodeRespondentOption(a).localeCompare(encodeRespondentOption(b))) } : {}),
+    ...(input.channels?.length ? { channel: [...input.channels].sort() } : {}),
+    ...(input.states?.length ? { state: [...input.states].sort() } : {}),
     ...(input.unresolvedOnly ? { unresolvedActions: true } : {}),
-    ...(input.versions.length > 0 ? { versions: [...input.versions] } : {}),
+    ...(input.versions.length > 0 ? { versions: [...input.versions].sort((a, b) => b - a) } : {}),
     ...(input.received ? { received: input.received } : {}),
     ...(validConditions.length > 0 ? { conditions: validConditions } : {}),
   };
