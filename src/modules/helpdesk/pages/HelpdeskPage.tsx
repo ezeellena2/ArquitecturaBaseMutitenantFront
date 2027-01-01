@@ -1,4 +1,4 @@
-import { LockKeyhole, MessageCircle, Plus } from "lucide-react";
+import { LockKeyhole, MessageCircle, Monitor, Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
@@ -30,16 +30,25 @@ import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { Surface } from "@/shared/ui/Surface";
 import { helpdeskAccess, readAllAccess, requestAccess } from "../access";
 import { fetchHelpdeskRequests, helpdeskQueryRoot, helpdeskUserOptions } from "../api/helpdesk";
-import type { HelpdeskQuery, HelpdeskRequestListItemResponse } from "../api/types";
+import { failureSummary } from "../api/incidents";
+import type { HelpdeskQuery, HelpdeskRequestListItemResponse as RequestRow } from "../api/types";
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
 import { RequestPanel } from "../components/RequestPanel";
+import { SystemFailurePanel } from "../components/SystemFailurePanel";
 import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
 import { helpdeskPath, newRequestPath, requestPath } from "../paths";
 
 const filterKeys = ["type", "status", "from", "to", "requestedByUserId"] as const;
 // K2 cuenta Míos antes de filtrar. El valor siguiente al corte indica que quedan más pedidos.
 const exactUnseenLimit = 1_000;
-type RequestRow = HelpdeskRequestListItemResponse;
+
+function detailTarget(search: string, incident: boolean) {
+  const params = new URLSearchParams(search);
+  if (!incident && !params.has("incident")) return search;
+  if (incident) params.set("incident", "1");
+  else params.delete("incident");
+  return params.size ? "?" + params.toString() : "";
+}
 
 /** El alcance se decide con los permisos de la sesión. La dirección solo elige entre las vistas habilitadas. */
 export function HelpdeskPage({ me }: ModuleContentProps) {
@@ -116,11 +125,20 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   });
   const filtered = controls.some(control => control.active) || !!term || chips.length > 0;
   // Si dos tandas se solapan, conservá el lugar de la primera aparición y el dato más reciente.
-  const rows = data ? [...new Map(result.items.map(row => [row.id, row])).values()] : [];
+  const rows = data ? [...new Map(result.items.map(row => [row.id, row])).values()].flatMap((row: RequestRow): RequestRow[] => {
+    if (row.systemFailure == null) return [row];
+    if (!all) return [];
+    const parsed = failureSummary.safeParse(row.systemFailure);
+    if (!parsed.success) return [];
+    const failure = parsed.data;
+    return [{ id: row.id, systemFailure: failure, title: t("systemFailure.message"), type: row.type,
+      createdAtUtc: failure.occurredAtUtc, statusChangedAtUtc: failure.occurredAtUtc, status: failure.status,
+      number: failure.reference, requestedBy: t("systemFailure.source"), isPrivate: false, unseen: false }];
+  }) : [];
   const repeated = repeatedNames(rows, row => row.title);
   function identity(row: RequestRow) {
-    const Icon = row.isPrivate ? LockKeyhole : MessageCircle;
-    const reference = repeated(row) ? row.number ?? format.formatDateTime(row.createdAtUtc) : null;
+    const Icon = row.systemFailure ? Monitor : row.isPrivate ? LockKeyhole : MessageCircle;
+    const reference = row.systemFailure?.reference ?? (repeated(row) ? row.number ?? format.formatDateTime(row.createdAtUtc) : null);
     return <CompactIdentity id={row.id}
       leading={<span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--marca-t)] text-[var(--marca-tx)]">
         <Icon className="size-4" aria-hidden="true" />
@@ -131,7 +149,7 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
         {!all && "unseen" in row && row.unseen === true &&
           <span className="text-xs font-semibold text-[var(--marca-tx)]">{t("conversation.unseen")}</span>}
       </>}
-      onOpen={() => void navigate(requestPath(row.id) + search, { state: origin(row.id), replace: !!id, preventScrollReset: true })} />;
+      onOpen={() => void navigate(requestPath(row.id) + detailTarget(search, !!row.systemFailure), { state: origin(row.id), replace: !!id, preventScrollReset: true })} />;
   }
   const status = (row: RequestRow) => <RequestStatus status={row.status} />;
   const columns: Column<RequestRow>[] = [
@@ -142,9 +160,13 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
     ] : []),
     { id: "status", header: t("state"), type: "custom", cell: status, className: "w-[24%]" },
   ];
-  const back = { to: helpdeskPath + search, label: t("back"), state: { focusOrigin: { ...origin(id ?? "").listOrigin, path: helpdeskPath } } };
-  const panel = id && <RequestPanel key={id} id={id} backTo={back}
-    onClose={() => void navigate(back.to, { state: back.state, replace: true, preventScrollReset: true })} />;
+  const back = { to: helpdeskPath + detailTarget(search, false), label: t("back"),
+    state: { focusOrigin: { ...origin(id ?? "").listOrigin, path: helpdeskPath } } };
+  const close = () => void navigate(back.to, { state: back.state, replace: true, preventScrollReset: true });
+  const incident = new URLSearchParams(search).has("incident");
+  const panel = id && (incident
+    ? all && <SystemFailurePanel key={id} id={id} backTo={back} onClose={close} />
+    : <RequestPanel key={id} id={id} backTo={back} onClose={close} />);
   if (phone && panel) return panel;
   const create = canCreate && <Button asChild variant="outline" className="min-h-11 shrink-0 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">
     <Link to={newRequestPath} state={origin("")}>{!phone && <Plus aria-hidden="true" />}{t("create")}</Link>
