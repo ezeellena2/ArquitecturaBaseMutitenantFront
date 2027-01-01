@@ -106,6 +106,8 @@ const forbiddenInPublicEntry = [
   "areas/personal/home/pages/PersonalHomePage.tsx",
   "areas/platform/home/pages/PlatformHomePage.tsx",
   "areas/business/users/components/InviteUserDialog.tsx",
+  "areas/public/errors/pages/OtherAccessPage.tsx",
+  "shared/ui/PickerInline.tsx",
 ];
 
 describe("arranque público liviano (KAN-91)", () => {
