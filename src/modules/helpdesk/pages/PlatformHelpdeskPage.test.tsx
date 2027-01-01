@@ -297,7 +297,8 @@ describe("Topes de Soporte", () => {
 
   it("S6 · editar un tope visible no reenvía un límite de incidentes que no se revisó", async () => {
     const put = vi.fn();
-    const current = { ...limits, confirmationDays: 12, dailyIncidentLimit: 27 };
+    const current = { ...limits, confirmationDays: 12, dailyIncidentLimit: 27,
+      videoMaxDurationSeconds: 180, videoMaxBytes: 3145728, videoGrantsPerHour: 13 };
     server.use(http.get(settings, () => HttpResponse.json(current)),
       http.put(settings, async ({ request }) => {
         put(await request.json());
@@ -308,6 +309,9 @@ describe("Topes de Soporte", () => {
     await submitReason(user);
     await waitFor(() => expect(put).toHaveBeenCalledOnce());
     expect(put.mock.calls[0][0]).not.toHaveProperty("dailyIncidentLimit");
+    expect(put.mock.calls[0][0]).not.toHaveProperty("videoMaxDurationSeconds");
+    expect(put.mock.calls[0][0]).not.toHaveProperty("videoMaxBytes");
+    expect(put.mock.calls[0][0]).not.toHaveProperty("videoGrantsPerHour");
     expect(put.mock.calls[0][0]).toMatchObject({ requestsPerHour: 11, version: 41, reason: "Ajuste de prueba" });
   });
 
