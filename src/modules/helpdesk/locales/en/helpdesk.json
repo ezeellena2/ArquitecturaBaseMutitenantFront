@@ -2,12 +2,17 @@
   "title": "Support",
   "platformPermissionArea": "Platform support",
   "platformPermissions": {
+    "platform.helpdesk.manage": {
+      "name": "Manage Jira deliveries",
+      "description": "Link a request to a Jira match or resume a stopped delivery. Includes viewing the Support inbox."
+    },
     "platform.helpdesk.read": {
       "name": "View the Support inbox",
       "description": "View requests and screenshots from organizations, including private requests."
     }
   },
   "settings": "Support settings",
+  "preferences": "Notification preferences",
   "report": "Report a problem",
   "created": "We received your request. Its number will be added automatically. You don’t need to send it again.",
   "close": "Close"

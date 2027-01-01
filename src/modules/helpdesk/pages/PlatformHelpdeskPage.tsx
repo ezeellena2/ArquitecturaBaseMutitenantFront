@@ -1,6 +1,6 @@
 import { CircleHelp, ExternalLink, LockKeyhole } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useState, type ReactNode } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { z } from "zod";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -26,12 +26,15 @@ import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
+import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { Surface } from "@/shared/ui/Surface";
 import { platformHelpdeskAccess } from "../access";
 import { fetchPlatformHelpdeskRequests, platformHelpdeskOrganizations, platformHelpdeskQueryRoot } from "../api/helpdesk";
 import type { PlatformHelpdeskQuery, PlatformHelpdeskRequestDetailResponse, PlatformHelpdeskRequestResponse as Ticket } from "../api/types";
+import { incidentSearch, PlatformIncidents } from "../components/PlatformIncidents";
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
+import { JiraIntervention } from "../components/JiraIntervention";
 import { RequestPanel } from "../components/RequestPanel";
 import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
 import { platformHelpdeskPath, platformRequestPath } from "../paths";
@@ -54,20 +57,38 @@ function DeliveryDetails({ row }: { row: PlatformHelpdeskRequestDetailResponse }
     <p className="text-sm font-semibold wrap-anywhere">{row.organizationName}</p>
     {row.request.isPrivate && <Banner>{t("privacy")}</Banner>}
     {row.deliveryState === "Delivered"
-      ? canOpen && <Button asChild><a href={url.href} rel="noopener noreferrer" target="_blank">
+      ? canOpen && <><Button asChild><a href={url.href} rel="noopener noreferrer" target="_blank">
         {row.request.number ? t("open", { number: row.request.number }) : t("openJira")}<ExternalLink aria-hidden="true" />
       </a></Button>
+        <p className="rounded-xl bg-[var(--marca-t)] p-4 text-sm text-[var(--marca-tx)]">
+          <Trans t={t} i18nKey="intervention.comment" components={{ tag: <strong /> }} />
+        </p></>
       : <Banner tone="warning">{t(`deliveryInfo.${row.deliveryState}`)}</Banner>}
+    {(row.deliveryState === "Stopped" || row.deliveryState === "Uncertain") && <JiraIntervention row={row} />}
   </>;
 }
 
 /** Plat-SO-Pedidos. La consulta central no abre ni precarga los pedidos o capturas de cada organización. */
 export function PlatformHelpdeskPage({ me }: ModuleContentProps) {
+  const { t } = useTranslation("platformHelpdesk");
+  const { search } = useLocation();
+  const navigate = useNavigate();
   if (platformHelpdeskAccess(me) !== "allowed") return null;
-  return <Inbox key={me.id} operator={me.id} canListOrganizations={me.effectivePermissions.platform.includes("platform.tenants.read")} />;
+  const incidents = new URLSearchParams(search).get("view") === "incidents";
+  const selector = <div className="max-md:mx-3 max-md:mt-3">
+    <SegmentedControl aria-label={t("inbox")} options={[
+      { key: "requests", label: t("tickets"), pressed: !incidents,
+        onSelect: () => { if (incidents) void navigate(platformHelpdeskPath); } },
+      { key: "incidents", label: t("incidents.title"), pressed: incidents,
+        onSelect: () => { if (!incidents) void navigate(platformHelpdeskPath + incidentSearch); } },
+    ]} />
+  </div>;
+  return incidents ? <PlatformIncidents key={me.id} operator={me.id} selector={selector} />
+    : <Inbox key={me.id} operator={me.id} selector={selector}
+      canListOrganizations={me.effectivePermissions.platform.includes("platform.tenants.read")} />;
 }
 
-function Inbox({ operator, canListOrganizations }: { operator: string; canListOrganizations: boolean }) {
+function Inbox({ operator, canListOrganizations, selector }: { operator: string; canListOrganizations: boolean; selector: ReactNode }) {
   const { t } = useTranslation(["platformHelpdesk", "common", "helpdeskRequests"]);
   const { phone } = useAppChrome();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
@@ -162,6 +183,7 @@ function Inbox({ operator, canListOrganizations }: { operator: string; canListOr
   return <>
     <Page title={t("title")} summary={summary} cover={{ leading: <CircleHelp className="size-5" /> }} phoneBody="flush">
       <div className="flex flex-col gap-3 md:gap-3.5">
+        {selector}
         <FilterBar screen={t("title")} label={t("filters.label")} phoneTools="compact"
           searchLabel={t("filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
           filters={choices} clearLabel={t("common:actions.clear")} onClear={filters.clear}

@@ -19,4 +19,5 @@ function operatorGuard(permission: string, configure = false): ModuleGuard {
       && (!configure || me.moduleCapabilities.some(item => item.key === "helpdesk" && item.available && item.canConfigure)) ? "allowed" : "forbidden";
 }
 export const platformHelpdeskAccess = operatorGuard("platform.helpdesk.read");
+export const manageDeliveryAccess = operatorGuard("platform.helpdesk.manage");
 export const platformSettingsAccess = operatorGuard("platform.settings.manage", true);

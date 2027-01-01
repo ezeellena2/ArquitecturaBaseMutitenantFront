@@ -2,12 +2,17 @@
   "title": "Soporte",
   "platformPermissionArea": "Soporte de Plataforma",
   "platformPermissions": {
+    "platform.helpdesk.manage": {
+      "name": "Gestionar entregas a Jira",
+      "description": "Vincular un pedido a una coincidencia de Jira o reanudar un envío frenado. Incluye ver la bandeja de Soporte."
+    },
     "platform.helpdesk.read": {
       "name": "Ver la bandeja de Soporte",
       "description": "Ver los pedidos de las organizaciones y sus capturas, incluidos los pedidos privados."
     }
   },
   "settings": "Configuración de Soporte",
+  "preferences": "Preferencias de avisos",
   "report": "Reportar el problema",
   "created": "Ya lo tenemos. El número se agrega solo. No hace falta mandarlo de nuevo.",
   "close": "Cerrar"

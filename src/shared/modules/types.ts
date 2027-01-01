@@ -249,7 +249,7 @@ export interface ModuleRegistration {
   catalogIcon?: IconComponent;
   organizationUi?: { nameKey: string; guard: ModuleGuard; Content: ComponentType<ModuleOrganizationUiProps> };
   /** Acciones en la banda de pantallas del núcleo, por pantalla. */
-  pageActions?: { readonly users?: readonly ModulePageAction[] };
+  pageActions?: Partial<Record<"users" | "notifications", readonly ModulePageAction[]>>;
   /** Las pestañas que el módulo suma a la ficha de un usuario («Datos», E16), después de «Acceso». */
   userDetailTabs?: readonly ModuleUserDetailTab[];
   /** Lo que el módulo suma al Inicio de la organización: sus tarjetas y sus tipos de «Para resolver». */
