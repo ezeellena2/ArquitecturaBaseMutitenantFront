@@ -175,9 +175,9 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
   return <>
     <Page title={t("settings.title")} summary={t("settings.summary")} cover={cover}
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
-      actions={<>
-        <Button type="button" variant="outline" disabled={checking || !isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
-        <Button type="submit" form="support-limits" disabled={checking || !isDirty} pending={save.isPending}>{t("settings.review")}</Button>
+      actions={!checking && <>
+        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
+        <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
       {checking && <FormSkeleton zones={3} />}
       <form id="support-limits" noValidate aria-label={t("settings.title")} className={checking ? "hidden" : "flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"}

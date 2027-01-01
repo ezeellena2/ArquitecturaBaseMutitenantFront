@@ -89,6 +89,36 @@ describe("Clasificación con IA a cargo de Plataforma", () => {
     } finally { restore(); }
   });
 
+  it.each([390, 1440])("retira las acciones del pie al releer el permiso y las recupera sin guardar a %i", async width => {
+    onTestFinished(atWidth(width));
+    const { user, put } = open();
+    const field = await screen.findByRole("textbox", { name: "Pedidos por hora" });
+    await user.clear(field);
+    await user.type(field, "11");
+    const reviewButton = review();
+    const discardButton = screen.getByRole("button", { name: "Descartar cambios" });
+    expect(reviewButton).toBeEnabled();
+    expect(discardButton).toBeEnabled();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    server.use(http.get("/api/me", async () => {
+      await pending;
+      return HttpResponse.json(identity(true));
+    }));
+    try {
+      fireEvent(document, new Event("visibilitychange"));
+      await waitFor(() => expect(reviewButton).not.toBeInTheDocument());
+      expect(discardButton).not.toBeInTheDocument();
+      expect(put).not.toHaveBeenCalled();
+    } finally { release(); }
+    expect(await screen.findByRole("button", { name: "Revisar cambios" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Descartar cambios" })).toBeEnabled();
+    expect(screen.getByRole("textbox", { name: "Pedidos por hora" })).toHaveValue("11");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(put).not.toHaveBeenCalled();
+  });
+
   it("no ofrece guardar al revocar el permiso durante la revisión", async () => {
     const { user, put, queryClient } = open();
     await enterBoth(user);
