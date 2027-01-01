@@ -1,7 +1,7 @@
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { changeCulture, configureI18n } from "@/shared/i18n";
@@ -10,6 +10,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { atWidth } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { helpdeskSettingsQueryKey } from "../api/helpdesk";
 import { platformHelpdeskSettingsPath } from "../paths";
 
 const path = "/api/platform/helpdesk/settings";
@@ -94,6 +95,80 @@ describe("Clasificación con IA a cargo de Plataforma", () => {
     act(() => { queryClient.setQueryData(currentUserQueryKey, identity(false)); });
     await waitFor(() => expect(screen.queryByRole("textbox", { name: "Diario" })).toBeNull());
     expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it.each([390, 1440])("revalidación al volver a %i: bloquea el clic y descarta el permiso anterior si otra cuenta retira gestión", async width => {
+    onTestFinished(atWidth(width));
+    const { user, put, queryClient } = open();
+    const dialog = await enterBoth(user);
+    await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "En revisión");
+    const save = dialog.getByRole("button", { name: "Guardar cambios" });
+    expect(save).toBeEnabled();
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const previous = vi.fn(async () => {
+      await pending;
+      return HttpResponse.json(identity(true));
+    });
+    server.use(http.get("/api/me", previous));
+    try {
+      act(() => {
+        window.dispatchEvent(new Event("focus"));
+        save.click();
+      });
+      await waitFor(() => expect(previous).toHaveBeenCalledOnce());
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(put).not.toHaveBeenCalled();
+      server.use(http.get("/api/me", () => HttpResponse.json(identity(false))));
+      fireEvent(document, new Event("visibilitychange"));
+      expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    } finally { release(); }
+    await waitFor(() => expect(queryClient.getQueryData(helpdeskSettingsQueryKey)).toBeUndefined());
+    expect(screen.queryByText("Presupuesto diario")).toBeNull();
+    expect(screen.queryByLabelText("Diario")).toBeNull();
+    expect(screen.queryByDisplayValue("En revisión")).toBeNull();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it("revalidación al volver: conserva cambios y motivo si sigue autorizado, sin guardar hasta confirmar", async () => {
+    const { user, put } = open();
+    const dialog = await enterBoth(user);
+    await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "Borrador");
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    server.use(http.get("/api/me", async () => {
+      await pending;
+      return HttpResponse.json(identity(true));
+    }));
+    fireEvent(document, new Event("visibilitychange"));
+    try {
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(put).not.toHaveBeenCalled();
+    } finally { release(); }
+    const restored = within(await screen.findByRole("dialog", { name: "¿Guardar estos topes?" }));
+    expect(restored.getByRole("textbox", { name: "Motivo" })).toHaveValue("Borrador");
+    await user.click(restored.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put).toHaveBeenCalledOnce());
+    expect(put).toHaveBeenCalledWith(expect.objectContaining({
+      reason: "Borrador", dailyClassificationBudget: money(0), monthlyClassificationBudget: money(1), version: 41,
+    }));
+  });
+
+  it("revalidación de lectura: no entrega un 200 de ajustes autorizado antes del retiro", async () => {
+    const { queryClient, put } = open();
+    const delivered = vi.fn();
+    onTestFinished(queryClient.getQueryCache().subscribe(event => {
+      if (event.type === "updated" && event.action.type === "success" &&
+        event.query.queryKey === helpdeskSettingsQueryKey) delivered();
+    }));
+    server.use(http.get(path, () => {
+      server.use(http.get("/api/me", () => HttpResponse.json(identity(false))));
+      return HttpResponse.json(data);
+    }));
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(delivered).not.toHaveBeenCalled();
+    expect(screen.queryByLabelText("Diario")).toBeNull();
     expect(put).not.toHaveBeenCalled();
   });
 

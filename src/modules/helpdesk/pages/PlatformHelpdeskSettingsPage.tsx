@@ -1,10 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal, Video } from "lucide-react";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { sessionSignal } from "@/auth/sessionScope";
+import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { isReauthenticationCancelled } from "@/shared/api/recentAuthentication";
+import type { MeResponse } from "@/shared/api/types";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -51,22 +54,55 @@ const cover = { leading: <SlidersHorizontal className="size-5" /> };
 export function PlatformHelpdeskSettingsPage({ me }: ModuleContentProps) {
   const allowed = platformSettingsAccess(me) === "allowed";
   const { t } = useTranslation("platformHelpdesk");
+  const client = useQueryClient();
+  const { refetch: refreshProfile, fetchStatus } = useCurrentUser();
+  useEffect(() => {
+    if (!allowed) return;
+    const check = () => {
+      if (document.visibilityState === "visible") void refreshProfile();
+    };
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [allowed, refreshProfile]);
+  // Un clic puede llegar después de recuperar el foco, antes de que React cierre la revisión.
+  function canManage() {
+    const current = client.getQueryState<MeResponse>(currentUserQueryKey);
+    return current?.status === "success" && current.fetchStatus === "idle" &&
+      current.data?.id === me.id && platformSettingsAccess(current.data) === "allowed";
+  }
   const query = useQuery({
     queryKey: helpdeskSettingsQueryKey,
-    queryFn: ({ signal }) => fetchHelpdeskSettings(signal),
-    enabled: allowed,
+    queryFn: async ({ signal }) => {
+      const scope = AbortSignal.any([signal, sessionSignal()]);
+      const settings = await fetchHelpdeskSettings(scope);
+      scope.throwIfAborted();
+      // El 200 puede haber salido antes de una revocación. Esperar también la comprobación más nueva al volver.
+      const profile = await refreshProfile();
+      if (profile.isFetching && !scope.aborted) await refreshProfile({ cancelRefetch: false });
+      scope.throwIfAborted();
+      if (!canManage()) throw new DOMException("", "AbortError");
+      return settings;
+    },
+    enabled: allowed, gcTime: 0, refetchOnWindowFocus: false,
     meta: { silent: true, blocksView: true },
   });
   if (!allowed) return null;
   if (!query.data && query.isError) return <LoadErrorPage screen={t("settings.title")} failure={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return <Page title={t("settings.title")} cover={cover} phoneBody="gray"><FormSkeleton zones={3} /></Page>;
-  return <LimitsEditor key={me.id} read={query.data} refresh={async () => {
+  return <LimitsEditor key={me.id} read={query.data} checking={fetchStatus !== "idle"} canManage={canManage} refresh={async () => {
     const result = await query.refetch();
     return result.isSuccess ? result.data : undefined;
   }} />;
 }
 
-function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refresh: () => Promise<HelpdeskSettingsResponse | undefined> }) {
+function LimitsEditor({ read, refresh, checking, canManage }: {
+  read: HelpdeskSettingsResponse; refresh: () => Promise<HelpdeskSettingsResponse | undefined>;
+  checking: boolean; canManage: () => boolean;
+}) {
   const { t } = useTranslation(["platformHelpdesk", "common"]);
   const format = useFormat();
   const client = useQueryClient();
@@ -117,7 +153,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   });
   const label = (key: Limit) => t(`settings.labels.${key}`);
   function reviewDraft(values: Draft) {
-    if (!edit.canAct() || !isDirty || save.isPending) return;
+    if (!edit.canAct() || !canManage() || !isDirty || save.isPending) return;
     let first: Limit | undefined;
     for (const key of keys) {
       const { min, max } = range(key);
@@ -140,10 +176,11 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
     <Page title={t("settings.title")} summary={t("settings.summary")} cover={cover}
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
       actions={<>
-        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
-        <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
+        <Button type="button" variant="outline" disabled={checking || !isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
+        <Button type="submit" form="support-limits" disabled={checking || !isDirty} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
-      <form id="support-limits" noValidate aria-label={t("settings.title")} className="flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"
+      {checking && <FormSkeleton zones={3} />}
+      <form id="support-limits" noValidate aria-label={t("settings.title")} className={checking ? "hidden" : "flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"}
         onSubmit={form.handleSubmit(reviewDraft)}>
         {visible.map(({ title, icon: Icon, fields }) => <Fragment key={title}><Section title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
           <div className="@container">
@@ -171,11 +208,11 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
         {title === "requests" && budget.section}</Fragment>)}
       </form>
     </Page>
-    <ConfirmDialog open={!!review && !edit.isBlocked} onOpenChange={open => { if (!open) { setReview(undefined); setReason(""); } }}
+    <ConfirmDialog open={!!review && !checking && !edit.isBlocked} onOpenChange={open => { if (!open) { setReview(undefined); setReason(""); } }}
       title={t("settings.confirm")} description={t(changesIncidents ? "settings.incidentScope" : "settings.scope")} confirmLabel={t("settings.save")}
       confirmDisabled={!reason.trim()} pending={save.isPending} pendingLabel={t("common:states.saving")}
       onConfirm={() => {
-        if (!review || !reason.trim() || !edit.canAct() || save.isPending) return;
+        if (!review || !reason.trim() || !edit.canAct() || !canManage() || save.isPending) return;
         const values: UpdateHelpdeskSettingsHttpRequest = { ...review, version, reason: reason.trim() };
         for (const key of ["dailyIncidentLimit", "videoMaxBytes", "videoMaxDurationSeconds", "videoGrantsPerHour"] as const) {
           if (!changed.includes(key)) delete values[key];
