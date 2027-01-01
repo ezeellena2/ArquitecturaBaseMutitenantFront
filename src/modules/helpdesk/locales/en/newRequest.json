@@ -59,6 +59,8 @@
   "privateAudience": "Only you, support and people who can see everyone’s requests can see the request and its files.",
   "sharedAudience": "Coworkers with the link can see the request and its files while it’s open. Support and people who can see everyone’s requests can also see them after it closes.",
   "recipient": "What support receives",
+  "sortedBy": "Sorted by",
+  "appAi": "The app’s AI",
   "includes": "Support receives your request, attached files and these details. The app adds its version when you send it.",
   "organization": "Organization",
   "requester": "Requested by",

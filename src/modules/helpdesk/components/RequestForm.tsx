@@ -221,6 +221,8 @@ function RequestDraft({ me, limits, placeholder, video, recording, recordingHost
       ...(screen ? [{ key: "screen", label: t("screen"), value: screen }] : []),
       ...(screenPath ? [{ key: "path", label: t("path"), value: screenPath }] : []),
       ...(lastTraceId ? [{ key: "code", label: t("code"), value: t("included") }] : []),
+      ...(limits.classifies === true
+        ? [{ key: "classification", label: t("sortedBy"), value: t("appAi") }] : []),
     ]} />
     <SectionFields><p className="text-sm">{t("immutable")}</p></SectionFields>
   </Section>;

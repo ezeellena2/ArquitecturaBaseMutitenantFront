@@ -59,6 +59,8 @@
   "privateAudience": "Solo vos, soporte y quienes pueden ver los pedidos de todos ven el pedido y sus archivos.",
   "sharedAudience": "Tus compañeros con el enlace pueden ver el pedido y sus archivos mientras esté abierto. Soporte y quienes pueden ver los pedidos de todos también pueden verlos después.",
   "recipient": "Lo que recibe soporte",
+  "sortedBy": "Lo ordena",
+  "appAi": "La IA de la app",
   "includes": "Soporte recibe el pedido, los archivos adjuntos y estos datos. La aplicación agrega su versión al enviar.",
   "organization": "Organización",
   "requester": "Lo pidió",
