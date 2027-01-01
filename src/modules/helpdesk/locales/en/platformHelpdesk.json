@@ -92,6 +92,28 @@
     "Uncertain": "Delivery to Jira has not been confirmed yet.",
     "Stopped": "Delivery to Jira has stopped."
   },
+  "classification": {
+    "title": "AI classification",
+    "help": "Platform pays through its own OpenRouter connection. Organization keys, balances and quotas are never used. Monthly usage carries over when a new day starts in the same month.",
+    "owner": "Platform budget",
+    "source": "Uses the main OpenRouter connection.",
+    "dailyClassificationBudget": "Daily",
+    "monthlyClassificationBudget": "Monthly",
+    "review": {
+      "dailyClassificationBudget": "Daily budget",
+      "monthlyClassificationBudget": "Monthly budget"
+    },
+    "unset": "Not set",
+    "dirty": "Unsaved",
+    "zero": "Zero",
+    "set": "Limits set",
+    "hint": "If either budget is insufficient, the request is received once without classification.",
+    "off": "If either limit is missing or zero, requests are received without classification.",
+    "tooLarge": "Enter an amount below {{max}}.",
+    "invalid": "Enter an amount of zero or more.",
+    "missing": "Fill in both amounts. Enter zero to pause classification.",
+    "change": "{{before}} → {{after}}"
+  },
   "settings": {
     "title": "Support settings",
     "summary": "Limits for every organization",

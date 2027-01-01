@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
@@ -25,6 +25,7 @@ import { Textarea } from "@/shared/ui/textarea";
 import { platformSettingsAccess } from "../access";
 import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings } from "../api/helpdesk";
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
+import { toDraft, useClassificationBudget, type Draft } from "./useClassificationBudget";
 
 const groups = [
   { title: "requests", icon: CircleHelp, fields: ["requestsPerHour", "dailyIncidentLimit"] },
@@ -33,17 +34,8 @@ const groups = [
   { title: "retention", icon: Clock, fields: ["closedRetentionDays", "inactiveRetentionDays"] },
 ] as const;
 type Limit = typeof groups[number]["fields"][number];
-type Draft = { [Key in keyof Pick<HelpdeskSettingsResponse, Limit>]: number | null };
 const bounds = validationConstraints.UpdateHelpdeskSettingsHttpRequest;
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
-
-// Solo pasan a revisión los controles de esta versión de la pantalla.
-function toDraft(data: HelpdeskSettingsResponse): Draft {
-  const { requestsPerHour, dailyIncidentLimit, maxCaptures, maxCaptureMegabytes,
-    closedRetentionDays, inactiveRetentionDays, confirmationDays } = data;
-  return { requestsPerHour, dailyIncidentLimit, maxCaptures, maxCaptureMegabytes,
-    closedRetentionDays, inactiveRetentionDays, confirmationDays };
-}
 
 /** Plat-SO-Limites. El permiso para configurar no implica acceso a la bandeja. */
 export function PlatformHelpdeskSettingsPage({ me }: ModuleContentProps) {
@@ -81,9 +73,11 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   const [reason, setReason] = useState("");
   const [failure, setFailure] = useState<unknown>(null);
   const [revision, setRevision] = useState(0);
-  const { isDirty } = form.formState;
+  const budget = useClassificationBudget(form, base, revision, !!review);
+  const isDirty = form.formState.isDirty || budget.dirty;
   function reset(values: HelpdeskSettingsResponse) {
     resetTo(values);
+    budget.reset();
     setBase(values);
     setRevision(current => current + 1);
     setFailure(null);
@@ -113,7 +107,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   });
   const label = (key: Limit) => t(`settings.labels.${key}`);
   function reviewDraft(values: Draft) {
-    if (!edit.canAct() || !isDirty || save.isPending) return;
+    if (!edit.canAct() || !isDirty || budget.blocked || save.isPending) return;
     let first: Limit | undefined;
     for (const key of keys) {
       const { minimum: min, maximum: max } = bounds[key];
@@ -137,11 +131,11 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
       actions={<>
         <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
-        <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
+        <Button type="submit" form="support-limits" disabled={!isDirty || budget.blocked} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
       <form id="support-limits" noValidate aria-label={t("settings.title")} className="flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"
         onSubmit={form.handleSubmit(reviewDraft)}>
-        {visible.map(({ title, icon: Icon, fields }) => <Section key={title} title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
+        {visible.map(({ title, icon: Icon, fields }) => <Fragment key={title}><Section title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
           <div className="@container">
             {fields.map(key => <Controller key={key} name={key} control={form.control} render={({ field, fieldState }) => {
               const { minimum: min, maximum: max } = bounds[key];
@@ -161,7 +155,8 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
               </div>;
             }} />)}
           </div>
-        </Section>)}
+        </Section>
+        {title === "requests" && budget.section}</Fragment>)}
       </form>
     </Page>
     <ConfirmDialog open={!!review && !edit.isBlocked} onOpenChange={open => { if (!open) { setReview(undefined); setReason(""); } }}
@@ -173,7 +168,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
         save.mutate({ ...values, ...(changesIncidents && { dailyIncidentLimit }), version, reason: reason.trim() });
       }}
       notice={review && <>
-        <DetailGrid layout="summary" aria-label={t("settings.review")} items={changed.flatMap(key => {
+        <DetailGrid layout="summary" aria-label={t("settings.review")} items={[...budget.summary(review), ...changed.flatMap(key => {
           const before = base[key];
           const after = review[key];
           if (before == null || after == null) return [];
@@ -181,7 +176,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
             before: format.formatInteger(before), after: format.formatInteger(after),
             unit: t(`settings.units.${key}`, { count: after }),
           }) }];
-        })} />
+        })]} />
         {changed.map(key => {
           const after = review[key];
           return (key === "closedRetentionDays" || key === "inactiveRetentionDays") && after != null && after < base[key]
