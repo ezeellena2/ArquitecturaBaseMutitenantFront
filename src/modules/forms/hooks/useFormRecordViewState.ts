@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router";
+import { sessionSignal } from "@/auth/sessionScope";
 import { defaultPageSize, isPageSize, type PageSize } from "@/shared/api/pageSizes";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
@@ -53,6 +54,7 @@ const emptyEntry: FormRecordMemoryEntry = {
 };
 
 let activeScope: string | null = null;
+let storeSession: AbortSignal | undefined;
 const store = new Map<string, FormRecordMemoryEntry>();
 const listeners = new Set<() => void>();
 
@@ -72,6 +74,13 @@ function entryKey(scopeKey: string, formId: string): string {
 }
 
 function ensureActiveScope(scopeKey: string): void {
+  // Al salir de la lista quedan filtros para «Volver». Si cambia la sesión, se retiran aunque en la otra nunca se abra esta vista.
+  const session = sessionSignal();
+  if (storeSession !== session) {
+    storeSession?.removeEventListener("abort", clearAllFormRecordStates);
+    storeSession = session;
+    session.addEventListener("abort", clearAllFormRecordStates, { once: true });
+  }
   if (activeScope !== null && activeScope !== scopeKey) {
     store.clear();
   }
@@ -104,6 +113,8 @@ export function clearFormRecordState(scopeKey: string, formId: string): void {
 
 /** Limpia todo el almacén en memoria (cambio de sesión/organización o pruebas). */
 export function clearAllFormRecordStates(): void {
+  storeSession?.removeEventListener("abort", clearAllFormRecordStates);
+  storeSession = undefined;
   activeScope = null;
   store.clear();
   notify();
@@ -353,6 +364,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string, unresol
   const hasAnyActiveFilter = hasActiveUserFilters || unresolvedOnly;
 
   return {
+    scopeKey,
     page: entry.page,
     pageSize: entry.pageSize,
     search: entry.search,

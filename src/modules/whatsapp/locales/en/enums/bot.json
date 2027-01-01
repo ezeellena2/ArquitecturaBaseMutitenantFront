@@ -1,7 +1,8 @@
 {
   "WhatsAppBotAction": {
     "Team": "Goes to a team",
-    "Reply": "Replies with a text"
+    "Reply": "Replies with a text",
+    "Support": "Opens Support"
   },
   "DayOfWeek": {
     "Monday": "Monday",

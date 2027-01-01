@@ -1206,6 +1206,9 @@ export const validationConstraints = {
     "pageSize": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "forms": {
+      "maxItems": 100
     }
   },
   "FormDocumentRowResponse": {
@@ -7119,7 +7122,8 @@ export const schemaEnums = {
   ],
   "WhatsAppBotAction": [
     "Team",
-    "Reply"
+    "Reply",
+    "Support"
   ],
   "WhatsAppBroadcastPauseReason": [
     "ChannelReconnectRequired",

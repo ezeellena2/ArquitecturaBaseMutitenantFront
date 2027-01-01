@@ -175,12 +175,81 @@ beforeEach(() => {
   sessionStorage.clear();
   server.use(
     http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })),
+    http.post("/api/organization/forms/documents/facets", () => HttpResponse.json({ total: 0, states: [], companies: [], forms: [] })),
     http.get(`/api/organization/forms/${formId}`, () => HttpResponse.json(publishedForm)),
     http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(columnsResponse)),
   );
 });
 
 describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
+  it("conserva dos valores de una pregunta en una condición, los cruza con empresa y permite quitar uno", async () => {
+    const searches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json(makeFacets())),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        searches.push(await request.json() as SearchFormRecordsRequest);
+        return HttpResponse.json(sampleRows);
+      }),
+    );
+    const { user, router } = mountForms(formsMember(["formrecords.read"]), `/org/formularios/${formId}/respuestas?sort=number`);
+    await screen.findByRole("link", { name: "VIS-000130" });
+    await user.click(screen.getByRole("button", { name: /^Empresa/ }));
+    await user.click(await screen.findByRole("option", { name: "Delta S.A." }));
+    if (screen.queryByRole("listbox")) await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: /^Filtros/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(dialog).getByRole("tab", { name: "Fallas" }));
+    await user.click(within(dialog).getByRole("button", { name: /Fallas/ }));
+    await user.click(await screen.findByRole("option", { name: "Ruido" }));
+    await user.click(screen.getByRole("option", { name: "Frío" }));
+    await waitFor(() => expect(searches.at(-1)?.filters).toEqual({
+      companies: [companyDelta],
+      conditions: [{ fieldId: fieldFaults, operator: "anyOf", values: ["opt-frio", "opt-ruido"] }],
+    }));
+    expect(router.state.location.search).toBe("?sort=number");
+    await user.keyboard("{Escape}{Escape}");
+    await user.click(await screen.findByRole("button", { name: "Quitar Fallas: Ruido" }));
+    await waitFor(() => expect(searches.at(-1)?.filters).toEqual({
+      companies: [companyDelta], conditions: [{ fieldId: fieldFaults, operator: "anyOf", values: ["opt-frio"] }],
+    }));
+    expect(screen.getByText("Fallas: Frío")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Limpiar todo" }));
+    await waitFor(() => expect(searches.at(-1)?.filters).toBeUndefined());
+  });
+
+  it("con más de cien preguntas entre versiones pide solo facetas acotadas y permite elegir la última", async () => {
+    const dimensions: string[][] = [];
+    const extra = Array.from({ length: 101 }, (_, index) => {
+      const fieldId = `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`;
+      return { ...columnsResponse.columns[0]!, key: `field:${fieldId}`, fieldId, label: `Anterior ${index + 1}`, retired: true };
+    });
+    const last = extra[100]!;
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+        ...columnsResponse, columns: [...columnsResponse.columns, ...extra],
+      })),
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(sampleRows)),
+      http.post(`/api/organization/forms/${formId}/records/facets`, async ({ request }) => {
+        const body = await request.json() as { dimensions: string[] };
+        dimensions.push(body.dimensions);
+        const facets = makeFacets();
+        if (body.dimensions.includes(last.key)) facets.dimensions.push({
+          key: last.key, hasMore: false, options: [{ value: "old", label: "Anterior visible", count: 1, retired: true }],
+        });
+        return HttpResponse.json(facets);
+      }),
+    );
+    const { user } = mountForms(formsMember(["formrecords.read"]), `/org/formularios/${formId}/respuestas`);
+    await screen.findByRole("link", { name: "VIS-000130" });
+    await user.click(screen.getByRole("button", { name: /^Filtros/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(dialog).getByRole("tab", { name: last.label }));
+    await waitFor(() => expect(dimensions.some((keys) => keys.includes(last.key))).toBe(true));
+    expect(Math.max(...dimensions.map((keys) => keys.length))).toBeLessThanOrEqual(100);
+    await user.click(within(dialog).getByRole("button", { name: /Anterior 101/ }));
+    expect(await screen.findByRole("option", { name: /Anterior visible/ })).toBeVisible();
+  });
+
   it("filtra la ubicación por presencia, sin valores ni orden por coordenadas", async () => {
     const fieldId = "00000000-0000-4000-8000-000000000708";
     const searches: SearchFormRecordsRequest[] = [];
@@ -236,6 +305,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     await user.click(within(dialog).getByRole("tab", { name: "Producto" }));
     await user.click(within(dialog).getByRole("button", { name: "Producto Todas" }));
     await user.click(await screen.findByRole("option", { name: "Caño" }));
+    await user.keyboard("{Escape}");
     await user.click(within(dialog).getByRole("tab", { name: "Cantidad" }));
     await user.type(within(dialog).getByLabelText("Desde"), "10");
     await waitFor(() => expect(searches.at(-1)?.filters?.conditions).toEqual([
@@ -334,6 +404,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     });
 
     // 4) Cargó y Versión del formulario.
+    await user.keyboard("{Escape}");
     await user.click(within(dialog).getByRole("tab", { name: "Cargó" }));
     await user.click(within(dialog).getByRole("button", { name: /Cargó/ }));
     const respondentList = await screen.findByRole("listbox", { name: "Cargó" });
@@ -343,6 +414,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
       expect(searches.at(-1)?.filters?.respondents).toEqual([{ kind: "Member", id: memberAna }]);
     });
 
+    await user.keyboard("{Escape}");
     await user.click(within(dialog).getByRole("tab", { name: "Versión del formulario" }));
     await user.click(within(dialog).getByRole("button", { name: /Versión del formulario/ }));
     const versionList = await screen.findByRole("listbox", { name: "Versión del formulario" });
@@ -355,7 +427,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     });
 
     // Cierra «Filtros» y verifica los chips y el contador del botón.
-    await user.keyboard("{Escape}");
+    await user.keyboard("{Escape}{Escape}");
     expect(screen.getByText("Recibida: últimos 7 días")).toBeVisible();
     expect(screen.getByText("Monto estimado: desde 900.000")).toBeVisible();
     expect(screen.getByText("Fallas: Ruido")).toBeVisible();
@@ -420,12 +492,12 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     await user.click(screen.getByRole("button", { name: /^Filtros/ }));
     const dialog = await screen.findByRole("dialog", { name: "Filtros" });
 
-    // 1) Pregunta con <= 10 opciones («Motivo»): sin cantidades en las opciones ni buscador.
+    // 1) La selección múltiple también se busca con pocas opciones, sin cantidades por opción.
     await user.click(within(dialog).getByRole("tab", { name: "Motivo" }));
     await user.click(within(dialog).getByRole("button", { name: /Motivo/ }));
     const reasonList = await screen.findByRole("listbox", { name: "Motivo" });
     expect(reasonList).not.toHaveTextContent(/\d/);
-    expect(screen.queryByRole("combobox", { name: /Buscar en Motivo/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Buscar en Motivo/ })).toBeVisible();
     await user.keyboard("{Escape}");
 
     // 2) Pregunta del servidor con hasMore («Proveedor»): buscador interno, «25 opciones» y «Mostrar 20 más».
@@ -449,7 +521,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     await user.click(acerosOption);
 
     // Cierra «Filtros»: el chip nombra «Proveedor: Aceros Rosario» gracias a knownItems.
-    await user.keyboard("{Escape}");
+    await user.keyboard("{Escape}{Escape}");
     expect(await screen.findByText("Proveedor: Aceros Rosario")).toBeVisible();
     expect(screen.getByRole("button", { name: "Quitar Proveedor: Aceros Rosario" })).toBeVisible();
   });
@@ -489,6 +561,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     await waitFor(() => {
       expect(searches.at(-1)?.filters?.respondents).toEqual([{ kind: "Member", id: unnamedMember }]);
     });
+    await user.keyboard("{Escape}");
     expect(within(dialog).getByRole("button", { name: /Cargó/ })).toHaveTextContent("Persona sin información");
 
     await user.keyboard("{Escape}");
@@ -515,7 +588,8 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     await user.click(within(companyList).getByRole("option", { name: "Empresa no disponible" }));
 
     await waitFor(() => expect(searches.at(-1)?.filters?.companies).toEqual([deletedCompany]));
-    expect(await screen.findByRole("button", { name: /Empresa no disponible/ })).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(await screen.findByRole("button", { name: /^Empresa · Empresa no disponible/ })).toBeVisible();
   });
 
   it("no frena aplicar ni limpiar filtros válidos cuando fallan las facetas del servidor, y funciona a pantalla completa en teléfono", async () => {

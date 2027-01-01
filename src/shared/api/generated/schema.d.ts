@@ -66157,6 +66157,7 @@ export interface components {
         };
         /** @enum {string} */
         FormDocumentFieldState: "Read" | "Review" | "Unread" | "Invalid";
+        /** @description Busca y cuenta documentos por formulario. Usá form para uno o forms para hasta 100, sin combinarlos. */
         FormDocumentFiltersHttpRequest: {
             /** Format: uuid */
             form?: null | string;
@@ -66171,6 +66172,7 @@ export interface components {
             pageSize?: null | number;
             sort?: null | string;
             senderKind?: null | components["schemas"]["FormRespondentKind"];
+            forms?: null | string[];
         };
         FormDocumentRecordedResponse: {
             /** Format: uuid */
@@ -71370,6 +71372,7 @@ export interface components {
             menu: components["schemas"]["WhatsAppBotMenuOption"][];
             /** Format: uint32 */
             version: number;
+            supportAvailable: boolean;
         };
         /** @description El número de Plataforma: sin número, con número o sin medio de pago. Códigos y avisos se cuentan aparte. */
         PlatformWhatsAppNumberResponse: {
@@ -72733,8 +72736,8 @@ export interface components {
             tag?: null | string;
         };
         /** @enum {string} */
-        WhatsAppBotAction: "Team" | "Reply";
-        /** @description Una opción del menú: pasa a un equipo o contesta un texto. La del sistema de Plataforma no se edita. */
+        WhatsAppBotAction: "Team" | "Reply" | "Support";
+        /** @description Una opción del menú deriva a un equipo, contesta un texto o, en Plataforma, abre Soporte. La opción de ingreso es fija. */
         WhatsAppBotMenuOption: {
             /** Format: uuid */
             id?: null | string;

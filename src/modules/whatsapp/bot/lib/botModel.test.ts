@@ -21,7 +21,7 @@ describe("el PUT del bot", () => {
   });
 
   it("en Plataforma no manda «Además» ni la opción del sistema, que no se edita", () => {
-    const platform: PlatformWhatsAppBotResponse = { welcome: "Hola", outOfHours: "Cerrado", schedule, version: 2, menu: [
+    const platform: PlatformWhatsAppBotResponse = { welcome: "Hola", outOfHours: "Cerrado", schedule, version: 2, supportAvailable: true, menu: [
       { id: "s1", label: "Entrar a mi cuenta", action: "Reply", reply: null, isSystem: true },
       { id: "o3", label: "Hablar con alguien", action: "Team", teamId: "t-ops", isSystem: false },
     ] };

@@ -11,6 +11,7 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import { FACET_OPTIONS_PAGE_SIZE, facetResourceOptions } from "../../api/records";
+import { useFormRecordsForbidden } from "../../hooks/useFormRecordsForbidden";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type {
   FormRecordColumnResponse,
@@ -65,6 +66,7 @@ export function RecordFacetControl({
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const pickerId = useId();
+  const filterClearLabel = t("forms:records.filters.clearSelection");
 
   const wrapperClass = cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-2");
   const titleClass = phone
@@ -107,10 +109,10 @@ export function RecordFacetControl({
     const states = visibleRecordStates(dimension.approvals);
     return <div className={wrapperClass}>
       <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
-      <Picker id={pickerId} value={view.states[0] ?? ALL_FILTER_OPTION}
-        first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allStates") }}
+      <Picker id={pickerId} multiple value={view.states} filterClearLabel={filterClearLabel}
+        placeholder={t("forms:records.filters.allStates")}
         options={states.map((state) => ({ value: state, label: t(`forms:recordStates.${state}`) }))}
-        onChange={(next) => view.setStates(states.filter((state) => state === next))} />
+        onChange={(next) => view.setStates(states.filter((state) => next.includes(state)))} />
     </div>;
   }
 
@@ -118,19 +120,15 @@ export function RecordFacetControl({
     return (
       <div className={wrapperClass}>
         <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
-        <Picker id={pickerId} value={view.channels[0] ?? ALL_FILTER_OPTION}
-          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+        <Picker id={pickerId} multiple value={view.channels} filterClearLabel={filterClearLabel}
+          placeholder={t("forms:records.filters.allOptions")}
           options={recordChannels.map((channel) => ({ value: channel, label: formatChannel(channel, t) }))}
-          onChange={(next) => {
-            const selected = recordChannels.find((channel) => channel === next);
-            view.setChannels(selected ? [selected] : []);
-          }} />
+          onChange={(next) => view.setChannels(recordChannels.filter((channel) => next.includes(channel)))} />
       </div>
     );
   }
 
   if (dimension.kind === "version") {
-    const current = view.versions[0] !== undefined ? String(view.versions[0]) : ALL_FILTER_OPTION;
     const mergedVersions = [...new Set([...versions, ...view.versions])];
     const options: PickerOption[] = mergedVersions.map((ver) => ({
       value: String(ver),
@@ -141,29 +139,15 @@ export function RecordFacetControl({
     return (
       <div className={wrapperClass}>
         <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
-        <Picker
-          id={pickerId}
-          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
-          options={options}
-          value={current}
-          onChange={(next) => {
-            if (next === current) return;
-            if (next === ALL_FILTER_OPTION) {
-              view.setVersions([]);
-              return;
-            }
-            const parsed = Number(next);
-            if (Number.isSafeInteger(parsed) && parsed >= 1) {
-              view.setVersions([parsed]);
-            }
-          }}
-        />
+        <Picker id={pickerId} multiple filterClearLabel={filterClearLabel}
+          placeholder={t("forms:records.filters.allOptions")} options={options}
+          value={view.versions.map(String)} max={validationConstraints.FormRecordFiltersHttpRequest.versions.maxItems}
+          onChange={(next) => view.setVersions(next.map(Number))} />
       </div>
     );
   }
 
   if (dimension.kind === "respondent") {
-    const current = view.respondents[0] ? encodeRespondentOption(view.respondents[0]) : ALL_FILTER_OPTION;
     return (
       <div className={wrapperClass}>
         <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
@@ -171,21 +155,15 @@ export function RecordFacetControl({
           pickerId={pickerId}
           formId={formId}
           dimensionKey="respondent"
-          currentValue={current}
-          knownLabel={current !== ALL_FILTER_OPTION ? view.knownItems[knownRespondentKey(current)] : undefined}
+          values={view.respondents.map(encodeRespondentOption)}
+          knownKey={knownRespondentKey}
           labelOf={(value, label) => respondentOptionLabel(value, label, t)}
           facetsMap={facetsMap}
           facetsError={facetsError}
           view={view}
-          onSelect={(next, chosenLabel) => {
-            if (next === ALL_FILTER_OPTION) {
-              view.setRespondents([]);
-              return;
-            }
-            const decoded = decodeRespondentOption(next);
-            if (decoded) {
-              view.setRespondents([decoded], chosenLabel ? { [knownRespondentKey(next)]: chosenLabel } : undefined);
-            }
+          onSelect={(next, labels) => {
+            const respondents = next.map(decodeRespondentOption);
+            if (respondents.every((item) => item !== null)) view.setRespondents(respondents, labels);
           }}
         />
       </div>
@@ -246,7 +224,6 @@ export function RecordFacetControl({
 
   if (column.type === "Choice" || column.type === "MultiChoice") {
     const activeCond = view.conditions.find((cond) => cond.fieldId === column.fieldId);
-    const current = activeCond?.values?.[0] ?? ALL_FILTER_OPTION;
     const operator = column.type === "MultiChoice" ? "anyOf" : "in";
     const dimensionKey = `field:${column.fieldId}`;
     return (
@@ -256,21 +233,12 @@ export function RecordFacetControl({
           pickerId={pickerId}
           formId={formId}
           dimensionKey={dimensionKey}
-          currentValue={current}
-          knownLabel={current !== ALL_FILTER_OPTION ? view.knownItems[knownFieldOptionKey(column.fieldId, current)] : undefined}
+          values={activeCond?.values ?? []}
+          knownKey={(value) => knownFieldOptionKey(column.fieldId, value)}
           facetsMap={facetsMap}
           facetsError={facetsError}
           view={view}
-          onSelect={(next, chosenLabel) => {
-            if (next === ALL_FILTER_OPTION) {
-              view.setFieldConditions(column.fieldId, []);
-              return;
-            }
-            view.setCondition(
-              { fieldId: column.fieldId, operator, values: [next] },
-              chosenLabel ? { [knownFieldOptionKey(column.fieldId, next)]: chosenLabel } : undefined,
-            );
-          }}
+          onSelect={(values, labels) => view.setCondition({ fieldId: column.fieldId, operator, values }, labels)}
         />
       </div>
     );
@@ -318,8 +286,8 @@ function ServerFacetPicker({
   pickerId,
   formId,
   dimensionKey,
-  currentValue,
-  knownLabel,
+  values,
+  knownKey,
   labelOf = (_value, label) => label,
   facetsMap,
   facetsError,
@@ -329,21 +297,21 @@ function ServerFacetPicker({
   readonly pickerId: string;
   readonly formId: string;
   readonly dimensionKey: string;
-  readonly currentValue: string;
-  readonly knownLabel: string | undefined;
+  readonly values: readonly string[];
+  readonly knownKey: (value: string) => string;
   /** El nombre que se muestra de cada opción; «Cargó» nombra a quien llega sin nombre. */
   readonly labelOf?: (value: string, label: string) => string;
   readonly facetsMap: ReadonlyMap<string, FormRecordFacetDimensionResponse>;
   readonly facetsError: boolean;
   readonly view: FormRecordViewState;
-  readonly onSelect: (nextValue: string, chosenLabel: string | undefined) => void;
+  readonly onSelect: (values: string[], labels: Record<string, string>) => void;
 }) {
   const { t } = useTranslation("forms");
   const [open, setOpen] = useState(false);
   const scope = useContext(FormRecordScopeContext);
 
   const facet = facetsMap.get(dimensionKey);
-  const useServer = Boolean(facet?.hasMore) || (facetsError && !facet);
+  const useServer = facetsError || !facet || facet.hasMore;
 
   const resource = useMemo(
     () => facetResourceOptions(formId, dimensionKey, view.apiFilters, scope),
@@ -351,42 +319,28 @@ function ServerFacetPicker({
   );
   const resourceQuery = useResourceOptions(resource, useServer && open);
 
-  const named = (item: { readonly value: string; readonly label: string } | undefined) =>
-    item ? labelOf(item.value, item.label) : undefined;
-  const options: PickerOption[] = (useServer ? resourceQuery.items : (facet?.options ?? [])).map((item) => ({
-    value: item.value,
-    label: labelOf(item.value, item.label),
+  const forbidden = useFormRecordsForbidden(view.scopeKey, formId, [resourceQuery.error]);
+  if (forbidden) return null;
+  const options = (useServer ? resourceQuery.items : (facet?.options ?? [])).map((item) => ({
+    value: item.value, label: labelOf(item.value, item.label),
   }));
-
-  const resolvedSelectedLabel =
-    currentValue !== ALL_FILTER_OPTION
-      ? knownLabel
-        ?? named(resourceQuery.knownItems.find((item) => item.value === currentValue))
-        ?? named(facet?.options.find((item) => item.value === currentValue))
-      : undefined;
-
-  const selectedOptions: PickerOption[] =
-    currentValue !== ALL_FILTER_OPTION && resolvedSelectedLabel && !options.some((opt) => opt.value === currentValue)
-      ? [{ value: currentValue, label: resolvedSelectedLabel }]
-      : [];
-
+  const selectedOptions = values.flatMap((value) => {
+    const label = view.knownItems[knownKey(value)];
+    return label ? [{ value, label }] : [];
+  });
   return (
-    <Picker
-      id={pickerId}
-      first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
-      options={options}
-      selectedOptions={selectedOptions}
-      value={currentValue}
+    <Picker id={pickerId} multiple value={values}
+      filterClearLabel={t("forms:records.filters.clearSelection")}
+      placeholder={t("forms:records.filters.allOptions")}
+      max={dimensionKey === "respondent" ? validationConstraints.FormRecordFiltersHttpRequest.respondents.maxItems
+        : validationConstraints.FormRecordConditionHttpInput.values.maxItems}
+      options={options} selectedOptions={selectedOptions}
       remote={useServer ? resourceQuery.remote : undefined}
       pageSize={useServer ? FACET_OPTIONS_PAGE_SIZE : undefined}
       onOpenChange={setOpen}
       onChange={(next) => {
-        if (next === currentValue) return;
-        const chosen =
-          options.find((opt) => opt.value === next)?.label
-          ?? named(resourceQuery.knownItems.find((item) => item.value === next))
-          ?? named(facet?.options.find((item) => item.value === next));
-        onSelect(next, chosen);
+        const selected = [...options, ...selectedOptions].filter((option) => next.includes(option.value));
+        onSelect(next, Object.fromEntries(selected.map((option) => [knownKey(option.value), option.label])));
       }}
     />
   );

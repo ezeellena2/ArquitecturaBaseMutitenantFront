@@ -18,6 +18,7 @@ export interface RecordFiltersMenuProps {
   readonly facetsError: boolean;
   readonly view: FormRecordViewState;
   readonly onOpenChange?: (open: boolean) => void;
+  readonly onActiveFacet?: (key: string | undefined) => void;
 }
 
 function blockOf(dimension: RecordFilterDimension | undefined) {
@@ -37,6 +38,7 @@ export function RecordFiltersMenu({
   facetsError,
   view,
   onOpenChange,
+  onActiveFacet,
 }: RecordFiltersMenuProps) {
   const { t } = useTranslation(["common", "forms"]);
   const baseId = useId();
@@ -49,6 +51,9 @@ export function RecordFiltersMenu({
     dimensions.findIndex((item) => item.key === selectedKey),
   );
   const current = dimensions[currentIndex] ?? dimensions[0];
+  useEffect(() => {
+    onActiveFacet?.(open ? current?.key : undefined);
+  }, [open, current?.key, onActiveFacet]);
   if (!current) return null;
 
   const appliedCount = dimensions.filter((item) => item.active).length;

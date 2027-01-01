@@ -1,4 +1,4 @@
-import { Clock, ListOrdered, LockKeyhole, MessageCircle, MessagesSquare, Users } from "lucide-react";
+import { Clock, Headset, ListOrdered, LockKeyhole, MessageCircle, MessagesSquare, Users } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +15,7 @@ import { Section } from "@/shared/ui/Section";
 import { Switch } from "@/shared/ui/switch";
 import type { WhatsAppBotMenuOption, WhatsAppTeamResponse } from "../../api/types";
 import { botQueryRoot } from "../api/bot";
-import { findMenuOption, maxMenuOptions, optionDetail, optionTarget, removeMenuOption, scheduleSummary, teamName, type BotData, type BotPatch, type BotSave, type MenuOptionTarget } from "../lib/botModel";
+import { findMenuOption, maxMenuOptions, opensSupport, optionDetail, optionTarget, removeMenuOption, scheduleSummary, teamName, type BotData, type BotPatch, type BotSave, type MenuOptionTarget } from "../lib/botModel";
 import { EmployeesTeamDialog } from "./EmployeesTeamDialog";
 import { OptionDialog } from "./OptionDialog";
 import { OutOfHoursDialog } from "./OutOfHoursDialog";
@@ -123,7 +123,7 @@ export function BotConfiguration<TBot extends BotData>({ bot, variant, teams, co
       {bot.menu.length === 0 ? <p className="p-4 text-[0.8125rem] text-[var(--t2)] md:px-5">{t("whatsapp:bot.option.empty")}</p>
         : group(menuTitle, bot.menu.map((option, index) => row({
           key: option.id ?? `option-${index}`, title: option.label, number: index + 1, detail: optionDetail(option, teams, t),
-          leading: badge(option.isSystem ? <LockKeyhole /> : option.action === "Team" ? <Users /> : <MessageCircle />),
+          leading: badge(option.isSystem ? <LockKeyhole /> : opensSupport(option.action) ? <Headset /> : option.action === "Team" ? <Users /> : <MessageCircle />),
           onOpen: option.isSystem ? undefined : () => setOpen({ kind: "option", snapshot: bot, target: optionTarget(option, index), number: index + 1 }),
           actions: option.isSystem ? system : optionActions(option, index), trailing: option.isSystem && phone ? system : undefined,
         })))}
@@ -152,6 +152,7 @@ export function BotConfiguration<TBot extends BotData>({ bot, variant, teams, co
     {open?.kind === "welcome" ? <WelcomeDialog bot={open.snapshot} onSave={onSave} onClose={close} returnFocusTo={open.trigger} /> : null}
     {open?.kind === "outOfHours" ? <OutOfHoursDialog bot={open.snapshot} onSave={onSave} onClose={close} returnFocusTo={open.trigger} /> : null}
     {open?.kind === "option" ? <OptionDialog bot={open.snapshot} target={open.target} number={open.number} teams={menuTeams} onSave={onSave} onClose={close} returnFocusTo={open.trigger}
+      supportAvailable={variant === "platform" ? bot.supportAvailable : undefined}
       // En el teléfono la fila no tiene ⋮: «Quitar opción» va en el pie del diálogo (M-WA-Editar), como el «Quitar» de la compu.
       onRemove={removeEditing}
       removing={direct.isPending} /> : null}

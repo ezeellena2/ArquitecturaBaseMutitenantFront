@@ -1,12 +1,12 @@
+import { validationConstraints } from "@/shared/api/generated/validation";
 import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import type { RemoteOptions } from "@/shared/hooks/useResourceOptions";
-import type { FilterBarChip, FilterBarFilter } from "@/shared/ui/FilterBar";
+import type { FilterBarChip, MultipleFilter } from "@/shared/ui/FilterBar";
 import type { FormRecordScope } from "../api/records";
 import type { FormRecordColumnResponse, FormRecordFacetDimensionResponse, FormRecordFacetOptionResponse } from "../api/types";
 import type { FormRecordViewState } from "../hooks/useFormRecordViewState";
 import {
-  ALL_FILTER_OPTION,
   companyOptionLabel,
   encodeRespondentOption,
   filterableRecordQuestions,
@@ -153,15 +153,31 @@ export function buildRecordFilterChips(input: {
       continue;
     }
 
+    if (col.type === "Choice" || col.type === "MultiChoice") {
+      const condition = fieldConds[0];
+      if (!condition?.values) continue;
+      const values = condition.values;
+      for (const value of values) {
+        const name = view.knownItems[knownFieldOptionKey(col.fieldId, value)]
+          ?? facetsMap.get(`field:${col.fieldId}`)?.options.find((opt) => opt.value === value)?.label;
+        const label = name ? `${col.label}: ${name}` : col.label;
+        chips.push({
+          key: `field:${col.fieldId}:${value}`,
+          label: block ? t("forms:records.filters.itemChip", { label, block: block.label }) : label,
+          onRemove: () => {
+            view.setCondition({ ...condition, values: values.filter((item) => item !== value) });
+            view.bumpReset();
+          },
+        });
+      }
+      continue;
+    }
     const val = fieldConds[0]?.values?.[0];
     if (!val) continue;
 
     let valueText = val;
     if (col.type === "YesNo") {
       valueText = val === "true" ? t("format:boolean.true") : t("format:boolean.false");
-    } else if (col.type === "Choice" || col.type === "MultiChoice") {
-      const fromFacet = facetsMap.get(`field:${col.fieldId}`)?.options.find((opt) => opt.value === val)?.label;
-      valueText = view.knownItems[knownFieldOptionKey(col.fieldId, val)] ?? fromFacet ?? val;
     }
 
     addChip(`${col.label}: ${valueText}`);
@@ -172,7 +188,7 @@ export function buildRecordFilterChips(input: {
     const fromFacet = facetsMap.get("respondent")?.options.find((opt) => opt.value === encoded)?.label;
     const personLabel =
       view.knownItems[knownRespondentKey(encoded)]
-      ?? (fromFacet !== undefined ? respondentOptionLabel(encoded, fromFacet, t) : encoded);
+      ?? respondentOptionLabel(encoded, fromFacet ?? "", t);
     chips.push({
       key: `respondent:${encoded}`,
       label: `${t("forms:records.columns.respondent")}: ${personLabel}`,
@@ -216,7 +232,7 @@ export function buildRecordFilterChips(input: {
 }
 
 /**
- * «Empresa» en la barra de filtros de la planilla y del tablero: «Todas las empresas» primero y cada empresa con su nombre
+ * «Empresa» en la barra de filtros de la planilla y del tablero: se recuerda cada empresa con su nombre
  * (`companyOptionLabel`). Lo elegido de otra página del servidor se nombra con lo que se recordó al elegirlo o con lo que
  * trajo alguna búsqueda (`knownOptions`).
  */
@@ -226,37 +242,25 @@ export function buildRecordCompanyFilter(input: {
   readonly remote: RemoteOptions | undefined;
   readonly view: Pick<FormRecordViewState, "companies" | "knownItems" | "setCompanies">;
   readonly t: TFunction;
-}): FilterBarFilter {
+}): MultipleFilter {
   const { options, knownOptions, remote, view, t } = input;
   const nameOf = (option: FormRecordFacetOptionResponse) => companyOptionLabel(option.value, option.label, t);
-  const filterOptions = [
-    { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
-    ...options.map((option) => ({ value: option.value, label: nameOf(option) })),
-  ];
-  const selected = view.companies[0] ?? "";
-  const known = knownOptions.find((option) => option.value === selected);
+  const nameFor = (value: string) => {
+    const option = options.find((item) => item.value === value) ?? knownOptions.find((item) => item.value === value);
+    return option ? nameOf(option) : view.knownItems[knownCompanyKey(value)] ?? companyOptionLabel(value, "", t);
+  };
   return {
     key: "company",
     label: t("forms:records.filters.company"),
     menuLabel: t("forms:records.filters.companyMenu"),
-    value: selected,
-    active: selected !== "",
-    options: filterOptions,
+    multiple: true,
+    value: view.companies,
+    active: view.companies.length > 0,
+    filterClearLabel: t("forms:records.filters.clearSelection"),
+    max: validationConstraints.FormRecordFiltersHttpRequest.companies.maxItems,
+    options: options.map((option) => ({ value: option.value, label: nameOf(option) })),
+    selectedOptions: view.companies.map((value) => ({ value, label: nameFor(value) })),
     remote,
-    selectedLabel: selected ? view.knownItems[knownCompanyKey(selected)] ?? (known ? nameOf(known) : undefined) : undefined,
-    onChange: (next) => {
-      if (!next || next === ALL_FILTER_OPTION) {
-        view.setCompanies([]);
-        return;
-      }
-      const chosen = filterOptions.find((option) => option.value === next)?.label
-        ?? knownOptions.find((option) => option.value === next)?.label;
-      view.setCompanies([next], chosen ? { [knownCompanyKey(next)]: chosen } : undefined);
-    },
+    onChange: (next) => view.setCompanies(next, Object.fromEntries(next.map((value) => [knownCompanyKey(value), nameFor(value)]))),
   };
-}
-
-/** Lo elegido en un filtro de la barra, como lo dice su chip: la opción de la lista o lo recordado al elegirla. */
-export function selectedFilterLabel(filter: FilterBarFilter): string {
-  return filter.options.find((option) => option.value === filter.value)?.label ?? filter.selectedLabel ?? "";
 }

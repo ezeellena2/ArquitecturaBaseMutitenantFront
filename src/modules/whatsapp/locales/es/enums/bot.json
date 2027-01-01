@@ -1,7 +1,8 @@
 {
   "WhatsAppBotAction": {
     "Team": "Pasa a un equipo",
-    "Reply": "Contesta un texto"
+    "Reply": "Contesta un texto",
+    "Support": "Abre Soporte"
   },
   "DayOfWeek": {
     "Monday": "Lunes",

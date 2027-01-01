@@ -737,7 +737,7 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       onNavigation: (recordId, body) => navCalls.push({ recordId, body }),
       nav: { ...defaultNav, [rec2]: { previousId: rec1, nextId: rec3, position: 12, total: 24 } },
     });
-    const { router, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?sort=field:${qClient}&versions=4`);
+    const { router, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?sort=field:${qClient}&versions=4,3`);
 
     await user.type(await screen.findByRole("searchbox", { name: searchboxName }), "pedido");
     await waitFor(() => expect(searches.at(-1)?.filters?.search).toBe("pedido"));
@@ -751,6 +751,7 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     // Desde la planilla usa sus filtros y traduce su orden.
     const navigation = navCalls.filter((call) => call.recordId === rec2).at(-1)!.body;
     expect(navigation.filters?.search).toBe("pedido");
+    expect(navigation.filters?.versions).toEqual([4, 3]);
     expect(navigation).toMatchObject({ sort: "field", sortFieldId: qClient });
 
     await user.click(screen.getAllByRole("link", { name: "Volver a las respuestas" })[0]!);
@@ -758,7 +759,7 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     expect(new URLSearchParams(router.state.location.search).get("sort")).toBe(`field:${qClient}`);
     expect(new URLSearchParams(router.state.location.search).get("respuesta")).toBeNull();
     expect(await screen.findByRole("searchbox", { name: searchboxName })).toHaveValue("pedido");
-    await waitFor(() => expect(searches.at(-1)).toMatchObject({ page: 2, sort: "field", sortFieldId: qClient, filters: { search: "pedido" } }));
+    await waitFor(() => expect(searches.at(-1)).toMatchObject({ page: 2, sort: "field", sortFieldId: qClient, filters: { search: "pedido", versions: [4, 3] } }));
     await waitFor(() => expect(document.querySelector(`[data-record-link="${rec2}"]`)).toHaveFocus());
   });
 

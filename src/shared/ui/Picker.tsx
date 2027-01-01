@@ -66,6 +66,8 @@ interface PickerBase {
   onOpenChange?: (open: boolean) => void;
   /** Como mucho estas: la lista dice «Hasta 5» y, al llegar, «Elegiste 5 de 5», y apaga las demás. */
   max?: number;
+  /** En filtros múltiples, cada cambio se aplica al marcar incluso en teléfono. Permite buscar y limpiar la dimensión. */
+  filterClearLabel?: string;
   /** En el campo, después de lo elegido y antes de la flecha: «Revisá» en lo que propone el asistente (tableros
    * *-Propuesta, .acc-rev). No entra en el nombre del botón; su motivo va en la descripción del campo. */
   adornment?: ReactNode;
@@ -118,10 +120,11 @@ export function Picker(props: PickerProps) {
 
   const multiple = props.multiple === true;
   const values: readonly string[] = props.multiple ? props.value : props.value === null || props.value === "" ? [] : [props.value];
-  const staged = phone && multiple && open;
+  const filtering = multiple && Boolean(props.filterClearLabel);
+  const staged = phone && multiple && open && !filtering;
   const chosen = new Set(staged ? picked : values);
   const remote = props.remote;
-  const searchable = remote !== undefined || props.creatable === true || props.options.length > SEARCH_FROM;
+  const searchable = filtering || remote !== undefined || props.creatable === true || props.options.length > SEARCH_FROM;
   const search = remote ? remote.search : localSearch;
   const list = pickerList({ options: props.options, first: props.first, selectedOptions: props.selectedOptions, creatable: props.creatable,
     max: props.max, multiple, values, chosen, search, remote }, t);
@@ -174,17 +177,21 @@ export function Picker(props: PickerProps) {
 
   if (props.readOnly) return <>{words}{trigger}</>;
 
-  const content = <PickerList uid={uid} listboxId={listboxId} nameId={nameId} title={title} list={list} multiple={multiple} searchable={searchable}
+  const content = <><PickerList uid={uid} listboxId={listboxId} nameId={nameId} title={title} list={list} multiple={multiple} searchable={searchable}
     search={search} open={open} current={current} phone={phone} optionCount={props.options.length} chosenCount={chosen.size} max={props.max}
     total={props.total ?? remote?.total} pageSize={props.pageSize} countLabel={props.countLabel} noMatchesLabel={props.noMatchesLabel} emptyReason={props.emptyReason} remote={remote}
     listRef={focus.listRef} searchRef={focus.searchRef} onListKeyDown={onListKeyDown}
     onSearch={(text) => { setActive(0); if (remote) remote.onSearch(text); else setLocalSearch(text); }}
-    onHover={(index) => { if (index !== current) setActive(index); }} onChoose={choose} />;
+    onHover={(index) => { if (index !== current) setActive(index); }} onChoose={choose} />
+    {filtering && props.multiple && <Button type="button" variant="link" disabled={!values.length}
+      className="shrink-0 justify-start border-t border-[var(--borde)] max-md:min-h-12"
+      onClick={() => props.onChange([])}>{props.filterClearLabel}</Button>}
+  </>;
 
   if (phone) return <>
     {words}
     {trigger}
-    <PickerSheet open={open} title={title} triggerId={triggerId} multiple={multiple} pickedCount={picked.length} onClose={hide} onDone={done}
+    <PickerSheet open={open} title={title} triggerId={triggerId} multiple={staged} pickedCount={picked.length} onClose={hide} onDone={done}
       onOpenAutoFocus={focus.focusList} onBlur={focus.focusLeaves} onCloseAutoFocus={focus.sheetClosed}>{content}</PickerSheet>
   </>;
   return <>{words}<PopoverPrimitive.Root modal open={open} onOpenChange={(next) => { if (next) show(); else hide(); }}>
