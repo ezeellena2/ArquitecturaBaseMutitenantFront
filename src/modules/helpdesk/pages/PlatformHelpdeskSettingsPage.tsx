@@ -26,23 +26,19 @@ import { platformSettingsAccess } from "../access";
 import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings } from "../api/helpdesk";
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
 
-type Settings = HelpdeskSettingsResponse & { confirmationDays?: number };
-type Limits = Omit<Settings, "version" | "dailyIncidentLimit">;
+type Limits = Omit<HelpdeskSettingsResponse, "version">;
 type Limit = keyof Limits;
 type Draft = { [Key in keyof Limits]: number | null };
 const groups = [
-  { title: "requests", icon: CircleHelp, fields: ["requestsPerHour"] },
+  { title: "requests", icon: CircleHelp, fields: ["requestsPerHour", "dailyIncidentLimit"] },
   { title: "captures", icon: Paperclip, fields: ["maxCaptures", "maxCaptureMegabytes"] },
   { title: "resolved", icon: CircleCheck, fields: ["confirmationDays"] },
   { title: "retention", icon: Clock, fields: ["closedRetentionDays", "inactiveRetentionDays"] },
 ] as const;
-// K2 durante la convivencia con S1. Al regenerar el contrato prevalece el intervalo generado.
-const bounds = Object.assign({ confirmationDays: { minimum: 1, maximum: 90 } },
-  validationConstraints.UpdateHelpdeskSettingsHttpRequest);
+const bounds = validationConstraints.UpdateHelpdeskSettingsHttpRequest;
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
 
-// El servidor conserva los topes opcionales que todavía no se revisan en este formulario.
-function toDraft({ version: _version, dailyIncidentLimit: _incidentLimit, ...values }: HelpdeskSettingsResponse): Draft {
+function toDraft({ version: _version, ...values }: HelpdeskSettingsResponse): Draft {
   return values;
 }
 
@@ -71,8 +67,12 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   const client = useQueryClient();
   const mounted = useMountedRef();
   const { form, version, resetTo } = useEditForm({ read, toValues: toDraft });
-  const [base, setBase] = useState<Settings>(read);
-  const visible = groups.filter(group => group.title !== "resolved" || base.confirmationDays != null);
+  const [base, setBase] = useState(read);
+  // Durante la convivencia, los servidores anteriores omiten los topes que desconocen.
+  const visible = groups.map(group => ({
+    ...group,
+    fields: group.fields.filter(key => (key !== "dailyIncidentLimit" && key !== "confirmationDays") || base[key] != null),
+  })).filter(group => group.fields.length > 0);
   const keys: Limit[] = visible.flatMap(({ fields }) => [...fields]);
   const [review, setReview] = useState<Draft>();
   const [reason, setReason] = useState("");
@@ -128,6 +128,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
     else setReview(values);
   }
   const changed = review ? keys.filter(key => base[key] !== review[key]) : [];
+  const changesIncidents = changed.includes("dailyIncidentLimit");
   return <>
     <Page title={t("settings.title")} summary={t("settings.summary")} cover={cover}
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
@@ -161,10 +162,12 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       </form>
     </Page>
     <ConfirmDialog open={!!review && !edit.isBlocked} onOpenChange={open => { if (!open) { setReview(undefined); setReason(""); } }}
-      title={t("settings.confirm")} description={t("settings.scope")} confirmLabel={t("settings.save")}
+      title={t("settings.confirm")} description={t(changesIncidents ? "settings.incidentScope" : "settings.scope")} confirmLabel={t("settings.save")}
       confirmDisabled={!reason.trim()} pending={save.isPending} pendingLabel={t("common:states.saving")}
       onConfirm={() => {
-        if (review && reason.trim() && edit.canAct() && !save.isPending) save.mutate({ ...review, version, reason: reason.trim() });
+        if (!review || !reason.trim() || !edit.canAct() || save.isPending) return;
+        const { dailyIncidentLimit, ...values } = review;
+        save.mutate({ ...values, ...(changesIncidents && { dailyIncidentLimit }), version, reason: reason.trim() });
       }}
       notice={review && <>
         <DetailGrid layout="summary" aria-label={t("settings.review")} items={changed.flatMap(key => {

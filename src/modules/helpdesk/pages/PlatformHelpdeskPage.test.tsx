@@ -248,6 +248,53 @@ async function submitReason(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("Topes de Soporte", () => {
+  it("S6 · revisa solo el cambio de incidentes, exige motivo y guarda cero con la versión leída", async () => {
+    const current = { ...limits, dailyIncidentLimit: 37 };
+    const put = vi.fn();
+    server.use(http.get(settings, () => HttpResponse.json(current)),
+      http.put(settings, async ({ request }) => {
+        put(await request.json());
+        return HttpResponse.json({ ...current, dailyIncidentLimit: 0, version: 42 });
+      }));
+    const { user } = renderOperator(platformHelpdeskSettingsPath, "platform.settings.manage");
+    const label = "Incidentes por día";
+    expect(await screen.findByRole("textbox", { name: label })).toHaveValue("37");
+    const high = await changeLimit(user, label, "2147483648");
+    await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+    await waitFor(() => expect(high).toBeInvalid());
+    await changeLimit(user, label, "0");
+    await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "¿Guardar estos topes?" }));
+    expect(dialog.getByText("De 37 a 0 incidentes")).toBeVisible();
+    expect(dialog.queryByText("Pedidos por hora")).toBeNull();
+    const save = dialog.getByRole("button", { name: "Guardar cambios" });
+    expect(save).toBeDisabled();
+    await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "  Pausa  ");
+    await user.click(save);
+    await waitFor(() => expect(put).toHaveBeenCalledExactlyOnceWith({ ...limits, dailyIncidentLimit: 0, reason: "Pausa" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByRole("textbox", { name: label })).toHaveValue("0");
+  });
+
+  it("S6 · retira la revisión de incidentes al perder el permiso de configuración", async () => {
+    const put = vi.fn(() => HttpResponse.json({}));
+    server.use(http.get(settings, () => HttpResponse.json({ ...limits, dailyIncidentLimit: 0 })), http.put(settings, put));
+    const { user, queryClient } = renderOperator(platformHelpdeskSettingsPath, "platform.settings.manage");
+    await changeLimit(user, "Incidentes por día", "1");
+    await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+    expect(await screen.findByText("De 0 a 1 incidente")).toBeVisible();
+    act(() => { queryClient.setQueryData(currentUserQueryKey, operator("platform.helpdesk.read")); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.queryByText("Incidentes por día")).toBeNull();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it("S6 · un servidor anterior no ofrece el tope de incidentes", async () => {
+    startSettings();
+    await screen.findByRole("textbox", { name: "Pedidos por hora" });
+    expect(screen.queryByText("Incidentes por día")).toBeNull();
+  });
+
   it("S6 · editar un tope visible no reenvía un límite de incidentes que no se revisó", async () => {
     const put = vi.fn();
     const current = { ...limits, confirmationDays: 12, dailyIncidentLimit: 27 };
