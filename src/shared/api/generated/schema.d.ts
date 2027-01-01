@@ -18414,6 +18414,113 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/helpdesk/incidents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Permite ver la referencia, la fecha y el estado del pedido de Sistema de la organización. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HelpdeskFailureSummary"];
+                        "application/json": components["schemas"]["HelpdeskFailureSummary"];
+                        "text/json": components["schemas"]["HelpdeskFailureSummary"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/helpdesk/requests/{id}/messages": {
         parameters: {
             query?: never;
@@ -19942,6 +20049,203 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/png": string;
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/helpdesk/incidents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Lista los incidentes globales y de organizaciones, del más reciente al más antiguo. Continuá con after y limit. */
+        get: {
+            parameters: {
+                query?: {
+                    after?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PlatformHelpdeskIncidentsResponse"];
+                        "application/json": components["schemas"]["PlatformHelpdeskIncidentsResponse"];
+                        "text/json": components["schemas"]["PlatformHelpdeskIncidentsResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/helpdesk/incidents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Muestra el incidente, las repeticiones y el diagnóstico técnico sin el mensaje de la excepción. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PlatformHelpdeskIncidentDetailResponse"];
+                        "application/json": components["schemas"]["PlatformHelpdeskIncidentDetailResponse"];
+                        "text/json": components["schemas"]["PlatformHelpdeskIncidentDetailResponse"];
                     };
                 };
                 /** @description Bad Request; Request.Invalid; Validation.Failed */
@@ -67162,6 +67466,20 @@ export interface components {
         };
         /** @enum {string} */
         HelpdeskDeliveryState: "Pending" | "Uncertain" | "Delivered" | "Stopped";
+        /** @description Solo el lugar, el código y el tipo que B20 obtuvo del servidor. Nunca se proyecta en la organización. */
+        HelpdeskFailureDiagnosis: {
+            category: string;
+            /** Format: int32 */
+            eventId: number;
+            exceptionType?: null | string;
+        };
+        /** @description Datos de la ficha F12. El texto neutro lo traduce la web y la identidad se conserva en el contexto de lectura. */
+        HelpdeskFailureSummary: {
+            reference: string;
+            /** Format: date-time */
+            occurredAtUtc: string;
+            status: components["schemas"]["HelpdeskRequestStatus"];
+        };
         /** @description La persona confirma la versión que leyó y puede adjuntar una aclaración de texto. */
         HelpdeskJoinHttpRequest: {
             text?: null | string;
@@ -67257,6 +67575,7 @@ export interface components {
             requestedBy?: null | string;
             /** @default false */
             unseen: boolean;
+            systemFailure?: null | components["schemas"]["HelpdeskFailureSummary"];
         };
         /** @enum {string} */
         HelpdeskRequestOrigin: "Web" | "Assistant" | "WhatsApp" | "Mcp";
@@ -67305,6 +67624,11 @@ export interface components {
              * @default 7
              */
             confirmationDays: number;
+            /**
+             * Format: int32
+             * @default 20
+             */
+            dailyIncidentLimit: number;
         };
         /** @description Solo el título del borrador llega a la búsqueda de coincidencias. */
         HelpdeskSimilarHttpRequest: {
@@ -69742,6 +70066,28 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        PlatformHelpdeskIncidentDetailResponse: {
+            incident: components["schemas"]["PlatformHelpdeskIncidentResponse"];
+            diagnosis: components["schemas"]["HelpdeskFailureDiagnosis"];
+        };
+        PlatformHelpdeskIncidentResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organizationId?: null | string;
+            organizationName?: null | string;
+            reference: string;
+            /** Format: date-time */
+            occurredAtUtc: string;
+            status: components["schemas"]["HelpdeskRequestStatus"];
+            /** Format: int64 */
+            occurrences: number;
+        };
+        PlatformHelpdeskIncidentsResponse: {
+            items: components["schemas"]["PlatformHelpdeskIncidentResponse"][];
+            nextCursor?: null | string;
+            hasMore: boolean;
+        };
         PlatformHelpdeskPageResponse: {
             requests: components["schemas"]["PlatformHelpdeskRequestsResponse"];
             /** Format: int32 */
@@ -71030,6 +71376,8 @@ export interface components {
             reason?: null | string;
             /** Format: int32 */
             confirmationDays?: null | number;
+            /** Format: int32 */
+            dailyIncidentLimit?: null | number;
         };
         UpdateIntegrationCredentialHttpRequest: {
             name?: null | string;

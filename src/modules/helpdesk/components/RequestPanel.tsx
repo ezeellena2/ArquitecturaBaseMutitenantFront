@@ -28,18 +28,26 @@ function hasDelivery(detail: HelpdeskRequestDetailResponse): detail is PlatformH
   return "organizationName" in detail && "deliveryState" in detail;
 }
 
-interface RequestPanelProps {
-  id: string;
+export interface PanelNavigation {
   onClose: () => void;
   backTo: { to: string; state?: unknown; label: string };
+}
+
+interface RequestPanelProps extends PanelNavigation {
+  id: string;
   platform?: boolean;
   children?: (detail: PlatformHelpdeskRequestDetailResponse) => ReactNode;
+}
+
+export function DetailPanel({ label, backTo, onClose, children }: PanelNavigation & { label: string; children: ReactNode }) {
+  const { phone } = useAppChrome();
+  return phone ? <Page title={label} backTo={backTo}>{children}</Page>
+    : <SidePanel open label={label} title={label} onClose={onClose}>{children}</SidePanel>;
 }
 
 /** Consultar el pedido no cambia su estado. En Plataforma cada apertura de un pedido o captura es auditable. */
 export function RequestPanel({ id, onClose, backTo, platform = false, children }: RequestPanelProps) {
   const { t } = useTranslation(["helpdeskRequests", "common"]);
-  const { phone } = useAppChrome();
   const { data: me } = useCurrentUser();
   const access = platform ? "platform" : "organization";
   const allowed = me && (platform ? platformHelpdeskAccess : helpdeskAccess)(me) === "allowed";
@@ -71,8 +79,7 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
     <span>{apiErrorMessage(query.error, t)}</span>
     <Button type="button" variant="outline" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button>
   </>} />;
-  return phone ? <Page title={label} backTo={backTo}>{body}</Page>
-    : <SidePanel open label={label} title={label} onClose={onClose}>{body}</SidePanel>;
+  return <DetailPanel label={label} backTo={backTo} onClose={onClose}>{body}</DetailPanel>;
 }
 
 function RequestFacts({ detail, platform }: { detail: HelpdeskRequestDetailResponse; platform: boolean }) {

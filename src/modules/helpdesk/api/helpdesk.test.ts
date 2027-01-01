@@ -13,6 +13,8 @@ import {
   requestDescriptionLimit, requestTitleLimit,
   sameHelpdeskOperation, updateHelpdeskSettings,
 } from "./helpdesk";
+import { failureSummary, fetchSystemFailure } from "./incidents";
+import { fetchPlatformIncident, fetchPlatformIncidents } from "./platformIncidents";
 import { fetchNoticePreferences, saveNoticePreferences, saveRequestMute, type NoticePreferences } from "./noticePreferences";
 import type {
   CreateHelpdeskRequest, HelpdeskCreatedResponse, HelpdeskLimitsResponse, HelpdeskRequestDetailResponse,
@@ -42,7 +44,7 @@ function example(route: string, method = "get") {
 const integer = z.number().int().nonnegative();
 const limits = { requestsPerHour: integer, maxCaptures: integer, maxCaptureMegabytes: integer };
 const retention = { closedRetentionDays: integer, inactiveRetentionDays: integer, version: integer };
-const settings = z.strictObject({ ...limits, ...retention, confirmationDays: integer }) satisfies z.ZodType<HelpdeskSettingsResponse>;
+const settings = z.strictObject({ ...limits, ...retention, confirmationDays: integer, dailyIncidentLimit: integer }) satisfies z.ZodType<HelpdeskSettingsResponse>;
 const created = z.strictObject({
   id: z.guid(), title: z.string(), status: z.enum(schemaEnums.HelpdeskRequestStatus),
 }) satisfies z.ZodType<HelpdeskCreatedResponse>;
@@ -50,7 +52,7 @@ const common = created.extend({
   number: z.string().nullish(), type: z.enum(schemaEnums.HelpdeskRequestType), isPrivate: z.boolean(),
 });
 const row = common.extend({
-  unseen: z.boolean(),
+  unseen: z.boolean(), systemFailure: failureSummary.nullish(),
   statusChangedAtUtc: z.iso.datetime(), createdAtUtc: z.iso.datetime(), requestedBy: z.string().nullish(),
 }) satisfies z.ZodType<HelpdeskRequestListItemResponse>;
 const pageFields = z.strictObject({
@@ -215,6 +217,27 @@ describe("Soporte S1 · contrato web", () => {
     expect(current.version).toBe(body.version);
     expect(settings.parse(await updateHelpdeskSettings(body))).toEqual(example(settingsPath, "put"));
     expect(received).toEqual(body);
+  });
+
+  it("S6 · distingue el reporte de la organización, la lista y el diagnóstico de Plataforma", async () => {
+    const listed = example(platform + "/incidents");
+    const diagnostic = example(platform + "/incidents/{id}");
+    const report = example(organization + "/incidents/{id}");
+    const id = z.object({ incident: z.object({ id: z.guid() }) }).parse(diagnostic).incident.id;
+    const signal = new AbortController().signal;
+    server.use(
+      http.get(organization + "/incidents/" + id, () => HttpResponse.json(report)),
+      http.get(platform + "/incidents", () => HttpResponse.json(listed)),
+      http.get(platform + "/incidents/" + id, () => HttpResponse.json(diagnostic)),
+    );
+    const summary = await fetchSystemFailure(id, signal);
+    const page = await fetchPlatformIncidents({}, signal);
+    const detail = await fetchPlatformIncident(id, signal);
+    expect(summary).toEqual(report);
+    expect(page).toEqual(listed);
+    expect(detail).toEqual(diagnostic);
+    expect(page.items).toContainEqual(detail.incident);
+    expect(detail.incident).toMatchObject(summary);
   });
 
   it("S2b contrasta los tres motivos y el fin del silencio con los ejemplos de B19", async () => {

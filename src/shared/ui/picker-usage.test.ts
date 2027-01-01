@@ -15,6 +15,7 @@ const twoViews = new Map([
   ["modules/assistant/usage/AssistantUsageRows.tsx", "«Por día | Por persona»: dos vistas del mismo uso"],
   ["modules/assistant/pages/AssistantCapabilitiesPage.tsx", "Lo que puedo pedir y toda la organización son dos vistas del mismo catálogo (IA, E1b F4)"],
   ["modules/helpdesk/pages/HelpdeskPage.tsx", "«Míos | De todos»: dos vistas de los pedidos con permisos y columnas diferentes (V3F-Pedidos, S1)"],
+  ["modules/helpdesk/pages/PlatformHelpdeskPage.tsx", "«Pedidos | Incidentes»: dos vistas de la bandeja de Soporte de Plataforma con columnas y detalles propios (S6, F12)"],
   ["modules/whatsapp/bot/components/BotScreen.tsx", "«Configuración | Recorrido»: dos vistas del mismo bot"],
   ["modules/whatsapp/chats/components/ChatsWorkspace.tsx", "«Clientes | Internos»: dos vistas de la bandeja (tablero Criterio-Elegir)"],
   ["modules/forms/components/catalog/CatalogPreviewPhone.tsx", "«Una opción | Varias»: dos vistas de la misma vista previa de un catálogo (FRM-Catalogo)"],
