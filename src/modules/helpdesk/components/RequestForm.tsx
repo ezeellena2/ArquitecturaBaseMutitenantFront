@@ -39,13 +39,22 @@ import { captureBytes, captureIssue } from "../lib/captures";
 import { SimilarRequests } from "./SimilarRequests";
 import { RequestCaptures } from "./RequestCaptures";
 import { RecordingFlow, type RecordingDraft, type RecordingFlowProps } from "./RecordingFlow";
+import { useRequestMedia } from "./useRequestMedia";
 
 /** Solo el anfitrión persistente del borrador puede aportar los medios, el regreso y la revisión del video. */
 export type RequestRecording = Omit<RecordingFlowProps, "available" | "children"> & {
   renderVideo: (video: Blob, remove: () => void) => ReactNode;
 };
 
+export interface RecordingHost {
+  onCaptureChange: (capturing: boolean) => void;
+  onDiscard: () => void;
+  onSwitchOrganization?: () => void;
+  hidden?: boolean;
+}
+
 interface RequestFormProps {
+  recordingHost?: RecordingHost;
   recording?: RequestRecording;
   onCancel: () => void;
   onCreated: (id: string) => void;
@@ -79,12 +88,12 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
     meta: { silent: true, blocksView: Boolean(page), refreshesScreenOnForbidden: true },
   });
   const wait = useRetryAfterOf(limits.error);
+  const media = useRequestMedia(limits.data, props.recordingHost, props.onCancel);
   if (limits.data && !isPermissionLossError(limits.error)) {
-    const options = props.recording;
-    if (!options) return <RequestDraft {...props} limits={limits.data} />;
-    return <RecordingFlow {...options} available={limits.data.storageAvailable}>
+    const options = props.recording ?? media.recording;
+    return <RecordingFlow {...options} available={props.recording ? limits.data.storageAvailable : media.available}>
       {video => video.state.phase === "discarded" ? null
-        : <RequestDraft {...props} limits={limits.data} video={video} />}
+        : <RequestDraft {...props} recording={options} limits={limits.data} video={video} videoGrantId={media.grant} />}
     </RecordingFlow>;
   }
   const body = limits.error ? <>
@@ -97,13 +106,17 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
   if (!props.renderPanel) return body;
   // Abrir una sola vez el panel, desde la carga. Una denegación sí desmonta el borrador.
   if (isPermissionLossError(limits.error)) return props.renderPanel(body);
-  return <RequestDraft {...props} placeholder={body} />;
+  return <RecordingFlow {...(props.recording ?? media.recording)} available={false}>
+    {() => <RequestDraft {...props} placeholder={body} />}
+  </RecordingFlow>;
 }
 
 type Draft = Pick<CreateHelpdeskRequest, "type" | "title" | "description"> & { private: boolean };
 
-function RequestDraft({ me, limits, placeholder, video, recording, page, renderPanel, screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
-  RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode; video?: RecordingDraft }) {
+function RequestDraft({ me, limits, placeholder, video, recording, recordingHost, videoGrantId, page, renderPanel,
+  screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
+  RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode;
+    video?: RecordingDraft; videoGrantId?: string }) {
   const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
   const { phone } = useAppChrome();
   const format = useFormat();
@@ -171,7 +184,8 @@ function RequestDraft({ me, limits, placeholder, video, recording, page, renderP
 
   async function submit(draft: Draft) {
     if (!limits || busy || capturing || wait.isRunning || !current()) return;
-    if (hasVideo) {
+    if (hasVideo && !videoGrantId) {
+      setReview(undefined);
       setError("root.video", { message: t("files.video") });
       return;
     }
@@ -181,6 +195,7 @@ function RequestDraft({ me, limits, placeholder, video, recording, page, renderP
     const result = await upload.start({
       type: draft.type, title: draft.title, description: draft.description,
       visibility: draft.private ? "Private" : "Shared", files, screen, screenPath, lastTraceId,
+      ...(hasVideo && { videoGrantId }),
     });
     if (!current()) return;
     if (!result) { setReview(undefined); return; }
@@ -189,7 +204,7 @@ function RequestDraft({ me, limits, placeholder, video, recording, page, renderP
   }
 
   // Solo se retira la superficie. El formulario y sus archivos permanecen en el acceso que inició la grabación.
-  if (capturing) return null;
+  if (capturing || recordingHost?.hidden) return null;
   if (!limits) return renderPanel ? renderPanel(placeholder) : placeholder;
   if (isPermissionLossError(upload.error)) {
     const denied = <FormError message={apiErrorMessage(upload.error, t)} />;
@@ -231,10 +246,10 @@ function RequestDraft({ me, limits, placeholder, video, recording, page, renderP
   const captures = <>
     <RequestCaptures files={files} limits={limits} panel={!page} disabled={busy}
       error={errors.root?.files?.message} onChange={next => { form.clearErrors("root.files"); setFiles(next); }} />
-    {!busy && (video?.state.phase === "ready" ? <>
+    {video?.state.phase === "ready" ? <div inert={busy}>
       {recording?.renderVideo(video.state.video, () => { form.clearErrors("root.video"); video.removeVideo(); })}
-      <FormError message={errors.root?.video?.message} />
-    </> : video?.actions)}
+      {!videoGrantId && <FormError message={errors.root?.video?.message} />}
+    </div> : !busy && video?.actions}
   </>;
   const similar = <SimilarRequests title={title} shared={!busy && !privacy.value} focusTitle={() => form.setFocus("title")} />;
   const editor = !page || phone ? <>{fields}{visibility}{similar}{captures}{recipient}</>
@@ -244,15 +259,17 @@ function RequestDraft({ me, limits, placeholder, video, recording, page, renderP
     </div>;
   const body = <form id={id} noValidate className="flex min-w-0 flex-col gap-4" onSubmit={form.handleSubmit(submit)}>
     <FormError message={wait.label ? `${errors.root?.server?.message ?? ""} ${wait.label}` : errors.root?.server?.message} />
-    {review ? <>
+    {!review || hasVideo ? <div className={review ? "hidden" : "contents"} hidden={!!review}>{editor}</div> : null}
+    {review && <>
       <h2 tabIndex={-1} ref={heading} className="font-semibold">{t("reviewTitle")}</h2>
       <DetailGrid items={[
         { key: "title", label: t("title"), value: review.title },
         { key: "privacy", label: t("privacy"), value: t(review.private ? "private" : "shared") },
         { key: "captures", label: t("captures"), value: files.length ? t("selected", countOf(format, files.length)) : t("noCaptures") },
+        ...(hasVideo ? [{ key: "video", label: t("video.title"), value: t("video.complete") }] : []),
       ]} />
       {audience}{recipient}
-    </> : editor}
+    </>}
   </form>;
   const actions = <>
     <Button type="button" variant="outline" disabled={busy}

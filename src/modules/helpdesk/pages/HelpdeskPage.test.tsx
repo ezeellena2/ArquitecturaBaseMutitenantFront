@@ -2,7 +2,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { invalidateLiveNotices } from "@/shared/api/liveNotices";
@@ -25,7 +25,7 @@ const row: HelpdeskRequestListItemResponse = {
 };
 const detail: HelpdeskRequestDetailResponse = {
   request: row, origin: "Web", description: "La pantalla quedó en blanco.", screen: "Formularios",
-  captures: [{ fileId, position: 0 }], can: { viewCaptures: true },
+  captures: [{ fileId, position: 0, isVideo: false }], can: { viewCaptures: true },
 };
 const member = (...organization: string[]): MeResponse => ({
   ...businessUser, features: ["helpdesk"], permissions: organization,
@@ -46,6 +46,29 @@ beforeEach(async () => {
 });
 
 describe("Pedidos de soporte", () => {
+  it.each([true, false])("S3 · distingue video de captura y respeta viewCaptures %s", async allowed => {
+    vi.stubGlobal("MediaSource", class extends EventTarget {});
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    const authorize = vi.fn(() => new HttpResponse(null, { status: 403 }));
+    const url = base + "/requests/" + id;
+    server.use(
+      http.get(base + "/own-requests", () => page(row)),
+      http.get(url, () => HttpResponse.json({ ...detail, can: { viewCaptures: allowed },
+        captures: [{ fileId, position: 0, isVideo: true }] })),
+      http.post(url + "/captures/" + fileId + "/playback", authorize),
+    );
+    render("/" + id);
+    await screen.findByText(detail.description);
+    expect(screen.queryByRole("button", { name: /Ver captura/ })).toBeNull();
+    expect(authorize).not.toHaveBeenCalled();
+    const play = { name: "Reproducir video" };
+    if (allowed) {
+      await userEvent.click(await screen.findByRole("button", play));
+      await waitFor(() => expect(authorize).toHaveBeenCalledOnce());
+      await waitFor(() => expect(screen.queryByRole("button", play)).toBeNull());
+    } else expect(screen.queryByRole("button", play)).toBeNull();
+  });
+
   it("abre con teclado, vuelve a la fila y conserva la búsqueda y el estado sin pedir página u orden", async () => {
     const user = userEvent.setup();
     const reads: URL[] = [];

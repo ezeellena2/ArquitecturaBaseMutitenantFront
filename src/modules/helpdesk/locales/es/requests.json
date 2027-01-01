@@ -119,6 +119,9 @@
     "requesting": "Elegí qué compartir en el navegador.",
     "active": "Grabando",
     "switchOrganization": "Cambiar organización",
+    "switchTitle": "¿Cambiar a {{name}}?",
+    "switchNotice": "Se detendrá la grabación y se descartarán el video y el borrador de {{name}}.",
+    "switchConfirm": "Cambiar y descartar",
     "stop": "Detener"
   }
 }

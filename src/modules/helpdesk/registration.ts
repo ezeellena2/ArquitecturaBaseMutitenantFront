@@ -4,7 +4,7 @@ import type { ModuleRegistration } from "@/shared/modules/types";
 import { helpdeskAccess, platformHelpdeskAccess, platformSettingsAccess, requestAccess } from "./access";
 import { noticePreferencesPath, helpdeskPath, newRequestPath, requestRoute, platformHelpdeskPath, platformRequestRoute, platformHelpdeskSettingsPath } from "./paths";
 
-const Report = lazy(() => import("./components/ReportProblem").then(module => ({ default: module.ReportProblem })));
+const Report = lazy(() => import("./components/RequestDraftHost").then(module => ({ default: module.RequestDraftHost })));
 const Preferences = lazy(() => import("./pages/NoticePreferencesPage").then(module => ({ default: module.NoticePreferencesPage })));
 const Requests = lazy(() => import("./pages/HelpdeskPage").then(module => ({ default: module.HelpdeskPage })));
 const Create = lazy(() => import("./pages/NewRequestPage").then(module => ({ default: module.NewRequestPage })));
@@ -16,7 +16,7 @@ export const helpdeskRegistration: ModuleRegistration = {
   id: "helpdesk",
   nameKey: "helpdesk:title",
   catalogIcon: Headset,
-  serverError: { guard: requestAccess, labelKey: "helpdesk:report", Content: Report },
+  serverError: { guard: requestAccess, labelKey: "helpdesk:report", Content: Report, draftPath: newRequestPath },
   resources: {
     es: {
       helpdeskNotices: () => import("./locales/es/noticePreferences.json").then(module => module.default),

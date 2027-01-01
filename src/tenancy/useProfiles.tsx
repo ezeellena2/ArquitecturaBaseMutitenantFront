@@ -1,4 +1,5 @@
 import { useContext, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "react-oidc-context";
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -8,6 +9,7 @@ import { useSignOut } from "@/auth/useSignOut";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { useAccess } from "./useAccess";
 import { useSwitchAccess } from "./useSwitchAccess";
+import { requestProfileSwitch } from "./profileSwitchGuard";
 import { isSelectable, loginPathOf } from "./access";
 import { accountPagePaths } from "@/shared/api/accountContract";
 import { mainSiteUrl, siteOfHost } from "./publicSite";
@@ -29,6 +31,7 @@ export interface ProfileEntry {
 /// Lo que comparten el menú de la cuenta (compu) y «Más» (teléfono): quién sos, tus perfiles para cambiar de uno a
 /// otro sin volver a ingresar, y Salir. Mientras cambia de perfil o si falla, `status` es la pantalla que va.
 export function useProfiles() {
+  const client = useQueryClient();
   const { t } = useTranslation();
   const auth = useAuth();
   const location = useLocation();
@@ -49,8 +52,10 @@ export function useProfiles() {
   const personal = t("accessMenu.personal");
 
   function switchTo(target: Parameters<typeof switching.switchAccess>[0], destinationName: string) {
-    setTargetName(destinationName);
-    void switching.switchAccess(target);
+    requestProfileSwitch(client, { key: target.tenantId ?? "personal", proceed: () => {
+      setTargetName(destinationName);
+      void switching.switchAccess(target);
+    } });
   }
 
   const profiles: ProfileEntry[] = [];

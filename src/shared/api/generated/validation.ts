@@ -2499,7 +2499,7 @@ export const validationConstraints = {
   },
   "HelpdeskRequestDetailResponse": {
     "captures": {
-      "maxItems": 10
+      "maxItems": 11
     }
   },
   "HelpdeskRequestPageResponse": {
@@ -2543,6 +2543,18 @@ export const validationConstraints = {
     "dailyIncidentLimit": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "videoMaxBytes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "videoMaxDurationSeconds": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "videoGrantsPerHour": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "HelpdeskSimilarHttpRequest": {
@@ -2554,6 +2566,24 @@ export const validationConstraints = {
   "HelpdeskSimilarResponse": {
     "items": {
       "maxItems": 3
+    }
+  },
+  "HelpdeskVideoHttpRequest": {
+    "mediaType": {
+      "minLength": 1
+    }
+  },
+  "HelpdeskVideoLimitsResponse": {
+    "maxDurationSeconds": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "blockBytes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "mediaTypes": {
+      "maxItems": 1
     }
   },
   "HomeCompanyCard": {
@@ -4444,7 +4474,7 @@ export const validationConstraints = {
   },
   "PlatformHelpdeskRequestDetailResponse": {
     "captures": {
-      "maxItems": 10
+      "maxItems": 11
     }
   },
   "PlatformHelpdeskRequestsResponse": {
@@ -5156,6 +5186,18 @@ export const validationConstraints = {
     "dailyIncidentLimit": {
       "minimum": 0,
       "maximum": 2147483647
+    },
+    "videoMaxBytes": {
+      "minimum": 1048576,
+      "maximum": 104857600
+    },
+    "videoMaxDurationSeconds": {
+      "minimum": 60,
+      "maximum": 600
+    },
+    "videoGrantsPerHour": {
+      "minimum": 1,
+      "maximum": 100
     }
   },
   "UpdateIntegrationCredentialHttpRequest": {

@@ -1,9 +1,8 @@
 /** V3F-Video. Una vista por selección y acceso. El marco decide cuándo puede ofrecerla y qué texto conservar. */
 import { Film, Play, Trash2 } from "lucide-react";
-import { useContext, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AuthContext } from "react-oidc-context";
-import { requireCurrentProfile, sessionSignal } from "@/auth/sessionScope";
+import { useVideoScope } from "./useVideoScope";
 import { ApiError } from "@/shared/api/ApiError";
 import { formatCountdown } from "@/shared/format/countdown";
 import { usePrivateFile } from "@/shared/hooks/usePrivateFile";
@@ -14,6 +13,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { IconButton } from "@/shared/ui/IconButton";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { createRequestVideoUpload, type VideoTransfer, type VideoUploadState } from "../lib/requestVideoUpload";
+import { attachVideoPlayback } from "../lib/videoPlayback";
 
 interface RequestVideoProps {
   file: Blob;
@@ -25,34 +25,6 @@ interface RequestVideoProps {
   onRemove: () => void;
   onDiscard: () => void;
   onReady: (grantId: string) => void;
-}
-
-// El puente instala la sesión en layout. No leer el archivo antes de suscribirse ni renovar la
-// identidad de una selección cuando se vuelve a la organización original.
-function videoScope(profile: Parameters<typeof requireCurrentProfile>[0], access: AbortSignal) {
-  let scope: AbortSignal | undefined;
-  function subscribe(notify: () => void) {
-    if (!profile) return () => {};
-    try { requireCurrentProfile(profile); } catch { return () => {}; }
-    scope ??= AbortSignal.any([sessionSignal(), access]);
-    const current = scope;
-    current.addEventListener("abort", notify);
-    return () => current.removeEventListener("abort", notify);
-  }
-  return { subscribe, read: () => scope?.aborted ? null : scope };
-}
-
-function useVideoScope(access: AbortSignal, onDiscard?: () => void) {
-  const profile = useContext(AuthContext)?.user?.profile;
-  const [source] = useState(() => videoScope(profile, access));
-  const scope = useSyncExternalStore(source.subscribe, source.read);
-  const discarded = useRef(false);
-  useLayoutEffect(() => {
-    if (scope !== null || discarded.current) return;
-    discarded.current = true;
-    onDiscard?.();
-  }, [scope, onDiscard]);
-  return scope;
 }
 
 export function RequestVideo(props: RequestVideoProps) {
@@ -148,12 +120,12 @@ interface ViewerProps {
   authorize: (signal: AbortSignal) => Promise<void>;
 }
 
-/** Solo el permiso de la sesión permite abrir la ruta de la captura. El navegador pide los rangos. */
+/** La concesión es breve. Cada rango requiere además la sesión y los permisos vigentes. */
 export function RequestVideoViewer({ name, access, path, authorize }: ViewerProps) {
   const { t } = useTranslation("helpdeskNew");
   const scope = useVideoScope(access);
   const [source] = useState({ access, path });
-  const [phase, change] = useState<"closed" | "waiting" | "open" | "expired" | "denied">("closed");
+  const [phase, change] = useState<"closed" | "waiting" | "open" | "expired" | "denied" | "unsupported">("closed");
   const active = useRef<AbortController | null>(null);
   const player = useRef<HTMLVideoElement>(null);
   useLayoutEffect(() => () => { active.current?.abort(); }, []);
@@ -161,13 +133,9 @@ export function RequestVideoViewer({ name, access, path, authorize }: ViewerProp
     && /^\/api\/(organization|platform)\/helpdesk\/requests\/[\w-]+\/captures\/[\w-]+$/.test(path);
   useLayoutEffect(() => {
     const element = player.current;
-    if (!allowed || !element || phase !== "open") return;
-    element.src = path;
-    return () => {
-      element.removeAttribute("src");
-      element.load();
-    };
-  }, [allowed, path, phase]);
+    if (!allowed || !scope || !element || phase !== "open") return;
+    return attachVideoPlayback(element, path, scope, change);
+  }, [allowed, path, phase, scope]);
 
   async function open() {
     if (!scope || scope.aborted || active.current) return;
@@ -190,8 +158,10 @@ export function RequestVideoViewer({ name, access, path, authorize }: ViewerProp
     <SectionFields className="flex min-w-0 flex-col gap-2">
       <p className="break-all font-medium">{name}</p>
       {phase === "open" ? <video ref={player} aria-label={t("video.playback", { name })} controls playsInline
-        preload="metadata" crossOrigin="use-credentials" controlsList="nodownload" disablePictureInPicture
-        className="max-h-96 w-full rounded-lg" onError={() => change("expired")} />
+        preload="metadata" controlsList="nodownload" disablePictureInPicture disableRemotePlayback
+        className="max-h-96 w-full rounded-lg" />
+        : phase === "unsupported" || typeof MediaSource === "undefined"
+        ? <FormError message={t("video.playbackUnsupported")} />
         : <>
           {phase === "expired" && <FormError message={t("video.unavailable")} />}
           <Button type="button" variant="outline" pending={phase === "waiting"} onClick={() => void open()}>

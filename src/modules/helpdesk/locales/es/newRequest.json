@@ -1,5 +1,8 @@
 {
   "video": {
+    "playbackUnsupported": "Este navegador no admite la reproducción de este video.",
+    "choose": "Elegir video",
+    "filename": "Grabación.mp4",
     "title": "Video del pedido",
     "preview": "Vista previa del video",
     "playback": "Reproducción de {{name}}",
@@ -56,7 +59,7 @@
   "privateAudience": "Solo vos, soporte y quienes pueden ver los pedidos de todos ven el pedido y sus archivos.",
   "sharedAudience": "Tus compañeros con el enlace pueden ver el pedido y sus archivos mientras esté abierto. Soporte y quienes pueden ver los pedidos de todos también pueden verlos después.",
   "recipient": "Lo que recibe soporte",
-  "includes": "Soporte recibe el pedido, las capturas que adjuntes y estos datos. La aplicación agrega su versión al enviar.",
+  "includes": "Soporte recibe el pedido, los archivos adjuntos y estos datos. La aplicación agrega su versión al enviar.",
   "organization": "Organización",
   "requester": "Lo pidió",
   "email": "Correo",
@@ -81,7 +84,7 @@
   "noCaptures": "Sin capturas",
   "unavailable": "Los archivos no están disponibles. Podés enviar el texto del pedido.",
   "files": {
-    "video": "Todavía no se puede adjuntar el video. Quitá el video para enviar el pedido sin él.",
+    "video": "Terminá de subir el video antes de enviar el pedido. Quitá el video para enviar solo el resto del pedido.",
     "unavailable": "Las capturas ya no están disponibles. Quitalas para enviar el texto.",
     "format": "Elegí una imagen PNG o JPEG.",
     "size": "La captura debe tener contenido y pesar hasta {{size}} MB.",

@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { expect, it, vi } from "vitest";
+import { expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { selectSession } from "@/auth/sessionScope";
 import { fixtureAuth } from "@/test/mocks/authContext";
@@ -93,31 +93,42 @@ it("una revocación durante la reserva retira la vista y no vuelve a adjuntar", 
   expect(flow.put).not.toHaveBeenCalled();
 });
 
-function viewer() {
+function viewer(supported = true) {
+  vi.stubGlobal("MediaSource", supported ? class extends EventTarget {} : undefined);
+  onTestFinished(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+  vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:privado");
+  const release = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
   vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
   const scope = new AbortController();
   const authorize = vi.fn<(signal: AbortSignal) => Promise<void>>().mockResolvedValue(undefined);
   const path = "/api/organization/helpdesk/requests/pedido/captures/video";
   const view = renderWithProviders(<RequestVideoViewer name="ejemplo.mp4" access={scope.signal} path={path}
     authorize={authorize} />, { as: "business-admin" });
-  return { ...view, scope, authorize, path };
+  return { ...view, scope, authorize, path, release };
 }
 
+it("informa la incompatibilidad sin pedir permiso ni publicar la ruta", async () => {
+  const { authorize, container } = viewer(false);
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(authorize).not.toHaveBeenCalled();
+  expect(container.querySelector("video, button")).toBeNull();
+});
+
 it("abre solo con permiso, vuelve a pedirlo tras error y corta el visor al salir", async () => {
-  const { authorize, container, scope, path } = viewer();
+  const { authorize, container, scope, release } = viewer();
   const user = userEvent.setup();
   expect(container.querySelector("video")).toBeNull();
   expect(authorize).not.toHaveBeenCalled();
   await user.click(await button("Reproducir video"));
   const player = await screen.findByLabelText("Reproducción de ejemplo.mp4");
-  expect(player).toHaveAttribute("src", path);
-  expect(player).toHaveAttribute("crossorigin", "use-credentials");
+  expect(player).toHaveAttribute("src", "blob:privado");
   fireEvent.error(player);
   expect(player).not.toHaveAttribute("src");
   await user.click(await button("Volver a solicitar acceso"));
   await screen.findByLabelText("Reproducción de ejemplo.mp4");
   expect(authorize).toHaveBeenCalledTimes(2);
   act(() => scope.abort());
+  expect(release).toHaveBeenCalledTimes(2);
   expect(container.querySelector("video")).toBeNull();
   expect(screen.queryByText("ejemplo.mp4")).toBeNull();
 });
@@ -129,6 +140,21 @@ it("el visor no publica una ruta si perdió permiso durante la espera", async ()
   await waitFor(() => expect(screen.queryByText("ejemplo.mp4")).toBeNull());
   expect(container.querySelector("video")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
+});
+
+it("cambiar de organización mientras se reproduce retira el visor aunque vuelva a la misma", async () => {
+  const { authorize, release } = viewer();
+  await userEvent.click(await button("Reproducir video"));
+  const player = await screen.findByLabelText("Reproducción de ejemplo.mp4");
+  const profile = fixtureAuth("business-admin").user!.profile;
+  act(() => {
+    selectSession({ ...profile, tenant_id: "otra" });
+    selectSession(profile);
+  });
+  expect(release).toHaveBeenCalledOnce();
+  expect(player).not.toHaveAttribute("src");
+  expect(authorize).toHaveBeenCalledOnce();
+  expect(screen.queryByText("ejemplo.mp4")).toBeNull();
 });
 
 it("volver a la organización de origen no recupera el video anterior", async () => {

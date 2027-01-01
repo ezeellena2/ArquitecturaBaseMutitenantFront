@@ -46,6 +46,53 @@ async function fill() {
   fireEvent.change(screen.getByRole("textbox", { name: "¿Qué pasó?" }), { target: { value: "Se cortó la carga" } });
 }
 
+it.each([true, false])("S3 · al enviar vincula solo el video finalizado, incluso después de revisar en celular %s", async phone => {
+  if (phone) onTestFinished(asPhone());
+  const canPlay = vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("probably");
+  const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:video");
+  onTestFinished(() => { canPlay.mockRestore(); url.mockRestore(); });
+  const grantId = "12000000-0000-4000-8000-000000000019";
+  const upload = vi.fn(() => HttpResponse.json({ grantId, completed: true, expiresAtUtc: "2030-01-01T00:00:00Z" }));
+  const posted: FormData[] = [];
+  server.use(
+    http.get(api + "/limits", () => HttpResponse.json({ ...limits,
+      video: { maxDurationSeconds: 90, maxBytes: 1000, blockBytes: 50, mediaTypes: ["video/mp4"] } })),
+    http.post(api + "/videos", upload),
+    http.post(api + "/requests", async ({ request }) => {
+      posted.push(await request.formData());
+      return HttpResponse.json(received, { status: 202 });
+    }),
+  );
+  const { router, user } = open(false, phone);
+  await fill();
+  await user.click(screen.getByRole("button", { name: "Adjuntar video" }));
+  if (phone) await user.click(await screen.findByRole("button", { name: "Galería" }));
+  const picker = screen.getByLabelText("Elegir video");
+  expect(picker).not.toHaveAttribute("capture");
+  await user.upload(picker, new File(["mp4"], "privado.mp4", { type: "video/mp4" }));
+  const preview = await screen.findByLabelText("Vista previa del video");
+  Object.defineProperty(preview, "duration", { configurable: true, value: 2 });
+  fireEvent.loadedMetadata(preview);
+  const submit = () => user.click(screen.getByRole("button", { name: phone ? "Revisar envío" : "Enviar" }));
+  await submit();
+  expect(posted).toHaveLength(0);
+  expect(upload).not.toHaveBeenCalled();
+  await user.click(await screen.findByRole("button", { name: "Subir video" }));
+  await screen.findByText("Video listo para enviar");
+  await submit();
+  if (phone) {
+    await screen.findByText("Revisá el envío");
+    expect(posted).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+  }
+  await waitFor(() => expect(router.state.location.pathname).toBe("/org/soporte/" + received.id));
+  expect(upload).toHaveBeenCalledOnce();
+  expect(posted).toHaveLength(1);
+  expect(posted[0].getAll("videoGrantId")).toEqual([grantId]);
+  expect(posted[0].getAll("files[]")).toEqual([]);
+  expect(posted[0].get("title")).toBe(received.title);
+});
+
 it("el alta de soporte es accesible con privacidad y capturas", async () => {
   const { container } = open();
   await title();

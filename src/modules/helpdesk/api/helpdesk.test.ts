@@ -45,7 +45,10 @@ function example(route: string, method = "get") {
 const integer = z.number().int().nonnegative();
 const limits = { requestsPerHour: integer, maxCaptures: integer, maxCaptureMegabytes: integer };
 const retention = { closedRetentionDays: integer, inactiveRetentionDays: integer, version: integer };
-const settings = z.strictObject({ ...limits, ...retention, confirmationDays: integer, dailyIncidentLimit: integer }) satisfies z.ZodType<HelpdeskSettingsResponse>;
+const settings = z.strictObject({
+  ...limits, ...retention, confirmationDays: integer, dailyIncidentLimit: integer,
+  videoMaxBytes: integer, videoMaxDurationSeconds: integer, videoGrantsPerHour: integer,
+}) satisfies z.ZodType<HelpdeskSettingsResponse>;
 const created = z.strictObject({
   id: z.guid(), title: z.string(), status: z.enum(schemaEnums.HelpdeskRequestStatus),
 }) satisfies z.ZodType<HelpdeskCreatedResponse>;
@@ -62,7 +65,7 @@ const pageFields = z.strictObject({
 const page = pageFields.extend({ unseen: integer }) satisfies z.ZodType<HelpdeskRequestPageResponse>;
 const detailFields = z.strictObject({
   request: row, description: z.string(), origin: z.enum(schemaEnums.HelpdeskRequestOrigin), screen: z.string().nullish(),
-  captures: z.array(z.strictObject({ fileId: z.guid(), position: integer })),
+  captures: z.array(z.strictObject({ fileId: z.guid(), position: integer, isVideo: z.boolean() })),
   can: z.strictObject({
     viewCaptures: z.boolean(), join: z.boolean(), reply: z.boolean(), confirm: z.boolean(), delete: z.boolean(), refresh: z.boolean(),
   }),
@@ -159,6 +162,9 @@ describe("Soporte S1 · contrato web", () => {
     const limitsPath = `${organization}/limits`;
     const schema = z.strictObject({
       ...limits, captureTypes: z.array(z.string()), storageAvailable: z.boolean(),
+      video: z.strictObject({
+        maxBytes: integer, maxDurationSeconds: integer, blockBytes: integer, mediaTypes: z.array(z.string()),
+      }).nullish(),
     }) satisfies z.ZodType<HelpdeskLimitsResponse>;
     server.use(http.get(limitsPath, () => HttpResponse.json(example(limitsPath))),
       ...["own-requests", "requests"].map((suffix) => http.get(`${organization}/${suffix}`, ({ request }) => {
@@ -211,7 +217,7 @@ describe("Soporte S1 · contrato web", () => {
     if (access === "platform") expect(expected.can.join).toBe(false);
     const id = expected.request.id;
     const fileId = expected.captures[0].fileId;
-    const binary = contract.paths[`${route}/captures/{fileId}`].get.responses["200"].content;
+    const binary = contract.paths[`${route}/captures/{fileId}`].get.responses;
     const calls: string[] = [];
     const url = route.replace("{id}", id);
     server.use(
@@ -226,7 +232,10 @@ describe("Soporte S1 · contrato web", () => {
     const blob = await (await fetchHelpdeskCapture(access, id, fileId)).blob();
     expect(blob.type).toBe("image/png");
     expect(calls).toHaveLength(1);
-    expect(calls[0].split(/,\s*/u).sort()).toEqual(Object.keys(binary).sort());
+    const imageTypes = calls[0].split(/,\s*/u).sort();
+    expect(imageTypes).toEqual(["image/jpeg", "image/png"]);
+    expect(Object.keys(binary["206"].content)).toEqual(["video/mp4"]);
+    expect(Object.keys(binary["200"].content).sort()).toEqual([...imageTypes, "video/mp4"]);
   });
 
   it("mantiene los largos del formulario en línea con la parte multipart del contrato", () => {
@@ -242,7 +251,8 @@ describe("Soporte S1 · contrato web", () => {
     vi.stubGlobal("File", FetchFile);
     const route = `${organization}/requests`;
     const key = "11000000-0000-4000-8000-000000000009";
-    const fields = { ...input, screenPath: "/org/formularios", lastTraceId: "abc123" };
+    const fields = { ...input, screenPath: "/org/formularios", lastTraceId: "abc123", videoGrantId: key };
+    expect(sameHelpdeskOperation(fields, { ...fields, videoGrantId: undefined })).toBe(false);
     const names = ["uno.jpg", "dos.png"];
     const received: unknown[] = [];
     server.use(http.post(route, async ({ request }) => {

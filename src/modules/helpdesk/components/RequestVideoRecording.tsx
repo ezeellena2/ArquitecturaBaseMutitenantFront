@@ -21,10 +21,13 @@ export function requestVideoRecording({ video, name, access, transfer, canPlay, 
   RequestRecording | undefined {
   if (!video || access.aborted || !Number.isSafeInteger(video.blockBytes) || video.blockBytes <= 0) return;
   const limits = recordingLimits(host.browser, video);
-  if (!limits || !canPlay(limits.mimeType)) return;
+  if (!limits && !host.allowFiles) return;
+  if (!video.mediaTypes.includes("video/mp4") || !canPlay("video/mp4") ||
+    !Number.isSafeInteger(video.maxBytes) || video.maxBytes <= 0 ||
+    !Number.isSafeInteger(video.maxDurationSeconds) || video.maxDurationSeconds <= 0) return;
   return {
-    ...host, access, limits,
-    renderVideo: (file, remove) => <RequestVideoLink file={file} name={name} limits={video} access={access}
+    ...host, access, canRecord: !!limits, limits: limits ?? { durationMs: 0, maxBytes: video.maxBytes },
+    renderVideo: (file, remove) => <RequestVideoLink file={file} name={file instanceof File ? file.name : name} limits={video} access={access}
       transfer={transfer} onGrantChange={onGrantChange} onRemove={remove} onDiscard={host.onDiscard} />,
   };
 }

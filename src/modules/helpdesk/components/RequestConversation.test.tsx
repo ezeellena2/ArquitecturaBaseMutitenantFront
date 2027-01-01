@@ -25,7 +25,7 @@ const requestRow = {
 } as const;
 const detail: ConversationDetail = {
   request: requestRow,
-  origin: "Web", description: "Detalle reservado", captures: [{ fileId: id, position: 0 }], version: 2,
+  origin: "Web", description: "Detalle reservado", captures: [{ fileId: id, position: 0, isVideo: false }], version: 2,
   can: { viewCaptures: true, reply: true, refresh: true },
 };
 const message: ConversationMessage = { id, text: "¿Podés probar otra vez?", fromSupport: true,
