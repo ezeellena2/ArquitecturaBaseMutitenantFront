@@ -61,7 +61,8 @@ it("el inventario del backend coincide con las rutas reales del router, sus acce
   }
   expect(byPath.get("/plataforma/modulos")).toEqual(new Set(["platform"]));
   expect(byPath.get("/org/modulos")).toEqual(new Set(["business"]));
-  expect(byPath.has("/org/roles/:roleId")).toBe(true);
+  expect(byPath.get("/org")).toEqual(new Set(["business"]));
+  expect(byPath.get("/org/roles/:roleId")).toEqual(new Set(["business"]));
   expect(byPath.has("/plataforma/cuentas/:id")).toBe(true);
   expect(byPath.has("/org/formularios/:id/cargar")).toBe(true);
   expect([...byPath.get("/cuenta")!].sort()).toEqual(["business", "consumer", "platform"]);

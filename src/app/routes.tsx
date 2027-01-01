@@ -145,7 +145,7 @@ export const routes: RouteObject[] = [
           { path: "/mas", lazy: lazyPage(() => import("@/layouts/MorePage"), (page) => page.MorePage), errorElement: <AppErrorPage /> },
           { path: notificationsPath, lazy: lazyPage(() => import("@/layouts/notifications/NotificationsPage"), (page) => page.NotificationsPage), errorElement: <AppErrorPage /> },
         ] },
-        { path: homeOf("business"), children: [
+        { path: homeOf("business"), element: <AccessRoute access="business" />, children: [
           { index: true, element: <BusinessHomeRoute /> },
           ...businessPageRoutes,
           ...createModulePageRoutes("business"),
