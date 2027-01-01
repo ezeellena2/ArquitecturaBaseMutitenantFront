@@ -95,7 +95,7 @@ function ReadReceipt({ id, page, onLost, reload }: {
   </>} />;
 }
 
-function Message({ item }: { item: ConversationMessage }) {
+function Message({ item, ownJoin }: { item: ConversationMessage; ownJoin: boolean }) {
   const { t } = useTranslation("helpdeskRequests");
   return <li className={item.fromSupport
     ? "max-w-[90%] justify-self-start rounded-xl bg-[var(--fondo)] px-3 py-2"
@@ -106,12 +106,15 @@ function Message({ item }: { item: ConversationMessage }) {
       <DateText kind="dateTime" value={item.createdAtUtc} />
       {item.editedAtUtc && <span>{t("conversation.edited")} <DateText kind="dateTime" value={item.editedAtUtc} /></span>}
       {!item.fromSupport && item.deliveryState !== "Delivered" && <span>{t(`conversation.${item.deliveryState}`)}</span>}
+      {ownJoin && !item.fromSupport && item.deliveryState === "Delivered" &&
+        <span role="status">{t("conversation.joinDelivered")}</span>}
     </div>
   </li>;
 }
 
-export function RequestConversation({ detail, scope, onClose, preview }: {
+export function RequestConversation({ detail, scope, onClose, preview, joinedMessageId }: {
   detail: ConversationDetail; scope: string; onClose: () => void;
+  joinedMessageId?: string;
   /** En Similares se lee sin ofrecer acciones del autor. */
   preview?: (complete: boolean) => ReactNode;
 }) {
@@ -140,7 +143,8 @@ export function RequestConversation({ detail, scope, onClose, preview }: {
   const reply = !!can.reply && !can.confirm && !messages.some(item => !item.fromSupport && item.deliveryState !== "Delivered");
   return <section className="grid min-w-0 gap-3" aria-label={t("conversation.title")}>
     {query.isPending && <Spinner />}
-    {messages.length > 0 && <ol className="grid min-w-0 gap-3">{messages.map(item => <Message key={item.id} item={item} />)}</ol>}
+    {messages.length > 0 && <ol className="grid min-w-0 gap-3">{messages.map(item =>
+      <Message key={item.id} item={item} ownJoin={item.id === joinedMessageId} />)}</ol>}
     {query.isError ? <FormError message={<>
       <span>{t("conversation.partial")}</span>
       <Button type="button" variant="outline" disabled={wait.isRunning || query.isFetching}

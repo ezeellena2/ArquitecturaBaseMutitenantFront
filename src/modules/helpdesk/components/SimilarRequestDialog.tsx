@@ -30,7 +30,7 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
   const client = useQueryClient();
   const instance = useId();
   const [lost, setLost] = useState(false);
-  const [joined, setJoined] = useState(false);
+  const [joinedMessageId, setJoinedMessageId] = useState<string>();
   const [review, setReview] = useState<number>();
   const [text, setText] = useState("");
   const [failure, setFailure] = useState<ApiError>();
@@ -66,8 +66,8 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
   });
   const mutation = useIdempotentMutation(action.guarded(
     ({ body, signal }, key: string) => joinRequest(id, body, key, signal),
-    () => {
-      setJoined(true);
+    message => {
+      setJoinedMessageId(message.id);
       setText("");
       void query.refetch();
       void client.invalidateQueries({ queryKey: [...helpdeskQueryRoot, "list"] });
@@ -80,7 +80,7 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
 
   const busy = action.isPending || mutation.isPending;
   const changed = failure?.status === 409 || (review !== undefined && review !== detail?.version);
-  const allowed = !closed && !unavailable && !changed && !joined && !!organization && !!detail?.can.join && detail.version != null;
+  const allowed = !closed && !unavailable && !changed && !joinedMessageId && !!organization && !!detail?.can.join && detail.version != null;
   function submit() {
     if (!allowed || query.isFetching || sending.current || session.aborted || review === undefined || busy || wait.isRunning) return;
     sending.current = new AbortController();
@@ -96,7 +96,7 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
       <DialogDescription className="wrap-anywhere">{organization?.name}</DialogDescription>
     </DialogHeader>
     <DialogBody>
-      {joined && <p role="status">{t("similar.joined")}</p>}
+      {joinedMessageId && !unavailable && <p role="status">{t("similar.joined")}</p>}
       {query.isPending && !lost && <Spinner />}
       {unavailable ? <p role="status">{t("similar.unavailable")}</p>
         : closed ? <p role="status">{t("similar.closed")}</p>
@@ -106,8 +106,8 @@ export function SimilarRequestDialog({ id, session, close, retire, returnFocus }
             <strong className="wrap-anywhere">{detail.request.title}</strong>
           </div>
           <p className="wrap-anywhere whitespace-pre-wrap">{detail.description}</p>
-          {changed && !joined && <p role="status">{t("similar.changed")}</p>}
-          <RequestConversation detail={detail} scope={instance} onClose={() => setLost(true)}
+          {changed && !joinedMessageId && <p role="status">{t("similar.changed")}</p>}
+          <RequestConversation detail={detail} scope={instance} onClose={() => setLost(true)} joinedMessageId={joinedMessageId}
             preview={ready => allowed && (review === undefined
               ? <Button type="button" className="max-md:min-h-11" disabled={!ready || query.isFetching}
                   onClick={() => setReview(detail.version)}>{t("similar.also")}</Button>
