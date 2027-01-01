@@ -37,6 +37,147 @@ beforeEach(async () => {
 });
 
 describe("Documentos recibidos", () => {
+  it("retira el selector y los datos de la lista si se revoca la lectura al elegir empresa", async () => {
+    server.use(
+      http.post(base + "/search", () => HttpResponse.json({ items: [row], page: 1, pageSize: 10, totalCount: 1 })),
+      http.post(base + "/facets", async ({ request }) => {
+        const body = await request.json() as { companies?: string[] };
+        return body.companies?.length
+          ? HttpResponse.json({ status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso." }, { status: 403 })
+          : HttpResponse.json({ total: 1, states: [], forms: [], companies: [{ id: fieldId, label: "Norte privado", count: 1 }] });
+      }),
+    );
+    const operator = userEvent.setup();
+    renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+    await screen.findByRole("button", { name: row.fileName });
+    await operator.click(screen.getByRole("button", { name: "Todas las empresas" }));
+    await operator.click(await screen.findByRole("option", { name: "Norte privado" }));
+    await screen.findByText("No tenés permiso.");
+    expect(screen.queryByText(row.fileName)).toBeNull();
+    expect(screen.queryByText(/Norte privado/)).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("mantiene Sur disponible al marcar Norte y no publica una respuesta tardía del filtro anterior", async () => {
+    type Query = { form?: string; companies?: string[] };
+    const north = fieldId;
+    const south = "00000000-0000-4000-8000-000000000018";
+    const searches: Query[] = [], facets: Query[] = [];
+    let release!: () => void;
+    let finish!: () => void;
+    const previous = new Promise<void>((resolve) => { release = resolve; });
+    const finished = new Promise<void>((resolve) => { finish = resolve; });
+    server.use(
+      http.post(base + "/search", async ({ request }) => {
+        const body = await request.json() as Query;
+        searches.push(body);
+        const late = body.companies?.length === 1;
+        if (late) await previous;
+        const fileName = late ? "anterior.pdf" : body.companies?.length === 2 ? "vigente.pdf" : row.fileName;
+        if (late) finish();
+        return HttpResponse.json({ items: [{ ...row, fileName }], page: 1, pageSize: 10, totalCount: 1 });
+      }),
+      http.post(base + "/facets", async ({ request }) => {
+        const body = await request.json() as Query;
+        facets.push(body);
+        const companies = body.form === formId ? [{ id: north, label: "Norte", count: 1 }, { id: south, label: "Sur", count: 1 }] : [];
+        return HttpResponse.json({ total: body.companies?.length ?? 2, states: [], forms: [{ id: formId, label: "Viáticos", count: 2 }], companies });
+      }),
+    );
+    const operator = userEvent.setup();
+    renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+    try {
+      await screen.findByRole("button", { name: row.fileName });
+      await operator.click(screen.getByRole("button", { name: "Todos los formularios" }));
+      await operator.click(await screen.findByRole("option", { name: "Viáticos" }));
+      await operator.click(screen.getByRole("button", { name: "Todas las empresas" }));
+      await operator.click(await screen.findByRole("option", { name: "Norte" }));
+      await waitFor(() => expect(searches.at(-1)?.companies).toEqual([north]));
+      await waitFor(() => expect(facets.at(-1)).toEqual({ form: formId, companies: [north] }));
+      await operator.click(await screen.findByRole("option", { name: "Sur" }));
+      await operator.keyboard("{Escape}");
+      await screen.findByRole("button", { name: "vigente.pdf" });
+      const combined = { form: formId, companies: [north, south] };
+      expect(searches.at(-1)).toMatchObject(combined);
+      expect(facets.at(-1)).toEqual(combined);
+      await act(async () => { release(); await finished; });
+      expect(screen.queryByText("anterior.pdf")).toBeNull();
+      expect(screen.getByRole("button", { name: "Quitar Empresa: Norte" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Quitar Empresa: Sur" })).toBeVisible();
+    } finally {
+      release();
+    }
+  });
+
+  it("reintenta las facetas con la selección original sin volver a buscar sin restricciones", async () => {
+    const facets: unknown[] = [];
+    const searches: unknown[] = [];
+    let failed = false;
+    server.use(
+      http.post(base + "/search", async ({ request }) => {
+        searches.push(await request.json());
+        return HttpResponse.json({ items: [row], totalCount: 1, page: 1, pageSize: 10 });
+      }),
+      http.post(base + "/facets", async ({ request }) => {
+        const body = await request.json() as { form?: string };
+        facets.push(body);
+        if (body.form && !failed) {
+          failed = true;
+          return HttpResponse.json({ status: 500, title: "Error" }, { status: 500 });
+        }
+        return HttpResponse.json({ total: 1, states: [], forms: [{ id: formId, label: "Viáticos", count: 1 }], companies: [] });
+      }),
+    );
+    const operator = userEvent.setup();
+    const { router } = renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+    await screen.findByRole("button", { name: row.fileName });
+    await operator.click(await screen.findByRole("button", { name: "Todos los formularios" }));
+    await operator.click(await screen.findByRole("option", { name: "Viáticos" }));
+    const retry = await screen.findByRole("button", { name: "Reintentar" });
+    expect(screen.getByText("No pudimos cargar las opciones.")).toBeVisible();
+    expect(screen.getByRole("button", { name: /Viáticos/ })).toBeVisible();
+    await operator.click(retry);
+    await waitFor(() => expect(screen.queryByText("No pudimos cargar las opciones.")).toBeNull());
+    expect(facets.slice(-2)).toEqual([{ form: formId }, { form: formId }]);
+    expect(searches.slice(1)).toEqual([expect.objectContaining({ form: formId, page: 1 })]);
+    expect(router.state.location.search).toBe("");
+  });
+
+  it("cruza dos lecturas con una empresa y quita solo una al volver del detalle", async () => {
+    const searches: unknown[] = [];
+    server.use(
+      http.post(base + "/search", async ({ request }) => {
+        searches.push(await request.json());
+        return HttpResponse.json({ items: [row], totalCount: 1, page: 1, pageSize: 10 });
+      }),
+      http.post(base + "/facets", () => HttpResponse.json({
+        total: 1, states: [], forms: [], companies: [{ id: fieldId, label: "Norte", count: 1 }],
+      })),
+      http.get(base + "/" + id, () => HttpResponse.json(detail)),
+      http.get(base + "/" + id + "/content", () => new HttpResponse("documento de prueba")),
+    );
+    const operator = userEvent.setup();
+    const { router } = renderRouteWithProviders("/org/formularios/documentos?sort=company", { as: "business-admin", me: user() });
+    await screen.findByRole("button", { name: row.fileName });
+    await operator.click(screen.getByRole("button", { name: "Todas las lecturas" }));
+    await operator.click(await screen.findByRole("option", { name: "Propuesto" }));
+    await operator.click(screen.getByRole("option", { name: "Sin clasificar" }));
+    await operator.keyboard("{Escape}");
+    await operator.click(screen.getByRole("button", { name: "Todas las empresas" }));
+    await operator.click(await screen.findByRole("option", { name: "Norte" }));
+    await operator.keyboard("{Escape}");
+    await waitFor(() => expect(searches.at(-1)).toMatchObject({
+      companies: [fieldId], states: ["Proposed", "Unclassified"], page: 1, sort: "company",
+    }));
+    await operator.click(screen.getByRole("button", { name: row.fileName }));
+    const panel = await screen.findByRole("dialog", { name: row.fileName });
+    await within(panel).findByRole("button", { name: "Descargar" });
+    await operator.keyboard("{Escape}");
+    await operator.click(await screen.findByRole("button", { name: /Quitar .*Propuesto/ }));
+    await waitFor(() => expect(searches.at(-1)).toMatchObject({ companies: [fieldId], states: ["Unclassified"] }));
+    expect(router.state.location.search).toBe("?sort=company");
+  });
+
   function openDocument(read: () => Response, content: () => Response | Promise<Response>) {
     server.use(
       http.post(base + "/search", () => HttpResponse.json({ items: [row], totalCount: 1, page: 1, pageSize: 10 })),

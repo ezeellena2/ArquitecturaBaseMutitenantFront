@@ -66157,6 +66157,7 @@ export interface components {
         };
         /** @enum {string} */
         FormDocumentFieldState: "Read" | "Review" | "Unread" | "Invalid";
+        /** @description Busca y cuenta documentos por formulario. Usá form para uno o forms para hasta 100, sin combinarlos. */
         FormDocumentFiltersHttpRequest: {
             /** Format: uuid */
             form?: null | string;
@@ -66171,6 +66172,7 @@ export interface components {
             pageSize?: null | number;
             sort?: null | string;
             senderKind?: null | components["schemas"]["FormRespondentKind"];
+            forms?: null | string[];
         };
         FormDocumentRecordedResponse: {
             /** Format: uuid */

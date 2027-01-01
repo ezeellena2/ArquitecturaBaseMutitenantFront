@@ -27,6 +27,7 @@ export interface FilterOption {
 }
 
 export interface FilterBarFilter {
+  multiple?: false;
   key: string;
   /** Lo que dice el desplegable sin nada elegido («Estado: todos»). Su nombre es lo que va antes de «:». */
   label: string;
@@ -39,6 +40,19 @@ export interface FilterBarFilter {
   onOpenChange?: (open: boolean) => void;
   selectedLabel?: string;
 }
+
+/** Varias opciones de una dimensión. Los filtros simples conservan su primera opción «Todas». */
+export interface MultipleFilter extends Omit<FilterBarFilter, "multiple" | "value" | "onChange" | "selectedLabel"> {
+  multiple: true;
+  value: readonly string[];
+  onChange: (values: string[]) => void;
+  selectedOptions?: readonly FilterOption[];
+  filterClearLabel: string;
+  placeholder?: string;
+  max?: number;
+}
+
+type BarFilter = FilterBarFilter | MultipleFilter;
 
 /// «Ordenar por» (264): las columnas de la tabla, el orden de la dirección y quien lo cambia, el mismo que el encabezado.
 export interface FilterBarSort {
@@ -61,7 +75,7 @@ export interface FilterBarProps {
   onSearchChange?: (value: string) => void;
   searchMaxLength?: number;
   /** Los tres primeros van a la vista; los demás, en un solo «Filtros» (144). */
-  filters: readonly FilterBarFilter[];
+  filters: readonly BarFilter[];
   /** Texto para limpiar en la barra de escritorio. Se omite si el estado vacío ya ofrece esa acción. */
   clearLabel?: string;
   onClear: () => void;
@@ -91,7 +105,7 @@ export interface FilterBarProps {
 const visibleFilters = 3;
 
 /** El nombre de un filtro, sin lo que dice cuando no hay nada elegido: «Estado» de «Estado: todos». */
-function filterName(filter: FilterBarFilter): string {
+function filterName(filter: BarFilter): string {
   return filter.label.split(":")[0]?.trim() || filter.label;
 }
 
@@ -111,7 +125,12 @@ function chipText(filter: FilterBarFilter): string {
 
 /// Lo que la pieza para elegir (262) necesita de un filtro: «Todos» primero y separada, lo elegido de otra página del
 /// servidor y la guarda de elegir lo ya elegido, que no vuelve a filtrar ni lleva a la primera página.
-function pickerOf(filter: FilterBarFilter) {
+function pickerOf(filter: BarFilter) {
+  if (filter.multiple) return {
+    multiple: true as const, options: filter.options, selectedOptions: filter.selectedOptions, value: filter.value,
+    onChange: filter.onChange, remote: filter.remote, onOpenChange: filter.onOpenChange,
+    max: filter.max, filterClearLabel: filter.filterClearLabel, placeholder: filter.placeholder,
+  };
   const selected = selectedOf(filter);
   const [first, ...rest] = filter.options;
   const checked = checkedOf(filter);
@@ -124,12 +143,26 @@ function pickerOf(filter: FilterBarFilter) {
 
 /// Un filtro de «Filtros», en la compu y en el teléfono: su nombre arriba y la pieza para elegir debajo, que se nombra con
 /// él y abre la misma lista que el botón de la barra.
-function FilterField({ filter, phone }: { filter: FilterBarFilter; phone: boolean }) {
+function FilterField({ filter, phone }: { filter: BarFilter; phone: boolean }) {
   const id = useId();
   return <div className={cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-1.5")}>
     <span id={`${id}-label`} className={phone ? "text-[0.8125rem] font-semibold text-[var(--t3)]" : "font-semibold text-[var(--t1)]"}>{filterName(filter)}</span>
     <Picker id={id} {...pickerOf(filter)} />
   </div>;
+}
+
+function optionLabel(filter: MultipleFilter, value: string) {
+  return filter.options.find((option) => option.value === value)?.label
+    ?? filter.selectedOptions?.find((option) => option.value === value)?.label;
+}
+
+function chipsOf(filter: BarFilter): FilterBarChip[] {
+  if (!filter.multiple) return [{ key: filter.key, label: chipText(filter), onRemove: () => filter.onChange(filter.options[0]?.value ?? "") }];
+  return filter.value.map((value) => {
+    const label = optionLabel(filter, value);
+    return { key: `${filter.key}:${value}`, label: label ? `${filterName(filter)}: ${label}` : filterName(filter),
+      onRemove: () => filter.onChange(filter.value.filter((item) => item !== value)) };
+  });
 }
 
 /**
@@ -171,11 +204,11 @@ export function FilterBar({
   const phoneChips: FilterBarChip[] = [
     ...filters
       .filter((filter) => filter.active)
-      .map((filter) => ({ key: filter.key, label: chipText(filter), onRemove: () => filter.onChange(filter.options[0]?.value ?? "") })),
+      .flatMap(chipsOf),
     ...(extraChips ?? []),
   ];
   const desktopChips: FilterBarChip[] = [
-    ...applied.map((filter) => ({ key: filter.key, label: chipText(filter), onRemove: () => filter.onChange(filter.options[0]?.value ?? "") })),
+    ...filters.filter((filter, index) => filter.active && (filter.multiple || index >= visibleFilters)).flatMap(chipsOf),
     ...(extraChips ?? []),
   ];
   const showDesktopChips = desktopChips.length > 0 || (more.length > 0 && hasFilters);
@@ -328,7 +361,14 @@ const filterButtonClass = (active: boolean) => cn(
 /// Un filtro de opciones es la pieza para elegir (262) con su botón de la barra: cerrado dice «Estado: todos» o la elegida;
 /// abierta, «Todos» primero y separada, la elegida con su tilde a la izquierda, sin cantidades, del ancho de sus nombres.
 /// Con muchas opciones o del servidor, se busca adentro de la lista.
-function FilterMenu({ filter }: { filter: FilterBarFilter }) {
+function FilterMenu({ filter }: { filter: BarFilter }) {
+  if (filter.multiple) {
+    const selected = filter.value.length === 1 ? optionLabel(filter, filter.value[0]!) : undefined;
+    const label = filter.active
+      ? <>{filterName(filter)}{" · "}{selected ?? <NumberText value={filter.value.length} />}</>
+      : filter.placeholder ?? filter.label;
+    return <Picker trigger="button" active={filter.active} label={filterName(filter)} {...pickerOf(filter)} triggerLabel={label} />;
+  }
   const selected = selectedOf(filter);
   return (
     <Picker trigger="button" active={filter.active} label={filterName(filter)} {...pickerOf(filter)}
@@ -340,7 +380,7 @@ function FilterMenu({ filter }: { filter: FilterBarFilter }) {
 /// «Filtros» (144): lo que no entra en la fila, en un solo botón con la cantidad de aplicados. Se despliega como
 /// «Columnas»: a la izquierda lo que se filtra (con un punto si tiene algo elegido), a la derecha la pieza para elegir
 /// (262), y cada cambio se aplica enseguida, sin «Aplicar».
-function MoreFilters({ filters, applied }: { filters: readonly FilterBarFilter[]; applied: number }) {
+function MoreFilters({ filters, applied }: { filters: readonly BarFilter[]; applied: number }) {
   const { t } = useTranslation();
   const [current, setCurrent] = useState(filters[0]?.key ?? "");
   const filter = filters.find((item) => item.key === current) ?? filters[0];

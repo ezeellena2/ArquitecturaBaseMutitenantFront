@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { describe, expect, it, vi } from "vitest";
-import { buildRecordCompanyFilter, selectedFilterLabel } from "./recordFilterChips";
-import { ALL_FILTER_OPTION, knownCompanyKey } from "./recordFilters";
+import { buildRecordCompanyFilter } from "./recordFilterChips";
+import { knownCompanyKey } from "./recordFilters";
 
 const t = ((key: string) => key) as unknown as TFunction;
 const delta = { value: "c-delta", label: "Delta S.A.", count: 18, retired: false };
@@ -13,10 +13,9 @@ function viewWith(companies: readonly string[], knownItems: Readonly<Record<stri
 }
 
 describe("buildRecordCompanyFilter (E15)", () => {
-  it("pone «Todas las empresas» primero y nombra a la que llega sin nombre", () => {
+  it("empieza sin restricciones y nombra a la empresa que llega sin nombre", () => {
     const filter = buildRecordCompanyFilter({ options: [delta, deleted, none], knownOptions: [], remote: undefined, view: viewWith([]), t });
     expect(filter.options).toEqual([
-      { value: ALL_FILTER_OPTION, label: "forms:records.filters.allCompanies" },
       { value: "c-delta", label: "Delta S.A." },
       { value: "c-borrada", label: "forms:records.filters.unavailableCompany" },
       { value: "none", label: "forms:records.filters.noCompany" },
@@ -32,16 +31,18 @@ describe("buildRecordCompanyFilter (E15)", () => {
       view: viewWith(["c-lejana"], { [knownCompanyKey("c-lejana")]: "Lejana S.R.L." }),
       t,
     });
-    expect(selectedFilterLabel(remembered)).toBe("Lejana S.R.L.");
+    expect(remembered.selectedOptions).toEqual([{ value: "c-lejana", label: "Lejana S.R.L." }]);
 
     const view = viewWith(["c-borrada"]);
     const found = buildRecordCompanyFilter({ options: [delta], knownOptions: [deleted], remote: undefined, view, t });
     expect(found.active).toBe(true);
-    expect(selectedFilterLabel(found)).toBe("forms:records.filters.unavailableCompany");
+    expect(found.selectedOptions).toEqual([{ value: deleted.value, label: "forms:records.filters.unavailableCompany" }]);
 
-    found.onChange("c-delta");
-    expect(view.setCompanies).toHaveBeenLastCalledWith(["c-delta"], { [knownCompanyKey("c-delta")]: "Delta S.A." });
-    found.onChange(ALL_FILTER_OPTION);
-    expect(view.setCompanies).toHaveBeenLastCalledWith([]);
+    found.onChange([deleted.value, delta.value]);
+    expect(view.setCompanies).toHaveBeenLastCalledWith([deleted.value, delta.value], {
+      [knownCompanyKey(delta.value)]: delta.label, [knownCompanyKey(deleted.value)]: "forms:records.filters.unavailableCompany",
+    });
+    found.onChange([]);
+    expect(view.setCompanies).toHaveBeenLastCalledWith([], {});
   });
 });

@@ -1,7 +1,9 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Eye, FileImage, FileSpreadsheet, FileText, FileType, RotateCcw, Trash2, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ApiError } from "@/shared/api/ApiError";
+import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { defaultPageSize, isPageSize, type PageSize } from "@/shared/api/pageSizes";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
@@ -13,7 +15,8 @@ import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
+import { Button } from "@/shared/ui/button";
+import { FilterBar, type FilterBarFilter, type MultipleFilter } from "@/shared/ui/FilterBar";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
@@ -21,9 +24,9 @@ import { Surface } from "@/shared/ui/Surface";
 import { useLocation, useSearchParams } from "react-router";
 import { z } from "zod";
 import { assistantProposalParam } from "@/shared/assistant-actions";
-import { schemaEnums } from "@/shared/api/generated/validation";
+import { schemaEnums, validationConstraints } from "@/shared/api/generated/validation";
 import type { FormRecordReceivedPreset } from "../../api/types";
-import { ALL_FILTER_OPTION, recordScopeKey } from "../../lib/recordFilters";
+import { ALL_FILTER_OPTION, companyOptionLabel, recordScopeKey } from "../../lib/recordFilters";
 import { documentSenderOptions, documentsQueryKey, fetchDocumentFacets, searchDocuments } from "../api";
 import { DocumentPanel, type DocumentPanelIntent } from "../components/DocumentPanel";
 import { DocumentStatus } from "../components/DocumentStatus";
@@ -38,7 +41,7 @@ const documentIcons: Partial<Record<string, LucideIcon>> = {
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": FileSpreadsheet,
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": FileType,
 };
-const noSender = ALL_FILTER_OPTION;
+const limits = validationConstraints.FormRecordFiltersHttpRequest;
 const documentPanelState = z.object({ id: z.guid(), intent: z.enum(["inspect", "discard", "pass", "reopen"]), page: z.number().int().positive().optional() });
 
 const senderValue = (sender: DocumentSenderOption) => sender.kind + ":" + sender.id;
@@ -120,8 +123,8 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
   const title = t("forms:documents.title");
   const stateLabel = (state: FormDocumentState) => t(`forms:documents.states.${state}`);
   const stateCell = (row: FormDocumentRow) => <DocumentStatus document={row} />;
-  const setFilter = <K extends keyof SelectedDocumentFilters,>(name: K, choice: SelectedDocumentFilters[K]) => {
-    setFilters((current) => ({ ...current, [name]: choice }));
+  const setFilter = (change: SelectedDocumentFilters) => {
+    setFilters((current) => ({ ...current, ...change }));
     setPage(1);
   };
   const setSort = (value: string) => { setPage(1); setParams(publicDocumentParams(id, documentSort(value), proposalId), { replace: true }); };
@@ -134,9 +137,11 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
     if (next === previousId) open(next, "inspect", readPrevious ? page - 1 : undefined);
     else if (next === nextId) open(next, "inspect", readNext ? page + 1 : undefined);
   };
-  const fields = facets.data;
-  const filterOptions = (items: { id?: string | null; label?: string | null }[] | undefined) =>
-    (items ?? []).flatMap(({ id, label }) => id && label ? [{ value: id, label }] : []);
+  const fields = facets.isPlaceholderData || facets.isError ? undefined : facets.data;
+  const forms = (fields?.forms ?? []).flatMap(({ id, label }) => id && label ? [{ value: id, label }] : []);
+  const companies = (fields?.companies ?? []).map(({ id, label }) => ({
+    value: id ?? "none", label: companyOptionLabel(id ?? "none", label ?? "", t),
+  }));
   function makeFilter(name: string, label: string, all: string, value: string | undefined, options: FilterBarFilter["options"],
     onChange: (value: string | undefined) => void): FilterBarFilter {
     return { key: name, label, menuLabel: label, active: value !== undefined, value: value ?? ALL_FILTER_OPTION,
@@ -144,25 +149,36 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
       onChange: (next) => onChange(next === ALL_FILTER_OPTION ? undefined : next) };
   }
   const senderOptions = senders.items.map((sender) => ({ value: senderValue(sender), label: sender.label }));
-  const ownSender = filters.sender;
-  if (ownSender && !senderOptions.some(({ value }) => value === senderValue(ownSender))) {
-    senderOptions.push({ value: senderValue(ownSender), label: ownSender.label });
-  }
-  const filtersOfPage: FilterBarFilter[] = [
-    makeFilter("form", t("forms:documents.form"), t("forms:documents.allForms"), filters.form, filterOptions(fields?.forms),
-      (next) => setFilter("form", next)),
-    makeFilter("state", t("forms:documents.readState"), t("forms:documents.allReadStates"), filters.state,
-      schemaEnums.FormDocumentState.map((state) => ({ value: state, label: stateLabel(state) })),
-      (next) => setFilter("state", schemaEnums.FormDocumentState.find((state) => state === next))),
-    makeFilter("company", t("forms:documents.company"), t("forms:documents.allCompanies"), filters.company,
-      filterOptions(fields?.companies), (next) => setFilter("company", next)),
-    { ...makeFilter("sender", t("forms:documents.sender"), t("forms:documents.allSenders"),
-      ownSender ? senderValue(ownSender) : undefined, senderOptions,
-      (next) => setFilter("sender", next === noSender ? undefined : senders.knownItems.find((row) => senderValue(row) === next))),
-      onOpenChange: setSenderOpen, remote: senders.remote },
+  const selectedSenders = filters.senders ?? [];
+  const selectedCompanies = filters.companies ?? [];
+  const filterClearLabel = t("forms:records.filters.clearSelection");
+  const filtersOfPage: (FilterBarFilter | MultipleFilter)[] = [
+    // Durante la convivencia, un lector anterior no conoce «forms». Solo se ofrece y envía «form».
+    { ...makeFilter("form", t("forms:documents.form"), t("forms:documents.allForms"), filters.form, forms,
+      (next) => setFilter({ form: next, formLabel: forms.find((item) => item.value === next)?.label })),
+      selectedLabel: filters.formLabel },
+    { key: "state", multiple: true, filterClearLabel, label: t("forms:documents.readState"), menuLabel: t("forms:documents.readState"),
+      active: Boolean(filters.states?.length), value: filters.states ?? [], placeholder: t("forms:documents.allReadStates"),
+      options: schemaEnums.FormDocumentState.map((state) => ({ value: state, label: stateLabel(state) })),
+      onChange: (next) => setFilter({ states: schemaEnums.FormDocumentState.filter((state) => next.includes(state)) }) },
+    { key: "company", multiple: true, filterClearLabel, label: t("forms:documents.company"), menuLabel: t("forms:documents.company"),
+      active: selectedCompanies.length > 0, value: selectedCompanies, placeholder: t("forms:documents.allCompanies"),
+      options: companies, max: limits.companies.maxItems,
+      selectedOptions: selectedCompanies.map((value) => ({ value, label: companyOptionLabel(value, filters.companyLabels?.[value] ?? "", t) })),
+      onChange: (next) => setFilter({ companies: next, companyLabels: Object.fromEntries(next.map((value) =>
+        [value, companies.find((item) => item.value === value)?.label ?? filters.companyLabels?.[value] ?? ""])) }) },
+    { key: "sender", multiple: true, filterClearLabel, label: t("forms:documents.sender"), menuLabel: t("forms:documents.sender"),
+      active: selectedSenders.length > 0, value: selectedSenders.map(senderValue), placeholder: t("forms:documents.allSenders"),
+      options: senderOptions, selectedOptions: selectedSenders.map((sender) => ({ value: senderValue(sender), label: sender.label })),
+      max: limits.respondents.maxItems, onOpenChange: setSenderOpen, remote: senders.remote,
+      onChange: (next) => {
+        const known = [...senders.knownItems, ...selectedSenders];
+        const picked = next.map((value) => known.find((sender) => senderValue(sender) === value));
+        if (picked.every((item) => item !== undefined)) setFilter({ senders: picked });
+      } },
     makeFilter("received", t("forms:documents.received"), t("forms:documents.allDates"), filters.received ?? undefined,
       receivedPresets.map((value) => ({ value, label: t(`forms:documents.receivedPresets.${value}`) })),
-      (next) => setFilter("received", receivedPresets.find((value) => value === next))),
+      (next) => setFilter({ received: receivedPresets.find((value) => value === next) })),
   ];
 
   function rowActions(row: FormDocumentRow) {
@@ -204,6 +220,15 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
     closeHref={closeSearch ? location.pathname + "?" + closeSearch : location.pathname}
     previousId={previousId} nextId={nextId} onSelect={selectAdjacent}
     position={index < 0 ? null : (page - 1) * pageSize + index + 1} total={settled?.totalCount ?? 0} />;
+  const client = useQueryClient();
+  const denied = [query.error, facets.error, senders.error, previousPage.error, nextPage.error]
+    .find((error): error is ApiError => error instanceof ApiError && error.status === 403);
+  useEffect(() => {
+    if (!denied) return;
+    publishAccessError(denied);
+    client.removeQueries({ queryKey: documentsQueryKey(scope) });
+  }, [client, denied, scope]);
+  if (denied) return null;
   if (phone && panel) return panel;
   const items = query.data?.items ?? [];
   const result = query.data;
@@ -212,12 +237,16 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
     <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
       <FilterBar label={title} searchLabel={t("forms:documents.search")} searchValue={privateSearch}
         onSearchChange={(text) => { setPrivateSearch(text); setPage(1); }} filters={filtersOfPage} onClear={clear}
-        clearLabel={t("common:filters.clearAll")} phoneTools="compact" className="rounded-none border-0 md:p-4" screen={title}
+        extraChips={[]} clearLabel={t("common:filters.clearAll")} phoneTools="compact" className="rounded-none border-0 md:p-4" screen={title}
         sort={{ columns: sortColumns, value: sort, onChange: setSort }} />
+      {facets.isError && <div role="alert" className="flex flex-wrap items-center gap-2 px-4 py-2">
+        <span>{t("forms:documents.optionsError")}</span>
+        <Button type="button" variant="link" onClick={() => void facets.refetch()}>{t("common:actions.retry")}</Button>
+      </div>}
       <DataTable preferList={narrow} columns={columns} rows={items} rowKey={(row) => row.id} openRowKey={id}
         isLoading={query.isPending} isFetching={query.isFetching} failure={query.error}
         error={query.isError ? t("forms:documents.loadError") : undefined} onRetry={() => void query.refetch()}
-        emptyTitle={t(privateSearch || Object.values(filters).some(Boolean) ? "forms:documents.noMatches" : "forms:documents.empty")} sort={sort} onSortChange={setSort}
+        emptyTitle={t(privateSearch || filtersOfPage.some((filter) => filter.active) ? "forms:documents.noMatches" : "forms:documents.empty")} sort={sort} onSortChange={setSort}
         mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={stateCell(row)} trailing={rowActions(row)} />} />
       {!query.isError && result && result.totalCount > 0 && result.totalPages !== undefined && result.hasNext !== undefined
         && result.hasPrevious !== undefined && <Pagination page={page} pageSize={pageSize} totalCount={result.totalCount}

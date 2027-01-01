@@ -24,6 +24,19 @@ const filter = (key: string, name: string, overrides: Partial<FilterBarFilter> =
 });
 
 describe("FilterBar", () => {
+  it("en filtros múltiples conserva chips de otra página y quita cada opción por separado", async () => {
+    const onChange = vi.fn();
+    renderWithProviders(<FilterBar label="Filtros" onClear={vi.fn()} filters={[{
+      key: "company", label: "Empresa", menuLabel: "Empresa", active: true, multiple: true,
+      value: ["a", "b"], onChange, filterClearLabel: "Limpiar selección",
+      options: [{ value: "a", label: "Norte" }], selectedOptions: [{ value: "b", label: "Sur" }],
+    }]} />);
+    await userEvent.click(screen.getByRole("button", { name: "Quitar Empresa: Sur" }));
+    expect(onChange).toHaveBeenCalledWith(["a"]);
+    await userEvent.click(screen.getByRole("button", { name: "Quitar Empresa: Norte" }));
+    expect(onChange).toHaveBeenLastCalledWith(["b"]);
+  });
+
   it("V7B conserva la opción remota al volver y permite quitarla", async () => {
     const onChange = vi.fn();
     renderWithProviders(<AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>

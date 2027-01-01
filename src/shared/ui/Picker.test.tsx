@@ -342,6 +342,34 @@ describe("Picker del servidor", () => {
 });
 
 describe("Picker en el teléfono", () => {
+  it("en filtros múltiples aplica al marcar, busca aun con pocas opciones y conserva la selección al volver", async () => {
+    const apply = vi.fn();
+    function Filters() {
+      const [value, setValue] = useState<string[]>([]);
+      return <Picker label="Áreas" multiple filterClearLabel="Limpiar selección"
+        options={roles} value={value} onChange={(next) => { apply(next); setValue(next); }} />;
+    }
+    renderWithProviders(<AppChromeProvider value={phone}><Filters /></AppChromeProvider>);
+    const user = userEvent.setup();
+    const trigger = screen.getByRole("button", { name: /^Áreas/ });
+    await user.click(trigger);
+    const dialog = await screen.findByRole("dialog", { name: "Áreas" });
+    await user.click(within(dialog).getByRole("option", { name: "Ventas" }));
+    expect(apply).toHaveBeenLastCalledWith(["sales"]);
+    await user.type(within(dialog).getByRole("combobox"), "Recursos");
+    await user.click(within(dialog).getByRole("option", { name: "Recursos humanos" }));
+    expect(apply).toHaveBeenLastCalledWith(["sales", "hr"]);
+    await user.keyboard("{Escape}");
+    await closed();
+    expect(trigger).toHaveAccessibleName("Áreas Recursos humanos, Ventas");
+    await user.click(trigger);
+    await user.click(await screen.findByRole("button", { name: "Limpiar selección" }));
+    expect(apply).toHaveBeenLastCalledWith([]);
+    await user.keyboard("{Escape}");
+    await closed();
+    expect(trigger).toHaveAccessibleName("Áreas");
+  });
+
   it("ocupa la pantalla con el nombre del campo, y varias se aplican con «Listo (N)»", async () => {
     renderWithProviders(<AppChromeProvider value={phone}><Roles initial={["sales"]} /></AppChromeProvider>);
     const user = userEvent.setup();

@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { organizationReload } from "@/shared/api/organizationAvailability";
+import { validationConstraints } from "@/shared/api/generated/validation";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { toastError } from "@/shared/ui/sonner";
 import {
@@ -34,6 +35,7 @@ export interface FormRecordsDataInput {
   readonly activeTab: "records" | "dashboard";
   /** Con «Filtros» abierto se piden también las facetas de «Cargó» y de las preguntas de opciones. */
   readonly filtersMenuOpen: boolean;
+  readonly activeFacet?: string;
   readonly companyOptionsOpen: boolean;
 }
 
@@ -47,7 +49,7 @@ export interface FormRecordsDataInput {
  *   quedan las últimas que llegaron (`previousPage`). Se recuerda qué pedido fue, no sus filas: se leen de la caché, donde
  *   las alcanzan la relectura y la purga de un 403.
  */
-export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersMenuOpen, companyOptionsOpen }: FormRecordsDataInput) {
+export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersMenuOpen, companyOptionsOpen, activeFacet }: FormRecordsDataInput) {
   const scope = useContext(FormRecordScopeContext);
   const { t } = useTranslation(["forms", "common"]);
   const queryClient = useQueryClient();
@@ -75,8 +77,13 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
     const choiceKeys = filterableQuestionColumns(dynamicColumns)
       .filter((col) => col.type === "Choice" || col.type === "MultiChoice")
       .map((col) => `field:${col.fieldId}`);
-    return ["company", ...(scope === "own" ? [] : ["respondent"]), ...(showChannel ? ["channel"] : []), ...choiceKeys];
-  }, [filtersMenuOpen, dynamicColumns, scope, showChannel]);
+    const base = ["company", ...(scope === "own" ? [] : ["respondent"]), ...(showChannel ? ["channel"] : [])];
+    // Las preguntas retiradas de muchas versiones pueden superar el contrato. Ninguna se elimina del menú.
+    if (base.length + choiceKeys.length <= validationConstraints.FormRecordFacetsHttpRequest.dimensions.maxItems) {
+      return [...base, ...choiceKeys];
+    }
+    return activeFacet && choiceKeys.includes(activeFacet) ? [...base, activeFacet] : base;
+  }, [filtersMenuOpen, dynamicColumns, scope, showChannel, activeFacet]);
 
   const facetsRequest = useMemo<FormRecordFacetsRequest>(
     () => ({ dimensions: visibleFacetDimensions, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }),
@@ -116,7 +123,7 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   const forbiddenError = useFormRecordsForbidden(
     scopeKey,
     formId,
-    [columnsQuery.error, searchQuery.error, facetsQuery.error, facetsTotalQuery.error],
+    [columnsQuery.error, searchQuery.error, facetsQuery.error, facetsTotalQuery.error, companyOptions.error],
   );
 
   const settledPage = searchQuery.isPlaceholderData ? undefined : searchQuery.data;

@@ -26,7 +26,7 @@ describe("contrato de documentos recibidos", () => {
       expect(await request.json()).toEqual({ search: "monto privado", senders: [{ kind: "Member", id: personId }], page: 1, sort: "-receivedAtUtc" });
       return HttpResponse.json({ items: [], page: 1, totalCount: 0 });
     }));
-    const request = documentSearch({ sender: { kind: "Member", id: personId, label: "Persona privada" } }, " monto privado ");
+    const request = documentSearch({ senders: [{ kind: "Member", id: personId, label: "Persona privada" }] }, " monto privado ");
     await expect(searchDocuments({ ...request, page: 1, sort: documentSort("Persona privada") })).resolves.toMatchObject({ items: [] });
   });
 
