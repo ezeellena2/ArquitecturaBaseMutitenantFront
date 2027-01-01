@@ -1,6 +1,6 @@
-import { createContext, useContext, type ComponentType } from "react";
+import { createContext, useContext, type ComponentType, type ReactNode } from "react";
 import type { AssistantActionKey } from "@/shared/api/generated/assistant-actions";
-import type { AssistantProposalValueResponse } from "@/shared/api/types";
+import type { AssistantProposalResponse, AssistantProposalValueResponse } from "@/shared/api/types";
 
 /** El parámetro con que se abre la pantalla de una acción: solo el id, nunca valores (ADR 0068 §9). */
 export const assistantProposalParam = "proposal";
@@ -12,6 +12,12 @@ export const assistantProposalParam = "proposal";
 export interface AssistantActionAdapter {
   /** `<id>@<versión>`, como la publica `assistant-actions.json`. */
   readonly action: AssistantActionKey;
+  /** Una propuesta que permite confirmar en el hilo usa el mismo marco, con los campos y controles del área. */
+  readonly Review?: ComponentType<{
+    readonly proposal: AssistantProposalResponse;
+    readonly phone: boolean;
+    readonly render: (body: ReactNode, footer?: ReactNode) => ReactNode;
+  }>;
   /**
    * La pantalla de la acción, sin la propuesta: la tarjeta le suma `?proposal=<id>` (`withAssistantProposal`). La de editar o
    * quitar, la de su destino. Así un registro solo importa el tipo y no carga nada de esta carpeta al arrancar.

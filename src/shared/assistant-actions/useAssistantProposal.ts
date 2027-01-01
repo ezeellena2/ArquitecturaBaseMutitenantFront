@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "r
 import { useSearchParams } from "react-router";
 import { sessionSignal } from "@/auth/sessionScope";
 import { ApiError } from "@/shared/api/ApiError";
-import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
+import { retryWhileInProgress, sameRequestBody } from "@/shared/api/useIdempotentMutation";
 import {
   assistantActions, type AssistantActionContract, type AssistantActionContractField, type AssistantActionKey,
 } from "@/shared/api/generated/assistant-actions";
@@ -32,6 +32,10 @@ interface AssistantProposalQueryOptions {
    * invalidación, el foco o una lectura que todavía no se hizo la piden como siempre.
    */
   readonly readOnMount?: boolean;
+  /** En la tarjeta el id llega con el mensaje y no por la dirección de la página. */
+  readonly messageProposalId?: string;
+  /** Altas cuyo recibo se resuelve en GET a partir de la clave de intento, sin marcar la propuesta a mano. */
+  readonly readReceipt?: boolean;
 }
 
 /** La propuesta leída del servidor, con el estado y los nombres de ese momento. La tarjeta del hilo usa la misma. */
@@ -99,7 +103,7 @@ export function useAssistantProposal<TForm>(
   read?: AssistantProposalQueryOptions,
 ): AssistantProposal<TForm> {
   const [params] = useSearchParams();
-  const proposalId = params.get(assistantProposalParam);
+  const proposalId = read?.messageProposalId ?? params.get(assistantProposalParam);
   const query = useAssistantProposalQuery(proposalId, read);
   const client = useQueryClient();
   const published = assistantActions.find((candidate) => assistantActionKey(candidate.id, candidate.version) === action);
@@ -150,11 +154,23 @@ export function useAssistantProposal<TForm>(
     return () => lifetime.abort();
   }, []);
 
+  const readReceipt = read?.readReceipt;
   const send = useCallback(async <T,>(save: (idempotencyKey: string) => Promise<T>): Promise<T> => {
     if (!proposalId || contract?.kind !== "create") throw new Error("La clave de la propuesta es solo para crear.");
     const lifetime = lifetimeRef.current?.signal;
     if (!lifetime) throw new DOMException("", "AbortError");
     const signal = AbortSignal.any([lifetime, session]);
+    const queryKey = assistantProposalQueryKey(proposalId);
+    const refresh = () => client.invalidateQueries({ queryKey });
+    if (readReceipt) {
+      // Revalidar los datos que revisó la persona, incluido un posible pase de botón a pantalla.
+      const latest = await readAssistantProposal(proposalId, signal);
+      signal.throwIfAborted();
+      if (client.getQueryData(queryKey) !== data) throw new DOMException("", "AbortError");
+      client.setQueryData(queryKey, latest);
+      if (!data || latest.id !== proposalId || latest.state !== "new" || !sameRequestBody(latest, data))
+        throw new DOMException("", "AbortError");
+    }
     let reused: { readonly key: string; readonly error: ApiError } | undefined;
     for (;;) {
       signal.throwIfAborted();
@@ -162,9 +178,7 @@ export function useAssistantProposal<TForm>(
       try {
         key = (await requestAssistantProposalAttempt(proposalId)).idempotencyKey;
       } catch (error) {
-        if (!signal.aborted && assistantProposalAlreadySaved(error)) {
-          await client.invalidateQueries({ queryKey: assistantProposalQueryKey(proposalId) });
-        }
+        if (!signal.aborted && (readReceipt || assistantProposalAlreadySaved(error))) await refresh();
         signal.throwIfAborted();
         throw error;
       }
@@ -173,9 +187,13 @@ export function useAssistantProposal<TForm>(
       if (reused?.key === key) throw reused.error;
       try {
         // Dos pestañas usan la misma clave: mientras la otra guarda, se espera como en useIdempotentMutation.
-        const result = await retryWhileInProgress(() => save(key), signal);
+        const result = await retryWhileInProgress(() => {
+          if (readReceipt && !sameRequestBody(client.getQueryData(queryKey), data)) throw new DOMException("", "AbortError");
+          return save(key);
+        }, signal);
         signal.throwIfAborted();
-        await markApplied(undefined, signal);
+        if (readReceipt) await refresh();
+        else await markApplied(undefined, signal);
         signal.throwIfAborted();
         return result;
       } catch (error) {
@@ -185,15 +203,17 @@ export function useAssistantProposal<TForm>(
           reused = { key, error };
           continue;
         }
+        // Si se perdió el acuse, preguntar por el mismo recibo sin volver a enviar.
+        if (readReceipt) await refresh();
         throw error;
       }
     }
-  }, [client, contract, markApplied, proposalId, session]);
+  }, [client, contract, data, markApplied, proposalId, readReceipt, session]);
 
   if (!proposalId) return { status: "none" };
   if (query.isPending) return { status: "loading", proposalId };
-  if (!data) return { status: "rejected", proposalId };
-  if (!matches) return { status: "none" };
+  if (!data || (readReceipt && (query.isError || data.id !== proposalId))) return { status: "rejected", proposalId };
+  if (!matches) return readReceipt ? { status: "rejected", proposalId } : { status: "none" };
   if (data.state === "applied") return { status: "applied", proposalId, proposal: data };
   if (data.state !== "new") return { status: "unavailable", proposalId, proposal: data };
   if (!published || prepared === "rejected") return { status: "rejected", proposalId, proposal: data };

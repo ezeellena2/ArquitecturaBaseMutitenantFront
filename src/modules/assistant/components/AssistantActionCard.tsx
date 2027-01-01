@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Bot, ClipboardList, FileText, MessagesSquare, Shield, UserCog, UserMinus, UserPlus, type LucideIcon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router";
@@ -218,10 +218,22 @@ export function AssistantActionCard({ proposal: summary }: { proposal: MessagePr
       : <ActionCardFrame name={name} icon={icon} aside={<Spinner className="inline-flex [&>span]:size-3.5" />} />;
   }
   if (proposal.kind !== "action") return null;
+  if (adapter?.Review) {
+    if (query.isError) return <CardFailure name={name} icon={icon} phone={phone} error={query.error}
+      retrying={query.isFetching} onRetry={() => void query.refetch()} />;
+    if (proposal.id !== summary.id || proposal.action !== action || proposal.version !== version) return null;
+    if (proposal.state === "new") {
+      const Review = adapter.Review;
+      return <Suspense fallback={<ActionCardFrame name={name} icon={icon} aside={<Spinner />} />}>
+        <Review key={proposal.id} phone={phone} proposal={proposal}
+          render={(body, footer) => <ActionCardFrame name={name} icon={icon} body={body} footer={footer} />} />
+      </Suspense>;
+    }
+  }
 
   const unreadableVersion = proposal.state === "unavailable" && proposal.unavailableReason === "version";
-  const { subject, omitKey } = unreadableVersion ? {} : cardHeader(contract, proposal);
-  const rows = unreadableVersion
+  const { subject, omitKey } = unreadableVersion || adapter?.Review ? {} : cardHeader(contract, proposal);
+  const rows = unreadableVersion || adapter?.Review
     ? []
     : cardRows(contract, proposal, t, (key) => i18n.exists(key, { ns: "assistant" })).filter((row) => row.key !== omitKey);
   const detailItems: DetailGridItem[] = rows.flatMap((row) => {
