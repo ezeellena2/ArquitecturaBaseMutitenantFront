@@ -11,6 +11,7 @@ import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessag
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { MeResponse } from "@/shared/api/types";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
+import { AssistantProposalReturn, type AssistantProposal } from "@/shared/assistant-actions";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
@@ -36,6 +37,7 @@ import {
 } from "../api/helpdesk";
 import type { CreateHelpdeskRequest, HelpdeskLimitsResponse } from "../api/types";
 import { captureBytes, captureIssue } from "../lib/captures";
+import type { RequestProposal } from "../lib/requestProposal";
 import { SimilarRequests } from "./SimilarRequests";
 import { RequestCaptures } from "./RequestCaptures";
 import { RecordingFlow, type RecordingDraft, type RecordingFlowProps } from "./RecordingFlow";
@@ -54,6 +56,7 @@ export interface RecordingHost {
 }
 
 interface RequestFormProps {
+  proposal?: Extract<AssistantProposal<RequestProposal>, { status: "ready" }>;
   recordingHost?: RecordingHost;
   recording?: RequestRecording;
   onCancel: () => void;
@@ -114,7 +117,7 @@ function AuthorizedRequest(props: RequestFormProps & { me: MeResponse }) {
 type Draft = Pick<CreateHelpdeskRequest, "type" | "title" | "description"> & { private: boolean };
 
 function RequestDraft({ me, limits, placeholder, video, recording, recordingHost, videoGrantId, page, renderPanel,
-  screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated }:
+  screen, screenPath, lastTraceId, reportProblem, onCancel, onCreated, proposal }:
   RequestFormProps & { me: MeResponse; limits?: HelpdeskLimitsResponse; placeholder?: ReactNode;
     video?: RecordingDraft; videoGrantId?: string }) {
   const { t } = useTranslation(["helpdeskNew", "common", "errors"]);
@@ -127,7 +130,10 @@ function RequestDraft({ me, limits, placeholder, video, recording, recordingHost
   const [review, setReview] = useState<Draft>();
   const heading = useRef<HTMLHeadingElement>(null);
   const { form } = useEditForm<undefined, Draft>({
-    read: undefined, toValues: () => ({ type: "Problem", title: "", description: "", private: false }),
+    read: undefined, toValues: () => proposal ? {
+      type: proposal.formValues.type, title: proposal.formValues.title, description: proposal.formValues.description,
+      private: proposal.formValues.visibility === "Private",
+    } : { type: "Problem", title: "", description: "", private: false },
     resolver: zodResolver(z.object({
       type: z.enum(schemaEnums.HelpdeskRequestType),
       title: z.string().trim().min(1, t("requiredTitle")).max(requestTitleLimit, t("tooLong")),
@@ -143,7 +149,12 @@ function RequestDraft({ me, limits, placeholder, video, recording, recordingHost
     files: input => input.files ?? [],
     maximumBytes: () => limits ? limits.maxCaptures * captureBytes(limits) : 0,
     sameOperation: sameHelpdeskOperation,
-    send: (input, key, { signal, onProgress }) => createHelpdeskRequest(input, key, signal, onProgress),
+    send: (input, key, { signal, onProgress }) => proposal
+      ? proposal.send(attempt => {
+        if (!current() || signal.aborted) throw new DOMException("", "AbortError");
+        return createHelpdeskRequest(input, attempt, signal, onProgress);
+      })
+      : createHelpdeskRequest(input, key, signal, onProgress),
   });
   const wait = useRetryAfterOf(upload.error);
   const busy = upload.isUploading;
@@ -258,6 +269,7 @@ function RequestDraft({ me, limits, placeholder, video, recording, recordingHost
       <div className="flex min-w-0 flex-col gap-4">{visibility}{recipient}</div>
     </div>;
   const body = <form id={id} noValidate className="flex min-w-0 flex-col gap-4" onSubmit={form.handleSubmit(submit)}>
+    {proposal && <AssistantProposalReturn disabled={busy} />}
     <FormError message={wait.label ? `${errors.root?.server?.message ?? ""} ${wait.label}` : errors.root?.server?.message} />
     {!review || hasVideo ? <div className={review ? "hidden" : "contents"} hidden={!!review}>{editor}</div> : null}
     {review && <>

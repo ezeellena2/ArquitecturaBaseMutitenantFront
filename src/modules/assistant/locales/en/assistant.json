@@ -669,6 +669,17 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "helpdesk": {
+        "create": {
+          "name": "New support request",
+          "open": "Open on the request page",
+          "applied": "Request received",
+          "appliedLink": "View my requests",
+          "reviewLink": "Review in Support",
+          "noPermission": "You no longer have permission to request support.",
+          "fields": { "type": "Type", "title": "Title", "description": "Details", "visibility": "Privacy", "attachments": "Screenshots" }
+        }
+      },
       "formdocuments": {
         "discard": {
           "name": "Discard a received document",

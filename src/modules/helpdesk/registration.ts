@@ -4,6 +4,7 @@ import type { ModuleRegistration } from "@/shared/modules/types";
 import { helpdeskAccess, platformHelpdeskAccess, platformSettingsAccess, requestAccess } from "./access";
 import { noticePreferencesPath, helpdeskPath, newRequestPath, requestRoute, platformHelpdeskPath, platformRequestRoute, platformHelpdeskSettingsPath } from "./paths";
 
+const Review = lazy(() => import("./components/RequestReview").then(module => ({ default: module.RequestReview })));
 const Report = lazy(() => import("./components/RequestDraftHost").then(module => ({ default: module.RequestDraftHost })));
 const Preferences = lazy(() => import("./pages/NoticePreferencesPage").then(module => ({ default: module.NoticePreferencesPage })));
 const Requests = lazy(() => import("./pages/HelpdeskPage").then(module => ({ default: module.HelpdeskPage })));
@@ -16,6 +17,8 @@ export const helpdeskRegistration: ModuleRegistration = {
   id: "helpdesk",
   nameKey: "helpdesk:title",
   catalogIcon: Headset,
+  assistantActions: [{ action: "helpdesk.create@2", href: () => newRequestPath, Review,
+    appliedHref: () => helpdeskPath, reviewHref: helpdeskPath }],
   serverError: { guard: requestAccess, labelKey: "helpdesk:report", Content: Report, draftPath: newRequestPath },
   resources: {
     es: {
