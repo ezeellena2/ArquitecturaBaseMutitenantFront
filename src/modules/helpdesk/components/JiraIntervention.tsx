@@ -153,7 +153,7 @@ function Review({ operator, row, offer, reload }: { operator: string; row: Detai
       {link && <PickerInline label={t("intervention.choices")} options={options} value={key} onChange={choose} />}
       <FormField label={t("intervention.reason")} required>
         <Input className="max-md:placeholder:text-[0.8125rem]" value={reason} onChange={event => setReason(event.target.value)} placeholder={t("intervention.why")}
-          maxLength={validationConstraints.UpdateHelpdeskSettingsHttpRequest.reason.maxLength} />
+          maxLength={validationConstraints.HelpdeskInterventionHttpRequest.reason.maxLength} />
       </FormField>
       <p className="text-[0.8125rem] text-[var(--t2)]">{t("intervention.next")}</p>
     </> : <>

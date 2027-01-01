@@ -14,6 +14,7 @@ import {
   sameHelpdeskOperation, updateHelpdeskSettings,
 } from "./helpdesk";
 import { failureSummary, fetchSystemFailure } from "./incidents";
+import { applyIntervention, fetchIntervention } from "./jiraIntervention";
 import { fetchPlatformIncident, fetchPlatformIncidents } from "./platformIncidents";
 import { fetchNoticePreferences, saveNoticePreferences, saveRequestMute, type NoticePreferences } from "./noticePreferences";
 import type {
@@ -85,6 +86,67 @@ const input = z.strictObject({
   type: z.enum(schemaEnums.HelpdeskRequestType), title: z.string(), description: z.string(),
   visibility: z.enum(["Private", "Shared"]), screen: z.string(),
 }).parse(multipart.examples.sinCapturas.value) satisfies CreateHelpdeskRequest;
+
+describe("B14 contrato de intervención de Plataforma", () => {
+  const id = "00000000-0000-4000-8000-000000000279";
+  const route = platform + "/requests/{id}/intervention";
+  const url = route.replace("{id}", id);
+  const signal = new AbortController().signal;
+
+  function link(count: number) {
+    const candidates = Array.from({ length: count }, (_, index) => ({
+      key: `SOP-${index + 1}`, createdAtUtc: "2026-12-20T00:00:00Z",
+    }));
+    return { action: "Link", version: 8, candidates };
+  }
+
+  it("acepta las 100 coincidencias distintas del límite sin recortarlas", async () => {
+    const response = link(100);
+    server.use(http.get(url, () => HttpResponse.json(response)));
+    await expect(fetchIntervention(id, signal)).resolves.toEqual(response);
+  });
+
+  it("rechaza una oferta de 101 coincidencias", async () => {
+    server.use(http.get(url, () => HttpResponse.json(link(101))));
+    await expect(fetchIntervention(id, signal)).rejects.toBeInstanceOf(z.ZodError);
+  });
+
+  it.each([
+    ["una sola opción", link(1)],
+    ["claves repetidas", { ...link(2), candidates: [...link(1).candidates, ...link(1).candidates] }],
+    ["opciones al reanudar", { ...link(2), action: "Resume" }],
+    ["una acción desconocida", { ...link(0), action: "Other" }],
+  ] as const)("rechaza %s", async (_, response) => {
+    server.use(http.get(url, () => HttpResponse.json(response)));
+    await expect(fetchIntervention(id, signal)).rejects.toBeInstanceOf(z.ZodError);
+  });
+
+  it("lee la oferta publicada y envía cada ejemplo de intervención una vez, sin el segundo factor", async () => {
+    const offered = example(route);
+    const { elegir, reanudar } = contract.paths[route].put.requestBody!.content["application/json"].examples;
+    const request = z.strictObject({
+      action: z.enum(["Link", "Resume"]), version: z.uint32(), key: z.string().nullable(), reason: z.string().min(1),
+    });
+    const received: unknown[] = [];
+    server.use(
+      http.get(url, () => HttpResponse.json(offered)),
+      http.put(url, async ({ request }) => {
+        received.push(await request.json());
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const result = await fetchIntervention(id, signal);
+    expect(result).toEqual(offered);
+    const choice = request.parse(elegir.value);
+    expect(choice).toMatchObject({ action: "Link", version: result.version });
+    expect(result.candidates.map(item => item.key)).toContain(choice.key);
+    const resume = request.parse(reanudar.value);
+    expect(resume).toMatchObject({ action: "Resume", key: null });
+    await applyIntervention(id, choice, signal);
+    await applyIntervention(id, resume, signal);
+    expect(received).toEqual([elegir.value, reanudar.value]);
+  });
+});
 
 describe("Soporte S1 · contrato web", () => {
   afterEach(() => vi.unstubAllGlobals());
