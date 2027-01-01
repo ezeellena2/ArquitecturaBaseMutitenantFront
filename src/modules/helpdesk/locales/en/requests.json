@@ -73,6 +73,16 @@
   "viewCapture": "View screenshot {{n}}",
   "capture": "Screenshot {{n}}",
   "audit": "Opening this request and viewing each screenshot are logged.",
+  "systemFailure": {
+    "title": "System error",
+    "source": "System",
+    "missing": "We couldn’t find the report.",
+    "failed": "We couldn’t load the report.",
+    "report": "Automatic report · {{organization}}",
+    "reference": "Reference",
+    "summary": "Summary",
+    "message": "The request couldn’t be processed"
+  },
   "statuses": {
     "Open": "Open",
     "Received": "Received",

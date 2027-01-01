@@ -2445,6 +2445,12 @@ export const validationConstraints = {
       "maxLength": 3985
     }
   },
+  "HelpdeskFailureDiagnosis": {
+    "eventId": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "HelpdeskJoinHttpRequest": {
     "text": {
       "maxLength": 4000
@@ -2517,6 +2523,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "confirmationDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "dailyIncidentLimit": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -4403,6 +4413,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PlatformHelpdeskIncidentsResponse": {
+    "items": {
+      "maxItems": 100
+    }
+  },
   "PlatformHelpdeskPageResponse": {
     "openCount": {
       "minimum": -2147483648,
@@ -5123,6 +5138,10 @@ export const validationConstraints = {
     "confirmationDays": {
       "minimum": 1,
       "maximum": 90
+    },
+    "dailyIncidentLimit": {
+      "minimum": 0,
+      "maximum": 2147483647
     }
   },
   "UpdateIntegrationCredentialHttpRequest": {

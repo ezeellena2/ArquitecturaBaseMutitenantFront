@@ -12,6 +12,7 @@
     }
   },
   "settings": "Configuración de Soporte",
+  "preferences": "Preferencias de avisos",
   "report": "Reportar el problema",
   "created": "Ya lo tenemos. El número se agrega solo. No hace falta mandarlo de nuevo.",
   "close": "Cerrar"

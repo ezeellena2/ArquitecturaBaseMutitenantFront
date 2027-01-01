@@ -44,6 +44,14 @@ it.each([
     http.get("/api/notifications", () => HttpResponse.json({ items: allowed ? [notice] : [], unread: allowed ? 1 : 0 })),
     http.post("/api/notifications/:id/read", () => new HttpResponse(null, { status: 204 })),
     http.get(root + "/requests", all),
+    http.get(root + "/notice-preferences", ({ request }) => {
+      if (!allowed || new URL(request.url).searchParams.get("requestId") !== id)
+        return new HttpResponse(null, { status: 404 });
+      return HttpResponse.json({
+        reply: true, resolution: true, reopening: false, version: 0, phoneVerified: true,
+        whatsappAvailable: true, templateAvailable: true, windowOpen: true, muteVersion: 3, mutedUntilUtc: null,
+      });
+    }),
     http.get(root + "/own-requests", () => HttpResponse.json({
       items: [], hasMore: false, totalCount: 0, totalCapped: false, unseen: 0,
     })),
@@ -69,6 +77,7 @@ it.each([
     await userEvent.setup().click(alert);
   }
   expect(await screen.findByText(text)).toBeVisible();
+  expect(await screen.findByRole("button", { name: "Avisos del pedido" })).toBeVisible();
   expect(router.state.location.pathname).toBe(link);
   await waitFor(() => expect(seen).toHaveBeenCalledExactlyOnceWith({ seenRevision: 3, receipt }));
   expect(screen.queryByRole("button", { name: "De todos" })).toBeNull();
@@ -84,5 +93,6 @@ it.each([
   });
   expect(await screen.findByText("No encontramos el pedido.")).toBeVisible();
   expect(screen.queryByText(text)).toBeNull();
+  expect(screen.queryByRole("button", { name: "Avisos del pedido" })).toBeNull();
   expect(seen).toHaveBeenCalledOnce();
 });

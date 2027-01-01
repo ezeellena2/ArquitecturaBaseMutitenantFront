@@ -2,9 +2,10 @@ import { Headset, SlidersHorizontal } from "lucide-react";
 import { lazy } from "react";
 import type { ModuleRegistration } from "@/shared/modules/types";
 import { helpdeskAccess, platformHelpdeskAccess, platformSettingsAccess, requestAccess } from "./access";
-import { helpdeskPath, newRequestPath, requestRoute, platformHelpdeskPath, platformRequestRoute, platformHelpdeskSettingsPath } from "./paths";
+import { noticePreferencesPath, helpdeskPath, newRequestPath, requestRoute, platformHelpdeskPath, platformRequestRoute, platformHelpdeskSettingsPath } from "./paths";
 
 const Report = lazy(() => import("./components/ReportProblem").then(module => ({ default: module.ReportProblem })));
+const Preferences = lazy(() => import("./pages/NoticePreferencesPage").then(module => ({ default: module.NoticePreferencesPage })));
 const Requests = lazy(() => import("./pages/HelpdeskPage").then(module => ({ default: module.HelpdeskPage })));
 const Create = lazy(() => import("./pages/NewRequestPage").then(module => ({ default: module.NewRequestPage })));
 const Inbox = lazy(() => import("./pages/PlatformHelpdeskPage").then(module => ({ default: module.PlatformHelpdeskPage })));
@@ -18,6 +19,7 @@ export const helpdeskRegistration: ModuleRegistration = {
   serverError: { guard: requestAccess, labelKey: "helpdesk:report", Content: Report },
   resources: {
     es: {
+      helpdeskNotices: () => import("./locales/es/noticePreferences.json").then(module => module.default),
       helpdesk: () => import("./locales/es/helpdesk.json").then(module => module.default),
       helpdeskRequests: () => import("./locales/es/requests.json").then(module => module.default),
       helpdeskNew: () => import("./locales/es/newRequest.json").then(module => module.default),
@@ -25,6 +27,7 @@ export const helpdeskRegistration: ModuleRegistration = {
       notifications: () => import("./locales/es/notifications.json").then(module => module.default),
     },
     en: {
+      helpdeskNotices: () => import("./locales/en/noticePreferences.json").then(module => module.default),
       helpdesk: () => import("./locales/en/helpdesk.json").then(module => module.default),
       helpdeskRequests: () => import("./locales/en/requests.json").then(module => module.default),
       helpdeskNew: () => import("./locales/en/newRequest.json").then(module => module.default),
@@ -33,6 +36,7 @@ export const helpdeskRegistration: ModuleRegistration = {
     },
   },
   permissions: { organization: ["helpdesk.request", "helpdesk.readall", "helpdesk.delete"], platform: ["platform.helpdesk.read", "platform.helpdesk.manage"] },
+  pageActions: { notifications: [{ labelKey: "helpdesk:preferences", to: noticePreferencesPath, guard: requestAccess }] },
   notifications: [{
     kind: "helpdeskUpdates",
     guard: requestAccess,
@@ -43,6 +47,7 @@ export const helpdeskRegistration: ModuleRegistration = {
     describe: (_item, t) => ({ text: t("notifications:helpdeskDeliveryDelayed"), tone: "waiting" }),
   }],
   routes: [
+    { access: "business", path: noticePreferencesPath, guard: requestAccess, Page: Preferences },
     { access: "business", path: helpdeskPath, guard: helpdeskAccess, Page: Requests,
       navigation: { placement: "footer", labelKey: "helpdesk:title", icon: Headset } },
     { access: "business", path: newRequestPath, guard: requestAccess, Page: Create },

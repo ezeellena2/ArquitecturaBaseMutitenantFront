@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { matchAssistantScreen } from "@/shared/assistant-context/matchScreen";
@@ -7,14 +7,17 @@ import type { ModuleErrorProps } from "@/shared/modules/types";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/shared/ui/Sheet";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { RequestForm } from "./RequestForm";
+import { RequestForm, type RequestRecording } from "./RequestForm";
 
 /** Solo viajan el nombre y la plantilla registrados. Nunca la dirección real, sus identificadores ni su consulta. */
-export function ReportProblem({ traceId, returnFocus, onClose }: ModuleErrorProps) {
+export function ReportProblem({ traceId, returnFocus, onClose, recording }: ModuleErrorProps & { recording?: RequestRecording }) {
   const { t, i18n } = useTranslation(["helpdesk", "helpdeskNew"]);
   const { pathname, search } = useLocation();
   const { phone } = useAppChrome();
-  const screen = matchAssistantScreen("business", pathname, search)?.screen;
+  const current = matchAssistantScreen("business", pathname, search)?.screen;
+  // El panel conserva la plantilla de origen, nunca la dirección que se visita durante la grabación.
+  const [origin] = useState(() => recording ? current : undefined);
+  const screen = recording ? origin : current;
   const title = traceId ? t("report") : t("helpdeskNew:heading");
 
   function renderPanel(form: ReactNode) {
@@ -31,7 +34,7 @@ export function ReportProblem({ traceId, returnFocus, onClose }: ModuleErrorProp
     </Sheet>;
   }
 
-  return <RequestForm renderPanel={renderPanel} reportProblem={Boolean(traceId)} lastTraceId={traceId}
+  return <RequestForm recording={recording} renderPanel={renderPanel} reportProblem={Boolean(traceId)} lastTraceId={traceId}
     screen={screen?.texts[i18n.language.startsWith("en") ? "en" : "es"].name}
     screenPath={screen?.route.split("?")[0]} onCancel={onClose}
     onCreated={() => { onClose(); toastSuccess(t("created")); }} />;
