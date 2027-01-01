@@ -42,8 +42,15 @@ async function enterBoth(user: ReturnType<typeof userEvent.setup>) {
   const monthly = screen.getByRole("textbox", { name: "Mensual" });
   expect(monthly).toHaveValue("");
   await user.type(daily, "0");
-  expect(review()).toBeDisabled();
+  expect(review()).toBeEnabled();
+  expect(monthly).not.toBeInvalid();
+  await user.click(review());
+  await waitFor(() => expect(monthly).toHaveFocus());
+  expect(monthly).toBeInvalid();
+  expect(monthly).toHaveAccessibleDescription("Completá los dos importes. Para pausar, ingresá cero.");
+  expect(screen.queryByRole("dialog")).toBeNull();
   await user.type(monthly, "1");
+  expect(monthly).not.toBeInvalid();
   await user.click(review());
   return within(await screen.findByRole("dialog", { name: "¿Guardar estos topes?" }));
 }
@@ -190,7 +197,12 @@ describe("Clasificación con IA a cargo de Plataforma", () => {
     await user.clear(field);
     await user.type(field, "-1");
     await user.tab();
-    expect(review()).toBeDisabled();
+    expect(field).not.toBeInvalid();
+    expect(review()).toBeEnabled();
+    await user.click(review());
+    await waitFor(() => expect(field).toHaveFocus());
+    expect(field).toHaveAccessibleDescription("Ingresá un importe mayor o igual a cero.");
+    expect(screen.queryByRole("dialog")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
     expect(screen.getByRole("textbox", { name: "Diario" })).toHaveValue("1,00");
     expect(screen.getByRole("textbox", { name: "Mensual" })).toHaveValue("1,00");
@@ -204,8 +216,26 @@ describe("Clasificación con IA a cargo de Plataforma", () => {
     await waitFor(() => expect(field).toBeEnabled());
     await user.type(field, "1000000000000");
     await user.tab();
+    expect(field).not.toBeInvalid();
+    expect(review()).toBeEnabled();
+    await user.click(review());
+    await waitFor(() => expect(field).toHaveFocus());
     expect(field).toHaveAccessibleDescription("Ingresá un importe menor que 1.000.000.000.000.");
-    expect(review()).toBeDisabled();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it("al revisar con Enter enfoca el importe ilegible y conserva el texto sin guardar", async () => {
+    const { user, put } = open({ ...data, monthlyClassificationBudget: money(1) });
+    const field = await screen.findByRole("textbox", { name: "Diario" });
+    await waitFor(() => expect(field).toBeEnabled());
+    await user.type(field, "abc");
+    act(() => { review().focus(); });
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(field).toHaveFocus());
+    expect(field).toHaveAccessibleDescription("Ingresá un monto válido para la moneda elegida.");
+    expect(field).toHaveValue("abc");
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(put).not.toHaveBeenCalled();
   });
 

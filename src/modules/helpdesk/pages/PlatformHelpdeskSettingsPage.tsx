@@ -117,7 +117,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   });
   const label = (key: Limit) => t(`settings.labels.${key}`);
   function reviewDraft(values: Draft) {
-    if (!edit.canAct() || !isDirty || budget.blocked || save.isPending) return;
+    if (!edit.canAct() || !isDirty || save.isPending) return;
     let first: Limit | undefined;
     for (const key of keys) {
       const { min, max } = range(key);
@@ -132,7 +132,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       }
     }
     if (first) document.getElementById("support-" + first)?.focus();
-    else setReview(budget.toUpdate(values));
+    else if (budget.validate(values)) setReview(budget.toUpdate(values));
   }
   const changed = review ? keys.filter(key => base[key] !== review[key]) : [];
   const changesIncidents = changed.includes("dailyIncidentLimit");
@@ -141,7 +141,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
       actions={<>
         <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
-        <Button type="submit" form="support-limits" disabled={!isDirty || budget.blocked} pending={save.isPending}>{t("settings.review")}</Button>
+        <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
       <form id="support-limits" noValidate aria-label={t("settings.title")} className="flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"
         onSubmit={form.handleSubmit(reviewDraft)}>
