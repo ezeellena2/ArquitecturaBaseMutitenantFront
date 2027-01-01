@@ -96,6 +96,33 @@ it.each([1440, 390])("B14 · elige el vínculo de la oferta aun en Frenado y rel
   expect(opened).toHaveBeenCalledTimes(2);
 });
 
+it("B14 · no ofrece intervenir un incidente con el mismo identificador que un pedido", async () => {
+  const incidents = "/api/platform/helpdesk/incidents";
+  const incident = { id, reference: "S-279", organizationId: null, organizationName: null,
+    occurredAtUtc: createdAtUtc, status: "Received", occurrences: 1 };
+  const read = vi.fn(), write = vi.fn();
+  server.use(
+    http.get(incidents, () => HttpResponse.json({ items: [incident], hasMore: false, nextCursor: null })),
+    http.get(incidents + "/" + id, () => HttpResponse.json({
+      incident, diagnosis: { category: "Application", eventId: 279, exceptionType: "TimeoutException" },
+    })),
+    http.get(intervention, () => {
+      read();
+      return HttpResponse.json({ action: "Link", candidates, version: 7 });
+    }),
+    http.put(intervention, () => { write(); return new HttpResponse(null, { status: 204 }); }),
+  );
+  const { queryClient } = renderRouteWithProviders(platformRequestPath(id) + "?view=incidents", {
+    as: "platform-operator", me: me(true),
+  });
+  expect(await screen.findByText("TimeoutException")).toBeVisible();
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  expect(screen.queryByLabelText(/Motivo/)).toBeNull();
+  expect(screen.queryByRole("radio")).toBeNull();
+  expect(read).not.toHaveBeenCalled();
+  expect(write).not.toHaveBeenCalled();
+});
+
 async function reviewResume() {
   const review = await screen.findByRole("button", { name: "Revisar envío" });
   expect(screen.queryByRole("radio")).toBeNull();
