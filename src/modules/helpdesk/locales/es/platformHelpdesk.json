@@ -92,6 +92,28 @@
     "Uncertain": "Todavía no se confirmó si llegó a Jira.",
     "Stopped": "Se frenó el envío a Jira."
   },
+  "classification": {
+    "title": "Clasificación con IA",
+    "help": "Plataforma paga con su conexión general de OpenRouter. No se usan claves, saldo ni cupos de las organizaciones. Cuando cambia el día se conserva lo consumido en el mes.",
+    "owner": "Presupuesto de Plataforma",
+    "source": "Se usa la conexión general de OpenRouter.",
+    "dailyClassificationBudget": "Diario",
+    "monthlyClassificationBudget": "Mensual",
+    "review": {
+      "dailyClassificationBudget": "Presupuesto diario",
+      "monthlyClassificationBudget": "Presupuesto mensual"
+    },
+    "unset": "Sin definir",
+    "dirty": "Sin guardar",
+    "zero": "En cero",
+    "set": "Con topes",
+    "hint": "Si un tope no alcanza, el pedido se recibe una sola vez sin clasificar.",
+    "off": "Si falta un tope o está en cero, los pedidos se reciben sin clasificar.",
+    "tooLarge": "Ingresá un importe menor que {{max}}.",
+    "invalid": "Ingresá un importe mayor o igual a cero.",
+    "missing": "Completá los dos importes. Para pausar, ingresá cero.",
+    "change": "{{before}} → {{after}}"
+  },
   "settings": {
     "title": "Configuración de Soporte",
     "summary": "Topes para todas las organizaciones",
@@ -99,6 +121,7 @@
       "resolved": "Pedidos resueltos",
       "requests": "Pedidos",
       "captures": "Capturas",
+      "videos": "Videos",
       "retention": "Conservación"
     },
     "labels": {
@@ -107,6 +130,9 @@
       "dailyIncidentLimit": "Incidentes por día",
       "maxCaptures": "Capturas por pedido",
       "maxCaptureMegabytes": "Tamaño de cada una",
+      "videoMaxBytes": "Tamaño máximo por video",
+      "videoMaxDurationSeconds": "Duración máxima",
+      "videoGrantsPerHour": "Permisos de carga por hora",
       "closedRetentionDays": "Después de cerrado",
       "inactiveRetentionDays": "Sin cambios"
     },
@@ -116,6 +142,9 @@
       "dailyIncidentLimit": "Incidentes nuevos por organización y para Plataforma por separado. El día comienza a las 00:00 UTC.",
       "maxCaptures": "Con {{min}} no se pueden sumar. De {{min}} a {{max}}.",
       "maxCaptureMegabytes": "De {{min}} a {{max}} MB.",
+      "videoMaxBytes": "De {{min}} a {{max}} MiB.",
+      "videoMaxDurationSeconds": "De {{min}} a {{max}} minutos.",
+      "videoGrantsPerHour": "Por persona, aparte del límite de pedidos. De {{min}} a {{max}}.",
       "closedRetentionDays": "Pasado este plazo se borra el pedido con sus capturas. De {{min}} a {{max}}.",
       "inactiveRetentionDays": "También vale para los pedidos abiertos. De {{min}} a {{max}}."
     },
@@ -129,6 +158,11 @@
       "maxCaptures_one": "captura",
       "maxCaptures_other": "capturas",
       "maxCaptureMegabytes": "MB",
+      "videoMaxBytes": "MiB",
+      "videoMaxDurationSeconds_one": "minuto",
+      "videoMaxDurationSeconds_other": "minutos",
+      "videoGrantsPerHour_one": "permiso",
+      "videoGrantsPerHour_other": "permisos",
       "closedRetentionDays": "días",
       "inactiveRetentionDays": "días"
     },

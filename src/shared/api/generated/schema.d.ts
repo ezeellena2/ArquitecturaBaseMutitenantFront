@@ -21221,6 +21221,15 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
                 /** @description Security.RateLimit.Exceeded */
                 429: {
                     headers: {
@@ -68518,6 +68527,9 @@ export interface components {
              * @default 10
              */
             videoGrantsPerHour: number;
+            classificationCurrency?: null | string;
+            dailyClassificationBudget?: null | components["schemas"]["Money"];
+            monthlyClassificationBudget?: null | components["schemas"]["Money"];
         };
         /** @description Solo el título del borrador llega a la búsqueda de coincidencias. */
         HelpdeskSimilarHttpRequest: {
@@ -72300,6 +72312,8 @@ export interface components {
             videoMaxDurationSeconds?: null | number;
             /** Format: int32 */
             videoGrantsPerHour?: null | number;
+            dailyClassificationBudget?: null | components["schemas"]["Money"];
+            monthlyClassificationBudget?: null | components["schemas"]["Money"];
         };
         UpdateIntegrationCredentialHttpRequest: {
             name?: null | string;

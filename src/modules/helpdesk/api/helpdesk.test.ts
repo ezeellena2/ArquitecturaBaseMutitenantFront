@@ -45,10 +45,18 @@ function example(route: string, method = "get") {
 const integer = z.number().int().nonnegative();
 const limits = { requestsPerHour: integer, maxCaptures: integer, maxCaptureMegabytes: integer };
 const retention = { closedRetentionDays: integer, inactiveRetentionDays: integer, version: integer };
-const settings = z.strictObject({
+const currency = z.string().regex(/^[A-Z]{3}$/);
+const budget = z.strictObject({ amount: z.number().nonnegative(), currency });
+const settingsFields = z.strictObject({
   ...limits, ...retention, confirmationDays: integer, dailyIncidentLimit: integer,
   videoMaxBytes: integer, videoMaxDurationSeconds: integer, videoGrantsPerHour: integer,
+});
+const settings = settingsFields.extend({
+  classificationCurrency: currency, dailyClassificationBudget: budget.nullable(), monthlyClassificationBudget: budget.nullable(),
 }) satisfies z.ZodType<HelpdeskSettingsResponse>;
+const settingsUpdate = settingsFields.extend({
+  reason: z.string().min(1), dailyClassificationBudget: budget.optional(), monthlyClassificationBudget: budget.optional(),
+}) satisfies z.ZodType<UpdateHelpdeskSettingsHttpRequest>;
 const created = z.strictObject({
   id: z.guid(), title: z.string(), status: z.enum(schemaEnums.HelpdeskRequestStatus),
 }) satisfies z.ZodType<HelpdeskCreatedResponse>;
@@ -275,8 +283,7 @@ describe("Soporte S1 · contrato web", () => {
   });
 
   it("guarda la configuración con motivo y versión, y recibe la nueva versión", async () => {
-    const update = settings.extend({ reason: z.string() }) satisfies z.ZodType<UpdateHelpdeskSettingsHttpRequest>;
-    const body = update.parse(contract.paths[settingsPath].put.requestBody!.content["application/json"].examples.s1.value);
+    const body = settingsUpdate.parse(contract.paths[settingsPath].put.requestBody!.content["application/json"].examples.s1.value);
     let received: unknown;
     server.use(
       http.get(settingsPath, () => HttpResponse.json(example(settingsPath))),
@@ -287,8 +294,28 @@ describe("Soporte S1 · contrato web", () => {
     );
     const current = settings.parse(await fetchHelpdeskSettings());
     expect(current.version).toBe(body.version);
-    expect(settings.parse(await updateHelpdeskSettings(body))).toEqual(example(settingsPath, "put"));
-    expect(received).toEqual(body);
+    expect(current).toMatchObject({ dailyClassificationBudget: null, monthlyClassificationBudget: null });
+    const zero = { amount: 0, currency: current.classificationCurrency };
+    expect(body).toMatchObject({ dailyClassificationBudget: zero, monthlyClassificationBudget: zero });
+    const saved = settings.parse(await updateHelpdeskSettings(body));
+    expect(saved).toEqual(example(settingsPath, "put"));
+    expect(saved).toMatchObject({
+      classificationCurrency: current.classificationCurrency, dailyClassificationBudget: zero, monthlyClassificationBudget: zero,
+    });
+    expect(saved.version).not.toBe(current.version);
+    expect(received).toStrictEqual(body);
+  });
+
+  it("S5 · omite los presupuestos sin cambios y la moneda de lectura al guardar otros límites", async () => {
+    const { dailyClassificationBudget: _daily, monthlyClassificationBudget: _monthly, ...body } =
+      settingsUpdate.parse(contract.paths[settingsPath].put.requestBody!.content["application/json"].examples.s1.value);
+    let received: unknown;
+    server.use(http.put(settingsPath, async ({ request }) => {
+      received = await request.json();
+      return HttpResponse.json(example(settingsPath, "put"));
+    }));
+    await updateHelpdeskSettings(body);
+    expect(received).toStrictEqual(body);
   });
 
   it("S6 · distingue el reporte de la organización, la lista y el diagnóstico de Plataforma", async () => {
