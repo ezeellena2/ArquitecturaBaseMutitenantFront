@@ -1,42 +1,52 @@
-import { useCallback } from "react";
-import { useLocation, useSearchParams } from "react-router";
+// Una visita al listado comparte los cambios de filtros, búsqueda, orden y página mientras navega.
+import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useLocation, useNavigate, type Location } from "react-router";
+import { sessionSignal } from "@/auth/sessionScope";
 
-/// Escribe en la query string. `undefined` y `""` borran el parámetro en vez de escribirlo vacío: un valor
-/// por omisión no va en la URL, así el enlace que se comparte dice solo lo que se eligió.
-///
-/// Va con `replace: true` para no llenar el historial: escribiendo en el buscador, cada tecla sería una
-/// entrada y el botón atrás tardaría veinte clics en salir del listado.
-///
-/// Vive aparte porque lo usan `usePagination` y `useFilters`, y la query string es una sola.
-///
-/// **Dos llamadas en el mismo tick no se acumulan.** `previous` es la query string ya confirmada, no la que
-/// dejó pendiente la llamada anterior, así que la segunda pisa a la primera. Está comprobado, no supuesto.
-/// Por eso todo lo que tiene que viajar junto va en **una sola** llamada: `setFilter` manda el filtro y el
-/// `page: undefined` en el mismo objeto, y `clear` manda todas las claves de una.
+// La ubicación es el objeto de esa visita, no la ruta ni una clave que pueda repetir otro router.
+const pending = new WeakMap<Location, { session: AbortSignal; params: URLSearchParams }>();
+
+function onSessionChange(notify: () => void) {
+  const signal = sessionSignal();
+  signal.addEventListener("abort", notify);
+  return () => signal.removeEventListener("abort", notify);
+}
+
+/// Combina los cambios de la misma visita incluso antes de que React confirme la dirección.
+/// Reemplaza la entrada para que volver no recorra cada tecla de búsqueda.
 export function useQueryUpdate() {
-  const { state } = useLocation();
-  const listOrigin = state?.listOrigin;
-  const [, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const session = useSyncExternalStore(onSessionChange, sessionSignal);
+  const current = useRef<Location | null>(null);
+  useLayoutEffect(() => {
+    current.current = location;
+    return () => { current.current = null; };
+  }, [location]);
 
-  return useCallback(
-    (changes: Record<string, string | undefined>) => {
-      setParams(
-        (previous) => {
-          const next = new URLSearchParams(previous);
+  return useCallback((changes: Record<string, string | undefined>) => {
+    if (session.aborted || location !== current.current) return;
+    const previous = pending.get(location);
+    const params = new URLSearchParams(previous?.session === session ? previous.params : location.search);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value === undefined || value === "") params.delete(key);
+      else params.set(key, value);
+    }
 
-          for (const [key, value] of Object.entries(changes)) {
-            if (value === undefined || value === "") {
-              next.delete(key);
-            } else {
-              next.set(key, value);
-            }
-          }
-
-          return next;
-        },
-        { replace: true, state: listOrigin ? { listOrigin } : undefined },
-      );
-    },
-    [setParams, listOrigin],
-  );
+    const writing = { session, params };
+    pending.set(location, writing);
+    // Al terminar o cancelar una navegación anterior puede haber otra todavía en curso.
+    const release = () => {
+      if (pending.get(location) === writing) pending.delete(location);
+    };
+    const listOrigin = location.state?.listOrigin;
+    try {
+      const done = navigate("?" + params.toString(), { replace: true, state: listOrigin ? { listOrigin } : undefined });
+      if (done) void done.then(release, release);
+      else queueMicrotask(release);
+    } catch (error) {
+      release();
+      throw error;
+    }
+  }, [location, navigate, session]);
 }

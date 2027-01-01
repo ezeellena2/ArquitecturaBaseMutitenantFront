@@ -14,8 +14,8 @@ export interface Filters<K extends string> {
   readonly clear: () => void;
 }
 
-/// Los filtros de un listado viven en la URL, igual que la página y la búsqueda (`usePagination`): así el
-/// listado filtrado se puede compartir y el botón atrás funciona.
+/// Solo para filtros compartibles. Los cambios de la misma visita se combinan con los de paginado,
+/// incluso cuando todavía no se confirmó la primera navegación.
 ///
 /// Cambiar un filtro vuelve a la página 1 por el mismo camino que ya usa el cambio de búsqueda. Sin eso, se
 /// puede quedar parada en una página que con el filtro nuevo ya no existe, y el listado se ve vacío por un
