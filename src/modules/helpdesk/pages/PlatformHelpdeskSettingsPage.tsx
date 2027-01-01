@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal } from "lucide-react";
+import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal, Video } from "lucide-react";
 import { Fragment, useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -30,11 +30,21 @@ import { toDraft, useClassificationBudget, type Draft } from "./useClassificatio
 const groups = [
   { title: "requests", icon: CircleHelp, fields: ["requestsPerHour", "dailyIncidentLimit"] },
   { title: "captures", icon: Paperclip, fields: ["maxCaptures", "maxCaptureMegabytes"] },
+  { title: "videos", icon: Video, fields: ["videoMaxBytes", "videoMaxDurationSeconds", "videoGrantsPerHour"] },
   { title: "resolved", icon: CircleCheck, fields: ["confirmationDays"] },
   { title: "retention", icon: Clock, fields: ["closedRetentionDays", "inactiveRetentionDays"] },
 ] as const;
 type Limit = typeof groups[number]["fields"][number];
 const bounds = validationConstraints.UpdateHelpdeskSettingsHttpRequest;
+// Mantener el borrador en unidades del contrato para comparar sin redondear y enviar solo los cambios.
+function unitSize(key: Limit) {
+  return key === "videoMaxBytes" ? 1024 * 1024 : key === "videoMaxDurationSeconds" ? 60 : 1;
+}
+function range(key: Limit) {
+  const { minimum, maximum } = bounds[key];
+  const scale = unitSize(key);
+  return { min: minimum / scale, max: maximum / scale };
+}
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
 
 /** Plat-SO-Limites. El permiso para configurar no implica acceso a la bandeja. */
@@ -66,7 +76,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
   // Durante la convivencia, los servidores anteriores omiten los topes que desconocen.
   const visible = groups.map(group => ({
     ...group,
-    fields: group.fields.filter(key => (key !== "dailyIncidentLimit" && key !== "confirmationDays") || base[key] != null),
+    fields: group.fields.filter(key => base[key] != null),
   })).filter(group => group.fields.length > 0);
   const keys: Limit[] = visible.flatMap(({ fields }) => [...fields]);
   const [review, setReview] = useState<Draft>();
@@ -110,8 +120,8 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
     if (!edit.canAct() || !isDirty || budget.blocked || save.isPending) return;
     let first: Limit | undefined;
     for (const key of keys) {
-      const { minimum: min, maximum: max } = bounds[key];
-      const value = values[key];
+      const { min, max } = range(key);
+      const value = values[key] == null ? null : values[key] / unitSize(key);
       const message = value == null || !Number.isInteger(value) || value < min || value > max
         ? t("settings.range", { min: format.formatInteger(min), max: format.formatInteger(max) })
         : key === "inactiveRetentionDays" && values.closedRetentionDays !== null && value < values.closedRetentionDays
@@ -122,7 +132,7 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       }
     }
     if (first) document.getElementById("support-" + first)?.focus();
-    else setReview(values);
+    else setReview(budget.toUpdate(values));
   }
   const changed = review ? keys.filter(key => base[key] !== review[key]) : [];
   const changesIncidents = changed.includes("dailyIncidentLimit");
@@ -138,13 +148,15 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
         {visible.map(({ title, icon: Icon, fields }) => <Fragment key={title}><Section title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
           <div className="@container">
             {fields.map(key => <Controller key={key} name={key} control={form.control} render={({ field, fieldState }) => {
-              const { minimum: min, maximum: max } = bounds[key];
+              const { min, max } = range(key);
+              const scale = unitSize(key);
+              const displayed = field.value == null ? null : field.value / scale;
               const id = "support-" + key;
               return <div className="grid items-center gap-x-4 gap-y-1 border-b border-[var(--borde)] px-4 py-3 last:border-none @md:grid-cols-[minmax(0,1fr)_12rem] [&>div]:contents [&>div>p]:col-span-full [&_input]:w-20 [&_input]:text-right">
                 <FormField label={label(key)} htmlFor={id} describedBy={id + "-hint"} error={fieldState.error?.message}>
-                  <NumberField key={revision} value={field.value ?? null} name={key} unit={t(`settings.units.${key}`, { count: field.value ?? 0 })}
+                  <NumberField key={revision} value={displayed} name={key} unit={t(`settings.units.${key}`, { count: displayed ?? 0 })}
                     disabled={save.isPending} onChange={value => {
-                      field.onChange(value);
+                      field.onChange(value === null ? null : value * scale);
                       form.clearErrors(key);
                       if (key === "closedRetentionDays") form.clearErrors("inactiveRetentionDays");
                     }} />
@@ -164,8 +176,11 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
       confirmDisabled={!reason.trim()} pending={save.isPending} pendingLabel={t("common:states.saving")}
       onConfirm={() => {
         if (!review || !reason.trim() || !edit.canAct() || save.isPending) return;
-        const { dailyIncidentLimit, ...values } = review;
-        save.mutate({ ...values, ...(changesIncidents && { dailyIncidentLimit }), version, reason: reason.trim() });
+        const values: UpdateHelpdeskSettingsHttpRequest = { ...review, version, reason: reason.trim() };
+        for (const key of ["dailyIncidentLimit", "videoMaxBytes", "videoMaxDurationSeconds", "videoGrantsPerHour"] as const) {
+          if (!changed.includes(key)) delete values[key];
+        }
+        save.mutate(values);
       }}
       notice={review && <>
         <DetailGrid layout="summary" aria-label={t("settings.review")} items={[...budget.summary(review), ...changed.flatMap(key => {
@@ -173,8 +188,8 @@ function LimitsEditor({ read, refresh }: { read: HelpdeskSettingsResponse; refre
           const after = review[key];
           if (before == null || after == null) return [];
           return [{ key, label: label(key), value: t("settings.change", {
-            before: format.formatInteger(before), after: format.formatInteger(after),
-            unit: t(`settings.units.${key}`, { count: after }),
+            before: format.formatInteger(before / unitSize(key)), after: format.formatInteger(after / unitSize(key)),
+            unit: t(`settings.units.${key}`, { count: after / unitSize(key) }),
           }) }];
         })]} />
         {changed.map(key => {

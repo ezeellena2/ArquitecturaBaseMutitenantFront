@@ -121,6 +121,7 @@
       "resolved": "Resolved requests",
       "requests": "Requests",
       "captures": "Screenshots",
+      "videos": "Videos",
       "retention": "Retention"
     },
     "labels": {
@@ -129,6 +130,9 @@
       "dailyIncidentLimit": "Incidents per day",
       "maxCaptures": "Screenshots per request",
       "maxCaptureMegabytes": "Size per screenshot",
+      "videoMaxBytes": "Maximum size per video",
+      "videoMaxDurationSeconds": "Maximum duration",
+      "videoGrantsPerHour": "Upload grants per hour",
       "closedRetentionDays": "After closure",
       "inactiveRetentionDays": "Without changes"
     },
@@ -138,6 +142,9 @@
       "dailyIncidentLimit": "New incidents are counted separately for each organization and for Platform. The day starts at 00:00 UTC.",
       "maxCaptures": "Set to {{min}} to disable screenshots. From {{min}} to {{max}}.",
       "maxCaptureMegabytes": "From {{min}} to {{max}} MB.",
+      "videoMaxBytes": "From {{min}} to {{max}} MiB.",
+      "videoMaxDurationSeconds": "From {{min}} to {{max}} minutes.",
+      "videoGrantsPerHour": "Per person, separate from the request limit. From {{min}} to {{max}}.",
       "closedRetentionDays": "After this period the request and its screenshots are deleted. From {{min}} to {{max}}.",
       "inactiveRetentionDays": "This also applies to open requests. From {{min}} to {{max}}."
     },
@@ -151,6 +158,11 @@
       "maxCaptures_one": "screenshot",
       "maxCaptures_other": "screenshots",
       "maxCaptureMegabytes": "MB",
+      "videoMaxBytes": "MiB",
+      "videoMaxDurationSeconds_one": "minute",
+      "videoMaxDurationSeconds_other": "minutes",
+      "videoGrantsPerHour_one": "upload grant",
+      "videoGrantsPerHour_other": "upload grants",
       "closedRetentionDays": "days",
       "inactiveRetentionDays": "days"
     },

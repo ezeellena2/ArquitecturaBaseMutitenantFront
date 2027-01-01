@@ -90,6 +90,86 @@ describe("Clasificación con IA a cargo de Plataforma", () => {
     expect(put).not.toHaveBeenCalled();
   });
 
+  it.each([
+    { width: 390, label: "Diario", key: "dailyClassificationBudget", other: "Presupuesto mensual", input: "0", amount: 0 },
+    { width: 1440, label: "Mensual", key: "monthlyClassificationBudget", other: "Presupuesto diario", input: "15,75", amount: 15.75 },
+  ])("edición parcial a $width: usa la moneda de Plataforma, omite el otro presupuesto y conserva la nueva versión", async ({
+    width, label, key, other, input, amount,
+  }) => {
+    const restore = atWidth(width);
+    try {
+      const saved = { ...data, dailyClassificationBudget: money(2), monthlyClassificationBudget: money(12) };
+      const { user, put } = open(saved);
+      server.use(http.put(path, async ({ request }) => {
+        put(await request.json());
+        return HttpResponse.json({ ...saved, [key]: money(amount), version: 41 + put.mock.calls.length });
+      }));
+      const field = await screen.findByRole("textbox", { name: label });
+      await waitFor(() => expect(field).toBeEnabled());
+      expect(field).toHaveAccessibleDescription("USD");
+      await user.clear(field);
+      await user.type(field, input);
+      await user.click(review());
+      const dialog = within(await screen.findByRole("dialog", { name: "¿Guardar estos topes?" }));
+      expect(dialog.getByText(`Presupuesto ${label.toLowerCase()}`)).toBeVisible();
+      expect(dialog.queryByText(other)).toBeNull();
+      await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "Un período");
+      await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      const { classificationCurrency: _currency, dailyClassificationBudget: _day, monthlyClassificationBudget: _month, ...general } = data;
+      expect(put.mock.calls).toEqual([[{ ...general, [key]: money(amount), reason: "Un período" }]]);
+      expect(screen.getByRole("textbox", { name: "Diario" })).toHaveValue(label === "Diario" ? "0,00" : "2,00");
+      expect(screen.getByRole("textbox", { name: "Mensual" })).toHaveValue(label === "Mensual" ? "15,75" : "12,00");
+      expect(review()).toBeDisabled();
+      const requests = screen.getByRole("textbox", { name: "Pedidos por hora" });
+      await user.clear(requests);
+      await user.type(requests, "11");
+      await user.click(review());
+      await user.type(await screen.findByRole("textbox", { name: "Motivo" }), "Solo pedidos");
+      await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(put).toHaveBeenCalledTimes(2);
+      expect(put.mock.calls[1]).toEqual([{ ...general, requestsPerHour: 11, version: 42, reason: "Solo pedidos" }]);
+    } finally { restore(); }
+  });
+
+  it("sin permiso de configuración no consulta el presupuesto aunque tenga lectura de Soporte", async () => {
+    const read = vi.fn(() => HttpResponse.json(data));
+    server.use(http.get(path, read));
+    renderRouteWithProviders(platformHelpdeskSettingsPath, { as: "platform-operator", me: identity(false) });
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(read).not.toHaveBeenCalled();
+    expect(screen.queryByRole("textbox", { name: "Diario" })).toBeNull();
+  });
+
+  it("tras un conflicto conserva el borrador hasta releer los dos importes y la moneda vigente", async () => {
+    const { user } = open({ ...data, dailyClassificationBudget: money(2), monthlyClassificationBudget: money(12) });
+    const field = await screen.findByRole("textbox", { name: "Diario" });
+    await waitFor(() => expect(field).toHaveValue("2,00"));
+    const conflict = vi.fn(() => HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict" }, { status: 409 }));
+    server.use(http.put(path, conflict), http.get(path, () => HttpResponse.json({
+      ...data, version: 42, classificationCurrency: "ARS",
+      dailyClassificationBudget: { amount: 5, currency: "ARS" }, monthlyClassificationBudget: { amount: 18, currency: "ARS" },
+    })));
+    await user.clear(field);
+    await user.type(field, "3");
+    await user.click(review());
+    await user.type(await screen.findByRole("textbox", { name: "Motivo" }), "Ajuste diario");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const reload = await screen.findByRole("button", { name: "Volver a leer" });
+    expect(field).toHaveValue("3,00");
+    expect(field).toHaveAccessibleDescription("USD");
+    await user.click(reload);
+    const discard = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+    await user.click(within(discard).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Diario" })).toHaveValue("5,00"));
+    const monthly = screen.getByRole("textbox", { name: "Mensual" });
+    expect(monthly).toHaveValue("18,00");
+    expect(monthly).toHaveAccessibleDescription("ARS");
+    expect(review()).toBeDisabled();
+    expect(conflict).toHaveBeenCalledOnce();
+  });
+
   it("acepta la respuesta anterior sin ofrecer ni enviar topes nuevos", async () => {
     const { dailyClassificationBudget: _day, monthlyClassificationBudget: _month, classificationCurrency: _currency, ...legacy } = data;
     const { user, put } = open(legacy);
