@@ -69,6 +69,8 @@
     "addTitle": "Agregar opción",
     "editTitle": "Editar opción {{number}}",
     "label": "Texto de la opción",
+    "supportGuide": "Guía a la persona paso a paso, sin IA. Antes de enviar el pedido, puede revisar y cambiar los datos.",
+    "supportUnavailable": "Soporte está desactivado. Activá el módulo para ofrecer esta opción.",
     "action": "Qué hace",
     "team": "Equipo",
     "chooseTeam": "Elegí un equipo",

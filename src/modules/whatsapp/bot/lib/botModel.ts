@@ -1,3 +1,4 @@
+/** Conserva la versión original del menú al editar y separa el ingreso protegido de las opciones que se pueden guardar. */
 import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import { validationConstraints } from "@/shared/api/generated/validation";
@@ -29,6 +30,7 @@ export interface BotData {
   schedule: WhatsAppBotSchedule;
   menu: readonly WhatsAppBotMenuOption[];
   version: number;
+  supportAvailable?: boolean;
   askPromotions?: boolean;
   offerAccountLink?: boolean;
   employeesTeamId?: string | null;
@@ -97,10 +99,16 @@ export function teamName(teams: readonly WhatsAppTeamResponse[], teamId: string 
   return teams.find((team) => team.id === teamId)?.name ?? null;
 }
 
+/** Solo el menú de Plataforma puede abrir el recorrido de Soporte. */
+export function opensSupport(action: string | undefined): boolean {
+  return action === "Support";
+}
+
 /// Lo que hace una opción, en la segunda línea (WA-Respuestas): «Pasa a Ventas», «Contesta: «…»» o, la del sistema de
 /// Plataforma, que manda el enlace para entrar.
 export function optionDetail(option: WhatsAppBotMenuOption, teams: readonly WhatsAppTeamResponse[], t: TFunction): string {
   if (option.isSystem) return t("whatsapp:bot.option.system");
+  if (opensSupport(option.action)) return t("enums:WhatsAppBotAction.Support");
   if (option.action === "Reply") return t("whatsapp:bot.option.replies", { reply: option.reply ?? "" });
   const name = teamName(teams, option.teamId);
   return name ? t("whatsapp:bot.option.toTeam", { team: name }) : t("enums:WhatsAppBotAction.Team");

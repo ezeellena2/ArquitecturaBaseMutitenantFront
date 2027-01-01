@@ -9,7 +9,7 @@ import { Page } from "@/shared/ui/Page";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { Surface } from "@/shared/ui/Surface";
 import type { WhatsAppTeamResponse } from "../../api/types";
-import type { BotData, BotSave } from "../lib/botModel";
+import { opensSupport, type BotData, type BotSave } from "../lib/botModel";
 import { BotConfiguration } from "./BotConfiguration";
 import { BotFlow } from "./BotFlow";
 
@@ -40,12 +40,16 @@ export function BotScreen<TBot extends BotData>({ variant, bot, teams, picker, n
     ]} />
   </div>;
   const title = t(variant === "organization" ? "whatsapp:bot.organizationTitle" : "whatsapp:bot.platformTitle");
-  const count = bot ? t("whatsapp:bot.summary", { count: bot.menu.length, value: format.formatInteger(bot.menu.length) }) : undefined;
+  // La configuración conserva las opciones apagadas. Recorrido solo cuenta y muestra lo que el bot ofrece.
+  const menu = bot && flow && variant === "platform" && !bot.supportAvailable
+    ? bot.menu.filter(item => !opensSupport(item.action))
+    : bot?.menu;
+  const count = menu ? t("whatsapp:bot.summary", { count: menu.length, value: format.formatInteger(menu.length) }) : undefined;
   const summary = <>{phone ? <strong className="block text-base">{title}</strong> : null}
     {numberLabel ? <span className="block">{numberLabel}</span> : count}</>;
   const content = empty ? <Surface phoneFlush><EmptyState framed={false} title={empty} /></Surface>
     : !bot ? <p role="status" className="text-[0.8125rem] text-[var(--t2)] max-md:px-5">{t("common:states.loading")}</p>
-      : flow ? <BotFlow key={numberId} bot={bot} variant={variant} teams={teams} />
+      : flow && menu ? <BotFlow key={numberId} bot={{ ...bot, menu }} variant={variant} teams={teams} />
         : <BotConfiguration key={numberId} bot={bot} variant={variant} teams={teams} count={numberLabel ? count : undefined} onSave={onSave} />;
 
   return <Page title={phone || variant === "platform" ? t("whatsapp:bot.title") : title} summary={summary} phoneBody="gray"

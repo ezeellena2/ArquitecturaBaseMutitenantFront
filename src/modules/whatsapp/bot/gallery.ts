@@ -63,7 +63,7 @@ function settingsCases(board: "WA-Respuestas" | "M-WA-Respuestas"): GalleryCase[
 const platformSupport = team("11", "Soporte");
 const platformSignups = team("12", "Altas");
 const platformCare = team("13", "Atención");
-const platformBot: PlatformWhatsAppBotResponse = { welcome: "Hola, somos ArquitecturaBase. ¿En qué te ayudamos?",
+const platformBot: PlatformWhatsAppBotResponse = { welcome: "Hola, somos ArquitecturaBase. ¿En qué te ayudamos?", supportAvailable: true,
   outOfHours: "Hola, ahora no atendemos. Te respondemos el próximo día hábil desde las 9.", schedule, version: 2, menu: [
     option("21", "Entrar a mi cuenta", { action: "Reply", teamId: null, reply: null, isSystem: true }),
     option("22", "No me llega el código", { teamId: platformSupport.id }),

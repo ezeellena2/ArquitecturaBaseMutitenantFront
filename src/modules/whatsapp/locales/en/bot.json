@@ -69,6 +69,8 @@
     "addTitle": "Add option",
     "editTitle": "Edit option {{number}}",
     "label": "Option text",
+    "supportGuide": "Guides the person step by step without AI. They can review and change their information before sending the request.",
+    "supportUnavailable": "Support is disabled. Enable the module to offer this option.",
     "action": "What it does",
     "team": "Team",
     "chooseTeam": "Choose a team",
