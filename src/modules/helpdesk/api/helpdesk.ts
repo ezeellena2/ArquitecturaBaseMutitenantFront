@@ -78,7 +78,7 @@ export function fetchPlatformHelpdeskRequests(query: PlatformHelpdeskQuery, sign
 }
 
 type Access = "organization" | "platform";
-const requestPath = (access: Access, id: string) =>
+export const requestPath = (access: Access, id: string) =>
   `${access === "platform" ? platform : organization}/requests/${encodeURIComponent(id)}`;
 
 export function fetchHelpdeskRequest(access: Access, id: string, signal?: AbortSignal) {

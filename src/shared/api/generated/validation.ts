@@ -2451,6 +2451,20 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "HelpdeskInterventionHttpRequest": {
+    "action": {
+      "minLength": 1
+    },
+    "reason": {
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "HelpdeskInterventionResponse": {
+    "candidates": {
+      "maxItems": 100
+    }
+  },
   "HelpdeskJoinHttpRequest": {
     "text": {
       "maxLength": 4000
