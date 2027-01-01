@@ -26,20 +26,23 @@ import { platformSettingsAccess } from "../access";
 import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings } from "../api/helpdesk";
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
 
-type Limits = Omit<HelpdeskSettingsResponse, "version">;
-type Limit = keyof Limits;
-type Draft = { [Key in keyof Limits]: number | null };
 const groups = [
   { title: "requests", icon: CircleHelp, fields: ["requestsPerHour", "dailyIncidentLimit"] },
   { title: "captures", icon: Paperclip, fields: ["maxCaptures", "maxCaptureMegabytes"] },
   { title: "resolved", icon: CircleCheck, fields: ["confirmationDays"] },
   { title: "retention", icon: Clock, fields: ["closedRetentionDays", "inactiveRetentionDays"] },
 ] as const;
+type Limit = typeof groups[number]["fields"][number];
+type Draft = { [Key in keyof Pick<HelpdeskSettingsResponse, Limit>]: number | null };
 const bounds = validationConstraints.UpdateHelpdeskSettingsHttpRequest;
 const cover = { leading: <SlidersHorizontal className="size-5" /> };
 
-function toDraft({ version: _version, ...values }: HelpdeskSettingsResponse): Draft {
-  return values;
+// Solo pasan a revisión los controles de esta versión de la pantalla.
+function toDraft(data: HelpdeskSettingsResponse): Draft {
+  const { requestsPerHour, dailyIncidentLimit, maxCaptures, maxCaptureMegabytes,
+    closedRetentionDays, inactiveRetentionDays, confirmationDays } = data;
+  return { requestsPerHour, dailyIncidentLimit, maxCaptures, maxCaptureMegabytes,
+    closedRetentionDays, inactiveRetentionDays, confirmationDays };
 }
 
 /** Plat-SO-Limites. El permiso para configurar no implica acceso a la bandeja. */

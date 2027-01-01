@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
+import { sessionSignal } from "@/auth/sessionScope";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePrivateFile, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
@@ -21,6 +22,8 @@ import { fetchHelpdeskCapture, fetchHelpdeskRequest, helpdeskQueryRoot, platform
 import type { HelpdeskCaptureResponse, HelpdeskRequestDetailResponse, PlatformHelpdeskRequestDetailResponse } from "../api/types";
 import { RequestStatus, RequestType } from "./RequestLabels";
 import { RequestNotices } from "./RequestNotices";
+import { RequestVideoViewer } from "./RequestVideo";
+import { authorizeVideo, capturePath } from "../api/video";
 import { RequestConversation } from "./RequestConversation";
 import type { ConversationDetail } from "../api/conversation";
 
@@ -63,14 +66,20 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
   // Un enlace puede apuntar a un pedido compartido que nunca figuró en «Míos». La fila no autoriza su detalle.
   const detail: ConversationDetail | undefined = query.isSuccess && query.isFetchedAfterMount && query.data.request.id === id ? query.data : undefined;
   const label = t("detail");
+  const attachments = detail?.can.viewCaptures ? detail.captures : [];
+  const photos = attachments.filter(item => !item.isVideo);
+  const video = attachments.find(item => item.isVideo);
   const body = detail ? <div className="grid min-w-0 gap-4 max-md:p-4">
     <RequestFacts detail={detail} platform={platform} />
     {!platform && detail.version != null && me && requestAccess(me) === "allowed" &&
       <RequestNotices key={JSON.stringify(key)} id={id} status={detail.request.status} number={detail.request.number} />}
-    {detail.can.viewCaptures && detail.captures.length > 0 && <RequestCaptures key={JSON.stringify(key)}
-      captures={detail.captures} source={fileId => ({
+    {photos.length > 0 && <RequestCaptures key={JSON.stringify(key)}
+      captures={photos} source={fileId => ({
         queryKey: [...key, "capture", fileId], load: signal => fetchHelpdeskCapture(access, id, fileId, signal),
       })} />}
+    {video && <RequestVideoViewer key={JSON.stringify([...key, video.fileId])} access={sessionSignal()}
+      name={detail.request.title} path={capturePath(access, id, video.fileId)}
+      authorize={signal => authorizeVideo(access, id, video.fileId, signal)} />}
     {!platform && detail.version != null && <RequestConversation key={JSON.stringify([...key, "messages"])}
       detail={detail} scope={JSON.stringify(key)} onClose={onClose} />}
     {platform && <p className="text-sm text-[var(--t2)]">{t("audit")}</p>}

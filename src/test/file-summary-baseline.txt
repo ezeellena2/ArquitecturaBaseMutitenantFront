@@ -96,7 +96,6 @@ src/auth/signOutStatus.ts
 src/auth/useCurrentUser.ts
 src/auth/useLiveNotices.ts
 src/auth/usePermissions.ts
-src/layouts/AccountLayout.tsx
 src/layouts/AppErrorBoundary.tsx
 src/layouts/AuthLayout.tsx
 src/layouts/BusinessLayout.tsx

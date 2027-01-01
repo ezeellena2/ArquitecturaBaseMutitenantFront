@@ -27,12 +27,13 @@ const catalog: FormCatalogResponse = {
 const item = (id: string, position: number, text: string, code: string, fields: FormCatalogItemRow["fields"]): FormCatalogItemRow =>
   ({ id, position, text, code, detail: null, value: null, isActive: true, textRepeated: false, fields });
 const items = [item("i-seg", 1, "Seguimiento", "SEG", { "f-alta": "2021-03-12", "f-tasa": "2500.5" }), item("i-ven", 2, "Venta nueva", "VEN", {})];
+const itemsResponse = () => HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false });
 
 beforeAll(async () => { await import("./CatalogEditorPage"); });
 beforeEach(() => {
   server.use(
     http.get(`${base}/c-motivos`, () => HttpResponse.json(catalog)),
-    http.get(`${base}/c-motivos/items`, () => HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false })),
+    http.get(`${base}/c-motivos/items`, itemsResponse),
   );
 });
 
@@ -101,11 +102,25 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
   });
 
   it("quien solo lee ve la fecha y el número en la tabla de lectura de la compu", async () => {
-    server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, canManage: false })));
+    let releaseItems!: () => void;
+    const pendingItems = new Promise<void>((resolve) => { releaseItems = resolve; });
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, canManage: false })),
+      http.get(`${base}/c-motivos/items`, async () => {
+        await pendingItems;
+        return itemsResponse();
+      }),
+    );
     mountForms(formsReader, path);
-    // «Seguimiento» también es la vista previa de al lado: la fila es la de la tabla.
-    await screen.findByRole("columnheader", { name: "Alta" });
-    const row = screen.getAllByText("Seguimiento").map((text) => text.closest("tr")).find(Boolean)!;
+    // El encabezado viene con el catálogo. Las opciones se cargan aparte.
+    try {
+      await screen.findByRole("columnheader", { name: "Alta" });
+      expect(screen.queryByRole("row", { name: /Seguimiento/ })).not.toBeInTheDocument();
+    } finally {
+      releaseItems();
+    }
+    const row = await screen.findByRole("row", { name: /Seguimiento/ });
+    expect(within(row).getByText("Seguimiento")).toBeInTheDocument();
     expect(within(row).getByText("12/03/2021")).toBeInTheDocument();
     expect(within(row).getByText("2.500,5")).toBeInTheDocument();
   });

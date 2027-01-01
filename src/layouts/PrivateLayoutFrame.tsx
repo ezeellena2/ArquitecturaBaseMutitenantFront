@@ -373,9 +373,10 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
             "relative min-h-0 flex-1 overflow-y-auto outline-none print:overflow-visible",
             isMobile ? "flex flex-col" : "scroll-pt-14 bg-[var(--fondo)]",
           )}>
-            {children ?? <Outlet />}
+            <ModuleErrorHost pathname={children === undefined ? pathname : undefined} covered={sidePanelOpen} disabled={!user || isSigningOut}>
+              {children ?? <Outlet />}
+            </ModuleErrorHost>
           </main>
-          {user && !isSigningOut && !sidePanelOpen && <ModuleErrorHost key={pathname} />}
           {sidePanelOpen && sidePanel ? (
             <div ref={sidePanelRef} data-slot="module-panel" className={cn(
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",

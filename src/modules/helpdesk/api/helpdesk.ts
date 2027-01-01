@@ -48,9 +48,9 @@ export function createHelpdeskRequest(
   input: CreateHelpdeskRequest, key: string, signal?: AbortSignal, onUploadProgress?: UploadProgress,
 ) {
   const form = new FormData();
-  for (const field of ["type", "title", "description", "visibility", "screen", "screenPath", "lastTraceId"] as const) {
+  for (const field of ["type", "title", "description", "visibility", "screen", "screenPath", "lastTraceId", "videoGrantId"] as const) {
     const value = input[field];
-    if (value !== undefined) form.append(field, value);
+    if (value != null) form.append(field, value);
   }
   for (const file of input.files ?? []) form.append("files[]", file);
   return api.postForm<HelpdeskCreatedResponse>(`${organization}/requests`, form, {
@@ -61,7 +61,8 @@ export function createHelpdeskRequest(
 /** useFileUpload ya compara cada captura por identidad y en orden. */
 export function sameHelpdeskOperation(a: CreateHelpdeskRequest, b: CreateHelpdeskRequest) {
   return a.type === b.type && a.title === b.title && a.description === b.description && a.visibility === b.visibility
-    && a.screen === b.screen && a.screenPath === b.screenPath && a.lastTraceId === b.lastTraceId;
+    && a.screen === b.screen && a.screenPath === b.screenPath && a.lastTraceId === b.lastTraceId
+    && a.videoGrantId === b.videoGrantId;
 }
 
 export function platformHelpdeskOrganizations(scope: string): ResourceOptions<PlatformTenantResponse> {

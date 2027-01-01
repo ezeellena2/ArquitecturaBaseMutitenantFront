@@ -223,10 +223,12 @@ export interface ModuleErrorProps {
   readonly traceId: string | undefined;
   readonly returnFocus: HTMLElement | null;
   readonly onClose: () => void;
+  /** Una sola superficie de edición entre la página y el panel mientras continúa una tarea en otra ruta. */
+  readonly draft?: { page: boolean; covered?: boolean; retain: (value: boolean) => void };
 }
 
 export interface ModuleRegistration {
-  serverError?: { guard: ModuleGuard; labelKey: string; Content: ComponentType<ModuleErrorProps> };
+  serverError?: { guard: ModuleGuard; labelKey: string; Content: ComponentType<ModuleErrorProps>; draftPath?: string };
   id: string;
   /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
    *  que i18n llama al pedir ese namespace. Nunca un import estático ni un glob con `eager`: `registration.ts` entra en la

@@ -17646,7 +17646,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Informa los topes vigentes y si se pueden adjuntar capturas. */
+        /** @description Informa los topes de capturas. Si video está disponible se admite además un solo video. */
         get: {
             parameters: {
                 query?: never;
@@ -17979,6 +17979,11 @@ export interface paths {
                         screen?: string;
                         screenPath?: string;
                         lastTraceId?: string;
+                        /**
+                         * Format: uuid
+                         * @description Reserva del video ya completada en el período de membresía actual.
+                         */
+                        videoGrantId?: string;
                         /** @description Una parte files[] por PNG o JPEG. Consultar los límites vigentes antes de adjuntar. */
                         "files[]"?: string[];
                     };
@@ -18301,6 +18306,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/helpdesk/requests/{id}/captures/{fileId}/playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Revalida el pedido y entrega una cookie HttpOnly de hasta cinco minutos, solo para esta captura y sesión. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/helpdesk/requests/{id}/captures/{fileId}": {
         parameters: {
             query?: never;
@@ -18308,7 +18415,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Alcanza uno de los permisos. Revalida el acceso al pedido y devuelve una sola captura. */
+        /** @description Alcanza uno de los permisos. Revalida el acceso al pedido y devuelve una sola captura. Para video, enviá la cookie de playback y el token de la misma sesión en cada rango. */
         get: {
             parameters: {
                 query?: {
@@ -18332,11 +18439,33 @@ export interface paths {
                         "Cache-Control"?: "no-store";
                         /** @description El navegador respeta el tipo comprobado. */
                         "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
                         [name: string]: unknown;
                     };
                     content: {
                         "image/jpeg": string;
                         "image/png": string;
+                        "video/mp4": string;
+                    };
+                };
+                /** @description Partial Content */
+                206: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        /** @description Rango de bytes devuelto del archivo. */
+                        "Content-Range"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "video/mp4": string;
                     };
                 };
                 /** @description Bad Request; Request.Invalid; Validation.Failed */
@@ -18368,6 +18497,15 @@ export interface paths {
                 };
                 /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Range Not Satisfiable */
+                416: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -19712,6 +19850,378 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/helpdesk/videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Reservá un video MP4. Para renovar, indicá previousGrantId. Si cambia grantId, volvé a subir todas las partes. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HelpdeskVideoHttpRequest"];
+                    "text/json": components["schemas"]["HelpdeskVideoHttpRequest"];
+                    "application/*+json": components["schemas"]["HelpdeskVideoHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HelpdeskVideoGrantResponse"];
+                        "application/json": components["schemas"]["HelpdeskVideoGrantResponse"];
+                        "text/json": components["schemas"]["HelpdeskVideoGrantResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed; Request.IdempotencyKeyRequired */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; Helpdesk.Request.FilesUnavailable */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Helpdesk.Request.HourlyLimitReached; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/helpdesk/videos/{grantId}/blocks/{n}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Subí los bytes de una parte desde el índice cero. Usá blockBytes del contrato de límites, salvo la última parte. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grantId: string;
+                    n: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Helpdesk.Request.FilesUnavailable */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Helpdesk.Request.FileTooLarge */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Helpdesk.Request.UploadBusy; Helpdesk.Request.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/helpdesk/videos/{grantId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Verifica el video completo y sella la reserva una sola vez. Repetir el cierre recupera su comprobante. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grantId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description No almacenar información privada de Soporte. */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HelpdeskVideoGrantResponse"];
+                        "application/json": components["schemas"]["HelpdeskVideoGrantResponse"];
+                        "text/json": components["schemas"]["HelpdeskVideoGrantResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Helpdesk.Request.FilesUnavailable */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/webhooks/helpdesk/jira": {
         parameters: {
             query?: never;
@@ -20013,6 +20523,99 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/helpdesk/requests/{id}/captures/{fileId}/playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Revalida el pedido y entrega una cookie HttpOnly de hasta cinco minutos, solo para esta captura y sesión. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Request.Invalid; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/helpdesk/requests/{id}/captures/{fileId}": {
         parameters: {
             query?: never;
@@ -20020,7 +20623,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Registra cada consulta de una captura antes de acceder a la organización. */
+        /** @description Registra cada consulta de una captura antes de acceder a la organización. Para video, enviá la cookie de playback y el token de la misma sesión en cada rango. */
         get: {
             parameters: {
                 query?: {
@@ -20044,11 +20647,33 @@ export interface paths {
                         "Cache-Control"?: "no-store";
                         /** @description El navegador respeta el tipo comprobado. */
                         "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
                         [name: string]: unknown;
                     };
                     content: {
                         "image/jpeg": string;
                         "image/png": string;
+                        "video/mp4": string;
+                    };
+                };
+                /** @description Partial Content */
+                206: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        /** @description Rango de bytes devuelto del archivo. */
+                        "Content-Range"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "video/mp4": string;
                     };
                 };
                 /** @description Bad Request; Request.Invalid; Validation.Failed */
@@ -20080,6 +20705,15 @@ export interface paths {
                 };
                 /** @description Not Found; Http.NotFound; Helpdesk.Request.NotFound */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Range Not Satisfiable */
+                416: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -67667,6 +68301,8 @@ export interface components {
             fileId: string;
             /** Format: int32 */
             position: number;
+            /** @default false */
+            isVideo: boolean;
         };
         HelpdeskConfirmationHttpRequest: {
             fixed?: null | boolean;
@@ -67731,6 +68367,7 @@ export interface components {
             maxCaptureMegabytes: number;
             captureTypes: string[];
             storageAvailable: boolean;
+            video?: null | components["schemas"]["HelpdeskVideoLimitsResponse"];
         };
         /** @description La página solo acredita novedades que se alcanzaron sin huecos. */
         HelpdeskMessagePageResponse: {
@@ -67864,6 +68501,21 @@ export interface components {
              * @default 20
              */
             dailyIncidentLimit: number;
+            /**
+             * Format: int32
+             * @default 104857600
+             */
+            videoMaxBytes: number;
+            /**
+             * Format: int32
+             * @default 300
+             */
+            videoMaxDurationSeconds: number;
+            /**
+             * Format: int32
+             * @default 10
+             */
+            videoGrantsPerHour: number;
         };
         /** @description Solo el título del borrador llega a la búsqueda de coincidencias. */
         HelpdeskSimilarHttpRequest: {
@@ -67882,6 +68534,32 @@ export interface components {
         };
         /** @enum {null|string} */
         HelpdeskStatusFilter: "Open" | "Received" | "InProgress" | "Resolved" | "Deleted" | null;
+        /** @description Destino de la Api por identificador. Nunca entrega la clave privada de almacenamiento. */
+        HelpdeskVideoGrantResponse: {
+            /** Format: uuid */
+            grantId: string;
+            /** Format: date-time */
+            expiresAtUtc: string;
+            completed: boolean;
+        };
+        /** @description La renovación solo nombra el permiso anterior. El servidor determina dueño, uso y vencimiento. */
+        HelpdeskVideoHttpRequest: {
+            /** Format: int64 */
+            byteLength: number;
+            mediaType: string;
+            /** Format: uuid */
+            previousGrantId?: null | string;
+        };
+        /** @description Capacidad del destino actual. Se omite si el almacenamiento o la limpieza no están disponibles. */
+        HelpdeskVideoLimitsResponse: {
+            /** Format: int64 */
+            maxBytes: number;
+            /** Format: int32 */
+            maxDurationSeconds: number;
+            /** Format: int32 */
+            blockBytes: number;
+            mediaTypes: string[];
+        };
         /** @enum {null|string} */
         HelpdeskVisibility: "Private" | "Shared" | null;
         /** @description El último cambio de la auditoría; `null` si todavía no hay. */
@@ -71613,6 +72291,12 @@ export interface components {
             confirmationDays?: null | number;
             /** Format: int32 */
             dailyIncidentLimit?: null | number;
+            /** Format: int32 */
+            videoMaxBytes?: null | number;
+            /** Format: int32 */
+            videoMaxDurationSeconds?: null | number;
+            /** Format: int32 */
+            videoGrantsPerHour?: null | number;
         };
         UpdateIntegrationCredentialHttpRequest: {
             name?: null | string;

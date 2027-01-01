@@ -9,8 +9,8 @@ export interface SaveFileOptions {
   readonly signal?: AbortSignal;
 }
 
-/** Prestá una URL en memoria hasta que el navegador deje de usar el Blob. */
-export function openBlobUrl(blob: Blob) {
+/** Prestá una URL en memoria mientras el navegador use el archivo o la fuente por segmentos. */
+export function openBlobUrl(blob: Blob | MediaSource) {
   const url = URL.createObjectURL(blob);
   return { url, release: () => URL.revokeObjectURL(url) };
 }

@@ -119,6 +119,9 @@
     "requesting": "Choose what to share in your browser.",
     "active": "Recording",
     "switchOrganization": "Switch organization",
+    "switchTitle": "Switch to {{name}}?",
+    "switchNotice": "Recording will stop. The video and draft for {{name}} will be discarded.",
+    "switchConfirm": "Switch and discard",
     "stop": "Stop"
   }
 }
