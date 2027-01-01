@@ -45,8 +45,8 @@
 - Preguntar por roles (`user.roles.includes("TenantAdmin")`) o leer la lista plana `permissions` de `/api/me`: los permisos salen de `usePermissions`.
 - Una ruta privada sin `AccessRoute`, o un permiso de ruta declarado fuera del manifiesto (en la pantalla, en `routes.tsx` o en el menú).
 - Cambiar de acceso sin limpiar la caché.
+- Entregar una ficha privada con un permiso anterior. Si pueden revocarlo en otra sesión, revalidá al recibir la respuesta y al recuperar foco o visibilidad. Ocultá el detalle durante el control y descartá la respuesta si cambió el acceso. Probá dos pestañas y un 200 demorado con el permiso retirado en el servidor, sin sustituir el perfil en memoria (Soporte S6, F12).
 - Guardar el acceso o la organización en localStorage: lo sabe el token. En `sessionStorage` va solo lo que se pide al recargar.
-
 ## Copiá de
 - `src/app/routes.tsx` y `src/layouts/navigation/business.ts` (E3–E4) · `src/tenancy/useSwitchAccess.ts` (E3) · `src/auth/usePermissions.ts` (E7) · `src/app/RequirePermission.tsx` (E7).
 - `src/layouts/navigation/platform.ts` y `src/auth/usePermissions.ts` (E5): permisos individuales de `/api/me`, rutas, paneles y barra inferior del mismo manifiesto.

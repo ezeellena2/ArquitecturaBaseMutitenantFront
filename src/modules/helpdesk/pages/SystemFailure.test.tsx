@@ -9,6 +9,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { atWidth } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { helpdeskQueryRoot } from "../api/helpdesk";
 
 const base = "/api/organization/helpdesk";
 const id = "00000000-0000-4000-8000-000000000279";
@@ -89,6 +90,103 @@ it("F12 · al volver conserva los filtros y un pedido sin falla abre la conversa
   expect(request).toHaveBeenCalledOnce();
   expect(detail).toHaveBeenCalledOnce();
   expect(forbidden).not.toHaveBeenCalled();
+});
+
+it("F12 · al retirar lectura en el servidor descarta el 200 retenido en otra pestaña y retira la ficha al enfocar", async () => {
+  const first = show(route);
+  await screen.findByText(/Reporte automático/);
+  await waitFor(() => expect(first.queryClient.isFetching()).toBe(0));
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const delayed = vi.fn(async () => {
+    const authorized = HttpResponse.json({ ...summary, reference: "F-TARDIA" });
+    await pending;
+    return authorized;
+  });
+  const second = show(route);
+  server.use(http.get(base + "/incidents/" + id, delayed));
+  const delivered = vi.fn();
+  onTestFinished(second.queryClient.getQueryCache().subscribe(event => {
+    if (event.type === "updated" && event.action.type === "success" &&
+      event.query.queryKey.includes("incident")) delivered();
+  }));
+  await waitFor(() => expect(delayed).toHaveBeenCalledOnce());
+  server.use(http.get("/api/me", () => HttpResponse.json(member(false))));
+  release();
+  await waitFor(() => expect(second.queryClient.isFetching()).toBe(0));
+  expect.soft(delivered).not.toHaveBeenCalled();
+  expect.soft(screen.queryByText("F-TARDIA")).toBeNull();
+  expect(first.queryClient.getQueryData(currentUserQueryKey)).toMatchObject({ effectivePermissions: member(true).effectivePermissions });
+  fireEvent.focus(window);
+  await waitFor(() => expect(screen.queryAllByText(/Reporte automático/)).toHaveLength(0));
+  for (const { queryClient } of [first, second]) {
+    await waitFor(() => expect(queryClient.getQueryData(currentUserQueryKey))
+      .toMatchObject({ effectivePermissions: member(false).effectivePermissions }));
+    // gcTime: 0 retira la entrada en el siguiente turno tras desmontar el panel.
+    await waitFor(() => expect(queryClient.getQueriesData({ queryKey: [...helpdeskQueryRoot, "incident"] })).toHaveLength(0));
+  }
+  expect(screen.queryAllByText(reference)).toHaveLength(0);
+  expect(screen.queryAllByText(/Reporte automático/)).toHaveLength(0);
+});
+
+it("F12 · al volver visible revalida y mantiene la ficha si conserva lectura", async () => {
+  const { queryClient } = show(route);
+  await screen.findByText(/Reporte automático/);
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  const profile = vi.fn(() => HttpResponse.json(member(true)));
+  server.use(http.get("/api/me", profile));
+  fireEvent(document, new Event("visibilitychange"));
+  await waitFor(() => expect(profile).toHaveBeenCalledOnce());
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  expect(await screen.findByText(/Reporte automático/)).toBeVisible();
+});
+
+it("F12 · al enfocar oculta el reporte hasta que se confirme el permiso vigente", async () => {
+  const { queryClient } = show(route);
+  await screen.findByText(/Reporte automático/);
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const profile = vi.fn(async () => {
+    await pending;
+    return HttpResponse.json(member(true));
+  });
+  server.use(http.get("/api/me", profile));
+  fireEvent.focus(window);
+  try {
+    await waitFor(() => expect(profile).toHaveBeenCalledOnce());
+    await waitFor(() => expect(screen.queryByText(/Reporte automático/)).toBeNull());
+  } finally {
+    release();
+  }
+  expect(await screen.findByText(/Reporte automático/)).toBeVisible();
+});
+
+it("F12 · si vuelve el foco durante la comprobación, espera al perfil nuevo sin entregar el anterior", async () => {
+  const { queryClient } = show(route);
+  let resume!: () => void;
+  const pending = new Promise<void>(resolve => { resume = resolve; });
+  const prior = vi.fn(async () => {
+    await pending;
+    return HttpResponse.json(member(true));
+  });
+  server.use(http.get(base + "/incidents/" + id, () => {
+    server.use(http.get("/api/me", prior));
+    return HttpResponse.json(summary);
+  }));
+  try {
+    await waitFor(() => expect(prior).toHaveBeenCalledOnce());
+    const fresh = vi.fn(() => HttpResponse.json(member(false)));
+    server.use(http.get("/api/me", fresh));
+    fireEvent.focus(window);
+    await waitFor(() => expect(fresh).toHaveBeenCalledOnce());
+  } finally {
+    resume();
+  }
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+  expect(queryClient.getQueryData(currentUserQueryKey)).toMatchObject({ effectivePermissions: member(false).effectivePermissions });
+  expect(screen.queryByText(/Reporte automático/)).toBeNull();
+  await waitFor(() => expect(screen.queryByText(reference)).toBeNull());
 });
 
 it("F12 · un enlace sin lectura total no abre ni el incidente ni el pedido común", async () => {
