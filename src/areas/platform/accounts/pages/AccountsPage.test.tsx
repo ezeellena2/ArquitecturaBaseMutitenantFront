@@ -648,7 +648,8 @@ describe("Cuentas de Plataforma", () => {
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / }); expect(await axe(document.body)).toHaveNoViolations();
     for (const area of areas) await user.click(area);
     const permissions = screen.getAllByRole("checkbox").filter((box) => !box.getAttribute("aria-label")?.startsWith("Todos los permisos de"));
-    expect(permissions).toHaveLength(22);
+    expect(permissions).toHaveLength(23);
+    expect(screen.getByRole("checkbox", { name: "Gestionar entregas a Jira" })).toBeVisible();
     expect(screen.getByRole("checkbox", { name: "Ver la bandeja de Soporte" })).toHaveAccessibleDescription("Ver los pedidos de las organizaciones y sus capturas, incluidos los pedidos privados.");
     expect(screen.getByRole("checkbox", { name: "Ver módulos" })).toHaveAccessibleDescription("Consultar el catálogo y los pedidos de las organizaciones.");
     expect(screen.getByRole("checkbox", { name: "Administrar módulos" })).toHaveAccessibleDescription("Cambiar la oferta de módulos y aprobar o rechazar pedidos.");

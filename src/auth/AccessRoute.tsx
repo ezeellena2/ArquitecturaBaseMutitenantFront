@@ -1,16 +1,18 @@
-import type { ReactNode } from "react";
+import { lazy, type ReactNode } from "react";
 import { useAuth } from "react-oidc-context";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { ForbiddenPage } from "@/areas/public/errors/pages/ForbiddenPage";
 import { NotFoundPage } from "@/areas/public/errors/pages/NotFoundPage";
-import { OtherAccessPage } from "@/areas/public/errors/pages/OtherAccessPage";
 import { LazyBusinessLayout, LazyPersonalLayout } from "@/layouts/lazyLayouts";
 import { homeOf, isSelectable, parseAccess, type Access } from "@/tenancy/access";
 import { useCurrentUser } from "./useCurrentUser";
 
+const OtherAccessPage = lazy(() => import("@/areas/public/errors/pages/OtherAccessPage").then((module) => ({ default: module.OtherAccessPage })));
+
 const organizationId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const isPerson = (access: Access): access is "consumer" | "business" => access === "consumer" || access === "business";
 
+/** Verifica el acceso de la sesión y carga la elección de otro acceso solo cuando el enlace lo requiere. */
 export function AccessRoute({ access }: { access: Access }) {
   const auth = useAuth();
   const location = useLocation();

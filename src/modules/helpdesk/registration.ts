@@ -35,7 +35,7 @@ export const helpdeskRegistration: ModuleRegistration = {
       notifications: () => import("./locales/en/notifications.json").then(module => module.default),
     },
   },
-  permissions: { organization: ["helpdesk.request", "helpdesk.readall", "helpdesk.delete"], platform: ["platform.helpdesk.read"] },
+  permissions: { organization: ["helpdesk.request", "helpdesk.readall", "helpdesk.delete"], platform: ["platform.helpdesk.read", "platform.helpdesk.manage"] },
   pageActions: { notifications: [{ labelKey: "helpdesk:preferences", to: noticePreferencesPath, guard: requestAccess }] },
   notifications: [{
     kind: "helpdeskUpdates",

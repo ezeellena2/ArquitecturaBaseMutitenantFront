@@ -46,7 +46,7 @@ export function usePagination({ defaultSort, prefix = "" }: PaginationOptions = 
     [update, pageKey, sizeKey],
   );
 
-  // Canoniza la URL en una sola escritura con replace: dos llamadas a useQueryUpdate en el mismo tick no se acumulan.
+  // Normaliza página y tamaño juntos, sin agregar pasos al historial ni borrar filtros pendientes.
   useEffect(() => {
     const canonicalPage = page === 1 ? null : String(page);
     const canonicalSize = pageSize === defaultPageSize ? null : String(pageSize);
