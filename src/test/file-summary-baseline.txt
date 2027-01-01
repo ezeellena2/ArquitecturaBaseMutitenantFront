@@ -87,7 +87,6 @@ src/areas/public/legal/pages/LegalDocumentPage.tsx
 src/areas/public/site/api/directory.ts
 src/areas/public/site/pages/DirectoryPage.tsx
 src/areas/public/site/pages/LandingPage.tsx
-src/auth/AccessRoute.tsx
 src/auth/SessionStatusPage.tsx
 src/auth/authConfig.ts
 src/auth/deletionRequestStatus.ts

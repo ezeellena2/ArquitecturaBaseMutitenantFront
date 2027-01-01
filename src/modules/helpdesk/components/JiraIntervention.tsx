@@ -17,7 +17,7 @@ import { Button } from "@/shared/ui/button";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
-import { PickerInline } from "@/shared/ui/Picker";
+import { PickerInline } from "@/shared/ui/PickerInline";
 import { manageDeliveryAccess, platformHelpdeskAccess } from "../access";
 import { platformHelpdeskQueryRoot } from "../api/helpdesk";
 import { applyIntervention, fetchIntervention, verifyOperator, type Intervention } from "../api/jiraIntervention";
