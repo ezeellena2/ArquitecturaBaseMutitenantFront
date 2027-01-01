@@ -5,6 +5,7 @@ import { http, HttpResponse } from "msw";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { invalidateLiveNotices } from "@/shared/api/liveNotices";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { businessUser } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -126,6 +127,41 @@ it.each([[390, true], [390, false], [1440, true], [1440, false]] as const)(
     expect(requests).toHaveBeenCalledTimes(1);
     expect(requests.mock.calls[0][0]).toStrictEqual(!withComment
       ? { version: 3 } : { version: 3, text: "También falla al guardar." });
+  },
+);
+
+it.each([[390, ""], [1440, "Me pasa al guardar."]] as const)(
+  "la adhesión a %i px distingue el alta local de la entrega de su propio mensaje", async (width, note) => {
+    const { user, queryClient } = await review(width);
+    const mine = { ...message, id: "00000000-0000-4000-8000-000000000085", fromSupport: false,
+      text: ["A mí también me pasa.", note].filter(Boolean).join("\n") };
+    let state = "Pending";
+    server.use(
+      http.post(path + "/joins", () => {
+        requests();
+        return HttpResponse.json({ ...mine, deliveryState: "Pending" }, { status: 202 });
+      }),
+      http.get(path + "/messages", () => HttpResponse.json({ hasMore: false, items: [
+        { ...message, fromSupport: false, text: mine.text }, { ...mine, deliveryState: state },
+      ] })),
+    );
+    if (note) change(screen.getByRole("textbox", { name: "Comentario opcional" }), note);
+    await user.click(await button("Sumarme"));
+    await screen.findByText("Te sumaste al pedido.");
+    await screen.findByText("Envío pendiente");
+    expect(screen.queryByText("Adhesión entregada a Soporte.")).toBeNull();
+    const refresh = () => invalidateLiveNotices(queryClient,
+      { access: "business", tenantId: me.activeTenantId ?? null, userId: me.id }, "helpdesk");
+    state = "Uncertain";
+    await act(refresh);
+    await screen.findByText("Todavía no sabemos si llegó tu respuesta.");
+    expect(screen.queryByText("Adhesión entregada a Soporte.")).toBeNull();
+    state = "Delivered";
+    await act(refresh);
+    await act(refresh);
+    expect(await screen.findByText("Adhesión entregada a Soporte.")).toHaveAttribute("role", "status");
+    expect(screen.queryByRole("button", { name: "Sumarme" })).toBeNull();
+    expect(requests).toHaveBeenCalledTimes(1);
   },
 );
 

@@ -14,6 +14,7 @@
     "send": "Send",
     "refresh": "Refresh",
     "Pending": "Delivery pending",
+    "joinDelivered": "Support received your request to join.",
     "Uncertain": "We don’t know yet if your reply was delivered.",
     "Stopped": "Delivery stopped."
   },
