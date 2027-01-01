@@ -6,7 +6,7 @@ import { SessionRecovery } from "@/auth/SessionRecovery";
 import { ProtectedRoute } from "@/auth/ProtectedRoute";
 import { LegalAcceptanceGate } from "@/auth/LegalAcceptanceGate";
 import { AccessRoute } from "@/auth/AccessRoute";
-import { LazyBusinessLayout, LazyPersonalLayout, LazyPlatformLayout } from "@/layouts/lazyLayouts";
+import { LazyPersonalLayout, LazyPlatformLayout } from "@/layouts/lazyLayouts";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { AppErrorPage } from "@/layouts/AppErrorBoundary";
 import { BrandProvider } from "@/layouts/BrandProvider";
@@ -28,14 +28,6 @@ import type { Access } from "@/tenancy/access";
 export function createModulePageRoutes(access: Access, modules: readonly ModuleRegistration[] = moduleComposition): RouteObject[] {
   return modules.flatMap((module) => module.routes.filter((route) => route.access === access)
     .map((route) => ({ path: route.path, element: <ModuleRoutePage moduleId={module.id} path={route.path} />, errorElement: <AppErrorPage /> })));
-}
-
-function lazyAccountPage<TModule>(load: () => Promise<TModule>, page: (module: TModule) => ComponentType): LazyRouteFunction<RouteObject> {
-  return async () => {
-    const [loaded, { AccountLayout }] = await Promise.all([load(), import("@/layouts/AccountLayout")]);
-    const Page = page(loaded);
-    return { Component: () => <AccountLayout><Page /></AccountLayout> };
-  };
 }
 
 /// La pantalla de una ruta, que se carga recién al entrar.
@@ -147,13 +139,13 @@ export const routes: RouteObject[] = [
       { element: <AccessRoute access="consumer" />, children: [
         { element: <LazyPersonalLayout />, children: createModulePageRoutes("consumer") },
       ] },
-      { path: "/cuenta", lazy: lazyAccountPage(() => import("@/areas/personal/account/pages/AccountPage"), (page) => page.AccountPage), errorElement: <AppErrorPage /> },
-      // Tableros M-Mas-Personal y M-WA-Menu: la pestaña «Más» del teléfono, en cualquiera de los accesos.
-      { path: "/mas", lazy: lazyAccountPage(() => import("@/layouts/MorePage"), (page) => page.MorePage), errorElement: <AppErrorPage /> },
-      // Tableros M-Campana y M-Campana-Personal: «Avisos», adonde lleva la campana del teléfono, como «Más».
-      { path: notificationsPath, lazy: lazyAccountPage(() => import("@/layouts/notifications/NotificationsPage"), (page) => page.NotificationsPage), errorElement: <AppErrorPage /> },
-      { element: <AccessRoute access="business" />, children: [
-        { path: homeOf("business"), element: <LazyBusinessLayout />, children: [
+      { lazy: lazyPage(() => import("@/layouts/AccountLayout"), (layout) => layout.AccountLayout), children: [
+        { id: "account-pages", children: [
+          { path: "/cuenta", lazy: lazyPage(() => import("@/areas/personal/account/pages/AccountPage"), (page) => page.AccountPage), errorElement: <AppErrorPage /> },
+          { path: "/mas", lazy: lazyPage(() => import("@/layouts/MorePage"), (page) => page.MorePage), errorElement: <AppErrorPage /> },
+          { path: notificationsPath, lazy: lazyPage(() => import("@/layouts/notifications/NotificationsPage"), (page) => page.NotificationsPage), errorElement: <AppErrorPage /> },
+        ] },
+        { path: homeOf("business"), children: [
           { index: true, element: <BusinessHomeRoute /> },
           ...businessPageRoutes,
           ...createModulePageRoutes("business"),

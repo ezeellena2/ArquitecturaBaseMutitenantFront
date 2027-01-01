@@ -1,6 +1,6 @@
 import { lazy, type ReactNode } from "react";
 import { useAuth } from "react-oidc-context";
-import { Navigate, Outlet, useLocation } from "react-router";
+import { Navigate, Outlet, useLocation, useMatches } from "react-router";
 import { ForbiddenPage } from "@/areas/public/errors/pages/ForbiddenPage";
 import { NotFoundPage } from "@/areas/public/errors/pages/NotFoundPage";
 import { LazyBusinessLayout, LazyPersonalLayout } from "@/layouts/lazyLayouts";
@@ -14,6 +14,17 @@ const isPerson = (access: Access): access is "consumer" | "business" => access =
 
 /** Verifica el acceso de la sesión y carga la elección de otro acceso solo cuando el enlace lo requiere. */
 export function AccessRoute({ access }: { access: Access }) {
+  return useAccessDenial(access) ?? <Outlet />;
+}
+
+/** Solo el grupo explícito de Cuenta, Más y Avisos usa el marco del perfil actual. Toda otra ruta exige Empresa. */
+export function BusinessOrAccountFrame({ children }: { children: ReactNode }) {
+  const denied = useAccessDenial("business");
+  const shared = useMatches().some(match => match.id === "account-pages");
+  return shared ? children : denied ?? <LazyBusinessLayout />;
+}
+
+function useAccessDenial(access: Access) {
   const auth = useAuth();
   const location = useLocation();
   const currentAccess = parseAccess(auth.user?.profile.access);
@@ -22,10 +33,10 @@ export function AccessRoute({ access }: { access: Access }) {
   const requestedOrganization = hints.length === 1 && hint && organizationId.test(hint) ? hint.toLowerCase() : null;
 
   // ProtectedRoute conserva el árbol durante la recuperación tras F5.
-  if (!auth.user) return <Outlet />;
+  if (!auth.user) return null;
   // 290: sin un acceso válido en el token se muestra «No tenés permiso.» en su misma URL, sin redirigir a /sin-permiso.
   if (!currentAccess) return <ForbiddenPage homePath={homeOf("consumer")} standalone />;
-  if (currentAccess === access && (!requestedOrganization || requestedOrganization === auth.user.profile.tenant_id)) return <Outlet />;
+  if (currentAccess === access && (!requestedOrganization || requestedOrganization === auth.user.profile.tenant_id)) return null;
   return <OtherAccessRoute access={access} currentAccess={currentAccess} requestedOrganization={requestedOrganization} />;
 }
 
