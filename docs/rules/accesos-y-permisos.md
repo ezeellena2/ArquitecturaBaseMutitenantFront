@@ -45,7 +45,7 @@
 - Preguntar por roles (`user.roles.includes("TenantAdmin")`) o leer la lista plana `permissions` de `/api/me`: los permisos salen de `usePermissions`.
 - Una ruta privada sin `AccessRoute`, o un permiso de ruta declarado fuera del manifiesto (en la pantalla, en `routes.tsx` o en el menú).
 - Cambiar de acceso sin limpiar la caché.
-- Entregar una ficha privada con un permiso anterior. Si pueden revocarlo en otra sesión, revalidá al recibir la respuesta y al recuperar foco o visibilidad. Ocultá el detalle durante el control y descartá la respuesta si cambió el acceso. Probá dos pestañas y un 200 demorado con el permiso retirado en el servidor, sin sustituir el perfil en memoria (Soporte S6, F12).
+- Entregar una ficha privada con un permiso anterior. Si pueden revocarlo en otra sesión, revalidá al recibir la respuesta y al recuperar foco o visibilidad. Ocultá el detalle durante el control y descartá la respuesta si cambió el acceso.
 - Guardar el acceso o la organización en localStorage: lo sabe el token. En `sessionStorage` va solo lo que se pide al recargar.
 ## Copiá de
 - `src/app/routes.tsx` y `src/layouts/navigation/business.ts` (E3–E4) · `src/tenancy/useSwitchAccess.ts` (E3) · `src/auth/usePermissions.ts` (E7) · `src/app/RequirePermission.tsx` (E7).
@@ -53,8 +53,8 @@
 - `src/tenancy/publicSite.ts`, `src/tenancy/usePublicSite.ts` y `src/tenancy/PublicAccessMenu.tsx` (E7): host, datos y menú público compartidos; `src/areas/storefront/site/pages/PublicPage.tsx` (E7): ingreso Consumer.
 
 ## Lo verifica
+- Soporte S6, caso «F12 · al retirar lectura en el servidor». Al cambiar el panel, el control local y el PR prueban dos clientes y un 200 demorado sin sustituir el perfil en memoria. En el recorrido con servidor, retirale el permiso desde otra cuenta y volvé a las dos pestañas.
 - `platform-contract.test.ts` (E5), `usePermissions.test.ts` para los permisos efectivos, `routes-by-host.test.ts` para el subdominio, `AccessRoute.test.tsx` para los enlaces, `useSignOut.test.tsx` para la salida, `SessionRecovery.test.tsx` para recargar y `useOrganizationReload.test.tsx` (E10) para la organización en mantenimiento.
 - `app/otherAccess.test.tsx` y `tenancy/useSwitchAccess.test.tsx` (base de la 12, E12): el link del otro acceso, con cada acceso, y un link ajeno. Para los reenvíos, [pruebas de sesión](datos-y-api.md#lo-verifica).
-
 ## Detalle
 [frontend.md §3](../architecture/frontend.md#3-rutas) · back: `docs/architecture/multitenancy.md` y `docs/rules/modulos-habilitados.md`
