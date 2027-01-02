@@ -16,7 +16,8 @@ import { JobState } from "@/shared/platform/JobState";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -24,7 +25,7 @@ import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { Surface } from "@/shared/ui/Surface";
 import { sortRows } from "@/shared/ui/tableSort";
 import { JobsOverview } from "../components/JobsOverview";
-import { FunctionCount, OlderWork } from "../components/WorkCounts";
+import { FunctionCount, ItemCount, OlderWork, OrganizationCount } from "../components/WorkCounts";
 import { WorkFunctionDetail } from "../components/WorkFunctionDetail";
 
 const keys = ["estado", "funcion"] as const;
@@ -46,7 +47,8 @@ function WorkList({ work, scope, refreshing, refresh }: {
   const { selection, open, close } = useQuickDetail(JSON.stringify([scope, location.search]), refreshing);
   const { values, setFilter } = useFilters(keys);
   const update = useQueryUpdate();
-  const { search, setSearch, sort, setSort } = usePagination();
+  const pagination = usePagination();
+  const { search, setSearch, sort, setSort } = pagination;
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const attention = values.estado === "attention" || (values.estado !== "all" && work.attention > 0);
   const phrase = foldText(search?.trim() ?? "");
@@ -69,7 +71,9 @@ function WorkList({ work, scope, refreshing, refresh }: {
     { id: "state", header: t("stuck.state"), type: "custom", width: "8.625rem", sortable: true,
       sortValue: row => t(`states.${row.state}`), cell: state },
     { id: "items", header: t("stuck.quantity"), type: "custom", width: "8.25rem", sortable: true,
-      sortAs: "number", sortValue: row => row.items, cell: row => <FunctionCount row={row} /> },
+      sortAs: "number", sortValue: row => row.items, cell: row => <ItemCount row={row} /> },
+    { id: "organizations", header: t("stuck.organizationsColumn"), type: "custom", width: "8.25rem", sortable: true,
+      sortAs: "number", sortValue: row => row.items ? row.organizations : null, cell: row => <OrganizationCount row={row} /> },
     { id: "since", header: t("stuck.since"), type: "dateTime", width: "10.375rem", sortable: true, value: row => row.sinceUtc },
     { id: "next", header: t("nextStep"), type: "custom", sortable: true, className: "wrap-anywhere text-[var(--t2)]",
       sortValue: row => row.items || row.needsAttention ? row.nextStep : "",
@@ -96,7 +100,7 @@ function WorkList({ work, scope, refreshing, refresh }: {
       <strong className="block">{t("stuck.healthy")}</strong><span>{t("stuck.coverage")}</span>
     </Banner>}
     <Surface phoneFlush className="overflow-hidden">
-      <DataTable preferList={narrow} rows={rows} columns={columns} sort={sort} onSortChange={setSort}
+      <PagedTable page={pagination} preferList={narrow} rows={rows} columns={columns} sort={sort} onSortChange={setSort}
         rowKey={row => row.key} isFetching={refreshing} openRowKey={detail?.id}
         emptyTitle={restricted ? t("noMatches") : t("stuck.none")}
         emptyAction={restricted ? <Button variant="outline" onClick={clear}>{t("clearFilters")}</Button> : undefined}

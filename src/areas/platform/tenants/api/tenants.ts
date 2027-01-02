@@ -1,4 +1,5 @@
 import type { PagedResultOfPlatformTenantResponse } from "@/shared/api/types";
+import { defaultPageSize } from "@/shared/api/pageSizes";
 import { toSearch } from "@/shared/api/toSearch";
 import { api } from "@/shared/api/httpClient";
 import type { OrganizationDomainPageResponse, CreatePlatformTenantRequest, CreatedPlatformTenantResponse, OrganizationDomainResponse, PagedRequest, PlatformFeatureResponse, PlatformPublicSiteResponse, PlatformTenantDetailResponse, PlatformTenantFilterCounts, PlatformTenantHistoryCursorResponse, PlatformTenantRetryRequest, PlatformTenantStateRequest, TenantRegistrationSource, TenantStatus, UpdatePlatformFeatureRequest, VersionResponse } from "@/shared/api/types";
@@ -46,7 +47,7 @@ export function changeTenantPublicPage(id: string, action: PublicPageAction, req
 export function fetchTenant(id: string, signal?: AbortSignal): Promise<PlatformTenantDetailResponse> {
   return api.get<PlatformTenantDetailResponse>(`/api/platform/tenants/${encodeURIComponent(id)}`, { signal });
 }
-export function fetchTenantHistory(id: string, after: string | null, limit = 25, signal?: AbortSignal): Promise<PlatformTenantHistoryCursorResponse> {
+export function fetchTenantHistory(id: string, after: string | null, limit: number = defaultPageSize, signal?: AbortSignal): Promise<PlatformTenantHistoryCursorResponse> {
   const params = new URLSearchParams({ limit: String(limit) });
   if (after !== null) params.set("after", after);
   return api.get<PlatformTenantHistoryCursorResponse>(`/api/platform/tenants/${encodeURIComponent(id)}/history?${params}`, { signal });

@@ -41,6 +41,7 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
     const nav = route.navigation!;
     const link: NavigationLink = { path: route.path, labelKey: nav.labelKey, icon: nav.icon, contributed: true, moduleId, allowed,
       ...(nav.panelGroup ? { panelGroup: nav.panelGroup } : {}),
+      ...(nav.panelHeading ? { panelHeading: nav.panelHeading } : {}), ...(nav.panelLabelKey ? { panelLabelKey: nav.panelLabelKey } : {}),
       ...(nav.phoneLabelKey ? { phoneLabelKey: nav.phoneLabelKey } : {}), ...(nav.Badge ? { Badge: nav.Badge } : {}) };
     const phoneSection = { link, icon: nav.phoneIcon ?? nav.icon };
     if (nav.placement === "phone") {

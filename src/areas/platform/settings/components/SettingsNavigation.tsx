@@ -67,7 +67,7 @@ export function SettingsNavigation({ modules, integrations }: { modules: { key: 
   }
 
   return <nav aria-label={t("navigation.title")} ref={nav}
-    className="sticky top-0 z-10 flex flex-wrap items-center gap-1 border-b border-[var(--borde)] bg-[var(--superficie)] py-1 max-md:top-[calc(3.75rem+env(safe-area-inset-top))]">
+    className="sticky top-0 z-10 flex flex-wrap items-center gap-1 border-b border-[var(--borde)] bg-[var(--superficie)] py-1 md:gap-1.5 max-md:top-[calc(3.75rem+env(safe-area-inset-top))]">
     {phone ? <>
       <Button variant="icon" size="icon" type="button" aria-label={t("navigation.previous")} className="size-11 shrink-0"
         onClick={() => visit(options[(index + options.length - 1) % options.length].value)}><ChevronLeft /></Button>
@@ -78,8 +78,8 @@ export function SettingsNavigation({ modules, integrations }: { modules: { key: 
       <Button variant="icon" size="icon" type="button" aria-label={t("navigation.next")} className="size-11 shrink-0"
         onClick={() => visit(options[(index + 1) % options.length].value)}><ChevronRight /></Button>
     </> : options.map(({ value, label }, i) =>
-      <Button key={value} type="button" variant="link" aria-current={index === i ? "location" : undefined}
-        className="h-9 px-3 aria-[current=location]:bg-[var(--marca-t)] aria-[current=location]:text-[var(--marca-tx)]"
+      <Button key={value} type="button" variant={null} aria-current={index === i ? "location" : undefined}
+        className="h-9 rounded-[0.5rem] border border-transparent px-3 text-[0.875rem] font-medium text-[var(--t2)] hover:bg-[var(--s3)] hover:text-[var(--t1)] aria-[current=location]:border-[var(--marca)] aria-[current=location]:bg-[var(--marca-t)] aria-[current=location]:font-semibold aria-[current=location]:text-[var(--marca-tx)]"
         onClick={() => visit(value)}>{label}</Button>)}
   </nav>;
 }

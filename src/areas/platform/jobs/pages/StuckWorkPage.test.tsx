@@ -65,7 +65,7 @@ describe("Qué está trabado", () => {
     expect(await screen.findByText("1 difusión")).toBeVisible();
     expect(screen.getByText("más de 1.000 archivos")).toBeVisible();
     const files = within(screen.getByRole("row", { name: /más de 1\.000 archivos/ }));
-    expect(files.getByText(exceeded ? "más de 1.000 organizaciones" : "1.000 organizaciones")).toBeVisible();
+    expect(files.getByRole("cell", { name: exceeded ? "más de 1.000" : "1.000" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Difusiones" }));
     const detail = within(await screen.findByRole("dialog"));
     expect(await detail.findByText("1 difusión")).toBeVisible();

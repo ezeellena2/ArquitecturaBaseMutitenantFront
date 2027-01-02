@@ -11,7 +11,8 @@ import { AppIconButton } from "@/shared/ui/app/AppBar";
 import { AppBarTools } from "@/shared/ui/app/AppBarTools";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -353,7 +354,7 @@ function BreakdownTable({ rows, counted, person }: {
   const sorted = [...sortRows(rows.filter((row) => !row.others), columns, shownSort), ...rows.filter((row) => row.others)];
   return (
     <div ref={ref} className="overflow-hidden rounded-[0.5rem] border border-[var(--borde)]">
-      <DataTable columns={columns} rows={sorted} rowKey={(row) => row.key} sort={shownSort} onSortChange={setSort} />
+      <PagedTable columns={columns} rows={sorted} rowKey={(row) => row.key} sort={shownSort} onSortChange={setSort} />
     </div>
   );
 }
@@ -390,7 +391,7 @@ function PeriodTable({ period, bars, valueHeader }: { period: FormDashboardPerio
   ];
   return (
     <div className="overflow-hidden rounded-[0.5rem] border border-[var(--borde)]">
-      <DataTable columns={columns} rows={sortRows(bars, columns, sort)} rowKey={(bar) => bar.start} sort={sort} onSortChange={setSort} />
+      <PagedTable columns={columns} rows={sortRows(bars, columns, sort)} rowKey={(bar) => bar.start} sort={sort} onSortChange={setSort} />
     </div>
   );
 }
