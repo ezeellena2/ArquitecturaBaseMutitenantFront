@@ -5379,6 +5379,16 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "UpdateWhatsAppAssistantLinkHttpRequest": {
+    "noticeVersion": {
+      "maxLength": 60
+    }
+  },
+  "UpdateWhatsAppAssistantPhoneHttpRequest": {
+    "noticeVersion": {
+      "maxLength": 60
+    }
+  },
   "UpdateWhatsAppBotHttpRequest": {
     "welcome": {
       "maxLength": 1024
@@ -5480,6 +5490,11 @@ export const validationConstraints = {
   "WhatsAppAssistantActionResponse": {
     "used": {
       "maxItems": 40
+    }
+  },
+  "WhatsAppAssistantConsentResponse": {
+    "phones": {
+      "maxItems": 20
     }
   },
   "WhatsAppAudienceInput": {
@@ -5735,6 +5750,11 @@ export const validationConstraints = {
     "idleMinutes": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "WhatsAppMemberAssistantResponse": {
+    "phones": {
+      "maxItems": 20
     }
   },
   "WhatsAppNeedsPersonResponse": {

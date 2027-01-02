@@ -35,13 +35,13 @@ import { AddModelButton, ModelCatalog } from "./ModelCatalog";
 import { ModelEditorDialog } from "./ModelEditorDialog";
 import { assistantKeyMaxLength, namelessModel, settingsSchema, settingsValues, turnPlaceFields, turnPlaces, whatsappLimitFields, whatsAppMaximums, type SettingsRead, type SettingsValues } from "./settingsForm";
 import { SettingsKeyDialog } from "./SettingsKeyDialog";
-import { AllowedModelsSections, EffortField, KeyAndModelSection, ModelCostSection, ModelField, OrganizationLimitsSection, PlatformLimitsSections, PlatformSummary, SettingsColumns, SettingsKeyRow, WhatsAppAndRetentionSections, type SettingsEditing, type SettingsModels } from "./SettingsFormSections";
+import { AllowedModelsSections, EffortField, EmployeeWhatsAppSection, KeyAndModelSection, ModelCostSection, ModelField, OrganizationLimitsSection, PlatformLimitsSections, PlatformSummary, SettingsColumns, SettingsKeyRow, WhatsAppAndRetentionSections, type SettingsEditing, type SettingsModels } from "./SettingsFormSections";
 import { usePlatformSettingsTabs, useUsageLink } from "./settingsChrome";
 import { editorGroups, editorOf, formSections, sectionOf, sectionWithError, type FormSection } from "./settingsSections";
 import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
 
 const fieldMap: Record<string, keyof SettingsValues> = { mode: "mode", modelId: "modelId", defaultModelId: "modelId", effort: "effort", dailyMessageLimit: "dailyMessageLimit",
-  monthlyBudget: "monthlyBudget", monthlyOrganizationBudget: "monthlyBudget", monthlyPersonalBudget: "monthlyPersonalBudget", allowedModelIds: "allowedModelIds", personalEnabled: "personalEnabled", retentionDays: "retentionDays", keyAction: "keyAction", apiKey: "keyAction",
+  monthlyBudget: "monthlyBudget", monthlyOrganizationBudget: "monthlyBudget", monthlyPersonalBudget: "monthlyPersonalBudget", allowedModelIds: "allowedModelIds", personalEnabled: "personalEnabled", employeeWhatsAppEnabled: "employeeWhatsAppEnabled", retentionDays: "retentionDays", keyAction: "keyAction", apiKey: "keyAction",
   maxReplyLength: "maxReplyLength", maxRepliesPerDay: "maxRepliesPerDay", maxFormOffersPerDay: "maxFormOffersPerDay",
   maxConcurrentTurnsPerOrganization: "maxConcurrentTurnsPerOrganization", maxConcurrentPlatformKeyTurns: "maxConcurrentPlatformKeyTurns" };
 /// Cada falla del proveedor en su lugar (0064 §6 y §7, Asistente-Config-Org y Plat-Asistente-Config): la clave rechazada
@@ -62,6 +62,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const showWhatsAppLimits = platform && whatsappLimitFields.every(({ name }) => settings[name] != null);
   // KAN-708: una versión del back que todavía no los publica no los muestra ni los manda.
   const showTurnPlaces = platform && turnPlaceFields.every(({ name }) => settings[name] != null);
+  // E2: el back dice si corresponde mostrarlo. Sin eso no se ve ni se manda, y se conserva lo que haya.
+  const showEmployeeWhatsApp = !platform && settings.employeeWhatsAppAvailable === true;
   const scope = { access: me.access, tenantId: me.activeTenantId ?? null, userId: me.id };
   const settingsKey = assistantSettingsKey(scope);
   const navigation = useNavigation(); const location = useLocation();
@@ -167,7 +169,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
         ? { ...sent.read, defaultModelId: clean.modelId, allowedModelIds: clean.allowedModelIds, effort: clean.effort, dailyMessageLimit: clean.dailyMessageLimit!, monthlyOrganizationBudget: clean.monthlyBudget!, monthlyPersonalBudget: clean.monthlyPersonalBudget!, personalEnabled: clean.personalEnabled, retentionDays: clean.retentionDays!,
           ...("maxReplyLength" in sent.request ? whatsAppMaximums(clean) : {}),
           ...("maxConcurrentTurnsPerOrganization" in sent.request ? turnPlaces(clean) : {}), version: response.version }
-        : { ...sent.read, mode: clean.mode, modelId: clean.modelId, effort: clean.effort, ...(clean.mode === "OwnKey" ? { dailyMessageLimit: clean.dailyMessageLimit!, monthlyBudget: clean.monthlyBudget } : {}), version: response.version };
+        : { ...sent.read, mode: clean.mode, modelId: clean.modelId, effort: clean.effort, ...(clean.mode === "OwnKey" ? { dailyMessageLimit: clean.dailyMessageLimit!, monthlyBudget: clean.monthlyBudget } : {}),
+          ...("employeeWhatsAppEnabled" in sent.request ? { employeeWhatsAppEnabled: clean.employeeWhatsAppEnabled } : {}), version: response.version };
       if (sent.request.keyAction !== "keep") { saved.hasKey = sent.request.keyAction === "replace"; saved.maskedKeySuffix = null; }
       setOwnRead((previous) => ({ replacedVersions: new Set([...(previous?.replacedVersions ?? []), sent.request.version!]), saved }));
       setFailure(undefined);
@@ -265,7 +268,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       const request: SettingsOperation["request"] = platform
         ? { defaultModelId: sent.modelId, allowedModelIds: [...sent.allowedModelIds], effort: sent.effort, dailyMessageLimit: sent.dailyMessageLimit, monthlyOrganizationBudget: sent.monthlyBudget, monthlyPersonalBudget: sent.monthlyPersonalBudget, personalEnabled: sent.personalEnabled, retentionDays: sent.retentionDays,
           ...(showWhatsAppLimits ? whatsAppMaximums(sent) : {}), ...(showTurnPlaces ? turnPlaces(sent) : {}), keyAction, apiKey, version }
-        : { mode: sent.mode, modelId: sent.modelId, effort: sent.effort, ...(sent.mode === "OwnKey" ? { dailyMessageLimit: sent.dailyMessageLimit, monthlyBudget: sent.monthlyBudget } : {}), keyAction, apiKey, version };
+        : { mode: sent.mode, modelId: sent.modelId, effort: sent.effort, ...(sent.mode === "OwnKey" ? { dailyMessageLimit: sent.dailyMessageLimit, monthlyBudget: sent.monthlyBudget } : {}),
+          ...(showEmployeeWhatsApp ? { employeeWhatsAppEnabled: sent.employeeWhatsAppEnabled } : {}), keyAction, apiKey, version };
       // Congela también la metadata confirmada (hasKey/suffix) de la versión editada.
       sendSettings({ request, values: sent, read: ownSaved && ownSaved.version === version ? ownSaved : settings });
       setKeyDialog(false);
@@ -304,7 +308,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   </div> : <div><ReadOnlyField label={t("assistant:settings.mode")}>{t("assistant:settings.modeLabels.PlatformKey")}</ReadOnlyField>
     <p className="mt-1.5 text-[0.8125rem] text-[var(--t2)]">{t("assistant:settings.ownKeyUnavailable", { organization })}</p></div>;
 
-  const organizationForm = platform ? null : sectionForm("general", <SettingsColumns>
+  const organizationForm = platform ? null : sectionForm("general", <>{showEmployeeWhatsApp ? <EmployeeWhatsAppSection editing={editing} /> : null}<SettingsColumns>
     <KeyAndModelSection>{modeField}{providerField}{keyRow}
       <ModelField editing={editing} models={modelSource} label={t("assistant:settings.model")} issue={modelIssue} />
       <EffortField editing={editing} models={modelSource} />
@@ -313,7 +317,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       <OrganizationLimitsSection editing={editing} settings={settings} editable={ownKey} pendingShared={modeChanged} />
       <ModelCostSection model={models.find((model) => model.id === values.modelId)} />
     </div>
-  </SettingsColumns>);
+  </SettingsColumns></>);
   const openSection = (target: FormSection) => updateQuery({ tab: target === "general" ? undefined : target });
   const tabs = usePlatformSettingsTabs(section, platform ? {
     general: sectionForm("general", <SettingsColumns><KeyAndModelSection>{providerField}{keyRow}</KeyAndModelSection>

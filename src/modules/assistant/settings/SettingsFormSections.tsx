@@ -1,5 +1,5 @@
 import { Boxes, ChevronRight, Coins, Gauge, KeyRound, Layers, ListChecks, LockKeyhole, MessageCircle, UserRound } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import { useId, type ComponentType, type ReactNode } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import type { AssistantModelPriceResponse, OrganizationAssistantSettingsResponse } from "@/modules/assistant/api/types";
@@ -18,6 +18,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
+import { Switch } from "@/shared/ui/switch";
 import { ModelSelect } from "./ModelSelect";
 import { turnPlaceConstraints, turnPlaceFields, whatsappLimitConstraints, whatsappLimitFields, type SettingsValues } from "./settingsForm";
 import type { FormSection } from "./settingsSections";
@@ -152,6 +153,20 @@ export function LimitFields({ editing, platform }: { editing: SettingsEditing; p
 
 const LockedNote = ({ children }: { children: ReactNode }) => <p className="flex items-center gap-2 text-[0.8125rem] text-[var(--t2)]">
   <LockKeyhole aria-hidden="true" className="size-4 shrink-0 text-[var(--marca-tx)]" />{children}</p>;
+
+/** IA-CtxCanal, «La organización lo prende»: viene apagado y se guarda con lo demás. */
+export function EmployeeWhatsAppSection({ editing }: { editing: SettingsEditing }) {
+  const { t } = useTranslation("assistant"); const { form, changed } = editing; const id = useId();
+  return <div className="max-md:mx-3 max-md:mt-3 max-md:-mb-3"><Section headingIcon={<MessageCircle className={icon} />} title={t("settings.employeeWhatsApp.title")} phone="inset">
+    <Controller control={form.control} name="employeeWhatsAppEnabled" render={({ field }) => <div className="flex items-center gap-4 px-4 py-3.5 md:px-5">
+      <div className="min-w-0 flex-1">
+        <label htmlFor={id} className="text-[0.875rem] font-semibold">{t("settings.employeeWhatsApp.label")}</label>
+        <p id={`${id}-help`} className="mt-0.5 max-w-140 text-[0.8125rem] text-[var(--t2)]">{t("settings.employeeWhatsApp.help")}</p>
+      </div>
+      <Switch id={id} ref={field.ref} aria-describedby={`${id}-help`} checked={field.value} onCheckedChange={(value) => { changed("employeeWhatsAppEnabled"); field.onChange(value); }} />
+    </div>} />
+  </Section></div>;
+}
 
 /** F046: con la clave de la plataforma, los topes se leen; si se acaba de elegir, valen los de ella desde el guardado. */
 export function OrganizationLimitsSection({ editing, settings, editable, pendingShared }: {

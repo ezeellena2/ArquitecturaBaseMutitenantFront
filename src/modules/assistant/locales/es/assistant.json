@@ -339,6 +339,11 @@
   "allowedModels": "Modelos que pueden elegir las organizaciones",
   "noModels": "Ninguno",
   "limits": "Topes",
+  "employeeWhatsApp": {
+    "title": "WhatsApp de los empleados",
+    "label": "Pueden consultar desde su WhatsApp",
+    "help": "Cada uno lo permite una vez desde su cuenta. Contesta con sus permisos y gasta del tope del Asistente. Apagado, sus chats siguen como hoy."
+  },
   "turnPlaces": {
     "title": "Consultas a la vez",
     "perOrganization": "Por organización",

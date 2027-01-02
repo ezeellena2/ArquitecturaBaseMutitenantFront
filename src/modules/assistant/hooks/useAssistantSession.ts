@@ -30,6 +30,7 @@ import {
 import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import { assistantLimitRefusal, assistantUploadRefusal, isAssistantGone, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
+import { takeLinkedConversation } from "../lib/conversationLink";
 import { assistantConversationTitle } from "../lib/conversationTitle";
 import { forgetPanelConversation, panelExampleKey, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
 
@@ -50,12 +51,13 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const { aside = false } = props;
   const remember = (change: Partial<PanelMemory>) => { if (aside) rememberInPanel(client, scope, change); };
   const [selectedId, setSelectedId] = useState<string | null>(() => takeAssistantConversation(location.state).conversationId
-    ?? (aside ? readPanelMemory(client, scope).conversationId : null));
+    ?? (aside ? readPanelMemory(client, scope).conversationId : takeLinkedConversation(location.search).conversationId));
   const forgetReturn = useEffectEvent(() => {
     const { conversationId, rest } = takeAssistantConversation(location.state);
-    if (!conversationId) return;
-    remember({ conversationId });
-    void navigate(location, { replace: true, state: rest });
+    const search = aside ? location.search : takeLinkedConversation(location.search).rest;
+    if (!conversationId && search === location.search) return;
+    if (conversationId) remember({ conversationId });
+    void navigate({ ...location, search }, { replace: true, state: rest });
   });
   useEffect(() => { forgetReturn(); }, []);
   const [generation, setGeneration] = useState(0);

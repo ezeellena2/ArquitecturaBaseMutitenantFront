@@ -339,6 +339,11 @@
   "allowedModels": "Models organizations can choose",
   "noModels": "None",
   "limits": "Limits",
+  "employeeWhatsApp": {
+    "title": "Employees' WhatsApp",
+    "label": "They can ask from their WhatsApp",
+    "help": "Each person allows it once from their account. It answers with their permissions and counts toward the Assistant's limit. When off, their chats work as they do today."
+  },
   "turnPlaces": {
     "title": "Queries at a time",
     "perOrganization": "Per organization",

@@ -1327,6 +1327,19 @@ describe("volver a la conversación de una propuesta", () => {
     expect(screen.queryByText("Te preparé la invitación.")).not.toBeInTheDocument();
   });
 
+  it("E2: el enlace de una respuesta por WhatsApp abre esa conversación, con su título en la lista, y sale de la dirección", async () => {
+    const id = "3d1f0f64-1f0e-4c52-9d5d-0a3f6a1c7e11";
+    const linked = { ...detail(), conversation: { ...detail().conversation, id, title: "Por WhatsApp · 26/12/2026" }, messages: { items: [message("a", "assistant", "Se vencieron dos.")], hasMore: false } };
+    const app = setup(state, false, { pathname: "/org/asistente", search: `?tenant=t&conversation=${id}` });
+    server.use(http.get(`/api/organization/assistant/conversations/${id}`, () => HttpResponse.json(linked)),
+      http.get("/api/organization/assistant/conversations", () => HttpResponse.json({ items: [linked.conversation], page: 1, pageSize: 20, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })));
+    expect(await screen.findByText("Se vencieron dos.")).toBeVisible();
+    expect(place()).toEqual(["/org/asistente", "?tenant=t", null]);
+    expect((await screen.findAllByText("Por WhatsApp · 26/12/2026"))[0]).toBeVisible();
+    await app.user.click(screen.getByRole("button", { name: "Nueva conversación" }));
+    expect(await screen.findByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+  });
+
   it("con la respuesta todavía en curso, un solo «Asistente» dice que está consultando", async () => {
     const app = setup(state, false, back);
     app.changeDetail({ ...detail(), activeTurnId: "turn", messages: { items: [message("u", "user", "Invitá a Ana"), message("a", "assistant", "", "Generating")], hasMore: false } });
