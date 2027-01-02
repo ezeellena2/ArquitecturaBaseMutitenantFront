@@ -6,6 +6,7 @@ import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce, withAssistantProposal } from "@/shared/assistant-actions";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { usePanelArrowKeys } from "@/shared/hooks/usePanelArrowKeys";
 import { useUnsavedChangesGuard } from "@/shared/hooks/useUnsavedChangesGuard";
 import { useFormat } from "@/shared/format/useFormat";
 import { now } from "@/shared/time/serverClock";
@@ -23,7 +24,6 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { formRecordsByFormQueryRoot } from "../../api/records";
 import { EntryField } from "../../components/entry/EntryField";
 import { RecordNavButtons } from "../../components/records/RecordNavigation";
-import { useRecordArrowKeys } from "../../hooks/useRecordReading";
 import { serializeEntry } from "../../lib/entryProjection";
 import { entryValueFromRecord } from "../../lib/recordCorrection";
 import type { EntryValues } from "../../lib/recordForm";
@@ -81,6 +81,7 @@ function useDocumentDeadline(scope: string, id: string, deadline: number | null)
   return deadline !== null && (deadline === checkedAt || now() >= deadline);
 }
 
+/** Un documento recibido: su lectura, su revisión y el paso al anterior o al siguiente, al costado o en su pantalla del teléfono. */
 export function DocumentPanel({ scope, id, fileName, phone, allowReading, allowBuilding, intent, intentKey, onClose,
   closeHref, previousId, nextId, onSelect, position, total }: {
   scope: string; id: string; fileName?: string; phone: boolean; allowReading: boolean; allowBuilding: boolean;
@@ -95,7 +96,7 @@ export function DocumentPanel({ scope, id, fileName, phone, allowReading, allowB
   const detail = query.isError || elapsed ? undefined : query.data;
   const label = detail?.document.fileName ?? fileName ?? t("forms:documents.title");
   const back = { to: closeHref, label: t("forms:documents.title") };
-  useRecordArrowKeys(!phone, previousId, nextId, onSelect);
+  usePanelArrowKeys(!phone, previousId ? () => onSelect(previousId) : null, nextId ? () => onSelect(nextId) : null);
   // Una decisión o una edición iniciada antes del cambio de estado o permiso ya no corresponde.
   const body = detail ? <DocumentReview key={id + ":" + detail.document.state + ":" + detail.document.canReview}
     detail={detail} scope={scope} allowReading={allowReading}

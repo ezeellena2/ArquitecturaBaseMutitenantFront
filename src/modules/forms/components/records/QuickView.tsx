@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
+import { usePanelArrowKeys } from "@/shared/hooks/usePanelArrowKeys";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { IconButton } from "@/shared/ui/IconButton";
@@ -12,7 +13,7 @@ import { SidePanel } from "@/shared/ui/SidePanel";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { FormApprovalDetail, FormRecordFiltersRequest, SearchFormRecordsRequest } from "../../api/types";
 import { FormRecordScopeContext, FormRecordWriteScopeContext } from "../../hooks/formRecordScope";
-import { useRecordArrowKeys, useRecordReading } from "../../hooks/useRecordReading";
+import { useRecordReading } from "../../hooks/useRecordReading";
 import { useRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { approvalFullHref, quickViewHref, recordFullHref, recordLinkState } from "../../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../../lib/recordForm";
@@ -90,7 +91,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const previousId = approval ? approval.previousId : reading.previousId;
   const nextId = approval ? approval.nextId : reading.nextId;
   const navigationError = approval ? approval.error : reading.navigationError;
-  useRecordArrowKeys(open && !editing, previousId, nextId, onSelectRecord);
+  usePanelArrowKeys(open && !editing, previousId ? () => onSelectRecord(previousId) : null, nextId ? () => onSelectRecord(nextId) : null);
 
   if (!open) return null;
 
