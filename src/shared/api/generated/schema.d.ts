@@ -17754,6 +17754,7 @@ export interface paths {
                     after?: string;
                     limit?: number;
                     onlyUnseen?: boolean;
+                    statuses?: components["schemas"]["HelpdeskRequestStatus"][];
                 };
                 header?: never;
                 path?: never;
@@ -17868,6 +17869,7 @@ export interface paths {
                     after?: string;
                     limit?: number;
                     requestedByUserId?: string;
+                    statuses?: components["schemas"]["HelpdeskRequestStatus"][];
                 };
                 header?: never;
                 path?: never;
@@ -20339,6 +20341,7 @@ export interface paths {
                     limit?: number;
                     organizationId?: string;
                     deliveryState?: components["schemas"]["HelpdeskDeliveryState"];
+                    statuses?: components["schemas"]["HelpdeskRequestStatus"][];
                 };
                 header?: never;
                 path?: never;

@@ -22,7 +22,7 @@ import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
+import { FilterBar, type FilterBarFilter, type MultipleFilter } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
@@ -36,7 +36,7 @@ import { incidentSearch, PlatformIncidents } from "../components/PlatformInciden
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
 import { JiraIntervention } from "../components/JiraIntervention";
 import { RequestPanel } from "../components/RequestPanel";
-import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
+import { requestFilterOptions, requestFilters, requestStateFilter } from "../lib/requestFilters";
 import { platformHelpdeskPath, platformRequestPath } from "../paths";
 
 const filterKeys = ["organizationId", "type", "status", "deliveryState", "from", "to"] as const;
@@ -96,7 +96,7 @@ function Inbox({ operator, canListOrganizations, selector }: { operator: string;
   const navigate = useNavigate();
   const { search } = useLocation();
   const { id } = useParams();
-  const { typeOptions, statusOptions } = requestFilterOptions(t);
+  const { typeOptions } = requestFilterOptions(t);
   const [organizationsOpen, setOrganizationsOpen] = useState(false);
   const organizations = useResourceOptions(platformHelpdeskOrganizations(operator), organizationsOpen && canListOrganizations);
   const filters = useFilters(filterKeys);
@@ -132,7 +132,7 @@ function Inbox({ operator, canListOrganizations, selector }: { operator: string;
     const label = t(`helpdeskRequests:${key}`) + " " + format.formatDateTime(instant);
     return [{ key, label, onRemove: () => filters.setFilter(key, undefined) }];
   });
-  const choices: FilterBarFilter[] = [];
+  const choices: (FilterBarFilter | MultipleFilter)[] = [];
   const repeated = repeatedNames(organizations.knownItems, org => org.name);
   const organizationName = (org: (typeof organizations.items)[number]) =>
     repeated(org) && org.slug ? org.name + " (" + org.slug + ")" : org.name;
@@ -147,10 +147,15 @@ function Inbox({ operator, canListOrganizations, selector }: { operator: string;
     onChange: value => filters.setFilter("organizationId", value === "all" ? undefined : value),
   });
   for (const key of ["type", "status", "deliveryState"] as const) {
+    if (key === "status") {
+      choices.push({ ...requestStateFilter(t, filters.values.status, value => filters.setFilter("status", value)),
+        label: t("filters.status"), menuLabel: t("status") });
+      continue;
+    }
     choices.push({
       key, label: t(`filters.${key}`), menuLabel: t(key), active: !!query[key], value: query[key] ?? "",
       onChange: value => filters.setFilter(key, value === "all" ? undefined : value),
-      options: key === "type" ? typeOptions : key === "status" ? statusOptions
+      options: key === "type" ? typeOptions
         : [{ value: "all", label: t("filters.allDeliveries") }, ...schemaEnums.HelpdeskDeliveryState.map(value => ({ value, label: t(`delivery.${value}`) }))],
     });
   }

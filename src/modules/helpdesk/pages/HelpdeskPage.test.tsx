@@ -96,6 +96,33 @@ describe("Pedidos de soporte", () => {
   });
 
   it.each([
+    ["?status=Received,Resolved", { statuses: ["Received", "Resolved"] }],
+    ["?status=Resolved", { status: ["Resolved"] }],
+    ["?status=Received,InProgress", { status: ["Open"] }],
+    ["?status=inventado", {}],
+  ])("consulta los estados de la dirección %s", async (search, expected) => {
+    const reads: URLSearchParams[] = [];
+    server.use(http.get(base + "/own-requests", ({ request }) => { reads.push(new URL(request.url).searchParams); return page(row); }));
+    render(search);
+    await screen.findByRole("button", { name: /No puedo guardar el formulario/ });
+    expect(Object.fromEntries(["status", "statuses"].flatMap(key => reads[0].has(key) ? [[key, reads[0].getAll(key)]] : []))).toEqual(expected);
+  });
+
+  it("elige dos estados desde la lista, los conserva en la dirección y los limpia", async () => {
+    const user = userEvent.setup();
+    const reads: string[][] = [];
+    server.use(http.get(base + "/own-requests", ({ request }) => { reads.push(new URL(request.url).searchParams.getAll("statuses")); return page(row); }));
+    const { router } = render("");
+    await user.click(await screen.findByRole("button", { name: /Todos los estados/ }));
+    await user.click(await screen.findByRole("option", { name: "Recibido" }));
+    await user.click(screen.getByRole("option", { name: "Resuelto" }));
+    await waitFor(() => expect(reads.at(-1)).toEqual(["Received", "Resolved"]));
+    expect(new URLSearchParams(router.state.location.search).get("status")).toBe("Received,Resolved");
+    await user.click(screen.getByRole("button", { name: "Limpiar estados" }));
+    await waitFor(() => expect(new URLSearchParams(router.state.location.search).has("status")).toBe(false));
+  });
+
+  it.each([
     { route: "own-requests", width: 390, total: 1000, label: "1.000 pedidos" },
     { route: "requests", width: 1440, total: 1001, label: "Más de 1.000 pedidos" },
   ])("muestra el total de $total y continúa por cursor en $route sin repetir pedidos", async ({ route, width, total, label }) => {
@@ -139,7 +166,7 @@ describe("Pedidos de soporte", () => {
     );
     const { router } = render("?type=Problem");
     await screen.findByText(row.title);
-    await user.type(screen.getByRole("searchbox", { name: "Buscar por título o número" }), "SOP-1");
+    await user.type(screen.getByRole("searchbox", { name: "Buscar por título, descripción o número" }), "SOP-1");
     expect(screen.queryByText(row.title)).toBeNull();
     expect(screen.queryByRole("button", { name: "Ver más" })).toBeNull();
     await user.click(await screen.findByRole("button", { name: /Cambio de dirección/ }));
