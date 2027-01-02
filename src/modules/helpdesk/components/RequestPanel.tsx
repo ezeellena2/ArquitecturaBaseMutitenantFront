@@ -94,8 +94,8 @@ export function RequestPanel({ id, onClose, backTo, neighbors, platform = false,
   const body = detail ? <div className="grid min-w-0 gap-4 max-md:p-4">
     <RequestFacts detail={detail} platform={platform} />
     {!platform && detail.version != null && me && requestAccess(me) === "allowed" &&
-      <RequestNotices key={JSON.stringify(key)} id={id} status={detail.request.status} number={detail.request.number} />}
-    {photos.length > 0 && <RequestCaptures key={JSON.stringify(key)}
+      <RequestNotices key={JSON.stringify([...key, "notices"])} id={id} status={detail.request.status} number={detail.request.number} />}
+    {photos.length > 0 && <RequestCaptures key={JSON.stringify([...key, "captures"])}
       captures={photos} source={fileId => ({
         queryKey: [...key, "capture", fileId], load: signal => fetchHelpdeskCapture(access, id, fileId, signal),
       })} />}
