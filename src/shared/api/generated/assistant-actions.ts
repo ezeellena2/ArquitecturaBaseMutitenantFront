@@ -1051,6 +1051,96 @@ export const assistantActions: readonly AssistantActionContract[] = [
     ]
   },
   {
+    "id": "helpdesk.settings.edit",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.settings.manage"
+    },
+    "saveRoute": "PUT api/platform/helpdesk/settings",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "platform.helpdesk.settings",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/platform/helpdesk/settings"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "requestsPerHour",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "name": "dailyIncidentLimit",
+        "type": "integer",
+        "required": false,
+        "minimum": 0,
+        "maximum": 2147483647
+      },
+      {
+        "name": "maxCaptures",
+        "type": "integer",
+        "required": false,
+        "minimum": 0,
+        "maximum": 10
+      },
+      {
+        "name": "maxCaptureMegabytes",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 10
+      },
+      {
+        "name": "videoMaxMegabytes",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "name": "videoMaxMinutes",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 10
+      },
+      {
+        "name": "videoGrantsPerHour",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "name": "confirmationDays",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 90
+      },
+      {
+        "name": "closedRetentionDays",
+        "type": "integer",
+        "required": false,
+        "minimum": 30,
+        "maximum": 365
+      },
+      {
+        "name": "inactiveRetentionDays",
+        "type": "integer",
+        "required": false,
+        "minimum": 180,
+        "maximum": 730
+      }
+    ]
+  },
+  {
     "id": "missingforms.dismiss",
     "version": 1,
     "kind": "other",
@@ -1209,6 +1299,101 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "effect": "none",
     "target": {
       "readRoute": "GET api/roles/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "tenants.approve",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.tenants.manage"
+    },
+    "saveRoute": "POST api/platform/tenants/{id}/approve",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "platform.organizations.detail",
+    "effect": "sendsMessage",
+    "target": {
+      "readRoute": "GET api/platform/tenants/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "tenants.close",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.tenants.manage"
+    },
+    "saveRoute": "POST api/platform/tenants/{id}/close",
+    "confirmation": "removeConfirmation",
+    "confirmIn": "screen",
+    "screen": "platform.organizations.detail",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/platform/tenants/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "tenants.reactivate",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.tenants.manage"
+    },
+    "saveRoute": "POST api/platform/tenants/{id}/reactivate",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "platform.organizations.detail",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/platform/tenants/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "tenants.reject",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.tenants.manage"
+    },
+    "saveRoute": "POST api/platform/tenants/{id}/reject",
+    "confirmation": "removeConfirmation",
+    "confirmIn": "screen",
+    "screen": "platform.organizations.detail",
+    "effect": "sendsMessage",
+    "target": {
+      "readRoute": "GET api/platform/tenants/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "tenants.suspend",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "platform",
+      "permission": "platform.tenants.manage"
+    },
+    "saveRoute": "POST api/platform/tenants/{id}/suspend",
+    "confirmation": "removeConfirmation",
+    "confirmIn": "screen",
+    "screen": "platform.organizations.detail",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/platform/tenants/{id}"
     },
     "fieldsFromTarget": false,
     "fields": []
@@ -1482,12 +1667,18 @@ export const assistantActionKeys = [
   "forms.settings.edit@2",
   "helpdesk.create@1",
   "helpdesk.create@2",
+  "helpdesk.settings.edit@1",
   "missingforms.dismiss@1",
   "modules.request@1",
   "modules.withdraw@1",
   "roles.create@1",
   "roles.edit@1",
   "roles.remove@1",
+  "tenants.approve@1",
+  "tenants.close@1",
+  "tenants.reactivate@1",
+  "tenants.reject@1",
+  "tenants.suspend@1",
   "unansweredtopics.dismiss@1",
   "users.edit@1",
   "users.invitation.resend@1",

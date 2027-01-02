@@ -7,7 +7,7 @@ import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { SparkleIcon } from "@/shared/ui/icons";
 import { Section } from "@/shared/ui/Section";
-import { homeOf } from "@/tenancy/access";
+import { accessOfPath, homeOf } from "@/tenancy/access";
 import { withAssistantConversation } from "./conversationReturn";
 import { assistantProposalParam } from "./registry";
 import { useAssistantProposalQuery } from "./useAssistantProposal";
@@ -26,7 +26,7 @@ export function AssistantProposalMark() {
 
 /**
  * «Volver al Asistente», la salida secundaria de una pantalla abierta desde una propuesta. Vive en el Inicio de la
- * organización o, en el teléfono, en su pantalla, y se abre en la conversación de la propuesta. Es un enlace común: si hay
+ * organización o de Plataforma o, en el teléfono, en su pantalla, y se abre en la conversación de la propuesta. Es un enlace común: si hay
  * cambios, «¿Salir sin guardar?» lo frena como a cualquier otro. Sobre el Asistente mismo (los diálogos) saca la propuesta y la conversación sigue abierta debajo. La
  * pantalla lo muestra solo con una propuesta válida; `disabled`, mientras espera la respuesta de guardar.
  */
@@ -38,7 +38,7 @@ export function AssistantProposalReturn({ disabled = false }: { readonly disable
   const { data: proposal } = useAssistantProposalQuery(params.get(assistantProposalParam), { readOnMount: false });
   const { pathname } = useLocation();
   const drop = useDropAssistantProposal();
-  const home = homeOf("business");
+  const home = homeOf(accessOfPath(pathname) === "platform" ? "platform" : "business");
   const phoneAssistant = `${home}/asistente`;
   const className = "self-center max-md:min-h-11 md:self-start";
   if (disabled || pathname === home || pathname === phoneAssistant) {

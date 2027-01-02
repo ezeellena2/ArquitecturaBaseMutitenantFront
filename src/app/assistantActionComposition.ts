@@ -3,6 +3,7 @@ import { brandAssistantActions } from "@/areas/business/brand/assistantActions";
 import { modulesAssistantActions } from "@/areas/business/modules/assistantActions";
 import { rolesAssistantActions } from "@/areas/business/roles/assistantActions";
 import { usersAssistantActions } from "@/areas/business/users/assistantActions";
+import { tenantsAssistantActions } from "@/areas/platform/tenants/assistantActions";
 import { moduleComposition } from "./moduleComposition";
 
 /**
@@ -12,6 +13,6 @@ import { moduleComposition } from "./moduleComposition";
  * módulo los quita.
  */
 export const assistantActionComposition: readonly AssistantActionAdapter[] = [
-  ...brandAssistantActions,
+  ...brandAssistantActions, ...tenantsAssistantActions,
   ...modulesAssistantActions, ...usersAssistantActions, ...rolesAssistantActions, ...moduleComposition.flatMap((module) => module.assistantActions ?? []),
 ];

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, CircleHelp, Clock, Paperclip, SlidersHorizontal, Video } from "lucide-react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { sessionSignal } from "@/auth/sessionScope";
@@ -8,6 +8,9 @@ import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { isReauthenticationCancelled } from "@/shared/api/recentAuthentication";
 import type { MeResponse } from "@/shared/api/types";
+import {
+  AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce,
+} from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -28,6 +31,7 @@ import { Textarea } from "@/shared/ui/textarea";
 import { platformSettingsAccess } from "../access";
 import { fetchHelpdeskSettings, helpdeskSettingsQueryKey, updateHelpdeskSettings } from "../api/helpdesk";
 import type { HelpdeskSettingsResponse, UpdateHelpdeskSettingsHttpRequest } from "../api/types";
+import { supportLimitsBase, toProposedSupportLimits } from "../lib/settingsProposal";
 import { toDraft, useClassificationBudget, type Draft } from "./useClassificationBudget";
 
 const groups = [
@@ -121,6 +125,20 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
   const [revision, setRevision] = useState(0);
   const budget = useClassificationBudget(form, base, revision, !!review);
   const isDirty = form.formState.isDirty || budget.dirty;
+  // Lo que preparó el asistente entra una vez, sin guardar y sin motivo. La revisión muestra el antes y el después.
+  const readBase = useMemo(() => supportLimitsBase(read), [read]);
+  const proposal = useAssistantProposal("helpdesk.settings.edit@1", toProposedSupportLimits, readBase);
+  const dropProposal = useDropAssistantProposal();
+  const [loadedProposalId, setLoadedProposalId] = useState<string>();
+  useLoadAssistantProposalOnce(proposal.status === "ready" && !isDirty && !checking ? proposal : undefined, ready => {
+    for (const key of keys) {
+      const proposed = ready.formValues[key];
+      if (proposed !== undefined && proposed !== base[key]) form.setValue(key, proposed, { shouldDirty: true });
+    }
+    setLoadedProposalId(ready.proposalId);
+    setRevision(current => current + 1);
+  });
+  const proposing = proposal.status === "ready" && proposal.proposalId === loadedProposalId ? proposal : undefined;
   function reset(values: HelpdeskSettingsResponse) {
     resetTo(values);
     budget.reset();
@@ -137,8 +155,9 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
     onSeeNew: () => void refresh().then(fresh => { if (fresh && mounted.current && edit.canAct()) reset(fresh); }),
   });
   const save = useMutation({
-    mutationFn: (body: UpdateHelpdeskSettingsHttpRequest) => updateHelpdeskSettings(body),
-    onSuccess: result => {
+    mutationFn: ({ body }: { body: UpdateHelpdeskSettingsHttpRequest; markApplied?: (version?: number) => Promise<void> }) => updateHelpdeskSettings(body),
+    onSuccess: (result, { markApplied }) => {
+      void markApplied?.(result.version);
       if (!mounted.current || !edit.canAct()) return;
       setReview(undefined);
       reset(result);
@@ -173,10 +192,15 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
   const changed = review ? keys.filter(key => base[key] !== review[key]) : [];
   const changesIncidents = changed.includes("dailyIncidentLimit");
   return <>
-    <Page title={t("settings.title")} summary={t("settings.summary")} cover={cover}
+    <Page title={t("settings.title")} titleAside={proposing ? <AssistantProposalMark /> : undefined} summary={t("settings.summary")} cover={cover}
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
       actions={!checking && <>
-        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(read)}>{t("settings.discard")}</Button>
+        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => {
+          reset(read);
+          if (!proposing) return;
+          edit.allowNextNavigation();
+          dropProposal();
+        }}>{t("settings.discard")}</Button>
         <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
       {checking && <FormSkeleton zones={3} />}
@@ -219,7 +243,7 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
         for (const key of ["dailyIncidentLimit", "videoMaxBytes", "videoMaxDurationSeconds", "videoGrantsPerHour"] as const) {
           if (!changed.includes(key)) delete values[key];
         }
-        save.mutate(values);
+        save.mutate({ body: values, markApplied: proposing?.markApplied });
       }}
       notice={review && <>
         <DetailGrid layout="summary" aria-label={t("settings.review")} items={[...budget.summary(review), ...changed.flatMap(key => {

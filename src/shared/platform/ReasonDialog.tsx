@@ -23,6 +23,8 @@ export type ReasonDialogField = "reason" | "expiresOn";
 
 export interface ReasonDialogProps<TData> {
   title: string;
+  /** Junto al título: de dónde salió la confirmación («Propuesta del asistente»). */
+  titleAside?: ReactNode;
   description: ReactNode;
   confirmLabel: string;
   pendingLabel: string;
@@ -59,7 +61,7 @@ const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", publi
 
 /** Confirmación con motivo de Plataforma (§11). Se monta sólo abierta. El caller recibe la respuesta original antes
  * del cierre: la versión de esa respuesta es la base siguiente, aunque la relectura de fondo tenga otra. */
-export function ReasonDialog<TData>({ title, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
+export function ReasonDialog<TData>({ title, titleAside, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
   queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, checkbox, reasonLabel, reasonMaxLength, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
   const { t } = useTranslation("common");
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
@@ -97,7 +99,9 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
     <DialogContent size="sm" showCloseButton={phoneCloseButton ? "phone" : false} onCloseAutoFocus={restoreFocus}
       onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}>
-      <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
+      <DialogHeader>{titleAside
+        ? <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><DialogTitle>{title}</DialogTitle>{titleAside}</div>
+        : <DialogTitle>{title}</DialogTitle>}</DialogHeader>
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
           {blocked ? <FormError message={blockedReason} /> : null}

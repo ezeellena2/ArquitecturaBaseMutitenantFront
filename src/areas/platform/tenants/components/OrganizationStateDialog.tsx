@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { PlatformTenantResponse, TenantStatus, VersionResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -24,8 +25,9 @@ const nextStatus: Record<TenantAction, TenantStatus> = { approve: "Active", reje
  * y conserva solo su clave idempotente: cancelar termina su recorrido y sus reintentos. Al guardar dice la versión nueva y
  * el estado al que llevó la acción.
  */
-export function OrganizationStateDialog({ confirmation, onClose, onSuccess }: {
+export function OrganizationStateDialog({ confirmation, titleAside, onClose, onSuccess }: {
   confirmation: OrganizationStateConfirmation;
+  titleAside?: ReactNode;
   onClose: (conflicted: boolean) => void;
   onSuccess: (response: VersionResponse, status: TenantStatus) => void;
 }) {
@@ -34,7 +36,7 @@ export function OrganizationStateDialog({ confirmation, onClose, onSuccess }: {
     meta: { handlesError: true },
     sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason,
   });
-  return <ReasonDialog title={t(`confirm.${confirmation.action}.title`, { name: confirmation.organization.name })}
+  return <ReasonDialog title={t(`confirm.${confirmation.action}.title`, { name: confirmation.organization.name })} titleAside={titleAside}
     description={t(`confirm.${confirmation.action}.description`, { owner: confirmation.organization.ownerName || confirmation.organization.ownerEmail || "", email: maskEmail(confirmation.organization.ownerEmail ?? "") })}
     confirmLabel={t(`actions.${confirmation.action}`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={["reject", "suspend", "close"].includes(confirmation.action)}
     queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger} onClose={onClose}

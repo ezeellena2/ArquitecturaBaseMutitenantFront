@@ -36,6 +36,8 @@ export const cases = [
   ["asistente/reportes", "catalogo-y-reportes", "asistente-org-reporte-reporte-listo"],
   ["plataforma/index", "base-12", "organizaciones-lista"],
   ["plataforma/organizaciones", "mcp", "organizacion-mcp-modulos"],
+  ["plataforma/organizaciones-propuesta", "mcp", "organizacion-mcp-modulos"],
+  ["plataforma/soporte-topes-propuesta", "base-12b", "config-plat-sin-cambios"],
   ["plataforma/recuperaciones", "base-12", "recuperaciones-pedidos"],
   ["identidad/avisos", "base-12", "campana-con-avisos"],
   ["organizacion/empresas", "base-12b", "empresa-miembros"],
@@ -230,6 +232,30 @@ async function main(args) {
         entry.app.actions = JSON.parse(JSON.stringify(entry.app.actions).replaceAll("Invitar a Ana López", "Reenviar la invitación a Ana"));
         entry.app.readyText = answered.text;
         entry.app.readySelector = entry.app.readySelector.replace("Invitación de usuario", "Reenvío de invitación");
+      }
+      // Lo que le preparó el Asistente a un operador, en su pantalla de siempre y con el motivo vacío.
+      const platformProposal = (proposal) => entry.app.responses.push({ method: "GET", path: "/api/platform/assistant/proposals/p-platform", status: 200,
+        body: { id: "p-platform", conversationId: "c-platform", kind: "action", version: 1, state: "new", values: [], confirmIn: "screen", ...proposal } });
+      if (name === "plataforma/organizaciones-propuesta") {
+        const gamma = { name: "Gamma S.A.", status: "PendingApproval", companyCount: 1, memberCount: 1, ownerName: "Ana Ruiz", ownerEmail: "ana.ruiz@gamma.ejemplo.com",
+          owners: [], createdAtUtc: "2026-12-20T15:00:00Z" };
+        Object.assign(entry.app.responses.find((response) => response.path === "/api/platform/tenants/grupo-delta").body, gamma);
+        platformProposal({ action: "tenants.approve", baseVersion: 4, target: { id: "grupo-delta", label: "Gamma S.A.", version: 4, detail: "gamma" } });
+        entry.app.path += encodeURIComponent("?proposal=p-platform");
+        entry.app.actions = [];
+        entry.app.readyText = "¿Aprobar Gamma S.A.?";
+      }
+      if (name === "plataforma/soporte-topes-propuesta") {
+        entry.app.responses.find((response) => response.path === "/api/me").body.moduleCapabilities = [{ key: "helpdesk", available: true, canConfigure: true, canReadUsage: false }];
+        entry.app.responses.push({ method: "GET", path: "/api/platform/helpdesk/settings", status: 200, body: { requestsPerHour: 10, dailyIncidentLimit: 20,
+          maxCaptures: 5, maxCaptureMegabytes: 5, videoMaxBytes: 104857600, videoMaxDurationSeconds: 300, videoGrantsPerHour: 10, videoTools: "Ready",
+          confirmationDays: 7, closedRetentionDays: 90, inactiveRetentionDays: 365, version: 8 } });
+        platformProposal({ action: "helpdesk.settings.edit", baseVersion: 8, target: { id: "settings", label: "Configuración de Soporte", version: 8 },
+          values: [{ field: "requestsPerHour", value: 20, label: "20", before: "10" }] });
+        entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-operator&route=" + encodeURIComponent("/plataforma/configuracion/soporte?proposal=p-platform");
+        entry.app.actions = [{ type: "click", role: "button", name: "Revisar cambios" }];
+        entry.app.readyText = undefined;
+        entry.app.readyTexts = ["Pedidos por hora", "Propuesta del asistente"];
       }
       if (name === "organizacion/auditoria-canal") {
         entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";
