@@ -46,6 +46,28 @@ async function fill() {
   fireEvent.change(screen.getByRole("textbox", { name: "¿Qué pasó?" }), { target: { value: "Se cortó la carga" } });
 }
 
+it.each([true, false])("F16 · solo informa quién ordena cuando está disponible, en celular %s", async phone => {
+  if (phone) onTestFinished(asPhone());
+  const { user, queryClient } = open(false, phone);
+  await fill();
+  if (phone) await user.click(screen.getByRole("button", { name: "Revisar envío" }));
+  await screen.findByText("Lo que recibe soporte");
+  expect(screen.queryByText("Lo ordena")).toBeNull();
+  expect(screen.queryByText("La IA de la app")).toBeNull();
+  const refresh = async (classifies: boolean) => {
+    server.use(http.get(api + "/limits", () => HttpResponse.json({ ...limits, classifies })));
+    await act(() => queryClient.invalidateQueries({ queryKey: helpdeskLimitsQueryKey }));
+  };
+  await refresh(true);
+  await screen.findByText("Lo ordena");
+  expect(screen.getByText("La IA de la app")).toBeVisible();
+  expect(screen.queryByText(/prioridad|componente|motivo interno/i)).toBeNull();
+  await refresh(false);
+  await waitFor(() => expect(screen.queryByText("Lo ordena")).toBeNull());
+  expect(screen.queryByText("La IA de la app")).toBeNull();
+  expect(screen.getByRole("button", { name: "Enviar" })).toBeEnabled();
+});
+
 it.each([true, false])("S3 · al enviar vincula solo el video finalizado, incluso después de revisar en celular %s", async phone => {
   if (phone) onTestFinished(asPhone());
   const canPlay = vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("probably");

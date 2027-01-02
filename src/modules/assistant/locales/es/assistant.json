@@ -669,6 +669,17 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "helpdesk": {
+        "create": {
+          "name": "Nuevo pedido de soporte",
+          "open": "Abrir en la pantalla",
+          "applied": "Pedido recibido",
+          "appliedLink": "Ver mis pedidos",
+          "reviewLink": "Revisar en Soporte",
+          "noPermission": "Ya no tenés permiso para pedir ayuda a Soporte.",
+          "fields": { "type": "Tipo", "title": "Título", "description": "Detalle", "visibility": "Privacidad", "attachments": "Capturas" }
+        }
+      },
       "formdocuments": {
         "discard": {
           "name": "Descartar un documento recibido",

@@ -305,6 +305,28 @@ describe("useAssistantProposal", () => {
     await waitFor(() => expect(result.current.status).toBe("applied"));
   });
 
+  it("con recibo por lectura verifica la clave tras 422 sin marcar aplicado ni repetir un envío ya recibido", async () => {
+    let attempts = 0;
+    const save = vi.fn(async () => { throw new ApiError(422, { code: "Request.IdempotencyKeyReused" }); });
+    const mark = vi.fn(() => HttpResponse.json({}));
+    server.use(
+      http.get(base, () => HttpResponse.json(proposal({ state: attempts > 1 ? "applied" : "new" }))),
+      http.post(`${base}/attempts`, () => ++attempts === 1 ? HttpResponse.json({ idempotencyKey: "same" })
+        : HttpResponse.json({ code: "Assistant.Proposal.AlreadyApplied" }, { status: 409 })),
+      http.post(`${base}/applied`, mark),
+    );
+    const { result } = render(() => useAssistantProposal("users.invite@1", toInviteForm, undefined, undefined,
+      { readReceipt: true, messageProposalId: "p-1" }), "/org");
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+    await act(async () => {
+      await expect(ready(result.current).send(save)).rejects.toMatchObject({ status: 409 });
+    });
+    expect(attempts).toBe(2);
+    expect(save).toHaveBeenCalledOnce();
+    expect(mark).not.toHaveBeenCalled();
+    await waitFor(() => expect(result.current.status).toBe("applied"));
+  });
+
   it("un 422 de una clave que no se guardó es otro intento, con la clave nueva", async () => {
     const keys: string[] = [];
     let attempts = 0;
