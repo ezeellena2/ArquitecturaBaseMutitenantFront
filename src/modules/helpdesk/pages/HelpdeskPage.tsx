@@ -22,7 +22,7 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
+import { FilterBar, type FilterBarFilter, type MultipleFilter } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
@@ -35,7 +35,7 @@ import type { HelpdeskQuery, HelpdeskRequestListItemResponse as RequestRow } fro
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
 import { RequestPanel } from "../components/RequestPanel";
 import { SystemFailurePanel } from "../components/SystemFailurePanel";
-import { requestFilterOptions, requestFilters } from "../lib/requestFilters";
+import { requestFilterOptions, requestFilters, requestStateFilter } from "../lib/requestFilters";
 import { helpdeskPath, newRequestPath, requestPath } from "../paths";
 
 const filterKeys = ["type", "status", "from", "to", "requestedByUserId"] as const;
@@ -86,7 +86,7 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   const result = useCursorList([...helpdeskQueryRoot, "list", scope, query],
     (after, signal) => fetchHelpdeskRequests(view, { ...query, after: after ?? undefined, limit: defaultPageSize }, signal),
     { enabled: !searching, retainPreviousData: false, staleTime: 0, meta: { silent: true, blocksView: true } });
-  const { typeOptions, statusOptions } = requestFilterOptions(t);
+  const { typeOptions } = requestFilterOptions(t);
   const [pickerOpen, setPickerOpen] = useState(false);
   const members = useResourceOptions(helpdeskUserOptions(scope), people && pickerOpen);
   const data = !searching && result.isSuccess && result.isFetchedAfterMount ? result.data.pages.at(-1) : undefined;
@@ -99,11 +99,10 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
     if (next !== view) update({ scope: next === "all" ? "all" : undefined, page: undefined, requestedByUserId: undefined });
   };
   const choose = (key: typeof filterKeys[number]) => (value: string) => filters.setFilter(key, value === "all" ? undefined : value);
-  const controls: FilterBarFilter[] = [
+  const controls: (FilterBarFilter | MultipleFilter)[] = [
     { key: "type", label: t("type"), menuLabel: t("type"), value: query.type ?? "all", active: !!query.type,
       options: typeOptions, onChange: choose("type") },
-    { key: "status", label: t("state"), menuLabel: t("state"), value: query.status ?? "all", active: !!query.status,
-      options: statusOptions, onChange: choose("status") },
+    requestStateFilter(t, filters.values.status, value => filters.setFilter("status", value)),
   ];
   if (people) {
     const repeated = repeatedNames(members.knownItems, member => member.displayName);
