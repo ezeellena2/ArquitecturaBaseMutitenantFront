@@ -126,6 +126,83 @@ describe("Pedidos de soporte", () => {
     expect(within(options).getAllByRole("option").map(item => item.textContent)).toEqual(["Asunto", "Estado", "Fecha", "Tipo", "Número"]);
   });
 
+  const third = { ...row, id: "00000000-0000-4000-8000-000000000003", number: "SOP-3", title: "Tercer pedido" };
+  function threeRequests() {
+    const calls: (string | null)[] = [];
+    server.use(
+      http.get(base + "/own-requests", ({ request }) => {
+        const after = new URL(request.url).searchParams.get("after");
+        calls.push(after);
+        return HttpResponse.json({ items: after ? [third] : [row, old], hasMore: !after, nextCursor: after ? null : "otra",
+          totalCount: 3, totalCapped: false, unseen: 0 });
+      }),
+      ...[row, old, third].map(item => http.get(base + "/requests/" + item.id, () => HttpResponse.json({
+        ...detail, captures: [], request: item, description: "Detalle de " + item.title }))),
+    );
+    return calls;
+  }
+
+  it("recorre los pedidos con las flechas y el teclado, y en el borde trae la tanda siguiente", async () => {
+    const user = userEvent.setup();
+    const calls = threeRequests();
+    const { router } = render("/" + id + "?status=Open");
+    const panel = await screen.findByRole("dialog", { name: "Detalle del pedido" });
+    await screen.findByText("Detalle de " + row.title);
+    expect(await within(panel).findByText("1 de 3")).toBeVisible();
+    const previous = within(panel).getByRole("button", { name: "Pedido anterior" });
+    const next = within(panel).getByRole("button", { name: "Pedido siguiente" });
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    await user.click(next);
+    await screen.findByText("Detalle de " + old.title);
+    expect(screen.queryByText("Detalle de " + row.title)).toBeNull();
+    expect(next).toHaveFocus();
+    expect(calls).toEqual([null]);
+    await user.keyboard("{ArrowDown}");
+    await screen.findByText("Detalle de " + third.title);
+    expect(calls).toEqual([null, "otra"]);
+    expect(router.state.location.pathname).toBe(path + "/" + third.id);
+    expect(router.state.location.search).toBe("?status=Open");
+    expect(within(panel).getByText("3 de 3")).toBeVisible();
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{ArrowUp}");
+    await screen.findByText("Detalle de " + old.title);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: /Cambio de dirección/ })).toHaveFocus());
+  });
+
+  it("una tanda que llega después de cerrar no vuelve a abrir el panel", async () => {
+    const user = userEvent.setup();
+    threeRequests();
+    let release!: () => void;
+    const wait = new Promise<void>(resolve => { release = resolve; });
+    const { router } = render("/" + old.id);
+    await screen.findByText("Detalle de " + old.title);
+    await screen.findByText("2 de 3");
+    server.use(http.get(base + "/own-requests", async () => {
+      await wait;
+      return HttpResponse.json({ items: [third], hasMore: false, nextCursor: null, totalCount: 3, totalCapped: false, unseen: 0 });
+    }));
+    await user.click(screen.getByRole("button", { name: "Pedido siguiente" }));
+    await user.keyboard("{Escape}");
+    await act(async () => { release(); await wait; });
+    await screen.findByRole("button", { name: /Tercer pedido/ });
+    expect(router.state.location.pathname).toBe(path);
+  });
+
+  it("en el celular recorre desde la ficha y no ofrece flechas si el pedido no está en la lista", async () => {
+    const restore = atWidth(390);
+    onTestFinished(restore);
+    threeRequests();
+    server.use(http.get(base + "/requests/" + fileId, () => HttpResponse.json({ ...detail, captures: [], request: { ...row, id: fileId } })));
+    const { router } = render("/" + id);
+    await screen.findByText("1 de 3");
+    await userEvent.click(screen.getByRole("button", { name: "Pedido siguiente" }));
+    await screen.findByText("Detalle de " + old.title);
+    await act(async () => { await router.navigate(path + "/" + fileId); });
+    await screen.findByText(detail.description);
+    expect(screen.queryByRole("button", { name: "Pedido siguiente" })).toBeNull();
+  });
+
   it.each([
     ["?status=Received,Resolved", { statuses: ["Received", "Resolved"] }],
     ["?status=Resolved", { status: ["Resolved"] }],

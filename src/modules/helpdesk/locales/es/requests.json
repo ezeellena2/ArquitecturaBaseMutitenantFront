@@ -125,5 +125,14 @@
     "switchNotice": "Se detendrá la grabación y se descartarán el video y el borrador de {{name}}.",
     "switchConfirm": "Cambiar y descartar",
     "stop": "Detener"
+  },
+  "navigation": {
+    "previous": "Pedido anterior",
+    "previousTooltip": "Anterior (↑)",
+    "next": "Pedido siguiente",
+    "nextTooltip": "Siguiente (↓)",
+    "close": "Cerrar (Esc)",
+    "position": "{{position}} de {{total}}",
+    "positionCapped": "{{position}} de más de {{total}}"
   }
 }

@@ -1,5 +1,5 @@
 import { LockKeyhole, MessageCircle, Monitor, Plus } from "lucide-react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { z } from "zod";
@@ -33,7 +33,7 @@ import { fetchHelpdeskRequests, helpdeskQueryRoot, helpdeskUserOptions } from ".
 import { failureSummary } from "../api/incidents";
 import type { HelpdeskQuery, HelpdeskRequestListItemResponse as RequestRow } from "../api/types";
 import { RequestDates, RequestStatus } from "../components/RequestLabels";
-import { RequestPanel } from "../components/RequestPanel";
+import { RequestPanel, type PanelNeighbors } from "../components/RequestPanel";
 import { SystemFailurePanel } from "../components/SystemFailurePanel";
 import { requestFilterOptions, requestFilters, requestStateFilter } from "../lib/requestFilters";
 import { helpdeskPath, newRequestPath, requestPath } from "../paths";
@@ -179,9 +179,32 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
     state: { focusOrigin: { ...origin(id ?? "").listOrigin, path: helpdeskPath } } };
   const close = () => void navigate(back.to, { state: back.state, replace: true, preventScrollReset: true });
   const incident = new URLSearchParams(search).has("incident");
+  const index = rows.findIndex(row => row.id === id);
+  // Una tanda que llega tarde solo mueve el panel si sigue en el mismo pedido, con la misma consulta.
+  const place = JSON.stringify([id, query]);
+  const current = useRef(place);
+  useLayoutEffect(() => {
+    current.current = place;
+    return () => { current.current = ""; };
+  }, [place]);
+  async function openNextBatch() {
+    const { data: loaded } = await result.fetchNextPage({ cancelRefetch: false });
+    if (current.current !== place || !loaded) return;
+    const all = visibleRows(loaded.pages.flatMap(page => page.items));
+    const next = all[all.findIndex(row => row.id === id) + 1];
+    if (next) openRow(next);
+  }
+  const before = rows[index - 1];
+  const after = rows[index + 1];
+  const neighbors: PanelNeighbors | undefined = data && index >= 0 ? {
+    previous: before ? () => openRow(before) : null,
+    next: after ? () => openRow(after) : result.hasNextPage && !result.isFetching ? () => void openNextBatch() : null,
+    position: t(data.totalCapped ? "navigation.positionCapped" : "navigation.position",
+      { position: format.formatInteger(index + 1), total: format.formatInteger(data.totalCount) }),
+  } : undefined;
   const panel = id && (incident
-    ? all && <SystemFailurePanel key={id} id={id} backTo={back} onClose={close} />
-    : <RequestPanel key={id} id={id} backTo={back} onClose={close} />);
+    ? all && <SystemFailurePanel id={id} backTo={back} onClose={close} neighbors={neighbors} />
+    : <RequestPanel id={id} backTo={back} onClose={close} neighbors={neighbors} />);
   if (phone && panel) return panel;
   const create = canCreate && <Button asChild variant="outline" className="min-h-11 shrink-0 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">
     <Link to={newRequestPath} state={origin("")}>{!phone && <Plus aria-hidden="true" />}{t("create")}</Link>
