@@ -631,6 +631,19 @@
       "subject": "Incluye a una persona que se dio de baja."
     },
     "values": {
+      "organizations": {
+        "status": {
+          "PendingApproval": "Espera aprobación",
+          "Provisioning": "Falló el alta",
+          "Active": "Activa",
+          "Suspended": "Suspendida",
+          "Closed": "Cerrada"
+        },
+        "source": {
+          "SelfService": "Autoservicio",
+          "Platform": "Creada por la plataforma"
+        }
+      },
       "members": {
         "status": { "Invited": "Invitación pendiente", "Active": "Activo", "Inactive": "De baja" }
       },
@@ -647,6 +660,9 @@
       }
     },
     "datasets": {
+      "organizations": {
+        "permission": "Ya no tenés el permiso para ver las organizaciones."
+      },
       "members": {
         "permission": "Ya no tenés el permiso para ver los usuarios."
       },
@@ -674,7 +690,82 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "tenants": {
+        "approve": {
+          "name": "Aprobación de organización",
+          "open": "Revisar y aprobar",
+          "applied": "Organización aprobada",
+          "appliedLink": "Ver la organización",
+          "target": "Organización",
+          "targetDetail": "Subdominio",
+          "noPermission": "Ya no tenés el permiso «Administrar organizaciones».",
+          "noTarget": "La organización ya no está en ese estado. Puede que otra persona la haya cambiado."
+        },
+        "reject": {
+          "name": "Rechazo de organización",
+          "open": "Revisar y rechazar",
+          "applied": "Organización rechazada",
+          "appliedLink": "Ver la organización",
+          "target": "Organización",
+          "targetDetail": "Subdominio",
+          "noPermission": "Ya no tenés el permiso «Administrar organizaciones».",
+          "noTarget": "La organización ya no está en ese estado. Puede que otra persona la haya cambiado."
+        },
+        "suspend": {
+          "name": "Suspensión de organización",
+          "open": "Revisar y suspender",
+          "applied": "Organización suspendida",
+          "appliedLink": "Ver la organización",
+          "target": "Organización",
+          "targetDetail": "Subdominio",
+          "noPermission": "Ya no tenés el permiso «Administrar organizaciones».",
+          "noTarget": "La organización ya no está en ese estado. Puede que otra persona la haya cambiado."
+        },
+        "reactivate": {
+          "name": "Reactivación de organización",
+          "open": "Revisar y reactivar",
+          "applied": "Organización reactivada",
+          "appliedLink": "Ver la organización",
+          "target": "Organización",
+          "targetDetail": "Subdominio",
+          "noPermission": "Ya no tenés el permiso «Administrar organizaciones».",
+          "noTarget": "La organización ya no está en ese estado. Puede que otra persona la haya cambiado."
+        },
+        "close": {
+          "name": "Cierre de organización",
+          "open": "Revisar y cerrar",
+          "applied": "Organización cerrada",
+          "appliedLink": "Ver la organización",
+          "target": "Organización",
+          "targetDetail": "Subdominio",
+          "noPermission": "Ya no tenés el permiso «Administrar organizaciones».",
+          "noTarget": "La organización ya no está en ese estado. Puede que otra persona la haya cambiado."
+        }
+      },
       "helpdesk": {
+        "settings": {
+          "edit": {
+            "name": "Cambio de topes de Soporte",
+            "open": "Revisar configuración",
+            "applied": "Configuración guardada",
+            "appliedLink": "Ver configuración",
+            "target": "Configuración de Soporte",
+            "noPermission": "Ya no tenés el permiso «Administrar configuración de plataforma».",
+            "noTarget": "La configuración de Soporte ya no está disponible.",
+            "fields": {
+              "requestsPerHour": "Pedidos por hora",
+              "dailyIncidentLimit": "Incidentes por día",
+              "maxCaptures": "Capturas por pedido",
+              "maxCaptureMegabytes": "Tamaño de cada captura (MB)",
+              "videoMaxMegabytes": "Tamaño máximo por video (MiB)",
+              "videoMaxMinutes": "Duración máxima de un video (minutos)",
+              "videoGrantsPerHour": "Permisos de carga de video por hora",
+              "confirmationDays": "Días para esperar la confirmación",
+              "closedRetentionDays": "Días que se guarda un pedido cerrado",
+              "inactiveRetentionDays": "Días que se guarda un pedido sin cambios"
+            }
+          }
+        },
         "create": {
           "name": "Nuevo pedido de soporte",
           "open": "Abrir en la pantalla",

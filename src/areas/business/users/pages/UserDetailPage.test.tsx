@@ -1185,6 +1185,36 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
   });
 
+  it("«Ver lo nuevo» tras un conflicto suelta la propuesta con su empresa, y otro guardado no la da por aplicada", async () => {
+    const user = userEvent.setup();
+    const writes = proposalApi(editProposal([...salesForSupport,
+      { field: "company", value: company.id, label: "Delta S.A." },
+      { field: "companyRoles", value: { op: "add", id: "role-company-manager" }, label: "Administrador" },
+    ]));
+    server.use(http.put("/api/users/member-1", () => HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict", title: "Conflicto",
+      detail: "La ficha cambió." }, { status: 409 }), { once: true }));
+    const { router } = renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+    await screen.findByText("Propuesta del asistente");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const seeNew = await screen.findByRole("button", { name: "Ver lo nuevo" });
+    server.use(http.get("/api/users/member-1", () => HttpResponse.json({ ...withSupport, version: 3 })));
+    await user.click(seeNew);
+    await user.click(await screen.findByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    await waitFor(() => expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Roles de la organización Soporte" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+
+    await open(user, screen.getByRole("button", { name: "Roles de la organización Soporte" }));
+    await user.click(await screen.findByRole("option", { name: /Soporte/ }));
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes.put).toEqual([expect.objectContaining({ roleIds: [], companies: [], version: 3 })]));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(writes.applied).toEqual([]);
+  });
+
   it("«Volver al Asistente» pregunta antes de salir; «Seguir editando» conserva lo propuesto y salir lleva al Asistente", async () => {
     const user = userEvent.setup();
     const writes = proposalApi(editProposal(salesForSupport));

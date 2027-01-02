@@ -29,6 +29,7 @@ import { homeOf } from "@/tenancy/access";
 import { useModuleHome, useModulePlatformOrganizationTabs } from "@/shared/modules/useModules";
 import { fetchTenant, fetchTenantDomainsPage, tenantDomainsPageKey, fetchTenantFeatures, fetchTenantPublicPage, retryTenantProvisioning, tenantFeaturesQueryKey, tenantPublicPageQueryKey, tenantQueryKey, tenantsQueryRoot, type TenantAction } from "../api/tenants";
 import { organizationOwners, tenantStatusTones } from "../columns";
+import { useOrganizationStateProposal } from "../components/useOrganizationStateProposal";
 import { OrganizationStateDialog, type OrganizationStateConfirmation } from "../components/OrganizationStateDialog";
 import { OrganizationHistoryTab } from "../tabs/OrganizationHistoryTab";
 import { OrganizationOwnersTab } from "../tabs/OrganizationOwnersTab";
@@ -67,6 +68,7 @@ function OrganizationDetail({ id }: { id: string }) {
   const [domainWrites, setDomainWrites] = useState(() => new Map<string, OwnDomainWrite>());
   const [publicPageWrite, setPublicPageWrite] = useState<OwnPublicPageWrite>();
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const proposal = useOrganizationStateProposal(id);
   const wasConfirming = useRef(false);
   if (!canManage && confirmation) setConfirmation(null);
   useEffect(() => {
@@ -98,6 +100,11 @@ function OrganizationDetail({ id }: { id: string }) {
   // alta; suspender, reactivar y cerrar van en el ⋮ de la banda, con lo destructivo al final y en rojo. En el teléfono, todo en el ⋮.
   const decisions = canManage && data.status === "PendingApproval" ? ["reject", "approve"] as const : [];
   const menuActions = canManage ? data.status === "Active" ? ["suspend"] as const : data.status === "Suspended" ? ["reactivate", "close"] as const : [] : [];
+  // La propuesta del asistente abre la misma confirmación de los botones, y solo un cambio que la ficha ofrece ahora.
+  const offered: readonly TenantAction[] = [...decisions, ...menuActions];
+  const proposed = !confirmation && proposal.open && offered.includes(proposal.open.state) ? proposal.open : undefined;
+  // Con la versión que mostró la propuesta: si la organización cambió en el medio, el servidor no guarda.
+  const confirming: Confirmation | null = confirmation ?? (proposed ? { organization: { ...data, version: proposed.proposal.target?.version ?? data.version }, action: proposed.state, trigger: null } : null);
   const actionIcons: Record<TenantAction, ComponentType<{ className?: string }>> = { approve: CheckIcon, reject: CloseIcon, suspend: Power, reactivate: Power, close: Trash2 };
   const counts = data.companyCount === 0 ? t("platformTenants:columns.noCompanies") : t("platformTenants:detail.counts", { companies: format.formatInteger(data.companyCount), companyLabel: t("platformTenants:columns.company", { count: data.companyCount }), members: format.formatInteger(data.memberCount), memberLabel: t("platformTenants:columns.member", { count: data.memberCount }) });
   // Tablero Organizacion (175): el estado una vez; cuándo y por qué, en la frase de su (i).
@@ -134,12 +141,18 @@ function OrganizationDetail({ id }: { id: string }) {
           </Suspense>,
         })),
       ] }} />
-    {confirmation && canManage ? <OrganizationStateDialog confirmation={confirmation} onClose={(conflicted) => {
-      if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); }
+    {confirming && canManage ? <OrganizationStateDialog key={proposed?.proposalId ?? "page"} confirmation={confirming} fromProposal={Boolean(proposed)} onClose={(conflicted) => {
+      if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirming.organization.id); return next; }); void invalidateNotifications(client); }
+      if (proposed) proposal.close(proposed.proposalId);
       setConfirmation((current) => current === confirmation ? null : current);
     }} onSuccess={(response, status) => {
+      if (proposed) {
+        void proposed.markApplied();
+        // El estado nuevo ya no ofrece este cambio: se cierra acá y la dirección queda sin la propuesta.
+        proposal.close(proposed.proposalId);
+      }
       wrote(response.version, status);
-      toastSuccess(t(confirmation.action === "approve" && confirmation.organization.owners.length > 1 ? "platformTenants:messages.approveOwners" : `platformTenants:messages.${confirmation.action}`, { name: confirmation.organization.name, email: maskEmail(confirmation.organization.ownerEmail ?? "") }));
+      toastSuccess(t(confirming.action === "approve" && confirming.organization.owners.length > 1 ? "platformTenants:messages.approveOwners" : `platformTenants:messages.${confirming.action}`, { name: confirming.organization.name, email: maskEmail(confirming.organization.ownerEmail ?? "") }));
       void invalidate();
     }} /> : null}
   </>;

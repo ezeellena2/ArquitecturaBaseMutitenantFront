@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { sessionSignal } from "@/auth/sessionScope";
 import { ApiError } from "@/shared/api/ApiError";
 import { retryWhileInProgress, sameRequestBody } from "@/shared/api/useIdempotentMutation";
@@ -8,7 +8,10 @@ import {
   assistantActions, type AssistantActionContract, type AssistantActionContractField, type AssistantActionKey,
 } from "@/shared/api/generated/assistant-actions";
 import type { AssistantProposalResponse } from "@/shared/api/types";
-import { assistantProposalQueryKey, markAssistantProposalApplied, readAssistantProposal, requestAssistantProposalAttempt } from "./api";
+import { accessOfPath } from "@/tenancy/access";
+import {
+  assistantProposalQueryKey, markAssistantProposalApplied, readAssistantProposal, requestAssistantProposalAttempt, type AssistantProposalSide,
+} from "./api";
 import {
   applyAssistantProposal, assistantProposalChanges, assistantProposalDoubts, decodeAssistantProposal, doubtKey, emptyAssistantProposalValues,
   type AssistantProposalChanges, type AssistantProposalValues,
@@ -38,11 +41,17 @@ interface AssistantProposalQueryOptions {
   readonly readReceipt?: boolean;
 }
 
+/** El lado de la pantalla abierta: un operador nunca comparte pantallas con una organización. */
+function useAssistantProposalSide(): AssistantProposalSide {
+  return accessOfPath(useLocation().pathname) === "platform" ? "platform" : "organization";
+}
+
 /** La propuesta leída del servidor, con el estado y los nombres de ese momento. La tarjeta del hilo usa la misma. */
 export function useAssistantProposalQuery(proposalId: string | null | undefined, { readOnMount = true }: AssistantProposalQueryOptions = {}) {
+  const side = useAssistantProposalSide();
   return useQuery({
     queryKey: assistantProposalQueryKey(proposalId ?? ""),
-    queryFn: ({ signal }) => readAssistantProposal(proposalId!, signal),
+    queryFn: ({ signal }) => readAssistantProposal(side, proposalId!, signal),
     enabled: Boolean(proposalId),
     // El estado se calcula en cada lectura (los permisos de ahora): abrir la pantalla vuelve a preguntar.
     staleTime: 0,
@@ -106,6 +115,7 @@ export function useAssistantProposal<TForm>(
   const proposalId = read?.messageProposalId ?? params.get(assistantProposalParam);
   const query = useAssistantProposalQuery(proposalId, read);
   const client = useQueryClient();
+  const side = useAssistantProposalSide();
   const published = assistantActions.find((candidate) => assistantActionKey(candidate.id, candidate.version) === action);
   const contract = useMemo(() => !published?.fieldsFromTarget ? published : targetFields && { ...published, fields: targetFields },
     [published, targetFields]);
@@ -138,13 +148,13 @@ export function useAssistantProposal<TForm>(
     if (!proposalId || signal.aborted) return;
     const queryKey = assistantProposalQueryKey(proposalId);
     try {
-      const applied = await markAssistantProposalApplied(proposalId, version);
+      const applied = await markAssistantProposalApplied(side, proposalId, version);
       if (!signal.aborted) client.setQueryData(queryKey, applied);
     } catch {
       // Lo guardado ya quedó: la tarjeta se entera en la próxima lectura (el servidor lo comprueba con la clave o la versión).
       if (!signal.aborted) await client.invalidateQueries({ queryKey });
     }
-  }, [client, proposalId, session]);
+  }, [client, proposalId, session, side]);
 
   // Crear conserva la sesión y la pantalla desde el primer intento de obtener la clave hasta el marcado.
   const lifetimeRef = useRef<AbortController | null>(null);
@@ -164,7 +174,7 @@ export function useAssistantProposal<TForm>(
     const refresh = () => client.invalidateQueries({ queryKey });
     if (readReceipt) {
       // Revalidar los datos que revisó la persona, incluido un posible pase de botón a pantalla.
-      const latest = await readAssistantProposal(proposalId, signal);
+      const latest = await readAssistantProposal(side, proposalId, signal);
       signal.throwIfAborted();
       if (client.getQueryData(queryKey) !== data) throw new DOMException("", "AbortError");
       client.setQueryData(queryKey, latest);
@@ -176,7 +186,7 @@ export function useAssistantProposal<TForm>(
       signal.throwIfAborted();
       let key: string;
       try {
-        key = (await requestAssistantProposalAttempt(proposalId)).idempotencyKey;
+        key = (await requestAssistantProposalAttempt(side, proposalId)).idempotencyKey;
       } catch (error) {
         if (!signal.aborted && (readReceipt || assistantProposalAlreadySaved(error))) await refresh();
         signal.throwIfAborted();
@@ -208,7 +218,7 @@ export function useAssistantProposal<TForm>(
         throw error;
       }
     }
-  }, [client, contract, data, markApplied, proposalId, readReceipt, session]);
+  }, [client, contract, data, markApplied, proposalId, readReceipt, session, side]);
 
   if (!proposalId) return { status: "none" };
   if (query.isPending) return { status: "loading", proposalId };

@@ -20,7 +20,7 @@ export const assistantConversationQueryKey = (scope: AssistantScope, id: string,
 
 const prefixes: Record<Access, string> = { consumer: "me", business: "organization", platform: "platform" };
 
-/// El reporte de un mensaje (ADR 0074, pilar 2): solo Empresa lo tiene en esta etapa.
+/// El reporte de un mensaje (ADR 0074, pilar 2), en una organización o en Plataforma.
 export const assistantReportQueryKey = (scope: AssistantScope, id: string) => [...assistantQueryKeyRoot(scope), "report", id] as const;
 
 export function assistantPath(scope: AssistantScope): string {

@@ -909,6 +909,31 @@ describe("RoleEditorPage con una propuesta del asistente", () => {
     expect(changesTable()).toEqual([["Se suma", "Se quita"], ["Ver usuariosRevisá", "Ver roles"]]);
   });
 
+  it("«Ver lo nuevo» tras un conflicto suelta la propuesta, y otro guardado no la da por aplicada", async () => {
+    const user = userEvent.setup();
+    const writes = proposalApi(editRole(usersForRoles));
+    server.use(http.put("/api/roles/role-custom", () =>
+      HttpResponse.json({ code: "General.ConcurrencyConflict", detail: "Otra persona cambió este rol." }, { status: 409 }), { once: true }));
+    const { router } = renderRouteWithProviders("/org/roles/role-custom?proposal=p-1", { as: "business-role-manager" });
+
+    await screen.findByText("Propuesta del asistente");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const seeNew = await screen.findByRole("button", { name: "Ver lo nuevo" });
+    server.use(http.get("/api/roles/role-custom", () => HttpResponse.json({ ...role, name: "Nombre actualizado", version: 5 })));
+    await user.click(seeNew);
+    await user.click(await screen.findByRole("button", { name: "Salir sin guardar" }));
+    const name = screen.getByRole("textbox", { name: "Nombre" });
+    await waitFor(() => expect(name).toHaveValue("Nombre actualizado"));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    await waitFor(() => expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument());
+
+    await user.type(name, " 2");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes.put).toEqual([expect.objectContaining({ name: "Nombre actualizado 2", version: 5 })]));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(writes.applied).toEqual([]);
+  });
+
   it("«Descartar cambios» vuelve a lo guardado y deja el editor de siempre", async () => {
     const user = userEvent.setup();
     proposalApi(editRole(usersForRoles));

@@ -631,6 +631,19 @@
       "subject": "It includes a person whose account was closed."
     },
     "values": {
+      "organizations": {
+        "status": {
+          "PendingApproval": "Awaiting approval",
+          "Provisioning": "Setup failed",
+          "Active": "Active",
+          "Suspended": "Suspended",
+          "Closed": "Closed"
+        },
+        "source": {
+          "SelfService": "Self service",
+          "Platform": "Created by the platform"
+        }
+      },
       "members": {
         "status": { "Invited": "Invitation pending", "Active": "Active", "Inactive": "Deactivated" }
       },
@@ -647,6 +660,9 @@
       }
     },
     "datasets": {
+      "organizations": {
+        "permission": "You no longer have permission to view organizations."
+      },
       "members": {
         "permission": "You no longer have permission to see users."
       },
@@ -674,7 +690,82 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "tenants": {
+        "approve": {
+          "name": "Organization approval",
+          "open": "Review and approve",
+          "applied": "Organization approved",
+          "appliedLink": "View the organization",
+          "target": "Organization",
+          "targetDetail": "Subdomain",
+          "noPermission": "You no longer have the “Manage organizations” permission.",
+          "noTarget": "The organization is no longer in that state. Someone else may have changed it."
+        },
+        "reject": {
+          "name": "Organization rejection",
+          "open": "Review and reject",
+          "applied": "Organization rejected",
+          "appliedLink": "View the organization",
+          "target": "Organization",
+          "targetDetail": "Subdomain",
+          "noPermission": "You no longer have the “Manage organizations” permission.",
+          "noTarget": "The organization is no longer in that state. Someone else may have changed it."
+        },
+        "suspend": {
+          "name": "Organization suspension",
+          "open": "Review and suspend",
+          "applied": "Organization suspended",
+          "appliedLink": "View the organization",
+          "target": "Organization",
+          "targetDetail": "Subdomain",
+          "noPermission": "You no longer have the “Manage organizations” permission.",
+          "noTarget": "The organization is no longer in that state. Someone else may have changed it."
+        },
+        "reactivate": {
+          "name": "Organization reactivation",
+          "open": "Review and reactivate",
+          "applied": "Organization reactivated",
+          "appliedLink": "View the organization",
+          "target": "Organization",
+          "targetDetail": "Subdomain",
+          "noPermission": "You no longer have the “Manage organizations” permission.",
+          "noTarget": "The organization is no longer in that state. Someone else may have changed it."
+        },
+        "close": {
+          "name": "Organization closure",
+          "open": "Review and close",
+          "applied": "Organization closed",
+          "appliedLink": "View the organization",
+          "target": "Organization",
+          "targetDetail": "Subdomain",
+          "noPermission": "You no longer have the “Manage organizations” permission.",
+          "noTarget": "The organization is no longer in that state. Someone else may have changed it."
+        }
+      },
       "helpdesk": {
+        "settings": {
+          "edit": {
+            "name": "Support limits change",
+            "open": "Review settings",
+            "applied": "Settings saved",
+            "appliedLink": "View settings",
+            "target": "Support settings",
+            "noPermission": "You no longer have the “Manage platform settings” permission.",
+            "noTarget": "The Support settings are no longer available.",
+            "fields": {
+              "requestsPerHour": "Requests per hour",
+              "dailyIncidentLimit": "Incidents per day",
+              "maxCaptures": "Screenshots per request",
+              "maxCaptureMegabytes": "Size per screenshot (MB)",
+              "videoMaxMegabytes": "Maximum size per video (MiB)",
+              "videoMaxMinutes": "Maximum video length (minutes)",
+              "videoGrantsPerHour": "Video upload grants per hour",
+              "confirmationDays": "Days to wait for confirmation",
+              "closedRetentionDays": "Days a closed request is kept",
+              "inactiveRetentionDays": "Days an unchanged request is kept"
+            }
+          }
+        },
         "create": {
           "name": "New support request",
           "open": "Open on the request page",

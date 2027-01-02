@@ -249,7 +249,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   // y «¿Salir sin guardar?» antes de irse con cambios.
   const edit = useEditPage({
     isDirty: isDirty || moduleTabs.some((item) => dirtyTabs.has(item.value)), error: failure?.error,
-    onSeeNew: () => { void reload().then((fresh) => { if (fresh) resetTo(fresh); setFailure(undefined); }); },
+    onSeeNew: () => { void reload().then((fresh) => { if (fresh) discard(fresh); else setFailure(undefined); }); },
     onContinueEditing: () => setFailure(undefined),
     errorMessage: (error) => userErrorMessage(error, t, { self, action: failure?.action ?? "save" }),
   });
@@ -378,9 +378,10 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     companyFailure.clear();
   }
 
-  // «Descartar cambios» vuelve a la última lectura de lo guardado, con su versión; también descarta la propuesta.
-  function discard() {
-    resetTo(member);
+  // «Descartar cambios» vuelve a la última lectura de lo guardado y «Ver lo nuevo», a la relectura, cada una con su versión;
+  // también descartan la propuesta.
+  function discard(read = member) {
+    resetTo(read);
     setFailure(undefined);
     if (proposing) dropProposal();
   }
@@ -546,7 +547,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
       actions={canManage && !inModuleTab ? pendingDeletion
         ? <Button type="button" variant="danger" onClick={openRemove}>{t("users:actions.remove")}</Button>
         : <>
-          <Button type="button" variant="outline" onClick={discard}>{t("users:detail.discard")}</Button>
+          <Button type="button" variant="outline" onClick={() => discard()}>{t("users:detail.discard")}</Button>
           {/* «Criterio · Botones»: se apaga solo sin cambios; no espera a los roles ni a las empresas. */}
           <Button type="submit" form="user-access" disabled={!isDirty} pending={save.isPending}>
             {t("users:detail.save")}

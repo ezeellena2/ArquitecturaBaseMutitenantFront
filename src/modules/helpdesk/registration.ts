@@ -18,7 +18,8 @@ export const helpdeskRegistration: ModuleRegistration = {
   nameKey: "helpdesk:title",
   catalogIcon: Headset,
   assistantActions: [{ action: "helpdesk.create@2", href: () => newRequestPath, Review,
-    appliedHref: () => helpdeskPath, reviewHref: helpdeskPath }],
+    appliedHref: () => helpdeskPath, reviewHref: helpdeskPath },
+  { action: "helpdesk.settings.edit@1", href: () => platformHelpdeskSettingsPath, appliedHref: () => platformHelpdeskSettingsPath }],
   serverError: { guard: requestAccess, labelKey: "helpdesk:report", Content: Report, draftPath: newRequestPath },
   resources: {
     es: {

@@ -69,7 +69,7 @@ function Message() {
     {role === "assistant" && proposal ? proposal.kind === "action" ? <AssistantActionCard proposal={proposal} />
       // El código de la tarjeta llega al pedirlo: sin este límite, la primera propuesta escondía el Asistente entero.
       : AuthoredProposal && context.links.scope.access === "business" ? <Suspense fallback={<Spinner className="self-start" />}><AuthoredProposal proposal={proposal} /></Suspense> : null : null}
-    {role === "assistant" && durable?.report && context.links.scope.access === "business" ? <AssistantReportCard report={durable.report} scope={context.links.scope} /> : null}
+    {role === "assistant" && durable?.report && context.links.scope.access !== "consumer" ? <AssistantReportCard report={durable.report} scope={context.links.scope} /> : null}
     {durable?.attachments.map((attachment) => <Button key={attachment.id} variant="outline" className="h-auto min-h-9 max-w-full max-md:min-h-11 self-start py-1.5 text-left whitespace-normal [overflow-wrap:anywhere]" onClick={() => context.onDownload(attachment)}>{attachment.fileName}</Button>)}
     {durable?.links.map((link, index) => {
       if (context.canOpenLink && !context.canOpenLink(link.routeKey)) return null;
