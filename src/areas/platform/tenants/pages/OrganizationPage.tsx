@@ -11,7 +11,6 @@ import { invalidateNotifications } from "@/layouts/notifications/api";
 import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import type { PlatformTenantDetailResponse, TenantStatus } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
-import { AssistantProposalMark } from "@/shared/assistant-actions";
 import { maskEmail } from "@/shared/format/personalData";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -104,7 +103,8 @@ function OrganizationDetail({ id }: { id: string }) {
   // La propuesta del asistente abre la misma confirmación de los botones, y solo un cambio que la ficha ofrece ahora.
   const offered: readonly TenantAction[] = [...decisions, ...menuActions];
   const proposed = !confirmation && proposal.open && offered.includes(proposal.open.state) ? proposal.open : undefined;
-  const confirming: Confirmation | null = confirmation ?? (proposed ? { organization: data, action: proposed.state, trigger: null } : null);
+  // Con la versión que mostró la propuesta: si la organización cambió en el medio, el servidor no guarda.
+  const confirming: Confirmation | null = confirmation ?? (proposed ? { organization: { ...data, version: proposed.proposal.target?.version ?? data.version }, action: proposed.state, trigger: null } : null);
   const actionIcons: Record<TenantAction, ComponentType<{ className?: string }>> = { approve: CheckIcon, reject: CloseIcon, suspend: Power, reactivate: Power, close: Trash2 };
   const counts = data.companyCount === 0 ? t("platformTenants:columns.noCompanies") : t("platformTenants:detail.counts", { companies: format.formatInteger(data.companyCount), companyLabel: t("platformTenants:columns.company", { count: data.companyCount }), members: format.formatInteger(data.memberCount), memberLabel: t("platformTenants:columns.member", { count: data.memberCount }) });
   // Tablero Organizacion (175): el estado una vez; cuándo y por qué, en la frase de su (i).
@@ -141,7 +141,7 @@ function OrganizationDetail({ id }: { id: string }) {
           </Suspense>,
         })),
       ] }} />
-    {confirming && canManage ? <OrganizationStateDialog key={proposed?.proposalId ?? "page"} confirmation={confirming} titleAside={proposed ? <AssistantProposalMark /> : undefined} onClose={(conflicted) => {
+    {confirming && canManage ? <OrganizationStateDialog key={proposed?.proposalId ?? "page"} confirmation={confirming} fromProposal={Boolean(proposed)} onClose={(conflicted) => {
       if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirming.organization.id); return next; }); void invalidateNotifications(client); }
       if (proposed) proposal.close(proposed.proposalId);
       setConfirmation((current) => current === confirmation ? null : current);

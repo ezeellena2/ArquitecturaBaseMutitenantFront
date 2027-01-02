@@ -26,6 +26,8 @@ export interface ReasonDialogProps<TData> {
   /** Junto al título: de dónde salió la confirmación («Propuesta del asistente»). */
   titleAside?: ReactNode;
   description: ReactNode;
+  /** Debajo de la descripción: la salida de donde vino la confirmación («Volver al Asistente»). */
+  notice?: ReactNode;
   confirmLabel: string;
   pendingLabel: string;
   destructive?: boolean;
@@ -61,7 +63,7 @@ const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", publi
 
 /** Confirmación con motivo de Plataforma (§11). Se monta sólo abierta. El caller recibe la respuesta original antes
  * del cierre: la versión de esa respuesta es la base siguiente, aunque la relectura de fondo tenga otra. */
-export function ReasonDialog<TData>({ title, titleAside, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
+export function ReasonDialog<TData>({ title, titleAside, description, notice, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
   queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, checkbox, reasonLabel, reasonMaxLength, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
   const { t } = useTranslation("common");
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
@@ -106,6 +108,7 @@ export function ReasonDialog<TData>({ title, titleAside, description, confirmLab
         <DialogBody>
           {blocked ? <FormError message={blockedReason} /> : null}
           <DialogDescription>{description}</DialogDescription>
+          {notice}
           {!blocked ? <>
             {checkbox ? <CheckboxField label={checkbox.label} checked={checked} disabled={action.isPending} help={checkbox.help}
               onCheckedChange={(value) => { setChecked(value); clear(); }} /> : null}

@@ -84,6 +84,36 @@ describe("un cambio de Plataforma preparado por el Asistente", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
+  it("guarda con la versión que mostró la propuesta, no con la que leyó la ficha", async () => {
+    const calls = api({ tenant: { ...gamma, version: 9 } });
+    const user = userEvent.setup();
+    open();
+    const dialog = await screen.findByRole("dialog", { name: "¿Aprobar Gamma S.A.?" });
+    await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Papeles en regla");
+    await user.click(within(dialog).getByRole("button", { name: "Aprobar" }));
+    await waitFor(() => expect(calls.approve).toEqual([{ version: 7, reason: "Papeles en regla" }]));
+  });
+
+  it("«Volver al Asistente» sale de la confirmación a la conversación, sin guardar", async () => {
+    const calls = api();
+    const user = userEvent.setup();
+    const { router } = open();
+    const dialog = await screen.findByRole("dialog", { name: "¿Aprobar Gamma S.A.?" });
+    await user.click(within(dialog).getByRole("link", { name: "Volver al Asistente" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/plataforma"));
+    expect(router.state.location.state).toEqual({ assistantConversationId: "c-1" });
+    expect(calls.approve).toEqual([]);
+  });
+
+  it("la confirmación que abre el botón de la ficha no ofrece volver al Asistente", async () => {
+    api();
+    const user = userEvent.setup();
+    renderRouteWithProviders("/plataforma/organizaciones/gamma", { as: "platform-operator" });
+    await user.click(await screen.findByRole("button", { name: "Aprobar" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Aprobar Gamma S.A.?" });
+    expect(within(dialog).queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
+  });
+
   it("si cancela el segundo factor no guarda ni la da por aplicada, y conserva lo escrito", async () => {
     const calls = api({ approve: () => required() });
     const user = userEvent.setup();

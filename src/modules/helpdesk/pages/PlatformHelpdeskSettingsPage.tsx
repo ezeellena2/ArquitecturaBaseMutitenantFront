@@ -9,7 +9,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { isReauthenticationCancelled } from "@/shared/api/recentAuthentication";
 import type { MeResponse } from "@/shared/api/types";
 import {
-  AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce,
+  AssistantProposalMark, AssistantProposalReturn, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce,
 } from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
@@ -139,6 +139,8 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
     setRevision(current => current + 1);
   });
   const proposing = proposal.status === "ready" && proposal.proposalId === loadedProposalId ? proposal : undefined;
+  // Ya guardada, la propuesta sigue siendo la que trajo al operador hasta acá: todavía puede volver al Asistente.
+  const fromProposal = Boolean(proposing) || proposal.status === "applied";
   function reset(values: HelpdeskSettingsResponse) {
     resetTo(values);
     budget.reset();
@@ -147,12 +149,19 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
     setFailure(null);
     setReason("");
   }
+  // Volver a lo guardado también suelta la propuesta: lo que se guarde después ya no es lo que preparó el Asistente.
+  function discard(values: HelpdeskSettingsResponse) {
+    reset(values);
+    if (!proposing) return;
+    edit.allowNextNavigation();
+    dropProposal();
+  }
   const edit = useEditPage({
     isDirty,
     error: failure,
     conflict: { message: t("settings.conflict"), seeNew: t("settings.reload") },
     onContinueEditing: () => setFailure(null),
-    onSeeNew: () => void refresh().then(fresh => { if (fresh && mounted.current && edit.canAct()) reset(fresh); }),
+    onSeeNew: () => void refresh().then(fresh => { if (fresh && mounted.current && edit.canAct()) discard(fresh); }),
   });
   const save = useMutation({
     mutationFn: ({ body }: { body: UpdateHelpdeskSettingsHttpRequest; markApplied?: (version?: number) => Promise<void> }) => updateHelpdeskSettings(body),
@@ -195,17 +204,13 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
     <Page title={t("settings.title")} titleAside={proposing ? <AssistantProposalMark /> : undefined} summary={t("settings.summary")} cover={cover}
       phoneBody="gray" footerActions banner={<>{edit.banner}{edit.formError}</>}
       actions={!checking && <>
-        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => {
-          reset(read);
-          if (!proposing) return;
-          edit.allowNextNavigation();
-          dropProposal();
-        }}>{t("settings.discard")}</Button>
+        <Button type="button" variant="outline" disabled={!isDirty || save.isPending} onClick={() => discard(read)}>{t("settings.discard")}</Button>
         <Button type="submit" form="support-limits" disabled={!isDirty} pending={save.isPending}>{t("settings.review")}</Button>
       </>}>
       {checking && <FormSkeleton zones={3} />}
       <form id="support-limits" noValidate aria-label={t("settings.title")} className={checking ? "hidden" : "flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"}
         onSubmit={form.handleSubmit(reviewDraft)}>
+        {fromProposal ? <AssistantProposalReturn disabled={save.isPending} /> : null}
         {visible.map(({ title, icon: Icon, fields }) => <Fragment key={title}><Section title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
           {title === "videos" && base.videoTools && base.videoTools !== "Ready" &&
             <div className="px-4 pt-3"><Banner tone="warning">{t(`settings.videoTools.${base.videoTools}`)}</Banner></div>}

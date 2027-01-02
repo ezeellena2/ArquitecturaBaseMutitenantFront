@@ -84,3 +84,21 @@ describe("paridad de traducciones", () => {
     }
   });
 });
+
+// El reporte «organizations» nombra el estado y el origen igual en la tarjeta, en la pantalla de Organizaciones y en lo que exporta el back.
+const reportTexts = (language: string) => path.resolve(import.meta.dirname, "../../../ArquitecturaBaseMutitenant/src/ArquitecturaBaseMultitenant.Application/Resources",
+  language === "es" ? "Reports.resx" : `Reports.${language}.resx`);
+describe("el reporte de organizaciones", () => {
+  it.each(languages())("usa los mismos nombres que la pantalla y el back (%s)", (language) => {
+    type Labels = Record<string, string>;
+    const card = (resources[`./${language}/assistant.json`] as { reportCard: { values: { organizations: { status: Labels; source: Labels } } } }).reportCard.values.organizations;
+    const { statuses, sources } = (resources[`./${language}/platformTenants.json`] as { filters: { statuses: Labels; sources: Labels } }).filters;
+    expect({ all: statuses.all, ...card.status }).toEqual(statuses);
+    expect({ all: sources.all, ...card.source }).toEqual(sources);
+    if (!hasCultureSource) return;
+    const xml = readFileSync(reportTexts(language), "utf8");
+    for (const [column, labels] of Object.entries(card)) for (const [value, label] of Object.entries(labels)) {
+      expect(new RegExp(`name="Report\\.organizations@1\\.Value\\.${column}\\.${value}"[^>]*>\\s*<value>([^<]*)`).exec(xml)?.[1]).toBe(label);
+    }
+  });
+});

@@ -33,8 +33,8 @@ function open(shown: object = proposal, put: () => Response = () => HttpResponse
       calls.applied.push(await request.json());
       return HttpResponse.json({ ...shown, state: "applied" });
     }));
-  renderRouteWithProviders(`${platformHelpdeskSettingsPath}?proposal=p-1`, { as: "platform-operator", me });
-  return { calls, user: userEvent.setup() };
+  const { router } = renderRouteWithProviders(`${platformHelpdeskSettingsPath}?proposal=p-1`, { as: "platform-operator", me });
+  return { calls, router, user: userEvent.setup() };
 }
 
 it("carga solo lo propuesto, muestra el antes y el después, y guarda con el motivo de la persona", async () => {
@@ -71,12 +71,55 @@ it("con una versión vieja avisa el conflicto y no la da por aplicada", async ()
   expect(calls.applied).toEqual([]);
 });
 
+it("al volver a leer tras un conflicto suelta la propuesta, y otro guardado no la da por aplicada", async () => {
+  const { calls, router, user } = open(proposal, () => HttpResponse.json({ code: "General.ConcurrencyConflict", detail: "Cambió." }, { status: 409 }));
+  async function save() {
+    await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "Más pedidos");
+    await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
+  }
+  await screen.findByText("Propuesta del asistente");
+  await save();
+  // Otro operador guardó 15 pedidos por hora.
+  server.use(http.get(path, () => HttpResponse.json({ ...current, requestsPerHour: 15, version: 84 })),
+    http.put(path, async ({ request }) => { calls.put.push(await request.json()); return HttpResponse.json({ ...current, requestsPerHour: 15, maxCaptures: 6, version: 85 }); }));
+  await user.click(await screen.findByRole("button", { name: "Volver a leer" }));
+  await user.click(await screen.findByRole("button", { name: "Salir sin guardar" }));
+  await waitFor(() => expect(screen.getByRole("textbox", { name: "Pedidos por hora" })).toHaveValue("15"));
+
+  const captures = screen.getByRole("textbox", { name: "Capturas por pedido" });
+  await user.clear(captures);
+  await user.type(captures, "6");
+  await save();
+  await waitFor(() => expect(calls.put).toHaveLength(2));
+  expect(calls.put[1]).toMatchObject({ requestsPerHour: 15, maxCaptures: 6, version: 84 });
+  await screen.findByText("Se guardaron los topes de Soporte.");
+  expect(calls.applied).toEqual([]);
+  expect(screen.queryByText("Propuesta del asistente")).toBeNull();
+  expect(router.state.location.search).toBe("");
+});
+
+it("«Volver al Asistente» pregunta antes de salir, y sigue después de guardar", async () => {
+  const { user } = open();
+  await user.click(await screen.findByRole("link", { name: "Volver al Asistente" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Seguir editando" }));
+  expect(screen.getByRole("textbox", { name: "Pedidos por hora" })).toHaveValue("20");
+  await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+  const dialog = within(await screen.findByRole("dialog"));
+  await user.type(dialog.getByRole("textbox", { name: "Motivo" }), "Más pedidos");
+  await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
+  await waitFor(() => expect(screen.queryByText("Propuesta del asistente")).toBeNull());
+  expect(screen.getByRole("link", { name: "Volver al Asistente" })).toHaveAttribute("href", "/plataforma");
+});
+
 it.each([{ ...proposal, state: "unavailable", unavailableReason: "version", values: [] }, { ...proposal, values: [{ field: "requestsPerHour", value: "veinte" }] }])(
   "no toca la pantalla si la propuesta ya no vale o no se puede mostrar", async shown => {
     const { calls } = open(shown);
     expect(await screen.findByRole("textbox", { name: "Pedidos por hora" })).toHaveValue("10");
     await new Promise(resolve => setTimeout(resolve, 50));
     expect(screen.queryByText("Propuesta del asistente")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Volver al Asistente" })).toBeNull();
     expect(screen.getByRole("textbox", { name: "Pedidos por hora" })).toHaveValue("10");
     expect(calls.put).toEqual([]);
   });
