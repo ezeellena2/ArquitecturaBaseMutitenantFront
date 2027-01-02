@@ -4,10 +4,7 @@ import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, expect, it, vi } from "vitest";
 import { routesForHost } from "@/app/routes";
-import { api as client } from "@/shared/api/httpClient";
 import { changeCulture, configureI18n } from "@/shared/i18n";
-import type { OpenRouterConnectionApi, OpenRouterStatus } from "@/shared/openrouter/connection";
-import { OpenRouterConnectionProvider } from "@/shared/openrouter/OpenRouterConnection";
 import { mainSiteHost } from "@/tenancy/publicSite";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -18,7 +15,6 @@ import { renderWithProviders } from "@/test/utils/renderWithProviders";
 const manage = { ...platformOperator, features: [], moduleCapabilities: [],
   effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.settings.manage"] } };
 const read = { ...manage, effectivePermissions: { ...manage.effectivePermissions, platform: ["platform.settings.read"] } };
-const state: OpenRouterStatus = { version: 0, configured: false, lastTestedAtUtc: null, changedAtUtc: null, lastTestSucceeded: null };
 const title = "Conexión con OpenRouter";
 const at = "2026-12-30T10:30:00Z";
 const proof = "00000000-0000-4000-8000-000000000007";
@@ -38,13 +34,14 @@ beforeEach(async () => {
   );
 });
 
-function mount(me = manage, enabled = true) {
+function mount(me = manage) {
   const router = createMemoryRouter(routesForHost(mainSiteHost), { initialEntries: ["/plataforma/configuracion"] });
-  const get = vi.fn(async () => state);
+  const get = vi.fn();
   const path = connection + "/integrations/openrouter";
   const challenge = () => HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 });
   let attemptKey: string | null = null;
   server.use(
+    http.get(path, () => { get(); return HttpResponse.json({ version: 0, configured: false }); }),
     http.post(path + "/test", ({ request }) => {
       const key = request.headers.get("Idempotency-Key");
       if (!attemptKey) { attemptKey = key; return challenge(); }
@@ -57,14 +54,7 @@ function mount(me = manage, enabled = true) {
       return HttpResponse.json({ configured: true, version: 1, changedAtUtc: at, lastTestedAtUtc: at, lastTestSucceeded: true });
     }),
   );
-  const api: OpenRouterConnectionApi = {
-    scope: "platform", get,
-    test: (body, key, signal) => client.post(path + "/test", body, { headers: { "Idempotency-Key": key }, signal }),
-    save: (body, signal) => client.put(path, body, { signal }),
-  };
-  const page = <RouterProvider router={router} />;
-  renderWithProviders(enabled ? <OpenRouterConnectionProvider value={api}>{page}</OpenRouterConnectionProvider> : page,
-    { as: "platform-operator", me });
+  renderWithProviders(<RouterProvider router={router} />, { as: "platform-operator", me });
   return { router, get };
 }
 
@@ -107,9 +97,9 @@ it("retira la clave apenas se intenta navegar, incluso al optar por seguir edita
   expect(panel.getByLabelText(/Clave de API/)).toHaveValue("");
 });
 
-it.each([true, false])("omite el bloque y su lectura sin gestión o sin transporte (transporte %s)", async enabled => {
-  const { get } = mount(enabled ? read : manage, enabled);
-  await screen.findByText(enabled ? "Solo lectura" : "Conexión con Jira");
+it("omite el bloque y su lectura sin permiso de gestión", async () => {
+  const { get } = mount(read);
+  await screen.findByText("Solo lectura");
   expect(screen.queryByText(title)).toBeNull();
   expect(get).not.toHaveBeenCalled();
 });
