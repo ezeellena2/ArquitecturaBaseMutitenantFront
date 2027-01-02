@@ -129,6 +129,16 @@ const card = (name: string) => waitFor(() => {
 afterEach(() => resetHttpClient());
 
 describe("AssistantActionCard", () => {
+  it("presta el marco al adaptador en una propuesta nueva sin duplicar campos ni botones", async () => {
+    const item = invite();
+    await mount(item, { registry: [{ ...adapters[0], Review: ({ proposal, render }) =>
+      render(<span>{proposal.id}</span>, <button type="button">{"Confirmar acá"}</button>) }] });
+    expect(await screen.findByRole("button", { name: "Confirmar acá" })).toBeVisible();
+    expect(screen.getByText(item.id)).toBeVisible();
+    expect(screen.queryByText("ana.lopez@delta.ejemplo.com")).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
   it.each(["request", "withdraw"] as const)("para modules.%s vuelve a Módulos tras confirmar", async (intent) => {
     const action = `modules.${intent}` as const;
     const proposal = invite({ action, state: "applied", values: intent === "request" ? [{ field: "module", label: "Formularios", value: "forms" }] : [],

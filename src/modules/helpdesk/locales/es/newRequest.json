@@ -42,6 +42,16 @@
     "back": "Volver al borrador"
   },
   "heading": "Nuevo pedido",
+  "proposal": {
+    "pending": "Sin enviar",
+    "applied": "Soporte recibió tu pedido.",
+    "unavailable": "La propuesta ya no está disponible.",
+    "recipient": "Soporte recibe el pedido con tu nombre y tu correo. Una vez enviado, no podés editarlo.",
+    "attach": "Agregá las capturas en la pantalla del pedido.",
+    "change": "Cambiar algo",
+    "open": "Abrir en la pantalla",
+    "check": "Envío sin confirmar. Revisá tus pedidos en Soporte."
+  },
   "back": "Volver a Soporte",
   "request": "El pedido",
   "type": "Tipo",

@@ -42,6 +42,16 @@
     "back": "Back to draft"
   },
   "heading": "New request",
+  "proposal": {
+    "pending": "Not sent",
+    "applied": "Support received your request.",
+    "unavailable": "This proposal is no longer available.",
+    "recipient": "Support receives the request with your name and email address. You can’t edit it once sent.",
+    "attach": "Add screenshots on the request page.",
+    "change": "Make changes",
+    "open": "Open on the request page",
+    "check": "Delivery unconfirmed. Check your requests in Support."
+  },
   "back": "Back to Support",
   "request": "Request",
   "type": "Type",
