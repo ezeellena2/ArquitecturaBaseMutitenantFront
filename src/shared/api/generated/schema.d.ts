@@ -48746,6 +48746,281 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/settings/integrations/openrouter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["OpenRouterConnectionResponse"];
+                        "application/json": components["schemas"]["OpenRouterConnectionResponse"];
+                        "text/json": components["schemas"]["OpenRouterConnectionResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveOpenRouterConnectionHttpRequest"];
+                    "text/json": components["schemas"]["SaveOpenRouterConnectionHttpRequest"];
+                    "application/*+json": components["schemas"]["SaveOpenRouterConnectionHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["OpenRouterConnectionResponse"];
+                        "application/json": components["schemas"]["OpenRouterConnectionResponse"];
+                        "text/json": components["schemas"]["OpenRouterConnectionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Auth.Platform.ReauthenticationRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/settings/integrations/openrouter/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TestOpenRouterConnectionHttpRequest"];
+                    "text/json": components["schemas"]["TestOpenRouterConnectionHttpRequest"];
+                    "application/*+json": components["schemas"]["TestOpenRouterConnectionHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["OpenRouterConnectionTestResponse"];
+                        "application/json": components["schemas"]["OpenRouterConnectionTestResponse"];
+                        "text/json": components["schemas"]["OpenRouterConnectionTestResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Auth.Platform.ReauthenticationRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/accounts/paged": {
         parameters: {
             query?: never;
@@ -69118,6 +69393,29 @@ export interface components {
             unread: number;
             missing?: string[];
         };
+        /** @description Estado administrativo de la conexión general. No contiene credenciales ni datos de facturación. */
+        OpenRouterConnectionResponse: {
+            /** Format: uint32 */
+            version: number;
+            configured: boolean;
+            /** Format: date-time */
+            lastTestedAtUtc?: null | string;
+            lastTestSucceeded?: null | boolean;
+            /** Format: date-time */
+            changedAtUtc?: null | string;
+        };
+        OpenRouterConnectionTestResponse: {
+            success: boolean;
+            /** Format: date-time */
+            testedAtUtc: string;
+            /** Format: uuid */
+            testId?: null | string;
+            /**
+             * Format: uint32
+             * @description Comprobar la clave vigente también guarda el resultado. Es la versión para el próximo cambio.
+             */
+            version?: number;
+        };
         /** @description Presenta los límites y modelos de la organización sin exponer las credenciales del proveedor. */
         OrganizationAssistantSettingsResponse: {
             mode: components["schemas"]["AssistantMode"];
@@ -71781,6 +72079,14 @@ export interface components {
             testId?: null | string;
             reason?: null | string;
         };
+        /** @description Confirma la clave ya probada con su referencia temporal y el motivo. La clave no vuelve a viajar. */
+        SaveOpenRouterConnectionHttpRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            /** Format: uuid */
+            testId?: null | string;
+            reason?: null | string;
+        };
         SaveWhatsAppAgentHttpRequest: {
             profile?: null | components["schemas"]["ConversationAgentProfile"];
             cases?: null | components["schemas"]["ConversationAgentCase"][];
@@ -72074,6 +72380,12 @@ export interface components {
             version?: null | number;
             site?: null | string;
             email?: null | string;
+            apiKey?: null | string;
+        };
+        /** @description Sin clave comprueba la conexión vigente. Con clave prueba una candidata sin reemplazar la actual. */
+        TestOpenRouterConnectionHttpRequest: {
+            /** Format: uint32 */
+            version?: null | number;
             apiKey?: null | string;
         };
         TestWhatsAppAgentHttpRequest: {
