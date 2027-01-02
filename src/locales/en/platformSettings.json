@@ -1,5 +1,9 @@
 {
   "jira": {
+    "permissions": { "title": "Account permissions in the Support project", "browse": "View requests", "create": "Create requests",
+      "comment": "Comment", "transition": "Change status", "allowed": "{{name}}: allowed", "missing": "{{name}}: missing",
+      "incomplete": "You can save the connection, but Support won’t be able to do what’s missing. Ask your Jira administrator to enable it and test again.",
+      "unknown": "The account is valid, but we couldn’t check its permissions in the Support project. Test again before using it." },
     "section": "Integrations",
     "title": "Jira connection",
     "empty": "Not configured",

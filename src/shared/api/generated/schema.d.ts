@@ -68821,6 +68821,18 @@ export interface components {
             testId?: null | string;
             /** Format: uint32 */
             version: number;
+            permissions?: null | components["schemas"]["JiraPermissionsResponse"];
+        };
+        /**
+         * @description Lo que la cuenta puede hacer en el proyecto del consumidor, sin nombrarlo. Si bool JiraPermissionsResponse.Conclusive es falso no se pudo
+         *     comprobar y los demás van vacíos. Acredita permisos de proyecto, no cada pedido, tipo o transición.
+         */
+        JiraPermissionsResponse: {
+            conclusive: boolean;
+            browse?: null | boolean;
+            create?: null | boolean;
+            comment?: null | boolean;
+            transition?: null | boolean;
         };
         /** @description Una ejecución sin datos de cuentas ni de organizaciones. El motivo se traduce antes de entregarlo. */
         JobExecutionResponse: {
