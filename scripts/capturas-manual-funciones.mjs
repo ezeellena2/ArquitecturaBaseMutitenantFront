@@ -69,6 +69,7 @@ export const cases = [
   ["asistente/preguntar", "8b", "asistente-org-bienvenida"],
   ["asistente/panel", "base-12b", "rol-editar-el-rol-recursos-humanos"],
   ["formularios/pedir-al-asistente", "25", "asistente-org-25-pedido-con-un-texto"],
+  ["asistente/reenviar-invitacion", "acciones-del-asistente", "asistente-org-acciones-invitacion-de-usuario"],
   ["asistente/conversaciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-enviada"],
   ["asistente/topes-y-uso", "base-12b", "asistente-uso-org-por-persona"],
   ["asistente/configurar", "8b", "asistente-config-org-con-la-clave-de-la-plataforma"],
@@ -213,6 +214,22 @@ async function main(args) {
         const proposal = entry.app.responses.find((response) => response.path.endsWith("/proposals/p-remove")).body;
         Object.assign(proposal, { action: "users.status.edit", values: [{ field: "isActive", value: false, display: "De baja" }] });
         entry.app.readyText = "¿Dar de baja a Martín Paz?";
+      }
+      if (name === "asistente/reenviar-invitacion") {
+        const body = (suffix) => entry.app.responses.find((response) => response.method === "GET" && response.path.endsWith(suffix)).body;
+        const [asked, answered] = body("/conversations/conv-invite").messages.items;
+        asked.text = "Reenviale la invitación a ana.lopez@delta.ejemplo.com.";
+        answered.text = "Te preparé el reenvío. Revisá a quién va antes de confirmar.";
+        answered.proposal.action = "users.invitation.resend";
+        Object.assign(body("/proposals/p-invite"), { action: "users.invitation.resend", values: [], baseVersion: 1, confirmIn: "chat",
+          target: { id: "invitation-ana", label: "ana.lopez@delta.ejemplo.com", version: 1 },
+          effect: "Le llega otro correo con un enlace nuevo. El anterior deja de servir." });
+        for (const response of entry.app.responses)
+          for (const row of response.body?.items ?? []) if (row.id === "conv-invite") row.title = "Reenviar la invitación a Ana";
+        body("/conversations/conv-invite").conversation.title = "Reenviar la invitación a Ana";
+        entry.app.actions = JSON.parse(JSON.stringify(entry.app.actions).replaceAll("Invitar a Ana López", "Reenviar la invitación a Ana"));
+        entry.app.readyText = answered.text;
+        entry.app.readySelector = entry.app.readySelector.replace("Invitación de usuario", "Reenvío de invitación");
       }
       if (name === "organizacion/auditoria-canal") {
         entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";

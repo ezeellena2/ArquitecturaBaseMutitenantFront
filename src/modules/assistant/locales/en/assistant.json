@@ -1062,6 +1062,34 @@
         }
       },
       "users": {
+        "invitation": {
+          "resend": {
+            "name": "Invitation resend",
+            "open": "Review and resend",
+            "applied": "Invitation resent",
+            "appliedLink": "View in Users",
+            "reviewLink": "Review in Users",
+            "target": "Invitation",
+            "targetDetail": "Email",
+            "noPermission": "You no longer have the “Invite users” permission.",
+            "noTarget": "That invitation is no longer pending."
+          }
+        },
+        "status": {
+          "edit": {
+            "name": "Status change",
+            "open": "Review in the profile",
+            "applied": "Status changed",
+            "appliedLink": "View profile",
+            "target": "Person",
+            "targetDetail": "Email",
+            "noPermission": "You no longer have the “Manage users” permission.",
+            "noTarget": "The person is no longer in the organization or their status already changed.",
+            "fields": {
+              "isActive": "Status"
+            }
+          }
+        },
         "invite": {
           "name": "User invitation",
           "open": "Review and invite",
