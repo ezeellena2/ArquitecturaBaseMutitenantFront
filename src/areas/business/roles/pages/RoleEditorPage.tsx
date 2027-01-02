@@ -211,7 +211,7 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
   const edit = useEditPage({
     isDirty,
     error: failure,
-    onSeeNew: () => { void reload?.().then((fresh) => { if (fresh) resetTo(fresh); setFailure(undefined); }); },
+    onSeeNew: () => { void reload?.().then((fresh) => { if (fresh) discard(fresh); else setFailure(undefined); }); },
     onContinueEditing: () => setFailure(undefined),
   });
 
@@ -376,9 +376,10 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
     scopeField.field.onChange(next.scope);
   }
 
-  // «Descartar cambios» vuelve a la última lectura de lo guardado, con su versión; también descarta la propuesta.
-  function discard() {
-    if (role) resetTo(role);
+  // «Descartar cambios» vuelve a la última lectura de lo guardado y «Ver lo nuevo», a la relectura, cada una con su versión;
+  // también descartan la propuesta.
+  function discard(read = role) {
+    if (read) resetTo(read);
     else form.reset();
     setFailure(undefined);
     if (proposing) dropProposal();
@@ -438,7 +439,7 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
       actionsNotice={phone ? limitNotice : undefined}
       actions={editable ? <>
         {role
-          ? <Button type="button" variant="outline" onClick={discard}>{t("roles:discard")}</Button>
+          ? <Button type="button" variant="outline" onClick={() => discard()}>{t("roles:discard")}</Button>
           : <Button type="button" variant="outline" onClick={() => { void navigate(back.to, { state: back.state }); }}>{t("roles:cancel")}</Button>}
         {/* «Criterio · Botones»: «Crear rol» no se apaga; solo «Guardar cambios» sin cambios. */}
         <Button type="submit" form="role-editor" disabled={Boolean(role) && !isDirty || limit.isRunning} pending={saving}>{limit.label ?? (role ? t("roles:save") : t("roles:create"))}</Button>
