@@ -49205,7 +49205,7 @@ export interface paths {
                         "text/json": components["schemas"]["JiraConnectionTestResponse"];
                     };
                 };
-                /** @description Bad Request */
+                /** @description Bad Request; Settings.Jira.ServiceAccountEmailRequired */
                 400: {
                     headers: {
                         [name: string]: unknown;

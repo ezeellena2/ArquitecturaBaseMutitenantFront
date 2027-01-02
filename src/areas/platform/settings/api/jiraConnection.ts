@@ -45,6 +45,8 @@ const constraints = Object.assign({
 }, validationConstraints);
 export const jiraFields = { ...constraints.TestJiraConnectionHttpRequest, ...constraints.SaveJiraConnectionHttpRequest };
 export const jiraSite = origin;
+/** La clave es de una cuenta de servicio y el correo no. El servidor lo rechaza antes de consultar a Jira. */
+export const serviceAccountEmailCode = "Settings.Jira.ServiceAccountEmailRequired";
 export const jiraQueryKey = (operator: string) => ["platform", "integrations", "jira", operator] as const;
 
 export async function fetchJiraConnection(signal: AbortSignal) {

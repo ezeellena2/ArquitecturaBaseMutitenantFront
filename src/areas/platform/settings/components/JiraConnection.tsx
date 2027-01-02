@@ -1,7 +1,7 @@
 /** Una sola conexión de Plataforma. El permiso de configuración es independiente de los módulos consumidores. */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link2 } from "lucide-react";
-import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useEffectEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -19,7 +19,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import {
-  fetchJiraConnection, jiraFields, jiraQueryKey, jiraSite, type JiraPermissionsResult, type JiraStatus, type JiraTestResult,
+  fetchJiraConnection, jiraFields, jiraQueryKey, jiraSite, serviceAccountEmailCode, type JiraPermissionsResult, type JiraStatus, type JiraTestResult,
 } from "../api/jiraConnection";
 import { useJiraConnectionOperation } from "../lib/jiraConnectionOperation";
 import { JiraPermissions } from "./JiraPermissions";
@@ -61,7 +61,8 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
   const currentFailed = status.lastTestSucceeded === false;
   const [step, setStep] = useState<Step>(currentFailed ? "rejected" : "status");
   const [failure, setFailure] = useState<ApiError>();
-  const [keyError, setKeyError] = useState(false);
+  const [keyError, setKeyError] = useState<"invalidKey" | "serviceAccountKey">();
+  const emailHint = useId();
   const [permissions, setPermissions] = useState<JiraPermissionsResult | null>();
   const apiKey = useRef<HTMLInputElement>(null);
   const proof = useRef<string | null>(null);
@@ -78,7 +79,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     proof.current = null;
     setStep(next);
     setFailure(undefined);
-    setKeyError(false);
+    setKeyError(undefined);
     setPermissions(null);
     if (apiKey.current) apiKey.current.value = "";
     form.clearErrors();
@@ -129,6 +130,12 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
   const operation = useJiraConnectionOperation(operator, tested, publish, error => {
     if (error.status === 409 || error.status === 410) showConflict(error.status === 409);
     else if ([401, 403, 404].includes(error.status)) reset("denied");
+    else if (error.code === serviceAccountEmailCode) {
+      reset("edit");
+      // Al renovar el correo no se edita: la clave es la que corresponde cambiar.
+      if (rotate) setKeyError("serviceAccountKey");
+      else form.setError("email", { message: t("jira.serviceAccountEmail") }, { shouldFocus: true });
+    }
     else { wait.startFromError(error); setFailure(ApiError.client(error.status, "Jira.Unavailable")); }
   });
   // Una lectura de fondo no decide por quien edita. Retirá la clave y la prueba antes de mostrar la elección.
@@ -183,7 +190,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     }
     const field = apiKey.current;
     if (!field || !/^[!-~]+$/u.test(field.value)) {
-      setKeyError(true);
+      setKeyError("invalidKey");
       field?.focus();
       return;
     }
@@ -251,15 +258,18 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
               <Input type="url" autoComplete="off" {...form.register("site")} maxLength={jiraFields.site.maxLength}
                 onChangeCapture={() => form.clearErrors("site")} disabled={operation.busy} />
             </FormField>
-            <Controller control={form.control} name="email" render={({ field }) =>
-              <FormField label={t("jira.email")} required error={errors.email?.message}>
-                <EmailField {...field} onChange={value => { field.onChange(value ?? ""); form.clearErrors("email"); }}
-                  autoComplete="off" maxLength={jiraFields.email.maxLength} disabled={operation.busy} />
-              </FormField>} />
+            <div className="grid min-w-0 content-start gap-1">
+              <Controller control={form.control} name="email" render={({ field }) =>
+                <FormField label={t("jira.email")} required error={errors.email?.message} describedBy={emailHint}>
+                  <EmailField {...field} onChange={value => { field.onChange(value ?? ""); form.clearErrors("email"); }}
+                    autoComplete="off" maxLength={jiraFields.email.maxLength} disabled={operation.busy} />
+                </FormField>} />
+              <p id={emailHint} className="text-xs wrap-anywhere text-[var(--t2)]">{t("jira.emailHint")}</p>
+            </div>
           </>}
-          <FormField label={t(rotate ? "jira.newKey" : "jira.key")} required error={keyError ? t("jira.invalidKey") : undefined}>
+          <FormField label={t(rotate ? "jira.newKey" : "jira.key")} required error={keyError && t(`jira.${keyError}`)}>
             <Input ref={apiKey} type="password" autoComplete="new-password" maxLength={jiraFields.apiKey.maxLength}
-              onChange={() => setKeyError(false)} disabled={operation.busy} />
+              onChange={() => setKeyError(undefined)} disabled={operation.busy} />
           </FormField>
           {rotate && reason}
         </div>
