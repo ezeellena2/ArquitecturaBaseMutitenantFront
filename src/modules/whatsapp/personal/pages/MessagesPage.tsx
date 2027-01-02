@@ -1,4 +1,5 @@
-import { keepPreviousData, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Sparkles } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -27,6 +28,8 @@ import { ConversationItem } from "../../chats/components/ConversationItem";
 import { MessageThread } from "../../chats/components/MessageThread";
 import { chatTime, chronological, phoneLabel, whatsappLink } from "../../chats/lib/conversation";
 import { usePagedAccumulation } from "../../chats/lib/usePagedAccumulation";
+import { personalConsentQuery } from "../../consent/api";
+import { personalConsentOf } from "../../consent/paths";
 import { countOf } from "../../lib/values";
 import { fetchPersonalConversation, fetchPersonalConversations, personalConversationQueryKey, personalConversationsQueryKey, personalMessagesQueryRoot, unlinkConversation } from "../api/messages";
 
@@ -132,6 +135,11 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
   const format = useFormat();
   const [confirming, setConfirming] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
+  const navigate = useNavigate();
+  // Solo si la organización lo ofrece o si ya estaba permitido, para poder cortarlo; un chat de clientes responde que no hay nada.
+  const consent = useQuery({ ...personalConsentQuery(id), meta: { silent: true } }).data;
+  const offersAssistant = consent !== undefined && (consent.enabled || Boolean(consent.allowedAtUtc));
+  const openAssistant = () => { void navigate(personalConsentOf(id)); };
   const threadQuery = usePagedAccumulation({
     resetKey: id,
     queryKey: (page, pageSize) => personalConversationQueryKey(id, { page, pageSize }),
@@ -160,7 +168,9 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
   const confirm = confirming ? <UnlinkConfirmation id={id} name={name} backTo={back.to} trigger={confirming.trigger} close={() => setConfirming(null)} /> : null;
 
   if (phone) return <Page title={name} backTo={back} phoneBody="flush" phoneSubtitle={since || undefined}
-    moreActions={{ label: t("personal.actionsOf", { name }), items: [{ label: t("personal.unlink"), destructive: true, onSelect: (trigger) => setConfirming({ trigger }) }] }}>
+    moreActions={{ label: t("personal.actionsOf", { name }), items: [
+      { label: t("consent.title"), hidden: !offersAssistant, onSelect: openAssistant },
+      { label: t("personal.unlink"), destructive: true, onSelect: (trigger) => setConfirming({ trigger }) }] }}>
     <AppBarTools placement="leading"><OrganizationAvatar name={name} size="bar" /></AppBarTools>
     {thread}
     <FixedActions>{follow}</FixedActions>
@@ -177,6 +187,7 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
       <DropdownMenu>
         <DropdownMenuTrigger asChild><IconButton ref={menuTrigger} label={t("personal.actionsOf", { name })}><MoreVerticalIcon className="size-4" /></IconButton></DropdownMenuTrigger>
         <DropdownMenuContent align="end">
+          {offersAssistant ? <DropdownMenuItem onSelect={openAssistant}><Sparkles className="size-4" />{t("consent.title")}</DropdownMenuItem> : null}
           {/* El menú se va con la opción: el diálogo le devuelve el foco al ⋮. */}
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirming({ trigger: menuTrigger.current })}><UnlinkIcon className="size-4" />{t("personal.unlink")}</DropdownMenuItem>
         </DropdownMenuContent>

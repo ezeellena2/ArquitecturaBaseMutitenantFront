@@ -10213,6 +10213,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/whatsapp/members/{memberId}/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Los teléfonos desde los que un miembro puede preguntarle a su Asistente. DELETE los corta a todos. Nadie puede permitirlo por otra persona. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    memberId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppMemberAssistantResponse"];
+                        "application/json": components["schemas"]["WhatsAppMemberAssistantResponse"];
+                        "text/json": components["schemas"]["WhatsAppMemberAssistantResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Tenancy.Member.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Los teléfonos desde los que un miembro puede preguntarle a su Asistente. DELETE los corta a todos. Nadie puede permitirlo por otra persona. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    memberId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Tenancy.Member.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/whatsapp/numbers": {
         parameters: {
             query?: never;
@@ -12759,6 +12931,179 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/whatsapp/conversations/{id}/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. El mismo permiso para un chat propio de Mensajes. Permitirlo exige el chat vinculado. Cortarlo no exige nada más que ser su dueño. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                        "application/json": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                        "text/json": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Link.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. El mismo permiso para un chat propio de Mensajes. Permitirlo exige el chat vinculado. Cortarlo no exige nada más que ser su dueño. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateWhatsAppAssistantLinkHttpRequest"];
+                    "text/json": components["schemas"]["UpdateWhatsAppAssistantLinkHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateWhatsAppAssistantLinkHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                        "application/json": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                        "text/json": components["schemas"]["PersonalWhatsAppAssistantConsentResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Tenancy.Access.Wrong; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Link.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/me/whatsapp/conversations": {
         parameters: {
             query?: never;
@@ -14035,6 +14380,193 @@ export interface paths {
             };
         };
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/whatsapp/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. «Tu Asistente por WhatsApp» en Mi cuenta, desde Empresa: un renglón por teléfono verificado. enabled=false oculta la caja. requiresPersonal indica que se permite desde Personal › Mensajes, después de vincular el chat. Permitir exige mandar en noticeVersion el aviso vigente que devuelve GET, y lo deja aceptado. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                        "application/json": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                        "text/json": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. «Tu Asistente por WhatsApp» en Mi cuenta, desde Empresa: un renglón por teléfono verificado. enabled=false oculta la caja. requiresPersonal indica que se permite desde Personal › Mensajes, después de vincular el chat. Permitir exige mandar en noticeVersion el aviso vigente que devuelve GET, y lo deja aceptado. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateWhatsAppAssistantPhoneHttpRequest"];
+                    "text/json": components["schemas"]["UpdateWhatsAppAssistantPhoneHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateWhatsAppAssistantPhoneHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                        "application/json": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                        "text/json": components["schemas"]["WhatsAppAssistantConsentResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Tenancy.Access.Wrong; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Link.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -70013,6 +70545,8 @@ export interface components {
             /** @description El proveedor guardado no lo conoce esta versión: la conexión queda pausada; guardar sin clave lo descarta (ADR 0064 §6). */
             unsupportedProvider: boolean;
             employeeWhatsAppEnabled?: boolean;
+            /** @description Si corresponde mostrar la opción: esta versión ya la admite y la organización tiene WhatsApp prendido. */
+            employeeWhatsAppAvailable?: boolean;
         };
         OrganizationAuditActorResponse: {
             /** Format: uuid */
@@ -71503,6 +72037,18 @@ export interface components {
             description: string;
             includes: string[];
             grantable: boolean;
+        };
+        /** @description El mismo permiso para un chat de «Mensajes», desde el espacio Personal. */
+        PersonalWhatsAppAssistantConsentResponse: {
+            enabled: boolean;
+            organizationName: string;
+            linked: boolean;
+            ending?: null | string;
+            /** Format: date-time */
+            allowedAtUtc?: null | string;
+            /** Format: date-time */
+            pendingQuestionAtUtc?: null | string;
+            noticeVersion?: null | string;
         };
         /** @enum {string} */
         PersonalWhatsAppChatLink: "Linked" | "Unlinked" | "NoChat";
@@ -73420,6 +73966,18 @@ export interface components {
             /** Format: uint32 */
             version?: null | number;
         };
+        /** @description Permitir o cortar el Asistente en un chat de «Mensajes». */
+        UpdateWhatsAppAssistantLinkHttpRequest: {
+            allowed?: null | boolean;
+            noticeVersion?: null | string;
+        };
+        /** @description Permitir o cortar el Asistente para un teléfono de la cuenta, desde Mi cuenta en Empresa. */
+        UpdateWhatsAppAssistantPhoneHttpRequest: {
+            /** Format: uuid */
+            phoneId?: null | string;
+            allowed?: null | boolean;
+            noticeVersion?: null | string;
+        };
         UpdateWhatsAppAttentionHttpRequest: {
             customers: components["schemas"]["WhatsAppInboxAttentionResponse"];
             internal: components["schemas"]["WhatsAppInboxAttentionResponse"];
@@ -73643,10 +74201,30 @@ export interface components {
             assistantName?: null | string;
             documentReason?: null | components["schemas"]["WhatsAppDocumentReasonResponse"];
         };
+        /** @description La caja de Mi cuenta. Con `Enabled` en false no se puede permitir y solo trae los teléfonos ya permitidos, para cortarlos. */
+        WhatsAppAssistantConsentResponse: {
+            enabled: boolean;
+            phones: components["schemas"]["WhatsAppAssistantPhoneResponse"][];
+            formerPhoneEnding?: null | string;
+            /** @description El aviso vigente que se muestra y se manda al permitir. */
+            noticeVersion?: null | string;
+        };
         WhatsAppAssistantDraftResponse: {
             /** Format: uuid */
             sourceMessageId: string;
             text: string;
+        };
+        /** @description Un renglón de «Tu Asistente por WhatsApp» en Mi cuenta. */
+        WhatsAppAssistantPhoneResponse: {
+            /** Format: uuid */
+            id: string;
+            ending: string;
+            /** Format: date-time */
+            allowedAtUtc?: null | string;
+            /** Format: date-time */
+            pendingQuestionAtUtc?: null | string;
+            /** @description La cuenta tiene espacio Personal y falta vincular ese chat: se permite desde Personal › Mensajes. */
+            requiresPersonal?: boolean;
         };
         /** @enum {string} */
         WhatsAppAttentionMode: "Person" | "Assistant";
@@ -74206,6 +74784,15 @@ export interface components {
         };
         /** @enum {null|string} */
         WhatsAppMediaKind: "Image" | "Audio" | "Video" | "Document" | "Sticker" | "Location" | "Other" | null;
+        WhatsAppMemberAssistantPhoneResponse: {
+            ending: string;
+            /** Format: date-time */
+            allowedAtUtc: string;
+        };
+        /** @description Los permisos vigentes de un miembro, para cortarlos desde su ficha. */
+        WhatsAppMemberAssistantResponse: {
+            phones: components["schemas"]["WhatsAppMemberAssistantPhoneResponse"][];
+        };
         /** @enum {string} */
         WhatsAppMessageDirection: "Inbound" | "Outbound";
         /**

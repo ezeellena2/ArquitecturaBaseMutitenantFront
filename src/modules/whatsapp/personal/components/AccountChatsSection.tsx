@@ -1,7 +1,5 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AddLoginMethodDialog } from "@/shared/account/AddLoginMethodDialog";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
@@ -16,8 +14,8 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { Section } from "@/shared/ui/Section";
 import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
 import { whatsappLink } from "../../chats/lib/conversation";
-import { accountChatsQueryKey, linkAccountWhatsAppChat, listAccountWhatsAppChats, sendChatLinkCode, type AccountWhatsAppChat } from "../api/chats";
-import { personalMessagesQueryRoot } from "../api/messages";
+import { accountChatsQueryKey, listAccountWhatsAppChats, type AccountWhatsAppChat } from "../api/chats";
+import { LinkChatDialog } from "./LinkChatDialog";
 
 const noChats: readonly AccountWhatsAppChat[] = [];
 const tones: Record<AccountWhatsAppChat["link"] | "Suspended", StatusTone> = {
@@ -27,7 +25,6 @@ const tones: Record<AccountWhatsAppChat["link"] | "Suspended", StatusTone> = {
 export function AccountChatsSection() {
   const { t } = useTranslation(["whatsapp", "account", "errors"]);
   const format = useFormat();
-  const client = useQueryClient();
   const [selected, setSelected] = useState<{ id: string; name: string; trigger: HTMLButtonElement | null } | null>(null);
   const { result, paginationProps } = usePagedQuery({
     filterKeys: [], prefix: "chats-", toQuery: ({ page, pageSize }) => ({ Page: page, PageSize: pageSize }),
@@ -87,17 +84,7 @@ export function AccountChatsSection() {
         ]} trailing={row.link === "Unlinked" ? action : undefined} footer={row.link === "NoChat" ? action : undefined} />;
       }} />
     {paginationProps && paginationProps.totalPages > 1 ? <Pagination {...paginationProps} label={t("whatsapp:personal.accountChats.pagination")} disabled={result.isFetching} /> : null}
-    {selected ? <AddLoginMethodDialog open returnFocusTo={selected.trigger} onOpenChange={(open) => { if (!open) setSelected(null); }}
-      onComplete={() => setSelected(null)} verification={{
-        id: selected.id, title: t("whatsapp:personal.accountChats.verify.title"),
-        description: t("whatsapp:personal.accountChats.verify.hint", { name: selected.name }),
-        successMessage: t("whatsapp:personal.accountChats.verify.success"),
-        sendCode: (key) => sendChatLinkCode(selected.id, key),
-        verifyCode: async (code, key) => {
-          await linkAccountWhatsAppChat(selected.id, { code }, key);
-          void client.invalidateQueries({ queryKey: personalMessagesQueryRoot });
-        },
-      }} /> : null}
+    {selected ? <LinkChatDialog linkId={selected.id} organization={selected.name} returnFocusTo={selected.trigger} onClose={() => setSelected(null)} /> : null}
   </Section>;
 }
 

@@ -33,6 +33,40 @@ async function savedMutation(app: ReturnType<typeof mountSettings>) {
   return app.client.getMutationCache().getAll().at(-1)!;
 }
 
+describe("E2: el WhatsApp de los empleados", () => {
+  it("disponible y apagado: se prende con «Guardar cambios» y queda prendido", async () => {
+    settingsHandlers({ ...organizationSettings(), employeeWhatsAppAvailable: true, employeeWhatsAppEnabled: false });
+    const sent: UpdateOrganizationAssistantSettingsRequest[] = [];
+    server.use(http.put("/api/organization/assistant/settings", async ({ request }) => {
+      sent.push(await request.json() as UpdateOrganizationAssistantSettingsRequest);
+      settingsHandlers({ ...organizationSettings(), employeeWhatsAppAvailable: true, employeeWhatsAppEnabled: true, version: 11 });
+      return HttpResponse.json({ version: 11 });
+    }));
+    const app = mountSettings();
+    const toggle = await screen.findByRole("switch", { name: "Pueden consultar desde su WhatsApp" });
+    expect(toggle).not.toBeChecked();
+    expect(toggle).toHaveAccessibleDescription(/Cada uno lo permite una vez desde su cuenta/u);
+    await app.user.click(toggle);
+    expect(sent).toEqual([]);
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent[0]).toMatchObject({ employeeWhatsAppEnabled: true, version: 10 }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(toggle).toBeChecked();
+    expect(await axe(app.container)).toHaveNoViolations();
+  });
+  it("sin la función no se ve y el guardado no la nombra", async () => {
+    settingsHandlers({ ...organizationSettings(), employeeWhatsAppAvailable: false, employeeWhatsAppEnabled: true });
+    let body: object | undefined;
+    server.use(http.put("/api/organization/assistant/settings", async ({ request }) => { body = await request.json() as object; return HttpResponse.json({ version: 11 }); }));
+    const app = mountSettings();
+    await choose(app.user, "Esfuerzo", "Bajo");
+    expect(screen.queryByText("WhatsApp de los empleados")).not.toBeInTheDocument();
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(body).toBeDefined());
+    expect(body).not.toHaveProperty("employeeWhatsAppEnabled");
+  });
+});
+
 describe("configuración real de gestión", () => {
   // F046 (V2G-Configuracion): con la clave de la plataforma, los topes y el costo del modelo se leen.
   it("con la clave de la plataforma, el modo y el proveedor van apagados, y los topes y el costo se leen", async () => {

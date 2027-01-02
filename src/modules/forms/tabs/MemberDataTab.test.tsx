@@ -41,6 +41,8 @@ function serve(read: FormMemberPersonDataResponse = saved, save: () => Response 
     http.put("/api/users/member-1", () => { writes.access += 1; return HttpResponse.json({ version: 3 }); }),
     http.get("/api/roles/paged", () => HttpResponse.json(page([]))),
     http.get("/api/companies/paged", () => HttpResponse.json(page([]))),
+    // Nadie permitió el Asistente por WhatsApp: esa pestaña no aparece.
+    http.get("/api/organization/whatsapp/members/member-1/assistant", () => HttpResponse.json({ phones: [] })),
     http.get(`${base}/members/member-1`, () => { writes.reads += 1; return HttpResponse.json(read); }),
     http.get(`${base}/pd-zone/options`, () => HttpResponse.json(page(zones))),
     http.put(`${base}/members/member-1`, async ({ request }) => { writes.data.push(await request.json() as UpdateMemberPersonDataRequest); return save(); }),

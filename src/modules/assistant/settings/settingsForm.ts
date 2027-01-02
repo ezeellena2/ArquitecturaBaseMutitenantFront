@@ -43,7 +43,7 @@ export function settingsSchema(t: TFunction, format: Pick<FormatState, "formatIn
   return z.object({ mode: z.enum(["PlatformKey", "OwnKey"]), modelId: z.string(), effort: z.enum(["low", "medium", "high"]),
     dailyMessageLimit: integerIn(dailyLimitRange), monthlyBudget: moneySchema(t).nullable(),
     monthlyPersonalBudget: moneySchema(t).nullable(),
-    allowedModelIds: z.array(z.string()), personalEnabled: z.boolean(),
+    allowedModelIds: z.array(z.string()), personalEnabled: z.boolean(), employeeWhatsAppEnabled: z.boolean(),
     // Las conversaciones del Inicio, de 1 a 30 días (Config-Plat-Base2): el tope que publica el contrato.
     retentionDays: integerIn(platformConstraints.retentionDays),
     maxReplyLength: integerIn(whatsappLimitConstraints.maxReplyLength),
@@ -87,6 +87,7 @@ export function settingsValues(settings: SettingsRead): SettingsValues {
     monthlyBudget: platform ? settings.monthlyOrganizationBudget : settings.monthlyBudget ?? null,
     monthlyPersonalBudget: platform ? settings.monthlyPersonalBudget : null,
     allowedModelIds: platform ? settings.allowedModelIds : [], personalEnabled: platform ? settings.personalEnabled : false,
+    employeeWhatsAppEnabled: platform ? false : settings.employeeWhatsAppEnabled ?? false,
     retentionDays: settings.retentionDays, keyAction: "keep",
     maxReplyLength: platform ? settings.maxReplyLength ?? null : null,
     maxRepliesPerDay: platform ? settings.maxRepliesPerDay ?? null : null,
