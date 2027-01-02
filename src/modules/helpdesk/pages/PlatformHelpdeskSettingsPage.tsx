@@ -183,6 +183,8 @@ function LimitsEditor({ read, refresh, checking, canManage }: {
       <form id="support-limits" noValidate aria-label={t("settings.title")} className={checking ? "hidden" : "flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3"}
         onSubmit={form.handleSubmit(reviewDraft)}>
         {visible.map(({ title, icon: Icon, fields }) => <Fragment key={title}><Section title={t(`settings.groups.${title}`)} headingIcon={<Icon className="size-4" />}>
+          {title === "videos" && base.videoTools && base.videoTools !== "Ready" &&
+            <div className="px-4 pt-3"><Banner tone="warning">{t(`settings.videoTools.${base.videoTools}`)}</Banner></div>}
           <div className="@container">
             {fields.map(key => <Controller key={key} name={key} control={form.control} render={({ field, fieldState }) => {
               const { min, max } = range(key);
