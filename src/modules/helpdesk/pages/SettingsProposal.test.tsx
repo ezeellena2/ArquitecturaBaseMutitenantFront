@@ -98,7 +98,8 @@ it("al volver a leer tras un conflicto suelta la propuesta, y otro guardado no l
   expect(calls.applied).toEqual([]);
   expect(screen.queryByText("Propuesta del asistente")).toBeNull();
   expect(router.state.location.search).toBe("");
-});
+// Límite de 10 s: escribe, confirma y guarda, y con la máquina cargada pasaba los 5 s.
+}, 10_000);
 
 it("«Volver al Asistente» pregunta antes de salir, y sigue después de guardar", async () => {
   const { user } = open();
@@ -111,7 +112,8 @@ it("«Volver al Asistente» pregunta antes de salir, y sigue después de guardar
   await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
   await waitFor(() => expect(screen.queryByText("Propuesta del asistente")).toBeNull());
   expect(screen.getByRole("link", { name: "Volver al Asistente" })).toHaveAttribute("href", "/plataforma");
-});
+// Límite de 10 s: escribe, confirma y guarda, y con la máquina cargada pasaba los 5 s.
+}, 10_000);
 
 it.each([{ ...proposal, state: "unavailable", unavailableReason: "version", values: [] }, { ...proposal, values: [{ field: "requestsPerHour", value: "veinte" }] }])(
   "no toca la pantalla si la propuesta ya no vale o no se puede mostrar", async shown => {
