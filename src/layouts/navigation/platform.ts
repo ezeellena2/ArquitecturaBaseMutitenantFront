@@ -11,11 +11,11 @@ export const platformRoutes = {
   recoveries: { path: "/plataforma/recuperaciones", platformPermission: "platform.recoveries.manage", labelKey: "navigation.recoveries", icon: KeyIcon },
   moduleCatalog: { path: "/plataforma/modulos", platformPermission: "platform.modules.read", labelKey: "navigation.moduleCatalog", icon: GridIcon },
   moduleRequests: { path: "/plataforma/modulos/pedidos", platformPermission: "platform.modules.read", labelKey: "navigation.moduleRequests", icon: ClipboardIcon },
-  legal: { path: "/plataforma/legales", platformPermission: "platform.legal.manage", labelKey: "navigation.legalDocuments", icon: DocumentIcon },
+  legal: { path: "/plataforma/legales", platformPermission: "platform.legal.manage", labelKey: "navigation.legalDocuments", panelHeading: "navigation.groups.settings", icon: DocumentIcon },
   newLegal: { path: "/plataforma/legales/nueva", platformPermission: "platform.legal.manage" },
-  audit: { path: "/plataforma/auditoria", platformPermission: "platform.audit.read", labelKey: "navigation.audit", icon: ClipboardIcon },
-  settings: { path: "/plataforma/configuracion", platformPermission: "platform.settings.read", labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
-  jobs: { path: "/plataforma/trabajos", platformPermission: "platform.jobs.read", labelKey: "navigation.jobs", icon: ClockIcon },
+  audit: { path: "/plataforma/auditoria", platformPermission: "platform.audit.read", labelKey: "navigation.audit", panelHeading: "navigation.groups.monitoring", icon: ClipboardIcon },
+  settings: { path: "/plataforma/configuracion", platformPermission: "platform.settings.read", labelKey: "navigation.settings", panelHeading: "navigation.groups.settings", panelLabelKey: "navigation.groups.general", icon: SlidersHorizontalIcon },
+  jobs: { path: "/plataforma/trabajos", platformPermission: "platform.jobs.read", labelKey: "navigation.jobs", panelHeading: "navigation.groups.monitoring", icon: ClockIcon },
   stuckWork: { path: "/plataforma/trabajos/trabados", platformPermission: "platform.jobs.read" },
   technicalWork: { path: "/plataforma/trabajos/tecnico", platformPermission: "platform.jobs.read" },
 } as const satisfies Record<string, AppRoute>;
@@ -39,7 +39,7 @@ export const platformNavigation: NavigationConfig = {
   },
   administration: {
     labelKey: "navigation.administration", icon: ShieldCheckIcon,
-    links: [platformRoutes.audit, platformRoutes.jobs, platformRoutes.legal, platformRoutes.settings],
+    links: [platformRoutes.audit, platformRoutes.jobs, platformRoutes.settings, platformRoutes.legal],
   },
 };
 

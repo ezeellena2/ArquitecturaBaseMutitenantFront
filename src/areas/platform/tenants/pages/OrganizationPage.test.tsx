@@ -132,16 +132,16 @@ describe("Ficha de Organización", () => {
     detail({ ...organization, source: "Platform", createdAtUtc: null }); render(); await screen.findByRole("heading", { name: "Grupo Delta" });
     expect(screen.getByText(/por la plataforma/)).toBeVisible(); expect(screen.getByRole("img", { name: "Sin dato" })).toBeVisible();
   });
-  it("Historial usa el cursor opaco y suma action de la segunda tanda con summary técnico vacío, sin total", async () => {
+  it("Historial usa el cursor opaco y muestra action en la segunda página con summary técnico vacío, sin total", async () => {
     const after: (string | null)[] = []; const user = userEvent.setup();
     server.use(http.get("/api/platform/tenants/delta/history", ({ request }) => { const cursor = new URL(request.url).searchParams.get("after"); after.push(cursor); return HttpResponse.json(cursor ? { items: [{ ...history, id: "event-2", action: "Pidió crear la organización", summary: "{}", reason: null }], hasMore: false } : { items: [history], hasMore: true, nextCursor: "opaque/&=" }); }));
-    render(); await user.click(await screen.findByRole("button", { name: "Cargar más" })); expect(await screen.findByText("Pidió crear la organización")).toBeVisible();
-    expect(screen.getByText(history.action)).toBeVisible(); expect(screen.queryByText(history.summary)).not.toBeInTheDocument(); expect(screen.queryByText("{}")).not.toBeInTheDocument(); expect(after).toEqual([null, "opaque/&="]);
+    render(); await user.click(await screen.findByRole("button", { name: "Página siguiente" })); expect(await screen.findByText("Pidió crear la organización")).toBeVisible();
+    expect(screen.queryByText(history.action)).not.toBeInTheDocument(); expect(screen.queryByText(history.summary)).not.toBeInTheDocument(); expect(screen.queryByText("{}")).not.toBeInTheDocument(); expect(after).toEqual([null, "opaque/&="]);
     await user.click(screen.getByRole("button", { name: "Pidió crear la organización" }));
     expect(await within(await screen.findByRole("dialog")).findByText("Martín Sosa")).toBeVisible();
     expect(after).toEqual([null, "opaque/&=", "opaque/&="]);
     expect(screen.queryByText("{}")).not.toBeInTheDocument();
-    await user.keyboard("{Escape}"); expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}"); await waitFor(() => expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled());
   });
   it("Historial vacío y fallo tienen su recuperación local", async () => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/tenants/delta/history", () => HttpResponse.error())); render();

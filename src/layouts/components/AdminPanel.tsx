@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronLeft } from "lucide-react";
-import { Fragment, useState, type Ref } from "react";
+import { Fragment, useId, useState, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { findAdministrationEntry } from "../navigation/administration";
@@ -29,6 +29,7 @@ export function AdminPanel({ panel, open, onClose, currentLink, closeRef }: {
   panel: NavigationPanel | null; open: boolean; onClose: () => void; currentLink?: NavigationLink | null; closeRef?: Ref<HTMLButtonElement>;
 }) {
   const { t } = useTranslation();
+  const headingId = useId();
   const pathname = useLocation().pathname;
   const [toggled, setToggled] = useState<{ pathname: string; sections: Record<string, boolean> }>({ pathname, sections: {} });
   if (!panel || !open) return null;
@@ -40,6 +41,8 @@ export function AdminPanel({ panel, open, onClose, currentLink, closeRef }: {
   const links = panel.links.filter((entry) => !entry.afterModuleGroups);
   const closingLinks = panel.links.filter((entry) => entry.afterModuleGroups);
   const linkGroups = coreSections.length === 0 && moduleSections.length === 0 && closingLinks.length === 0 ? groupPanelLinks(links) : [links];
+  // Administración de Plataforma: grupos con título. Los módulos van en el suyo, al final.
+  const headings = [...new Set(panel.links.flatMap((entry) => entry.panelHeading ?? []))];
   const byHand = toggled.pathname === pathname ? toggled.sections : {};
 
   const renderSection = (section: NavigationSection) => {
@@ -63,7 +66,7 @@ export function AdminPanel({ panel, open, onClose, currentLink, closeRef }: {
   const renderLinkItem = (entry: NavigationLink) => (
     <li key={entry.labelKey} className={panelItemClass}>
       <Link to={entry.path} aria-current={entry === activeLink ? "page" : undefined} className={menuRowClass(entry === activeLink)}>
-        <entry.icon className="size-4.5 shrink-0" />{t(entry.labelKey)}<MenuBadge Badge={entry.Badge} />
+        <entry.icon className="size-4.5 shrink-0" />{t(entry.panelLabelKey ?? entry.labelKey)}<MenuBadge Badge={entry.Badge} />
       </Link>
     </li>
   );
@@ -73,7 +76,16 @@ export function AdminPanel({ panel, open, onClose, currentLink, closeRef }: {
     <button ref={closeRef} type="button" aria-label={t("layout.sidebar.closePanel", { name: t(panel.labelKey) })} onClick={onClose} className={panelEdgeButtonClass}>
       <ChevronLeft className="size-4.5" strokeWidth={1.75} aria-hidden="true" />
     </button>
-    {linkGroups.length > 1 ? (
+    {headings.length > 0 ? <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-2">
+      {[...headings, ...(moduleSections.length > 0 ? ["navigation.modules"] : [])].map((heading) => <section key={heading} aria-labelledby={`${headingId}-${heading}`}
+        className="border-b border-[var(--lado-guia)] py-2 last:border-b-0">
+        <h2 id={`${headingId}-${heading}`} className="px-5.5 pt-1.5 pb-1 text-xs font-semibold text-[var(--t3)]">{t(heading)}</h2>
+        <ul className="flex flex-col">
+          {panel.links.filter((entry) => (entry.panelHeading ?? headings[0]) === heading).map(renderLinkItem)}
+          {heading === "navigation.modules" ? moduleSections.map(renderSection) : null}
+        </ul>
+      </section>)}
+    </div> : linkGroups.length > 1 ? (
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {linkGroups.map((group, groupIndex) => (
           <Fragment key={group[0]?.labelKey ?? groupIndex}>

@@ -24,7 +24,7 @@ import { ChoiceSheet, CheckRow, RadioRow } from "@/shared/ui/app/ChoiceSheet";
 import { SettingsItem } from "@/shared/ui/app/SettingsGroup";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
-import { DataTable } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Page } from "@/shared/ui/Page";
@@ -181,7 +181,7 @@ export function LoadPhonesPage() {
       <FormError message={message} />
       {reviewed
         ? <Section title={t("whatsapp:phones.preview")} headingIcon={<ListChecks className="size-4" />}>
-          <DataTable preferList={narrow} columns={createPhoneImportColumns(t, typed)} rows={reviewed.rows} rowKey={(row) => String(row.row)}
+          <PagedTable preferList={narrow} columns={createPhoneImportColumns(t, typed)} rows={reviewed.rows} rowKey={(row) => String(row.row)}
             mobileRow={(row) => phoneImportPhoneRow(row, typed, t)} />
         </Section>
         : <Section title={t("whatsapp:phones.phones")} headingIcon={<Phone className="size-4" />}>

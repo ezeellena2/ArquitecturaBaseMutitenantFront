@@ -24,6 +24,10 @@ export interface AppRoute {
   labelKey?: string;
   /** En «Más» del teléfono, si el tablero la nombra más corto (M-WA-Menu: «Roles»). */
   phoneLabelKey?: string;
+  /** El título del grupo donde va en el panel («Seguimiento», «Configuración»). Si alguna opción lo tiene, el panel va en grupos. */
+  panelHeading?: string;
+  /** El rótulo dentro de ese grupo, si el título ya dice el resto («General» en «Configuración»). */
+  panelLabelKey?: string;
   /** Fila de cierre del panel, después de los grupos aportados por módulos. */
   afterModuleGroups?: boolean;
   icon?: IconComponent;

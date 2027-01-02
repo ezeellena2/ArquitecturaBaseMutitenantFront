@@ -18,6 +18,9 @@ import { auditOrganizationOptions, fetchSecurityEvents, securityEventsQueryRoot 
 const auditFilterKeys = ["period", "type", "tenantId", "accountId"] as const;
 const eventTypes = ["signins", "organizations", "accounts", "operators", "settings"] as const;
 
+// Un ingreso no lleva motivo ni IP: es de la misma persona que figura en «Sobre».
+const isSignIn = (row: PlatformAuditEventResponse) => row.action === "SignIn" || row.action === "SignInFailed";
+
 export function SecurityAuditPage() {
   const { data: me } = useCurrentUser();
   const access = JSON.stringify([me?.id, me?.activeTenantId, me?.access]);
@@ -27,7 +30,7 @@ export function SecurityAuditPage() {
 function AuditHistory({ access }: { access: string }) {
   const { t } = useTranslation(["platformAudit", "common"]);
   const filters = useFilters(auditFilterKeys);
-  // El listado es por cursor; usePagination aporta sólo la búsqueda en la URL.
+  // El listado es por cursor; usePagination aporta la búsqueda y el tamaño de página en la URL.
   const pagination = usePagination();
   const search = useDebouncedValue(pagination.search ?? "");
   const period = filters.values.period ?? "30";
@@ -35,8 +38,8 @@ function AuditHistory({ access }: { access: string }) {
   const tenantId = filters.values.tenantId;
   const accountId = filters.values.accountId;
   const baseQuery = { period, type, tenantId, accountId, search: search || undefined };
-  const audit = useCursorList([...securityEventsQueryRoot, access, baseQuery],
-    (after) => fetchSecurityEvents({ ...baseQuery, after: after ?? undefined, limit: 25 }),
+  const audit = useCursorList([...securityEventsQueryRoot, access, baseQuery, pagination.pageSize],
+    (after) => fetchSecurityEvents({ ...baseQuery, after: after ?? undefined, limit: pagination.pageSize }),
     { meta: { silent: true, blocksView: true } });
   // Las opciones cruzan los otros filtros y nunca su propio tenantId, cursor o límite.
   const organizationQuery = { period, type, accountId, search: search || undefined };
@@ -75,10 +78,16 @@ function AuditHistory({ access }: { access: string }) {
           </Button>
         </div>}
         <AuditList<PlatformAuditEventResponse> list={audit} scope={scope} heading={t("event")} when={t("columns.when")}
-          icon={<Shield className="size-4" />} title={(row) => row.summary} actor={(row) => row.actor}
+          icon={<Shield className="size-4" />} title={(row) => row.summary}
+          pageSize={pagination.pageSize} onPageSizeChange={pagination.setPageSize}
+          columns={[
+            { id: "target", header: t("columns.target"), type: "text", className: "w-[17%]", value: (row) => row.target },
+            { id: "actor", header: t("columns.actor"), type: "text", className: "w-[15%]", value: (row) => row.actor },
+            { id: "reason", header: t("columns.reason"), type: "text", className: "w-[20%]", value: (row) => isSignIn(row) ? null : row.reason },
+          ]}
           openLabel={(row) => t("openDetails", { summary: row.summary })}
           details={(row) => {
-            if (row.action === "SignIn" || row.action === "SignInFailed") {
+            if (isSignIn(row)) {
               return [{ key: "account", label: t("account"), value: row.target }];
             }
             return [

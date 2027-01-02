@@ -27,6 +27,19 @@ describe("AdminPanel", () => {
     expect(links.at(-1)).toHaveTextContent("Auditoría");
     expect(screen.getByRole("link", { name: "Página pública" }).compareDocumentPosition(links.at(-2)!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+  it("Administración de Plataforma va en grupos con título y rótulos cortos; los módulos, al final", () => {
+    const core = platformNavigation.administration!;
+    const forms = { path: "/plataforma/formularios/configuracion", labelKey: "navigation.settings", panelHeading: "navigation.groups.settings", panelLabelKey: "navigation.groups.forms", icon: Shield };
+    const panel: NavigationPanel = { ...core, links: [...core.links, forms], sections: [
+      { labelKey: "navigation.organizations", icon: Shield, moreGroup: true, links: [{ path: "/modulo-de-prueba", labelKey: "navigation.organizations", icon: Shield }] }] };
+    render(<MemoryRouter initialEntries={["/plataforma/configuracion"]}><AdminPanel panel={panel} open onClose={vi.fn()} /></MemoryRouter>);
+    const options = (name: string) => within(screen.getByRole("region", { name })).getAllByRole("link").map((link) => link.textContent);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Seguimiento", "Configuración", "Módulos"]);
+    expect(options("Seguimiento")).toEqual(["Auditoría", "Trabajos"]);
+    expect(options("Configuración")).toEqual(["General", "Documentos legales", "Formularios"]);
+    expect(options("Módulos")).toEqual(["Organizaciones"]);
+    expect(screen.getByRole("link", { name: "General" })).toHaveAttribute("aria-current", "page");
+  });
   it("el panel Gestión tiene su propio cierre y marca Cuentas al abrir su ficha", async () => {
     const onClose = vi.fn();
     render(<MemoryRouter initialEntries={["/plataforma/cuentas/ana"]}><AdminPanel panel={platformNavigation.management ?? null} open onClose={onClose} /></MemoryRouter>);
@@ -62,7 +75,7 @@ describe("AdminPanel", () => {
     expect(first).not.toHaveClass("before:h-px");
     expect(first.parentElement).toHaveClass("menu-lista");
     for (const item of rest) {
-      expect(item).toHaveClass("px-2.5", "py-2");
+      expect(item).toHaveClass("px-2.5", "py-1");
     }
   });
 
