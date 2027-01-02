@@ -195,6 +195,26 @@ it("una propuesta del Asistente se edita aparte y al cerrarla vuelve el borrador
   expect(screen.queryByDisplayValue("Propuesto")).toBeNull();
 });
 
+it("si el pedido se crea mientras una propuesta tapa el borrador, no vuelve listo para enviarse otra vez", async () => {
+  server.use(http.get("/api/organization/assistant/proposals/" + proposalId, () => HttpResponse.json({
+    id: proposalId, conversationId: "c1", action: "helpdesk.create", version: 2, kind: "action", state: "new", confirmIn: "screen",
+    values: Object.entries({ type: "Problem", title: "Propuesto", description: "Del Asistente", visibility: "Shared", attachments: false })
+      .map(([field, value]) => ({ field, value })),
+  })));
+  const flow = open();
+  await write();
+  let finish!: (response: Response) => void;
+  flow.respond(() => new Promise<Response>(resolve => { finish = resolve; }));
+  await flow.user.click(await button("Enviar"));
+  await waitFor(() => expect(flow.posts).toHaveLength(1));
+  await flow.go(newRequestPath + "?proposal=" + proposalId);
+  await waitFor(async () => expect(await title()).toHaveValue("Propuesto"));
+  await act(async () => { finish(HttpResponse.json({ id: "nuevo", title: "x", status: "Received" }, { status: 202 })); });
+  await flow.go(newRequestPath);
+  await waitFor(async () => expect(await title()).toHaveValue(""));
+  expect(flow.posts).toHaveLength(1);
+});
+
 it("cambiar de organización desde otra pantalla avisa que se descarta", async () => {
   switchAccess.mockClear();
   const flow = open();

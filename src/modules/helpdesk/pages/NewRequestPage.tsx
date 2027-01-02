@@ -103,7 +103,9 @@ function NewRequestEditor({ organization, recording, recordingHost, origin, kept
   return <RequestForm proposal={proposal} recording={recording} recordingHost={recordingHost} {...screen}
     onCancel={() => { if (kept && isDirty) setCanceling(true); else leave(); }}
     onCreated={id => {
-      if (!exit.current?.canAct()) return;
+      // Una propuesta del Asistente tapó el borrador durante el envío. Ya se creó: no puede reaparecer listo para enviarse.
+      if (!exit.current) { kept?.discard(); return; }
+      if (!exit.current.canAct()) return;
       exit.current.allowNextNavigation();
       void navigate(requestPath(id) + back.to.slice(helpdeskPath.length), { replace: true });
       kept?.discard();
