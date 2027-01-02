@@ -9,7 +9,7 @@ import type { MeResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import {
-  saveJiraConnection, testJiraConnection, type JiraSave, type JiraStatus, type JiraTest, type JiraTestResult,
+  saveJiraConnection, serviceAccountEmailCode, testJiraConnection, type JiraSave, type JiraStatus, type JiraTest, type JiraTestResult,
 } from "../api/jiraConnection";
 
 type Body = { test: JiraTest } | { save: JiraSave };
@@ -59,7 +59,8 @@ export function useJiraConnectionOperation(operator: string, tested: (result: Ji
         if (error.retryAfterSeconds !== undefined) Object.assign(safe.problem, { retryAfter: error.retryAfterSeconds });
         throw safe;
       }
-      throw ApiError.client(error.status, "Jira.Unavailable");
+      // Es una regla propia. Viaja solo el código, sin el texto de la respuesta.
+      throw ApiError.client(error.status, error.code === serviceAccountEmailCode ? serviceAccountEmailCode : "Jira.Unavailable");
     }
   }
   const send = useIdempotentMutation((handle: Handle, key) => action.guarded(perform)(handle, key), {

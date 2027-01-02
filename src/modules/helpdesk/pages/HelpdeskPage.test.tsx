@@ -69,6 +69,19 @@ describe("Pedidos de soporte", () => {
     } else expect(screen.queryByRole("button", play)).toBeNull();
   });
 
+  it("distingue los avisos de las capturas al actualizar la ficha abierta", async () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => { warn.mockRestore(); });
+    server.use(
+      http.get(base + "/own-requests", () => page(row)),
+      http.get(base + "/requests/" + id, () => HttpResponse.json({ ...detail, version: 1 })),
+    );
+    render("/" + id);
+    await screen.findByText(detail.description);
+    expect(await screen.findAllByRole("button", { name: "Ver captura 1" })).toHaveLength(1);
+    expect(warn.mock.calls.filter(([message]) => String(message).includes("same key"))).toEqual([]);
+  });
+
   it("abre con teclado, vuelve a la fila y conserva la búsqueda, el estado y el orden sin pedir página", async () => {
     const user = userEvent.setup();
     const reads: URL[] = [];

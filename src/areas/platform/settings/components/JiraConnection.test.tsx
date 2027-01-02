@@ -110,6 +110,39 @@ it.each([390, 1440])("alta sin Soporte a %i px, sin proyecto, reexposición ni e
   } finally { restore(); }
 });
 
+const refused = () => http.post(url + "/test", async ({ request }) => {
+  requests(await request.json());
+  return HttpResponse.json({ code: "Settings.Jira.ServiceAccountEmailRequired", detail: secret, errors: { email: [secret] } }, { status: 400 });
+});
+
+it("explica en el correo que la clave es de una cuenta de servicio y deja corregirlo", async () => {
+  server.use(refused());
+  open();
+  const jira = await prepare();
+  const address = jira.getByLabelText(/Correo de la cuenta técnica/);
+  expect(address).toHaveAccessibleDescription(/termina en @serviceaccount\.atlassian\.com.*Directorio → Cuentas de servicio/);
+  fireEvent.click(await button("Probar conexión"));
+  expect(await jira.findByText(/Esa clave es de una cuenta de servicio/)).toBeVisible();
+  expect(jira.getByLabelText(/Correo de la cuenta técnica/)).toHaveAccessibleDescription(/Esa clave es de una cuenta de servicio/);
+  expect(jira.getByLabelText(/Correo de la cuenta técnica/)).toHaveValue(email);
+  expect(jira.getByLabelText(/Clave de API/)).toHaveValue("");
+  expect(screen.queryByText(secret)).toBeNull();
+  expect(jira.queryByText(/No pudimos/)).toBeNull();
+  fireEvent.change(jira.getByLabelText(/Correo de la cuenta técnica/), { target: { value: "soporte@serviceaccount.atlassian.com" } });
+  expect(jira.queryByText(/Esa clave es de una cuenta de servicio/)).toBeNull();
+});
+
+it("al renovar, lo explica en la clave porque el correo no se edita", async () => {
+  server.use(http.get(url, () => HttpResponse.json(connected)), refused());
+  open();
+  fireEvent.click(await button("Renovar clave"));
+  fill(/Nueva clave de API/, secret);
+  fill(/^Motivo/, reason);
+  fireEvent.click(await button("Probar nueva clave"));
+  expect(await screen.findByText(/Esa clave es de una cuenta de servicio y esta conexión usa otra cuenta/)).toBeVisible();
+  expect(screen.getByLabelText(/^Motivo/)).toHaveValue(reason);
+});
+
 const granted = { conclusive: true, browse: true, create: true, comment: true, transition: true };
 it.each([
   ["los cuatro permitidos", granted, ["Ver pedidos: permitido", "Cambiar el estado: permitido"], /no va a poder|no pudimos comprobar/],
