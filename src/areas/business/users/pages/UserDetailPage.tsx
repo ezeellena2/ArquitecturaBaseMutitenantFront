@@ -160,9 +160,16 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const [companyDialog, setCompanyDialog] = useState<CompanyDialogState | null>(null);
   // FRM-Usuario-Datos: las pestañas que suman los módulos («Datos»). Sin ninguna, la ficha va como siempre, sin la barra. Cada
   // una se monta al abrirla y sigue montada, con lo que tenga escrito; si tiene cambios sin guardar, salir pregunta.
-  const moduleTabs = useModuleUserDetailTabs();
+  const declaredTabs = useModuleUserDetailTabs();
   const [chosenTab, setChosenTab] = useState(accessTab);
   const [openedTabs, setOpenedTabs] = useState<ReadonlySet<string>>(() => new Set());
+  const isMember = member.state === "Active" || member.state === "Inactive";
+  const conditionalTabs = declaredTabs.filter((item) => item.availability);
+  const availableTabs = useQueries({
+    queries: conditionalTabs.map(({ availability }) => ({ ...availability!(memberId), enabled: isMember, meta: { silent: true } })),
+    combine: (results) => results.map(({ data }) => data === true),
+  });
+  const moduleTabs = declaredTabs.filter((item) => !item.availability || openedTabs.has(item.value) || availableTabs[conditionalTabs.indexOf(item)]);
   const [dirtyTabs, setDirtyTabs] = useState<ReadonlySet<string>>(() => new Set());
   const tab = moduleTabs.some((item) => item.value === chosenTab) ? chosenTab : accessTab;
   const inModuleTab = tab !== accessTab;
@@ -192,7 +199,6 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const openRemove = () => { setRemoveVersion(member.version); setConfirmAction("remove"); };
   const isInvitation = member.state === "Invited" || member.state === "Expired";
   const canActOnInvitation = canInvite && isInvitation && Boolean(member.invitationId);
-  const isMember = member.state === "Active" || member.state === "Inactive";
   const pendingDeletion = member.state === "PendingDeletion";
   const editable = canManage && !pendingDeletion;
   // La ficha es la de quien está mirando («Lucía (vos)» en el tablero Usuario): los errores de la última Dueña lo dicen.
@@ -522,7 +528,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   // Lo de cada módulo se carga al abrir su pestaña, con su espera adentro de ella y no en la de la pantalla entera.
   const moduleTabItems = moduleTabs.map((item): PageTab => ({ value: item.value, label: t(item.labelKey), keepMounted: true, className: "flex flex-1 flex-col",
     content: openedTabs.has(item.value) ? <Suspense fallback={<p role="status" className="p-4">{t("common:states.loading")}</p>}>
-      <item.Content memberId={memberId} onDirtyChange={(dirty) => markTabDirty(item.value, dirty)} />
+      <item.Content memberId={memberId} self={self} onDirtyChange={(dirty) => markTabDirty(item.value, dirty)} />
     </Suspense> : null }));
 
   return <>

@@ -1,0 +1,62 @@
+{
+  "title": "Your Assistant on WhatsApp",
+  "summary": "{{organization}} · The phone ending in {{ending}}",
+  "backToAccount": "Back to My account",
+  "abilities": {
+    "title": "What you'll be able to do",
+    "ask": "Ask from that WhatsApp",
+    "askDetail": "With the same permissions you have in {{organization}}.",
+    "changes": "Changes are made in the app",
+    "changesDetail": "On WhatsApp you can look up data and ask how to do something.",
+    "cut": "You can turn it off whenever you want",
+    "cutInAccount": "From My account. Anyone holding that phone unlocked can ask on your behalf.",
+    "cutHere": "From here. Anyone holding that phone unlocked can ask on your behalf."
+  },
+  "notice": "Your queries are processed by an AI provider; do not upload sensitive data.",
+  "noticeScope": "By allowing it, you accept this notice for your whole account, not just for WhatsApp.",
+  "privacy": "Privacy",
+  "allow": "Allow",
+  "allowing": "Allowing…",
+  "notNow": "Not now",
+  "cut": "Turn off",
+  "cutting": "Turning off…",
+  "allowEnding": "Allow the WhatsApp ending in {{ending}}",
+  "cutEnding": "Turn off the WhatsApp ending in {{ending}}",
+  "phone": {
+    "off": "Ask from your WhatsApp",
+    "offDetail": "It isn't allowed. If you allow it, it answers only you, with the permissions you have in {{organization}}.",
+    "offOther": "The WhatsApp ending in {{ending}}",
+    "offOtherDetail": "It isn't allowed. Each phone is allowed separately.",
+    "on": "You can ask from the WhatsApp ending in {{ending}}",
+    "onDetail": "You allowed it on {{date}}. Anyone holding that phone unlocked can ask on your behalf.",
+    "changed": "Allow it again",
+    "changedDetail": "It was allowed for the WhatsApp ending in {{former}}, and now you use the one ending in {{ending}}.",
+    "missing": "Your WhatsApp is missing",
+    "missingDetail": "To allow it, first add it in “How you sign in” and confirm it with a code.",
+    "add": "Add WhatsApp",
+    "personalDetail": "First link that chat from My account, in Personal. Then allow it in Messages.",
+    "openPersonal": "Go to Personal",
+    "openingPersonal": "Opening…",
+    "openPersonalFailed": "We couldn't open Personal. Try again."
+  },
+  "unlinked": "Link this chat first",
+  "unlinkedDetail": "We'll send a code to the number you used to message {{organization}}.",
+  "link": "Link",
+  "done": {
+    "allowed": "Done. You can now ask from your WhatsApp.",
+    "answering": "Done. The answer to what you asked at {{time}} will arrive on WhatsApp.",
+    "cut": "Done, it's off. Your Assistant no longer answers you on that WhatsApp, on any {{organization}} number."
+  },
+  "failed": "We couldn't save it. Try again.",
+  "noticeChanged": "The notice changed while you were reading it. Read it again and tap Allow.",
+  "member": {
+    "on": "Can ask from the phone ending in {{ending}}",
+    "onDetail": "Allowed on {{date}}. If they lost the phone, turn it off here: they're still a member and sign in to the app as always.",
+    "ownDetail": "You allowed it on {{date}}. You can turn it off from My account.",
+    "ownAccount": "Go to My account",
+    "cutAll": "Turn off on all",
+    "off": "Can't ask from their WhatsApp",
+    "offDetail": "Only they can allow it, from their own account.",
+    "done": "Done, it's off. Their Assistant no longer answers them on WhatsApp."
+  }
+}

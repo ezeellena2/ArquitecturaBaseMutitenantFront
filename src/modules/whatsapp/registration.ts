@@ -7,6 +7,7 @@ import { whatsappAgentProposalActions, whatsappAssistantGuard, whatsappAssistant
 import { botRoutes } from "./bot/routes";
 import { broadcastsRoutes } from "./broadcasts/routes";
 import { chatsRoutes } from "./chats/routes";
+import { AccountConsentSection, consentRoutes, consentUserDetailTabs, ownConsentGuard } from "./consent/routes";
 import { contactsRoutes } from "./contacts/routes";
 import { numbersRoutes } from "./numbers/routes";
 import { personalRoutes } from "./personal/routes";
@@ -42,8 +43,8 @@ const PlatformSettingsPart = lazy(() => import("./settings/components/PlatformWh
 // Cada área aporta su parte del namespace `whatsapp` y sus enums: así nadie pisa el archivo de otra. Llegan al pedirlos
 // (KAN-91): el glob sin `eager` deja cada JSON fuera de la carga pública.
 const localeFiles = import.meta.glob<ModuleTexts>(["./locales/*/*.json", "./locales/*/enums/*.json"], { import: "default" });
-const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings", "assistant", "topics"] as const;
-const enumAreas = areas.filter((area) => area !== "settings" && area !== "assistant" && area !== "topics");
+const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings", "assistant", "topics", "consent"] as const;
+const enumAreas = areas.filter((area) => area !== "settings" && area !== "assistant" && area !== "topics" && area !== "consent");
 
 function readLocale(file: string): Promise<ModuleTexts> {
   const load = localeFiles[file];
@@ -78,11 +79,12 @@ export const whatsappRegistration: ModuleRegistration = {
         ? t("notifications:whatsapp.unanswered", { count }) : t("notifications:whatsapp.unansweredGeneric") };
     },
   }],
-  account: { guard: personalGuard, Content: AccountChatsSection },
+  account: [{ guard: personalGuard, Content: AccountChatsSection }, { guard: ownConsentGuard, Content: AccountConsentSection }],
   // El orden es el del menú: el panel WhatsApp (Chats, Contactos y Difusiones) y Administración › WhatsApp (Números, Bot,
   // Equipos, Plantillas y Configuración); en Plataforma, Consultas y su Administración; en el perfil personal, Mensajes.
   routes: [...chatsRoutes, ...contactsRoutes, ...broadcastsRoutes, ...whatsappAssistantRoutes, ...numbersRoutes, ...botRoutes, ...teamsRoutes, ...templatesRoutes,
-    ...settingsRoutes, ...personalRoutes, ...phonesRoutes],
+    ...settingsRoutes, ...personalRoutes, ...consentRoutes, ...phonesRoutes],
+  userDetailTabs: consentUserDetailTabs,
   pageActions: { users: phonesUsersActions },
   platformSettings: [{ placement: "section", guard: platformSettingsGuard, Part: PlatformSettingsPart }],
   businessHome: {
