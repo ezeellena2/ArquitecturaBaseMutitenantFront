@@ -1,3 +1,4 @@
+import { defaultPageSize } from "@/shared/api/pageSizes";
 import type { PagedResultOfPlatformAccountResponse } from "@/shared/api/types";
 import { toSearch } from "@/shared/api/toSearch";
 import { api } from "@/shared/api/httpClient";
@@ -13,7 +14,7 @@ export const accountCountsQueryKey = (query: AccountCountsQuery) => [...accounts
 export const accountQueryKey = (id: string) => [...accountsQueryRoot, "detail", id, effectiveCulture()] as const;
 export const accountHistoryQueryKey = (id: string) => [...accountsQueryRoot, "history", id] as const;
 export function fetchAccountHistory(id: string, after: string | null): Promise<PlatformAuditCursorResponse> {
-  const query = new URLSearchParams({ accountId: id, period: "all", limit: "50" });
+  const query = new URLSearchParams({ accountId: id, period: "all", limit: String(defaultPageSize) });
   if (after) query.set("after", after);
   return api.get(`/api/platform/audit?${query}`);
 }

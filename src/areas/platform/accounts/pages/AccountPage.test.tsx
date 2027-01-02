@@ -177,8 +177,8 @@ describe("Ficha de Cuenta de Plataforma", () => {
     }));
     const user = userEvent.setup(); open(); await user.click(await screen.findByRole("tab", { name: "Historial de seguridad" }));
     expect(await screen.findByText("Ingresó con código por correo")).toBeVisible(); expect(screen.queryByText("SignIn")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Cargar más" })); expect(await screen.findByText("Cambió un método de ingreso")).toBeVisible();
-    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ accountId: data.id, period: "all", limit: "50" });
+    await user.click(screen.getByRole("button", { name: "Página siguiente" })); expect(await screen.findByText("Cambió un método de ingreso")).toBeVisible();
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ accountId: data.id, period: "all", limit: "10" });
     expect(urls[1].searchParams.get("after")).toBe("opaque&cursor");
   });
   it("sin audit.read no consulta historial y propia cuenta es de lectura", async () => {

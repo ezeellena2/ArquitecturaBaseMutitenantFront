@@ -187,6 +187,8 @@
     "range": "{{from}}–{{to}} of {{total}}",
     "single": "{{from}} of {{total}}",
     "page": "Page {{page}} of {{totalPages}}",
+    "rows": "{{from}}–{{to}}",
+    "current": "Page {{page}}",
     "previous": "Previous page",
     "next": "Next page",
     "rowsPerPage": "Rows per page",

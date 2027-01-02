@@ -38,7 +38,7 @@ export function AuditPage() {
 function AuditHistory({ access, organization }: { access: string; organization?: string }) {
   const { t } = useTranslation(["audit", "common"]);
   const filters = useFilters(auditFilterKeys);
-  // Por cursor («Cargar más», sin páginas ni total): de usePagination solo usa la búsqueda en la URL.
+  // Por cursor, sin total: de usePagination usa la búsqueda y el tamaño de página en la URL.
   const pagination = usePagination();
   const search = useDebouncedValue(pagination.search ?? "");
   const period = filters.values.period ?? "30";
@@ -49,9 +49,9 @@ function AuditHistory({ access, organization }: { access: string; organization?:
   const baseQuery = { period, category, actorId, actorKind, channel, search: search || undefined };
   const updateQuery = useQueryUpdate();
 
-  // De a 25, con «Cargar más»; los filtros van en la clave y el cursor, solo en la consulta.
-  const audit = useCursorList([...auditQueryRoot, access, baseQuery],
-    (after) => fetchAudit({ ...baseQuery, after: after ?? undefined, limit: 25 }),
+  // Los filtros y el tamaño van en la clave y el cursor, solo en la consulta.
+  const audit = useCursorList([...auditQueryRoot, access, baseQuery, pagination.pageSize],
+    (after) => fetchAudit({ ...baseQuery, after: after ?? undefined, limit: pagination.pageSize }),
     { meta: { silent: true, blocksView: true } });
   const [actorsOpen, setActorsOpen] = useState(false);
   const actors = useResourceOptions(auditActorOptions(access, { period, category, channel, search: search || undefined }), actorsOpen);
@@ -117,7 +117,12 @@ function AuditHistory({ access, organization }: { access: string; organization?:
         />
         <AuditList<OrganizationAuditEntryResponse> list={audit} scope={JSON.stringify({ ...baseQuery, search: pagination.search })}
           heading={t("audit:movement")} when={t("audit:columns.when")} icon={<FileText className="size-4" />}
-          title={(row) => row.actionText} actor={actorName}
+          title={(row) => row.actionText}
+          pageSize={pagination.pageSize} onPageSizeChange={pagination.setPageSize}
+          columns={[
+            { id: "where", header: t("audit:columns.where"), type: "text", className: "w-[21%]", value: (row) => row.whereText },
+            { id: "actor", header: t("audit:columns.who"), type: "text", className: "w-[19%]", value: actorName },
+          ]}
           openLabel={(row, phone) => phone ? row.actionText : t("audit:openDetails", { action: row.actionText })}
           details={(row, phone) => {
             const email = row.actorKind === "User" ? row.actorEmail : null;

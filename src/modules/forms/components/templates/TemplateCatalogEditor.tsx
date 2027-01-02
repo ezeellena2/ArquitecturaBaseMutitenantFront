@@ -13,7 +13,8 @@ import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
@@ -96,7 +97,7 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
         {narrow && catalogs.length > 1 ? <div className="w-full md:ml-auto md:w-auto"><FilterBar label={t("catalogsOfTemplate")} filters={[]} phoneTools="none" onClear={() => setSort("name")}
           className="border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /></div> : null}
       </div>
-      <DataTable preferList={narrow} rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
+      <PagedTable preferList={narrow} rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
         mobileRow={(catalog) => <ListCard title={catalog.name || t("editCatalog")} to={platformTemplateCatalogPath(templateId, catalog.catalogRef)} state={listState}
           trailing={editable ? rowActions(catalog) : undefined} fields={[
             { label: t("catalogOrigin"), value: format.formatEnum("FormCatalogSource", catalog.source) },

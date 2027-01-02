@@ -5,7 +5,7 @@ import type { PlatformTenantDetailResponse } from "@/shared/api/types";
 import { usePagination } from "@/shared/hooks/usePagination";
 import { repeatedNames } from "@/shared/lib/repeatedNames";
 import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
-import { DataTable } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { EmailText } from "@/shared/ui/format/EmailText";
@@ -19,7 +19,8 @@ import { createOrganizationOwnerColumns, lastSignIn, organizationOwners, ownerBa
 
 export function OrganizationOwnersTab({ organization, refreshing }: { organization: PlatformTenantDetailResponse; refreshing: boolean }) {
   const { t } = useTranslation(["platformTenants", "common"]);
-  const { sort, setSort } = usePagination({ prefix: "duenos." });
+  const pagination = usePagination({ prefix: "duenos." });
+  const { sort, setSort } = pagination;
   const { canPlatform } = usePermissions();
   const read = canPlatform("platform.tenants.read");
   const client = useQueryClient();
@@ -34,7 +35,7 @@ export function OrganizationOwnersTab({ organization, refreshing }: { organizati
   return <Surface className="overflow-hidden" phoneFlush>
     {rows.length > 1 ? <FilterBar label={t("platformTenants:detail.owners")} phoneTools="inline"
       filters={[]} onClear={() => setSort("")} sort={{ columns, value: sort, onChange: setSort }} /> : null}
-    <DataTable columns={columns.filter((column) => column.id === "name" || column.id === "lastSignInAtUtc")}
+    <PagedTable page={pagination} columns={columns.filter((column) => column.id === "name" || column.id === "lastSignInAtUtc")}
       rows={rows} rowKey={(row) => row.id}
       mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={row.state === "Active" ? lastSignIn(row, t) : null} />}
       sort={sort} onSortChange={setSort} emptyTitle={t("platformTenants:detail.ownersEmpty")} />

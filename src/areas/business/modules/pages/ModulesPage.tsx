@@ -10,7 +10,8 @@ import type { OrganizationModuleResponse } from "@/shared/api/types";
 import { useFormat } from "@/shared/format/useFormat";
 import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { GridIcon } from "@/shared/ui/icons";
 import { Page } from "@/shared/ui/Page";
 import { QuickDetail } from "@/shared/ui/QuickDetail";
@@ -77,7 +78,7 @@ function ModuleList({ organization, scope, manage, hasEmail }: { organization: s
   return <>
     <Page title={t("title")} cover={{ leading: <GridIcon className="size-5" /> }} summary={summary} phoneBody="flush">
       <Surface className="overflow-hidden" phoneFlush>
-        <DataTable columns={columns} rows={rows} rowKey={(row) => row.key} openRowKey={selected?.id}
+        <PagedTable columns={columns} rows={rows} rowKey={(row) => row.key} openRowKey={selected?.id}
           mobileRow={(row) => <CompactPhoneRow identity={identity(row)} trailing={rowActions(row)} summary={<ModuleSummary row={row} manage={manage} />} />}
           isLoading={modules.isPending} isFetching={modules.isFetching} failure={modules.error}
           error={modules.isError ? t("loadError") : undefined} onRetry={() => void modules.refetch()}

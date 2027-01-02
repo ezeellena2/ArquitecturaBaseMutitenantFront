@@ -11,7 +11,7 @@ import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -19,7 +19,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
 import { DateText } from "@/shared/ui/format/DateText";
-import { LoadMore } from "@/shared/ui/LoadMore";
+import { CursorTable } from "@/shared/ui/CursorTable";
 import { Section } from "@/shared/ui/Section";
 import { Spinner } from "@/shared/ui/Spinner";
 import type { ApiSchemas } from "@/shared/api/types";
@@ -56,15 +56,13 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
     </Section>
     {/* Sin ninguna publicación el historial estaría vacío y repetiría «Todavía no se publicó.» de arriba. */}
     {lastPublishedAt ? <Section title={t("formsLibrary:version")}>
-      <DataTable preferList={narrow} columns={columns} rows={history.items} rowKey={(item) => String(item.number)}
+      <CursorTable<ApiSchemas["FormTemplateVersionResponse"]> bare list={history} preferList={narrow} columns={columns} rowKey={(item) => String(item.number)}
         mobileRow={(row) => <ListCard title={t("formsLibrary:versionNumber", { number: format.formatInteger(row.number) })} fields={[
           { label: t("formsLibrary:publicationDate"), value: <DateText value={row.publishedAtUtc} kind="dateTime" /> },
           { label: t("formsLibrary:operator"), value: row.publishedBy },
           { label: t("formsLibrary:reason"), value: row.reason },
         ]} />}
-        isLoading={history.isPending} isFetching={history.isFetching} emptyTitle={t("formsLibrary:noPublication")}
-        error={history.error ? apiErrorMessage(history.error, t) : undefined} failure={history.error} onRetry={() => void history.refetch()} />
-      <LoadMore hasMore={history.hasNextPage} isLoading={history.isFetchingNextPage} onLoadMore={() => void history.fetchNextPage()} />
+        emptyTitle={t("formsLibrary:noPublication")} />
     </Section> : null}
   </div>;
 }
