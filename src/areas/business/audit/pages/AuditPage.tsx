@@ -15,17 +15,18 @@ import { FileText } from "lucide-react";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { activeOrganization } from "@/tenancy/access";
 import type { OrganizationAuditEntryResponse } from "@/shared/api/types";
-import { auditActorKinds, auditQueryRoot, fetchAudit, auditActorOptions } from "../api/audit";
+import { auditActorKinds, auditChannels, auditQueryRoot, fetchAudit, auditActorOptions } from "../api/audit";
 
 function actorLabel(kind: string, text: string, displayName?: string | null) {
   return kind === "Integration" || kind === "PlatformOperator" ? text : displayName ?? text;
 }
 
+/** Quién y, si no fue desde la pantalla, por dónde: «Ana Gómez, por WhatsApp». */
 function actorName(row: OrganizationAuditEntryResponse) {
-  return actorLabel(row.actorKind, row.actorText, row.actorDisplayName);
+  return [actorLabel(row.actorKind, row.actorText, row.actorDisplayName), row.channelText].filter(Boolean).join(", ");
 }
 
-const auditFilterKeys = ["period", "category", "actorId", "actorKind"] as const;
+const auditFilterKeys = ["period", "category", "actorId", "actorKind", "channel"] as const;
 
 
 export function AuditPage() {
@@ -44,7 +45,8 @@ function AuditHistory({ access, organization }: { access: string; organization?:
   const category = filters.values.category;
   const actorId = filters.values.actorId;
   const actorKind = auditActorKinds.find((kind) => kind === filters.values.actorKind);
-  const baseQuery = { period, category, actorId, actorKind, search: search || undefined };
+  const channel = auditChannels.find((value) => value === filters.values.channel);
+  const baseQuery = { period, category, actorId, actorKind, channel, search: search || undefined };
   const updateQuery = useQueryUpdate();
 
   // De a 25, con «Cargar más»; los filtros van en la clave y el cursor, solo en la consulta.
@@ -52,11 +54,11 @@ function AuditHistory({ access, organization }: { access: string; organization?:
     (after) => fetchAudit({ ...baseQuery, after: after ?? undefined, limit: 25 }),
     { meta: { silent: true, blocksView: true } });
   const [actorsOpen, setActorsOpen] = useState(false);
-  const actors = useResourceOptions(auditActorOptions(access, { period, category, search: search || undefined }), actorsOpen);
+  const actors = useResourceOptions(auditActorOptions(access, { period, category, channel, search: search || undefined }), actorsOpen);
   const selectedActor = actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorKind ?? actorId));
   const periodValue = period;
   // Como el tablero: cualquier filtro distinto de «Últimos 30 días» sin búsqueda ni tema ni persona cuenta.
-  const filtered = Boolean(category || actorId || actorKind || pagination.search || filters.values.period && period !== "30");
+  const filtered = Boolean(category || actorId || actorKind || channel || pagination.search || filters.values.period && period !== "30");
   return <>
     {/* Tablero M-Auditoria-Org y lienzo v99: en el teléfono, debajo del título va el camino («Administración»), como en
         toda pantalla interna; el período elegido se ve en el filtro. */}
@@ -102,6 +104,12 @@ function AuditHistory({ access, organization }: { access: string; organization?:
                 const value = actor.actorId ?? auditActorKinds.find((kind) => kind === actor.actorKind);
                 return value ? [{ value, label: actorLabel(actor.actorKind, actor.actorText, actor.displayName) }] : [];
               })],
+            },
+            {
+              key: "channel", label: t("audit:filters.channel"), menuLabel: t("audit:filters.channelMenu"),
+              value: channel ?? "", active: channel !== undefined,
+              onChange: (value) => filters.setFilter("channel", value === "all" ? undefined : value),
+              options: [{ value: "all", label: t("audit:filters.allChannels") }, ...auditChannels.map((value) => ({ value, label: t(`audit:channels.${value}`) }))],
             },
           ]}
           clearLabel={t("common:actions.clear")}

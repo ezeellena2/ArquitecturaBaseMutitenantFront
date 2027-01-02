@@ -56544,6 +56544,7 @@ export interface paths {
                     ActorId?: string;
                     ActorKind?: string;
                     Search?: string;
+                    Channel?: string;
                 };
                 header?: never;
                 path?: never;
@@ -56649,6 +56650,7 @@ export interface paths {
                     ActorId?: string;
                     ActorKind?: string;
                     Search?: string;
+                    Channel?: string;
                 };
                 header?: never;
                 path?: never;
@@ -56750,6 +56752,7 @@ export interface paths {
                     Period?: string;
                     Category?: "users" | "roles" | "companies" | "settings" | "organization";
                     AuditSearch?: string;
+                    Channel?: string;
                 };
                 header?: never;
                 path?: never;
@@ -64810,6 +64813,8 @@ export interface components {
             /** @description Filas organization o personal Platform con presupuesto mensual positivo aplicable: costo confirmado o estimado registrado del mismo ámbito/financiador/mes dividido por snapshot histórico reflejado en monthlyBudget, sin reservas ni Settings actuales. PlatformKey usa tope Plataforma; OwnKey su tope propio, sin sumar topes. Fracción sin recorte; NearLimit desde 80%, LimitReached desde 1. Presupuesto cero/null y fila operator null. */
             budgetProgress: null | components["schemas"]["AssistantBudgetProgressResponse"];
         };
+        /** @enum {null|string} */
+        AuditChannel: "WhatsApp" | "Mcp" | null;
         BrandAdjustmentResponse: {
             piece: string;
             reason: string;
@@ -69466,6 +69471,8 @@ export interface components {
             actorDisplayName?: null | string;
             changes: components["schemas"]["OrganizationAuditChangeResponse"][];
             actorEmail?: null | components["schemas"]["Email"];
+            channel?: null | components["schemas"]["AuditChannel"];
+            channelText?: null | string;
         };
         /** @description Los colores que eligió la organización, cada uno en `#RRGGBB`. `null` es «Automático»: lo calcula la regla. */
         OrganizationBrandColorsResponse: {

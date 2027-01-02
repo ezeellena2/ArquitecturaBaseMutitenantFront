@@ -49,6 +49,7 @@ import { SettingsItem, settingsLineClass } from "@/shared/ui/app/SettingsGroup";
 import { DateText } from "@/shared/ui/format/DateText";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { activeOrganization, homeOf } from "@/tenancy/access";
+import { UserStatusProposal } from "../components/AccessProposals";
 import { fetchUser, removeUser, resendUserInvitation, revokeUserInvitation, updateUser, userQueryKey, usersQueryRoot } from "../api/users";
 import { removalConfirmation, userContact, userContactText, userInvitationChannel, userStateTones } from "../columns";
 import { useFormat } from "@/shared/format/useFormat";
@@ -580,6 +581,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
       pending={confirmation?.pending ?? false} pendingLabel={confirmation?.pendingLabel}
       onConfirm={() => confirmation?.run()} />
     {canActOnInvitation ? <ResendInvitationDialog resend={confirmResend} name={displayName} person={invitationPerson(member.displayName)} channel={channel} pending={resend.isPending} /> : null}
+    {canManage && isMember ? <UserStatusProposal member={member} organization={organizationName} blocked={edit.isBlocked} /> : null}
     {edit.leaveDialog}
   </>;
 }

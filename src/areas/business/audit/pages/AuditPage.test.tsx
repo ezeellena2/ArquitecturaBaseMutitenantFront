@@ -34,6 +34,39 @@ describe("AuditPage", () => {
     },
   );
 
+  it("dice por dónde llegó un cambio, lo filtra y lo conserva en el enlace", async () => {
+    const user = userEvent.setup();
+    const asked: (string | null)[] = [];
+    const row = { occurredAtUtc: "2026-10-02T12:00:00Z", actorKind: "User", actorText: "Persona", actorId: "ana",
+      actorDisplayName: "Ana Gómez", actorEmail: "ana@example.com", whereText: "Grupo Delta", changes: [] };
+    server.use(
+      http.get("/api/organization/audit", ({ request }) => {
+        const channel = new URL(request.url).searchParams.get("channel");
+        asked.push(channel);
+        const phone = { ...row, id: "phone", actionText: "Invitó a Bruno", channel: "WhatsApp", channelText: "por WhatsApp" };
+        return HttpResponse.json({ items: channel ? [phone] : [phone, { ...row, id: "app", actionText: "Invitó a Carla" }], hasMore: false });
+      }),
+      http.get("/api/organization/audit/actors/paged", () => HttpResponse.json(pagedOptions([]))),
+    );
+    const { router } = renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
+    await screen.findByText("Invitó a Carla");
+    expect(screen.getByText("Ana Gómez, por WhatsApp")).toBeVisible();
+    // Lo hecho en la pantalla no lleva canal.
+    expect(screen.getByText("Ana Gómez")).toBeVisible();
+
+    // Es el cuarto filtro: va adentro de «Filtros».
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    await user.click(await screen.findByRole("button", { name: /^Por dónde/ }));
+    expect(await screen.findByRole("option", { name: "MCP" })).toBeVisible();
+    await user.click(screen.getByRole("option", { name: "WhatsApp" }));
+    await waitFor(() => expect(screen.queryByText("Invitó a Carla")).not.toBeInTheDocument());
+    expect(asked.at(-1)).toBe("WhatsApp");
+    expect(router.state.location.search).toContain("channel=WhatsApp");
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByText("Invitó a Bruno"));
+    expect(within(await screen.findByRole("dialog")).getByText("Ana Gómez, por WhatsApp · ana@example.com")).toBeVisible();
+  });
+
   it("D12 al cambiar de organización no conserva el detalle, las filas ni los actores de la anterior", async () => {
     const user = userEvent.setup();
     let first = true;

@@ -143,6 +143,8 @@
     "addCompanyConfirm": "Agregar",
     "companyRequired": "Elegí una empresa.",
     "confirm": {
+      "enableTitle": "¿Reactivar a {{name}}?",
+      "enabling": "Reactivando…",
       "disableTitle": "¿Dar de baja a {{name}}?",
       "disableDescription": "Deja de entrar a {{organization}} y a sus empresas. Su cuenta y su perfil personal siguen funcionando.",
       "disableConfirm": "Dar de baja y guardar",
@@ -170,6 +172,7 @@
       "companyRemoved": "Quitamos a {{name}} de {{company}}."
     },
     "proposal": {
+      "resendClosed": "Esa invitación ya no se puede reenviar.",
       "changedSince": "{{name}} cambió desde la propuesta.",
       "inOrganization": "la organización"
     }
