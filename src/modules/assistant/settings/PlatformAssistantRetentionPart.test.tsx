@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import type { MeResponse } from "@/shared/api/types";
 import { changeCulture, configureI18n } from "@/shared/i18n";
@@ -14,6 +14,11 @@ import { mountSettings, platformSettings, settingsHandlers } from "./settingsTes
 const operator: MeResponse = { ...platformOperator, moduleCapabilities: [{ key: "assistant", available: true, canConfigure: true, canReadUsage: false }] };
 let sent: unknown[] = [];
 let sentKeys: Array<string | null> = [];
+// La página y las partes de los módulos se cargan aparte: que no lo pague la primera prueba.
+beforeAll(async () => {
+  await Promise.all([import("@/areas/platform/settings/pages/PlatformSettingsPage"), import("./PlatformAssistantRetentionPart"),
+    import("@/modules/whatsapp/settings/components/PlatformWhatsAppSettingsPart")]);
+});
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures); await changeCulture("es-AR");
   sent = []; sentKeys = []; settingsHandlers();
@@ -34,7 +39,10 @@ describe("Configuración de Plataforma: las conversaciones del Inicio", { timeou
       ? HttpResponse.json({ version: 21 })
       : HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 })));
     const { user } = mountSettings(operator, "/plataforma/configuracion");
-    const chats = await screen.findByRole("textbox", { name: "Guardar los mensajes de los chats" });
+    // Primero la página y después el campo, por su etiqueta: buscarlo por rol recorre toda la pantalla en cada intento y, con
+    // la máquina cargada, gasta la espera que necesita la carga.
+    await screen.findByText("Registro y altas");
+    const chats = await screen.findByLabelText("Guardar los mensajes de los chats");
     await waitFor(() => expect(field()).toHaveValue("30"));
     fireEvent.change(field(), { target: { value: "12" } }); fireEvent.blur(field());
     fireEvent.change(chats, { target: { value: "120" } }); fireEvent.blur(chats);
