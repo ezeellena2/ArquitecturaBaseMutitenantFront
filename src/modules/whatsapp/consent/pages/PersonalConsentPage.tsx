@@ -21,10 +21,12 @@ import { personalConsentQuery, personalConsentRoot, updatePersonalConsent } from
 import { AllowedPhoneRow } from "../components/AllowedPhoneRow";
 import { ConsentRequest } from "../components/ConsentRequest";
 import { ConsentRow } from "../components/ConsentRow";
-import { consentErrorMessage, isNoticeChanged } from "../errors";
+import { consentErrorMessage } from "../errors";
+import { noticeVersion } from "../notice";
 import { outcomeMessage, type ConsentOutcome } from "../outcome";
 import { chatParam } from "../paths";
 import { useConsentUpdate } from "../useConsentUpdate";
+import { useDecisionFocus } from "../useDecisionFocus";
 
 const messages = "/mensajes";
 
@@ -44,6 +46,7 @@ function PersonalConsent({ linkId }: { linkId: string }) {
   const update = useConsentUpdate(query.queryKey, (request: { allowed: boolean; noticeVersion?: string | null }) => updatePersonalConsent(linkId, request));
   const [outcome, setOutcome] = useState<ConsentOutcome | null>(null);
   const [linking, setLinking] = useState<{ trigger: HTMLElement } | null>(null);
+  const { box, nextRef, moveFocus } = useDecisionFocus();
   const title = t("consent.title");
   const back = { to: messages, label: t("personal.back") };
   const { data } = consent;
@@ -63,29 +66,28 @@ function PersonalConsent({ linkId }: { linkId: string }) {
       setOutcome(decided);
       // El permiso es del teléfono: vale para sus otros chats con la misma organización.
       void client.invalidateQueries({ queryKey: personalConsentRoot, predicate: ({ queryKey }) => queryKey.at(-1) !== linkId });
-    });
+    }, moveFocus);
   }
-  if (data.enabled && data.linked && !allowedAtUtc && !outcome) return <Page {...frame}>
-    <ConsentRequest organization={organization} cutIn="here" notNow={messages} error={update.error} pending={update.pending !== undefined}
-      blocked={isNoticeChanged(update.error) && consent.isFetching}
-      onAllow={() => decide({ allowed: true, noticeVersion: data.noticeVersion }, { kind: "allowed", pendingAtUtc: data.pendingQuestionAtUtc ?? null })} />
-  </Page>;
-
   const failure = consentErrorMessage(update.error, t);
   const done = failure ? "" : outcomeMessage(outcome, organization, t, format);
   return <Page {...frame}>
-    <div className="max-md:m-3">
-      <Section title={title} headingIcon={<Sparkles className="size-4" />} meta={organization}>
-        {allowedAtUtc ? <AllowedPhoneRow ending={ending ?? ""} allowedAtUtc={allowedAtUtc} pending={update.pending !== undefined} disabled={false}
-          onCut={() => decide({ allowed: false }, { kind: "cut" })} />
-          : data.linked ? <ConsentRow title={t("consent.phone.off")} detail={t("consent.phone.offDetail", { organization })}>
-            {data.enabled ? <Button type="button" variant="outline" size="sm" onClick={() => setOutcome(null)}>{t("consent.allow")}</Button> : null}
-          </ConsentRow>
-          : <ConsentRow title={t("consent.unlinked")} detail={t("consent.unlinkedDetail", { organization })}>
-            <Button type="button" variant="outline" size="sm" onClick={(event) => setLinking({ trigger: event.currentTarget })}>{t("consent.link")}</Button>
-          </ConsentRow>}
-        {failure || done ? <div className="border-t border-[var(--borde)] p-3"><Banner tone={failure ? "danger" : "success"}>{failure || done}</Banner></div> : null}
-      </Section>
+    <div ref={box} tabIndex={-1} role="group" aria-label={title} className="rounded-2xl">
+      {data.enabled && data.linked && !allowedAtUtc && !outcome ? <ConsentRequest organization={organization} cutIn="here" notNow={messages} error={update.error} pending={update.pending !== undefined}
+        currentNotice={data.noticeVersion}
+        onAllow={() => decide({ allowed: true, noticeVersion }, { kind: "allowed", pendingAtUtc: data.pendingQuestionAtUtc ?? null })} />
+      : <div className="max-md:m-3">
+        <Section title={title} headingIcon={<Sparkles className="size-4" />} meta={organization}>
+          {allowedAtUtc ? <AllowedPhoneRow ending={ending ?? ""} allowedAtUtc={allowedAtUtc} offered={data.enabled} pending={update.pending !== undefined} disabled={false}
+            onCut={() => decide({ allowed: false }, { kind: "cut" })} />
+            : data.linked ? <ConsentRow title={t("consent.phone.off")} detail={t("consent.phone.offDetail", { organization })}>
+              {data.enabled ? <Button ref={nextRef} type="button" variant="outline" size="sm" onClick={() => { setOutcome(null); moveFocus(); }}>{t("consent.allow")}</Button> : null}
+            </ConsentRow>
+            : <ConsentRow title={t("consent.unlinked")} detail={t("consent.unlinkedDetail", { organization })}>
+              <Button type="button" variant="outline" size="sm" onClick={(event) => setLinking({ trigger: event.currentTarget })}>{t("consent.link")}</Button>
+            </ConsentRow>}
+          {failure || done ? <div className="border-t border-[var(--borde)] p-3"><Banner tone={failure ? "danger" : "success"}>{failure || done}</Banner></div> : null}
+        </Section>
+      </div>}
     </div>
     {linking ? <LinkChatDialog linkId={linkId} organization={organization} returnFocusTo={linking.trigger} onClose={() => setLinking(null)} /> : null}
   </Page>;

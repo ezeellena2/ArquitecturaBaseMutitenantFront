@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -5,6 +7,7 @@ import { axe } from "vitest-axe";
 import type { MeResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { rereadAll } from "@/test/utils/rereadAll";
 import assistantEn from "../../assistant/locales/en/assistant.json";
 import assistantEs from "../../assistant/locales/es/assistant.json";
 import en from "../locales/en/consent.json";
@@ -12,19 +15,22 @@ import es from "../locales/es/consent.json";
 import { mountWhatsApp, whatsappOwner, whatsappPerson } from "../test/support";
 import { ownConsentQuery, type OwnConsent, type OwnConsentPhone, type PersonalConsent } from "./api";
 import { choosePhone } from "./choosePhone";
+import { noticeVersion } from "./notice";
 
 beforeAll(async () => {
   await Promise.all([import("./pages/OrganizationConsentPage"), import("./pages/PersonalConsentPage"), import("./components/AccountConsentSection"),
     import("./components/MemberConsentTab"), import("@/areas/personal/account/pages/AccountPage"), import("@/areas/business/users/pages/UserDetailPage"), import("@/areas/public/errors/pages/OtherAccessPage")]);
 });
 
+const noticeSource = path.resolve(import.meta.dirname,
+  "../../../../../ArquitecturaBaseMutitenant/src/ArquitecturaBaseMultitenant.Infrastructure/Modules/Assistant/Persistence/Readers/AssistantNoticeReader.cs");
 const ownPath = "/api/me/whatsapp/assistant";
 const employee: MeResponse = { ...whatsappOwner, features: ["whatsapp", "assistant"],
   effectivePermissions: { ...whatsappOwner.effectivePermissions, organization: [...whatsappOwner.effectivePermissions.organization, "assistant.use"] } };
 const organization = employee.organizations.find(({ id }) => id === employee.activeTenantId)!.name;
 const first: OwnConsentPhone = { id: "11111111-1111-4111-8111-111111111111", ending: "6203" };
 const second: OwnConsentPhone = { id: "22222222-2222-4222-8222-222222222222", ending: "8812" };
-const offered = (...phones: OwnConsentPhone[]): OwnConsent => ({ enabled: true, phones, noticeVersion: "v1" });
+const offered = (...phones: OwnConsentPhone[]): OwnConsent => ({ enabled: true, phones, noticeVersion });
 const allowedAtUtc = "2026-12-26T15:00:00Z";
 
 /** El servidor de la persona: guarda lo que se decide y cuenta los pedidos. */
@@ -60,7 +66,7 @@ describe("permitirlo desde Empresa", () => {
     await user.click(allow);
     expect(await screen.findByText("Listo. Ya podés preguntar desde tu WhatsApp.")).toBeVisible();
     expect(await box()).toHaveTextContent("Lo permitiste el 26/12/2026.");
-    expect(api.writes).toEqual([{ phoneId: first.id, allowed: true, noticeVersion: "v1" }]);
+    expect(api.writes).toEqual([{ phoneId: first.id, allowed: true, noticeVersion }]);
     expect(router.state.location.pathname).toBe("/cuenta");
     await waitFor(() => expect(router.state.location.state).toBeNull());
   });
@@ -88,23 +94,45 @@ describe("permitirlo desde Empresa", () => {
     expect(writes).toBe(1);
   });
 
-  it("si el aviso cambió mientras lo leía, no lo da por aceptado: lo relee y manda la versión nueva recién al tocar otra vez", async () => {
+  it("si el servidor pide otro aviso que el de esta pantalla, no deja permitirlo y pide recargar", async () => {
+    const api = ownServer({ ...offered(first), noticeVersion: "otra" });
+    const { container, user } = mountWhatsApp(employee, "/org/asistente/whatsapp");
+    expect(await screen.findByText("El aviso cambió. Recargá la página y leelo antes de permitirlo.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Recargar" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Permitir" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Permitir" }));
+    expect(api.writes).toEqual([]);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("si el aviso cambia mientras lo lee, manda la versión que leyó y no lo da por aceptado", async () => {
     const api = ownServer(offered(first));
     const sent: unknown[] = [];
     server.use(http.put(ownPath, async ({ request }) => {
-      const body = await request.json() as { noticeVersion: string };
-      sent.push(body.noticeVersion);
-      if (body.noticeVersion === "v2") return HttpResponse.json(offered({ ...first, allowedAtUtc }));
-      api.state = { ...api.state, noticeVersion: "v2" };
+      sent.push((await request.json() as { noticeVersion: string }).noticeVersion);
+      api.state = { ...api.state, noticeVersion: "otra" };
       return HttpResponse.json({ code: "Assistant.Notice.AcceptanceRequired", detail: "Leé el aviso.", errors: { noticeVersion: ["Leé el aviso."] } }, { status: 400 });
     }));
     const { user } = mountWhatsApp(employee, "/org/asistente/whatsapp");
     await user.click(await screen.findByRole("button", { name: "Permitir" }));
-    expect(await screen.findByText("El aviso cambió mientras lo leías. Leelo de nuevo y tocá Permitir.")).toBeVisible();
-    expect(sent).toEqual(["v1"]);
-    await waitFor(() => expect(screen.getByRole("button", { name: "Permitir" })).toBeEnabled());
-    await user.click(screen.getByRole("button", { name: "Permitir" }));
-    await waitFor(() => expect(sent).toEqual(["v1", "v2"]));
+    expect(await screen.findByText("El aviso cambió. Recargá la página y leelo antes de permitirlo.")).toBeVisible();
+    await waitFor(() => expect(api.reads).toBe(2));
+    expect(screen.getByRole("button", { name: "Permitir" })).toBeDisabled();
+    expect(sent).toEqual([noticeVersion]);
+  });
+
+  it("una lectura nueva no cambia el teléfono que se está por permitir; si ya quedó permitido, lleva a Mi cuenta", async () => {
+    const api = ownServer(offered(first, second));
+    const { client, router } = mountWhatsApp(employee, "/org/asistente/whatsapp");
+    expect(await screen.findByText(`${organization} · El teléfono terminado en 6203`)).toBeVisible();
+    api.state = offered(first, { ...second, pendingQuestionAtUtc: "2026-12-26T13:41:00Z" });
+    await rereadAll(client);
+    expect(api.reads).toBe(2);
+    expect(screen.getByText(`${organization} · El teléfono terminado en 6203`)).toBeVisible();
+    api.state = offered({ ...first, allowedAtUtc }, second);
+    await rereadAll(client);
+    expect(await box()).toHaveTextContent("Podés preguntar desde el WhatsApp terminado en 6203");
+    expect(router.state.location.pathname).toBe("/cuenta");
   });
 
   it("si no se pudo guardar lo dice ahí y deja probar de nuevo; si se apagó mientras tanto, la pantalla deja de existir", async () => {
@@ -173,6 +201,45 @@ describe("la caja de Mi cuenta", () => {
     expect(api.writes).toEqual([{ phoneId: second.id, allowed: false }]);
     expect(await box()).toHaveTextContent("El WhatsApp terminado en 8812No está permitido. Cada teléfono se permite por separado.");
     expect(screen.getByRole("button", { name: "Cortar el WhatsApp terminado en 6203" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "Permitir el WhatsApp terminado en 8812" })).toHaveFocus();
+  });
+
+  it.each<[string, MeResponse]>([
+    ["con la función apagada", employee],
+    ["sin permiso para usar el Asistente", { ...employee, effectivePermissions: whatsappOwner.effectivePermissions }],
+    ["sin el módulo Asistente", { ...employee, features: ["whatsapp"] }],
+  ])("%s, lo ya permitido se puede cortar y nada más", async (_case, me) => {
+    const api = ownServer({ enabled: false, phones: [{ ...first, allowedAtUtc }, second] });
+    const { container, user } = mountWhatsApp(me, "/cuenta");
+    expect(await box()).toHaveTextContent("Lo permitiste el 26/12/2026. Ahora no está habilitado y no te contesta.");
+    expect(screen.queryByText(/8812/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Permitir/ })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(screen.getByRole("button", { name: "Cortar el WhatsApp terminado en 6203" }));
+    expect(await screen.findByText(/^Listo, lo cortaste\./)).toBeVisible();
+    expect(api.writes).toEqual([{ phoneId: first.id, allowed: false }]);
+    expect(screen.queryByRole("button", { name: /^(Cortar|Permitir)/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Tu Asistente por WhatsApp" })).toHaveFocus();
+  });
+
+  it("si no se pudo leer lo dice y deja reintentar sin perder el foco; un 404 no muestra nada", async () => {
+    ownServer(offered({ ...first, allowedAtUtc }));
+    let reads = 0;
+    server.use(http.get(ownPath, () => { reads += 1; return HttpResponse.json({ code: "General.UnexpectedError" }, { status: 500 }); }, { once: true }));
+    const { user, unmount } = mountWhatsApp(employee, "/cuenta");
+    const region = await box();
+    expect(within(region).getByRole("alert")).toHaveTextContent("Algo salió mal. Probá de nuevo en un rato.");
+    expect(reads).toBe(1);
+    await user.click(within(region).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByRole("button", { name: "Cortar el WhatsApp terminado en 6203" })).toBeEnabled();
+    expect(screen.getByRole("group", { name: "Tu Asistente por WhatsApp" })).toHaveFocus();
+    unmount();
+    let missing = 0;
+    server.use(http.get(ownPath, () => { missing += 1; return HttpResponse.json({ code: "General.NotFound" }, { status: 404 }); }));
+    mountWhatsApp(employee, "/cuenta");
+    await screen.findByRole("region", { name: "Cómo entrás" });
+    await waitFor(() => expect(missing).toBe(1));
+    expect(screen.queryByText("Tu Asistente por WhatsApp")).not.toBeInTheDocument();
   });
 
   it("si cambió de teléfono dice para cuál era", async () => {
@@ -213,12 +280,12 @@ describe("qué teléfono se permite", () => {
 
 describe("desde Personal", () => {
   const chat = "33333333-3333-4333-8333-333333333333";
-  const path = `/api/me/whatsapp/conversations/${chat}/assistant`;
+  const personalPath = `/api/me/whatsapp/conversations/${chat}/assistant`;
   const route = `/mensajes/asistente?chat=${chat}`;
-  const base: PersonalConsent = { enabled: true, organizationName: "Grupo Delta", linked: true, ending: "6203", noticeVersion: "v1" };
+  const base: PersonalConsent = { enabled: true, organizationName: "Grupo Delta", linked: true, ending: "6203", noticeVersion };
   function personalServer(initial: PersonalConsent) {
     const api = { state: initial, writes: [] as unknown[] };
-    server.use(http.get(path, () => HttpResponse.json(api.state)), http.put(path, async ({ request }) => {
+    server.use(http.get(personalPath, () => HttpResponse.json(api.state)), http.put(personalPath, async ({ request }) => {
       const body = await request.json() as { allowed: boolean };
       api.writes.push(body);
       api.state = { ...api.state, allowedAtUtc: body.allowed ? allowedAtUtc : null, pendingQuestionAtUtc: null };
@@ -236,16 +303,18 @@ describe("desde Personal", () => {
     expect(await axe(container)).toHaveNoViolations();
     await user.click(allow);
     expect(await screen.findByText("Listo. Lo que preguntaste a las 10:41 te llega por WhatsApp.")).toBeVisible();
+    expect(screen.getByRole("group", { name: "Tu Asistente por WhatsApp" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Cortar el WhatsApp terminado en 6203" }));
     expect(await screen.findByText(/^Listo, lo cortaste\./)).toBeVisible();
-    expect(api.writes).toEqual([{ allowed: true, noticeVersion: "v1" }, { allowed: false }]);
+    expect(api.writes).toEqual([{ allowed: true, noticeVersion }, { allowed: false }]);
+    expect(screen.getByRole("button", { name: "Permitir" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Permitir" }));
     expect(await screen.findByText(/Tus consultas las procesa un proveedor de IA/)).toBeVisible();
     expect(api.writes).toHaveLength(2);
   });
 
   it("un chat ajeno y uno apagado responden lo mismo; lo permitido antes se puede cortar aunque se haya apagado", async () => {
-    server.use(http.get(path, () => HttpResponse.json({ code: "WhatsApp.Link.NotFound" }, { status: 404 })));
+    server.use(http.get(personalPath, () => HttpResponse.json({ code: "WhatsApp.Link.NotFound" }, { status: 404 })));
     const foreign = mountWhatsApp(whatsappPerson, route);
     expect(await screen.findByText("No encontramos esta página")).toBeVisible();
     foreign.unmount();
@@ -275,21 +344,38 @@ describe("desde Personal", () => {
     expect(api.writes).toEqual([]);
   });
 
-  it("el aviso es el mismo que el del Asistente en la app", () => {
+  it("si el servidor pide otro aviso, tampoco deja permitirlo", async () => {
+    const api = personalServer({ ...base, noticeVersion: "otra" });
+    mountWhatsApp(whatsappPerson, route);
+    expect(await screen.findByText("El aviso cambió. Recargá la página y leelo antes de permitirlo.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Permitir" })).toBeDisabled();
+    expect(api.writes).toEqual([]);
+  });
+
+  it("el aviso es el mismo que el del Asistente en la app, y cambiarlo pide una versión nueva", () => {
     expect([es.notice, en.notice]).toEqual([assistantEs.notice.body, assistantEn.notice.body]);
+    expect({ version: noticeVersion, es: [es.notice, es.noticeScope], en: [en.notice, en.noticeScope] }).toEqual({
+      version: "1",
+      es: ["Tus consultas las procesa un proveedor de IA; no subas datos sensibles.", "Al permitirlo, aceptás este aviso para toda tu cuenta, no solo para WhatsApp."],
+      en: ["Your queries are processed by an AI provider; do not upload sensitive data.", "By allowing it, you accept this notice for your whole account, not just for WhatsApp."],
+    });
+  });
+
+  it.skipIf(!existsSync(noticeSource))("la versión del aviso es la vigente en el back", () => {
+    expect(/CurrentVersion => "([^"]+)"/.exec(readFileSync(noticeSource, "utf8"))?.[1]).toBe(noticeVersion);
   });
 });
 
 describe("la ficha de otra persona", () => {
   const member = { memberId: "member-1", userId: "user-9", displayName: "Bruno Díaz", state: "Active", version: 3, roles: [], companies: [], email: "bruno@ejemplo.com",
     hasManagedEmail: false, invitationId: null, invitationIssuedAtUtc: null, invitationExpiresAtUtc: null, createdAtUtc: allowedAtUtc, deletionScheduledForUtc: null };
-  const path = "/api/organization/whatsapp/members/member-1/assistant";
+  const memberPath = "/api/organization/whatsapp/members/member-1/assistant";
   const empty = { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 1, hasPrevious: false, hasNext: false };
   function memberServer(phones: { ending: string; allowedAtUtc: string }[], user: object = member) {
     const api = { phones, reads: 0, cuts: 0 };
     server.use(http.get("/api/users/member-1", () => HttpResponse.json(user)), http.get("/api/roles/paged", () => HttpResponse.json(empty)), http.get("/api/companies/paged", () => HttpResponse.json(empty)),
-      http.get(path, () => { api.reads += 1; return HttpResponse.json({ phones: api.phones }); }),
-      http.delete(path, () => { api.cuts += 1; api.phones = []; return new HttpResponse(null, { status: 204 }); }));
+      http.get(memberPath, () => { api.reads += 1; return HttpResponse.json({ phones: api.phones }); }),
+      http.delete(memberPath, () => { api.cuts += 1; api.phones = []; return new HttpResponse(null, { status: 204 }); }));
     return api;
   }
 
@@ -302,7 +388,32 @@ describe("la ficha de otra persona", () => {
     await user.click(screen.getByRole("button", { name: "Cortar" }));
     expect(await screen.findByText("Listo, lo cortaste. Por WhatsApp ya no le contesta su Asistente.")).toBeVisible();
     expect(screen.getByText("No puede consultar desde su WhatsApp")).toBeVisible();
+    expect(screen.getByRole("group", { name: "WhatsApp" })).toHaveFocus();
     expect(api.cuts).toBe(1);
+  });
+
+  it("si no se pudo saber si lo permitió, la pestaña aparece con el error y deja reintentar y cortar", async () => {
+    const api = memberServer([{ ending: "6203", allowedAtUtc }]);
+    let down = true;
+    server.use(http.get(memberPath, () => down ? HttpResponse.json({ code: "General.UnexpectedError" }, { status: 500 }) : HttpResponse.json({ phones: api.phones })));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/usuarios/member-1");
+    await user.click(await screen.findByRole("tab", { name: "WhatsApp" }));
+    const panel = await screen.findByRole("group", { name: "WhatsApp" });
+    expect(await within(panel).findByRole("alert")).toHaveTextContent("Algo salió mal. Probá de nuevo en un rato.");
+    down = false;
+    await user.click(within(panel).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByRole("button", { name: "Cortar" })).toBeEnabled();
+    expect(panel).toHaveFocus();
+  });
+
+  it("un 404 al preguntarlo deja la ficha como siempre", async () => {
+    memberServer([]);
+    let reads = 0;
+    server.use(http.get(memberPath, () => { reads += 1; return HttpResponse.json({ code: "General.NotFound" }, { status: 404 }); }));
+    mountWhatsApp(whatsappOwner, "/org/usuarios/member-1");
+    await waitFor(() => expect(reads).toBe(1));
+    expect((await screen.findAllByText("Bruno Díaz"))[0]).toBeVisible();
+    expect(screen.queryByRole("tab", { name: "WhatsApp" })).not.toBeInTheDocument();
   });
 
   it("si nadie lo permitió, la ficha queda como siempre", async () => {

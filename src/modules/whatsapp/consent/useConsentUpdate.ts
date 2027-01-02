@@ -23,10 +23,10 @@ export function useConsentUpdate<TState, TRequest>(queryKey: QueryKey, send: (re
     isDone: mutation.isSuccess,
     /** Lo que se está mandando, para mostrar la espera en su botón. */
     pending: mutation.isPending ? mutation.variables : undefined,
-    submit(request: TRequest, onDone: () => void) {
+    submit(request: TRequest, onDone: () => void, onSettled?: () => void) {
       if (sending.current) return;
       sending.current = true;
-      mutation.mutate(request, { onSuccess: onDone });
+      mutation.mutate(request, { onSuccess: onDone, onSettled });
     },
   };
 }

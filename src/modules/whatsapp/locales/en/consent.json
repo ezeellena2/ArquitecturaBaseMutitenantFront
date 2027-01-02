@@ -29,6 +29,8 @@
     "offOtherDetail": "It isn't allowed. Each phone is allowed separately.",
     "on": "You can ask from the WhatsApp ending in {{ending}}",
     "onDetail": "You allowed it on {{date}}. Anyone holding that phone unlocked can ask on your behalf.",
+    "paused": "You allowed the WhatsApp ending in {{ending}}",
+    "pausedDetail": "You allowed it on {{date}}. It's not available now, so it doesn't answer you. If it becomes available again, it will answer until you turn it off.",
     "changed": "Allow it again",
     "changedDetail": "It was allowed for the WhatsApp ending in {{former}}, and now you use the one ending in {{ending}}.",
     "missing": "Your WhatsApp is missing",
@@ -48,7 +50,7 @@
     "cut": "Done, it's off. Your Assistant no longer answers you on that WhatsApp, on any {{organization}} number."
   },
   "failed": "We couldn't save it. Try again.",
-  "noticeChanged": "The notice changed while you were reading it. Read it again and tap Allow.",
+  "noticeChanged": "The notice changed. Reload the page and read it before allowing it.",
   "member": {
     "on": "Can ask from the phone ending in {{ending}}",
     "onDetail": "Allowed on {{date}}. If they lost the phone, turn it off here: they're still a member and sign in to the app as always.",

@@ -7,7 +7,7 @@ import { whatsappAgentProposalActions, whatsappAssistantGuard, whatsappAssistant
 import { botRoutes } from "./bot/routes";
 import { broadcastsRoutes } from "./broadcasts/routes";
 import { chatsRoutes } from "./chats/routes";
-import { AccountConsentSection, consentRoutes, consentUserDetailTabs, ownConsentGuard } from "./consent/routes";
+import { accountConsentGuard, AccountConsentSection, consentRoutes, consentUserDetailTabs } from "./consent/routes";
 import { contactsRoutes } from "./contacts/routes";
 import { numbersRoutes } from "./numbers/routes";
 import { personalRoutes } from "./personal/routes";
@@ -79,7 +79,7 @@ export const whatsappRegistration: ModuleRegistration = {
         ? t("notifications:whatsapp.unanswered", { count }) : t("notifications:whatsapp.unansweredGeneric") };
     },
   }],
-  account: [{ guard: personalGuard, Content: AccountChatsSection }, { guard: ownConsentGuard, Content: AccountConsentSection }],
+  account: [{ guard: personalGuard, Content: AccountChatsSection }, { guard: accountConsentGuard, Content: AccountConsentSection }],
   // El orden es el del menú: el panel WhatsApp (Chats, Contactos y Difusiones) y Administración › WhatsApp (Números, Bot,
   // Equipos, Plantillas y Configuración); en Plataforma, Consultas y su Administración; en el perfil personal, Mensajes.
   routes: [...chatsRoutes, ...contactsRoutes, ...broadcastsRoutes, ...whatsappAssistantRoutes, ...numbersRoutes, ...botRoutes, ...teamsRoutes, ...templatesRoutes,

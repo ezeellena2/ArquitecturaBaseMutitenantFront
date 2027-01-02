@@ -167,7 +167,8 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const conditionalTabs = declaredTabs.filter((item) => item.availability);
   const availableTabs = useQueries({
     queries: conditionalTabs.map(({ availability }) => ({ ...availability!(memberId), enabled: isMember, meta: { silent: true } })),
-    combine: (results) => results.map(({ data }) => data === true),
+    // Si no se pudo leer, la pestaña aparece igual: adentro dice el error y deja reintentar.
+    combine: (results) => results.map(({ data, error }) => data ?? (error !== null && !isNotFoundError(error))),
   });
   const moduleTabs = declaredTabs.filter((item) => !item.availability || openedTabs.has(item.value) || availableTabs[conditionalTabs.indexOf(item)]);
   const [dirtyTabs, setDirtyTabs] = useState<ReadonlySet<string>>(() => new Set());

@@ -105,8 +105,8 @@ export interface ModuleUserDetailTab {
   /** React.lazy: se carga al abrir la pestaña. */
   Content: ComponentType<ModuleUserDetailTabProps>;
   /**
-   * Si la pestaña tiene algo para esa persona: se lee al abrir la ficha y, hasta saber que sí, la pestaña no aparece. Una que ya
-   * se abrió queda, aunque se vacíe. Sin esto, va siempre.
+   * Si la pestaña tiene algo para esa persona: se lee al abrir la ficha y, hasta saber que sí, la pestaña no aparece. Si no se
+   * pudo leer, aparece y su contenido dice el error con «Reintentar». Una que ya se abrió queda, aunque se vacíe. Sin esto, va siempre.
    */
   availability?: (memberId: string) => { queryKey: QueryKey; queryFn: (context: { signal: AbortSignal }) => Promise<unknown>; select: (data: unknown) => boolean };
   /**

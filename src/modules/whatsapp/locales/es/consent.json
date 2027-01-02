@@ -29,6 +29,8 @@
     "offOtherDetail": "No está permitido. Cada teléfono se permite por separado.",
     "on": "Podés preguntar desde el WhatsApp terminado en {{ending}}",
     "onDetail": "Lo permitiste el {{date}}. Quien tenga ese teléfono desbloqueado puede preguntar en tu nombre.",
+    "paused": "Permitiste el WhatsApp terminado en {{ending}}",
+    "pausedDetail": "Lo permitiste el {{date}}. Ahora no está habilitado y no te contesta. Si se habilita de nuevo, vuelve a contestarte hasta que lo cortes.",
     "changed": "Permitilo de nuevo",
     "changedDetail": "El permiso era para el WhatsApp terminado en {{former}}, y ahora usás el terminado en {{ending}}.",
     "missing": "Falta tu WhatsApp",
@@ -48,7 +50,7 @@
     "cut": "Listo, lo cortaste. Por ese WhatsApp ya no te contesta tu Asistente en ningún número de {{organization}}."
   },
   "failed": "No pudimos guardarlo. Probá de nuevo.",
-  "noticeChanged": "El aviso cambió mientras lo leías. Leelo de nuevo y tocá Permitir.",
+  "noticeChanged": "El aviso cambió. Recargá la página y leelo antes de permitirlo.",
   "member": {
     "on": "Puede consultar desde el teléfono terminado en {{ending}}",
     "onDetail": "Lo permitió el {{date}}. Si perdió el teléfono, cortalo acá: sigue siendo miembro y entra a la app como siempre.",

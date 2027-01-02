@@ -7,21 +7,23 @@ import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Section } from "@/shared/ui/Section";
 import { Surface } from "@/shared/ui/Surface";
-import { consentErrorMessage } from "../errors";
+import { consentErrorMessage, isNoticeChanged } from "../errors";
+import { noticeVersion } from "../notice";
 
-export function ConsentRequest({ organization, cutIn, pending, blocked, error, onAllow, notNow }: {
+export function ConsentRequest({ organization, cutIn, pending, currentNotice, error, onAllow, notNow }: {
   organization: string;
   /** Dónde se corta después: en Mi cuenta, desde Empresa, o en esta misma pantalla, desde Personal. */
   cutIn: "account" | "here";
   pending: boolean;
-  /** Se está volviendo a leer el aviso: todavía no se puede aceptar. */
-  blocked: boolean;
+  /** La versión del aviso que pide el servidor: si no es la de este texto, no se puede aceptar sin recargar. */
+  currentNotice: string | null | undefined;
   error: unknown;
   onAllow: () => void;
   notNow: string;
 }) {
   const { t } = useTranslation(["whatsapp", "common", "errors"]);
   const noticeId = useId();
+  const outdated = currentNotice !== noticeVersion || isNoticeChanged(error);
   const abilities = [
     ["ask", t("consent.abilities.ask"), t("consent.abilities.askDetail", { organization })],
     ["changes", t("consent.abilities.changes"), t("consent.abilities.changesDetail")],
@@ -46,10 +48,11 @@ export function ConsentRequest({ organization, cutIn, pending, blocked, error, o
         <span className="mt-1.5 block text-[0.8125rem] text-[var(--t2)]">{t("consent.noticeScope")}</span>
       </p>
       <div className="flex flex-wrap gap-2.5 max-md:[&>*]:h-11">
-        <Button type="button" aria-describedby={noticeId} pending={pending} pendingLabel={t("consent.allowing")} disabled={blocked} onClick={onAllow}>{t("consent.allow")}</Button>
+        <Button type="button" aria-describedby={noticeId} pending={pending} pendingLabel={t("consent.allowing")} disabled={outdated} onClick={onAllow}>{t("consent.allow")}</Button>
         <Button asChild variant="outline"><Link to={notNow}>{t("consent.notNow")}</Link></Button>
       </div>
-      <Banner tone="danger">{consentErrorMessage(error, t)}</Banner>
+      {outdated ? <Banner tone="warning" action={<Button type="button" variant="link" onClick={() => window.location.reload()}>{t("errors:reload")}</Button>}>{t("consent.noticeChanged")}</Banner>
+        : <Banner tone="danger">{consentErrorMessage(error, t)}</Banner>}
     </Surface>
   </div>;
 }

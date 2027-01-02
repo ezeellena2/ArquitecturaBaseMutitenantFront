@@ -13,7 +13,6 @@ export const isConsentStale = (error: unknown) => isNoticeChanged(error) || isPe
 
 export function consentErrorMessage(error: unknown, t: TFunction): string {
   if (!error) return "";
-  if (isNoticeChanged(error)) return t("whatsapp:consent.noticeChanged");
   // Los términos nuevos los pide la app entera; después de aceptarlos se vuelve a esta pantalla.
   if (error instanceof ApiError && error.code === "Legal.AcceptanceRequired") return "";
   const common = apiErrorMessage(error, t);

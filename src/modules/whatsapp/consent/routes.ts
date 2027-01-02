@@ -11,9 +11,12 @@ const MemberConsentTab = lazy(() => import("./components/MemberConsentTab").then
 export const AccountConsentSection = lazy(() => import("./components/AccountConsentSection").then((module) => ({ default: module.AccountConsentSection })));
 
 /** Los dos módulos prendidos y el permiso de usar el Asistente. Si además está ofrecido, lo dice el servidor. */
-export const ownConsentGuard: ModuleGuard = (me) => me.access !== "business" ? "forbidden"
+const ownConsentGuard: ModuleGuard = (me) => me.access !== "business" ? "forbidden"
   : !me.features.includes(whatsappFeature) || !me.features.includes("assistant") ? "unavailable"
   : me.effectivePermissions.organization.includes("assistant.use") ? "allowed" : "forbidden";
+
+/** La caja de Mi cuenta se pide también sin el Asistente o sin permiso para usarlo: lo permitido antes se tiene que poder cortar. */
+export const accountConsentGuard: ModuleGuard = (me) => me.access !== "business" ? "forbidden" : me.features.includes(whatsappFeature) ? "allowed" : "unavailable";
 
 /** Cortárselo a otra persona pide administrar usuarios, también sin el Asistente: lo permitido antes se tiene que poder cortar. */
 export const memberConsentGuard: ModuleGuard = (me) => me.access !== "business" ? "forbidden" : !me.features.includes(whatsappFeature) ? "unavailable"
