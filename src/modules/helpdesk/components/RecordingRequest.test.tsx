@@ -271,6 +271,12 @@ it("K3 exige capacidad común y límites válidos antes de pedir permiso", () =>
   expect(requestVideoRecording({ ...opts, canPlay: () => false })).toBeUndefined();
   expect(requestVideoRecording({ ...opts, browser: { ...browser, MediaRecorder: undefined } })).toBeUndefined();
   expect(requestVideoRecording({ ...opts, video: { ...videoLimits, mediaTypes: ["video/webm"] } })).toBeUndefined();
+  const both = { ...videoLimits, mediaTypes: ["video/mp4", "video/webm"] };
+  expect(requestVideoRecording({ ...opts, video: both })?.limits).toMatchObject({ mimeType: "video/mp4" });
+  browser.MediaRecorder.isTypeSupported = type => type === "video/webm";
+  expect(requestVideoRecording({ ...opts, video: both })?.limits).toMatchObject({ mimeType: "video/webm" });
+  expect(requestVideoRecording(opts)).toBeUndefined();
+  browser.MediaRecorder.isTypeSupported = type => type === "video/mp4";
   for (const maxDurationSeconds of [0, 1.5, 2147484, Infinity]) {
     expect(requestVideoRecording({ ...opts, video: { ...videoLimits, maxDurationSeconds } })).toBeUndefined();
   }

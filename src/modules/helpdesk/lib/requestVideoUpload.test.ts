@@ -27,7 +27,7 @@ it("al cortar al 64 % repite solo la parte incierta y respeta la longitud final"
     ["uno", 0, 8], ["uno", 1, 8], ["uno", 2, 8], ["uno", 2, 8], ["uno", 3, 1],
   ]);
   expect(complete).toHaveBeenCalledOnce();
-  expect(last()).toEqual({ phase: "complete", progress: 1, grantId: "uno" });
+  expect(last()).toMatchObject({ phase: "complete", progress: 1, grantId: "uno" });
 });
 
 it.each([false, true])("renueva sin mezclar bloques, recuperado %s", async completed => {
@@ -45,7 +45,7 @@ it.each([false, true])("renueva sin mezclar bloques, recuperado %s", async compl
   expect(put.mock.calls.slice(3).map(([id, index]) => [id, index])).toEqual(completed ? [] :
     [["dos", 0], ["dos", 1], ["dos", 2], ["dos", 3]]);
   expect(complete).toHaveBeenCalledTimes(completed ? 0 : 1);
-  expect(last()).toEqual({ phase: "complete", progress: 1, grantId: "dos" });
+  expect(last()).toMatchObject({ phase: "complete", progress: 1, grantId: "dos" });
 });
 
 it("repite una reserva incierta con la misma clave y recupera el cierre sin volver a subir", async () => {

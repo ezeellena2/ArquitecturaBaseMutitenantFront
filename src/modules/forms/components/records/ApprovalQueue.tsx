@@ -8,6 +8,7 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { usePanelArrowKeys } from "@/shared/hooks/usePanelArrowKeys";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListRow } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
@@ -22,7 +23,6 @@ import { SidePanel } from "@/shared/ui/SidePanel";
 import { Surface } from "@/shared/ui/Surface";
 import type { FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, PagedFormApprovalItems } from "../../api/types";
 import { approvalPosition, useFormApprovalReading } from "../../hooks/useFormApprovalReading";
-import { useRecordArrowKeys } from "../../hooks/useRecordReading";
 import { formRecordHeader } from "../../lib/formTabs";
 import { approvalFullHref, recordLinkState } from "../../lib/recordFilters";
 import { formatCustomerCell, formatRespondentName } from "../../lib/values";
@@ -49,6 +49,7 @@ interface ApprovalQueueProps {
   tabs: (content: ReactNode) => PageTabs | undefined;
 }
 
+/** La cola de respuestas por aprobar de un formulario, con la respuesta al costado y las flechas para pasar a la siguiente. */
 export function ApprovalQueue({ formId, formName, recordCount, recordColumns, canRead, scopeKey, taskId, openFirst, query, pagination, onSelect, views, tabs }: ApprovalQueueProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
@@ -144,7 +145,7 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   const positionText = approvalPosition(position, format, t);
   const close = () => onSelect(null);
   const showRecord = canRead && task !== undefined && !phone;
-  useRecordArrowKeys(!showRecord && !phone, previousId, nextId, onSelect);
+  usePanelArrowKeys(!showRecord && !phone, previousId ? () => onSelect(previousId) : null, nextId ? () => onSelect(nextId) : null);
   if (phone && canRead && task) {
     return <Navigate replace to={approvalFullHref(formId, task.recordId, taskId, location.search)} state={recordLinkState(task.displayNumber)} />;
   }

@@ -1,4 +1,5 @@
 /** S3 H6. Vincula el reproductor con una sesión y conserva en memoria solo la ventana en uso. */
+import { ApiError } from "@/shared/api/ApiError";
 import { api } from "@/shared/api/httpClient";
 import { openBlobUrl } from "@/shared/lib/saveFile";
 
@@ -23,9 +24,10 @@ function codecs(bytes: Uint8Array) {
   }
 }
 
-async function readRange(path: string, start: number, expected: number | undefined, signal: AbortSignal) {
+async function readRange(path: string, start: number, expected: number | undefined, signal: AbortSignal,
+  length?: number) {
   // El moov vacío del codificador cabe en la primera ventana. Luego, una sola lectura en vuelo.
-  const end = Math.min(start + (start ? 512 : 64) * 1024, expected ?? Infinity) - 1;
+  const end = Math.min(start + (length ?? (start ? 512 : 64) * 1024), expected ?? Infinity) - 1;
   const response = await api.response(path, {
     method: "GET", credentials: "same-origin", cache: "no-store", signal, redirect: "error",
     headers: { Accept: "video/mp4", Range: `bytes=${start}-${end}` },
@@ -51,6 +53,36 @@ async function readRange(path: string, start: number, expected: number | undefin
   }
   if (used !== bytes.length) throw new Error("Incomplete playback range");
   return { bytes, total };
+}
+
+const downloadBytes = 4 * 1024 * 1024;
+
+/**
+ * Trae el archivo entero por tramos, solo cuando la persona pide descargarlo. Cada tramo vuelve a pasar por el permiso vigente.
+ * Si la concesión breve vence a mitad de camino se pide otra, y sin acceso no se entrega nada.
+ */
+export async function readVideo(path: string, signal: AbortSignal, authorize: () => Promise<void>, progress: (share: number) => void) {
+  const parts: Uint8Array<ArrayBuffer>[] = [];
+  let start = 0;
+  let total: number | undefined;
+  await authorize();
+  do {
+    signal.throwIfAborted();
+    let part: Awaited<ReturnType<typeof readRange>>;
+    try {
+      part = await readRange(path, start, total, signal, downloadBytes);
+    } catch (error) {
+      signal.throwIfAborted();
+      if (!(error instanceof ApiError) || error.status !== 404) throw error;
+      await authorize();
+      part = await readRange(path, start, total, signal, downloadBytes);
+    }
+    parts.push(part.bytes);
+    start += part.bytes.length;
+    total = part.total;
+    progress(start / total);
+  } while (start < total);
+  return new Blob(parts, { type: "video/mp4" });
 }
 
 export function attachVideoPlayback(

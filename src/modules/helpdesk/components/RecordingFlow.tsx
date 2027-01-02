@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useContext, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { AuthContext } from "react-oidc-context";
 import { createScreenRecording, type RecordingState } from "../lib/screenRecording";
+import { typedVideo } from "../lib/videoFile";
 import { RecordingActions, RecordingBar } from "./RecordingControls";
 
 type Controller = ReturnType<typeof createScreenRecording>;
@@ -21,7 +22,8 @@ export interface RecordingDraft {
 
 export interface RecordingFlowProps {
   canRecord?: boolean;
-  allowFiles?: boolean;
+  /** Los formatos que se pueden elegir. Sin ellos no se ofrece el selector. */
+  accept?: string;
   onCaptureChange?: (active: boolean) => void;
   available?: boolean;
   access?: AbortSignal;
@@ -36,7 +38,7 @@ export interface RecordingFlowProps {
 
 // Montar una vez por borrador y acceso. La ruta puede cambiar mientras el navegador entrega el último bloque.
 export function RecordingFlow({ available = true, access, browser, limits, onReturn, onDiscard, onChoose,
-  onSwitchOrganization, children, canRecord = true, allowFiles, onCaptureChange }: RecordingFlowProps) {
+  onSwitchOrganization, children, canRecord = true, accept, onCaptureChange }: RecordingFlowProps) {
   const { t } = useTranslation("helpdeskNew");
   const input = useRef<HTMLInputElement>(null);
   const profile = useContext(AuthContext)?.user?.profile;
@@ -91,14 +93,14 @@ export function RecordingFlow({ available = true, access, browser, limits, onRet
     picker.click();
   }
   const actions = available && <RecordingActions state={state} onStart={profile && canRecord ? start : undefined}
-    onChoose={allowFiles ? choose : onChoose} />;
+    onChoose={accept ? choose : onChoose} />;
   return <>
-    {available && allowFiles && <input type="file" accept="video/mp4" hidden ref={input} aria-label={t("video.choose")}
+    {available && accept && <input type="file" accept={accept} hidden ref={input} aria-label={t("video.choose")}
       onChange={event => {
         const file = event.currentTarget.files?.[0];
         event.currentTarget.value = "";
         if (!file || access?.aborted || isCapturing(state.phase) || state.phase === "ready") return;
-        show({ state: { phase: "ready", reason: "user", video: file },
+        show({ state: { phase: "ready", reason: "user", video: typedVideo(file) },
           removeVideo: () => show({ state: { phase: "idle" }, removeVideo: () => {} }) });
       }} />}
     {children({ actions, state, capturing: isCapturing(state.phase), removeVideo })}

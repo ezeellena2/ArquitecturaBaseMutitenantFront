@@ -99,7 +99,11 @@ it.each([false, true])("una sola grabación durante la navegación y regreso al 
   expect(flow.posted).not.toHaveBeenCalled();
   if (!panel) {
     await act(async () => { await flow.router.navigate(helpdeskPath); });
-    expect(await screen.findByRole("dialog", { name: /Salir sin guardar/ })).toBeVisible();
+    // El video revisado queda con el borrador y no se ve desde la otra pantalla.
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Quitar video" })).toBeNull();
+    await act(async () => { await flow.router.navigate(newRequestPath); });
+    expect(await button("Quitar video")).toBeVisible();
   }
 });
 

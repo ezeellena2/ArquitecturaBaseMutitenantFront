@@ -8,7 +8,9 @@ import { monotonicNow } from "@/shared/time/serverClock";
 import { requestAccess } from "../access";
 
 type EndReason = "user" | "browser" | "duration" | "size";
-type Limits = Readonly<{ durationMs: number; maxBytes: number; mimeType?: "video/mp4" }>;
+// Chrome y Safari graban MP4. Firefox y versiones anteriores solo WebM, que el servidor convierte al mismo MP4.
+const recordingTypes = ["video/mp4", "video/webm"] as const;
+type Limits = Readonly<{ durationMs: number; maxBytes: number; mimeType?: (typeof recordingTypes)[number] }>;
 type Browser = { mediaDevices?: Pick<MediaDevices, "getDisplayMedia">; MediaRecorder?: typeof MediaRecorder };
 export type RecordingState =
   | { phase: "idle" | "requesting" | "denied" | "failed" | "tooLarge" | "unsupported" | "unavailable" | "discarded" }
@@ -42,12 +44,10 @@ function validLimits({ durationMs, maxBytes }: Limits) {
 export function recordingLimits(browser: Browser, video: {
   mediaTypes: readonly string[]; maxDurationSeconds: number; maxBytes: number;
 }) {
-  const mimeType = "video/mp4" as const;
+  const mimeType = recordingTypes.find(type => video.mediaTypes.includes(type) && browser.MediaRecorder?.isTypeSupported?.(type));
+  if (!mimeType || !browser.mediaDevices?.getDisplayMedia) return;
   const limits = { durationMs: video.maxDurationSeconds * 1000, maxBytes: video.maxBytes, mimeType };
-  if (!Number.isSafeInteger(video.maxDurationSeconds) || !validLimits(limits)
-    || !video.mediaTypes.includes(mimeType) || !browser.mediaDevices?.getDisplayMedia
-    || !browser.MediaRecorder?.isTypeSupported?.(mimeType)) return;
-  return limits;
+  return Number.isSafeInteger(video.maxDurationSeconds) && validLimits(limits) ? limits : undefined;
 }
 
 // Los navegadores pueden agregar parámetros de códec al tipo que se les pidió.

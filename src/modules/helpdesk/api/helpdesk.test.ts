@@ -52,6 +52,7 @@ const settingsFields = z.strictObject({
   videoMaxBytes: integer, videoMaxDurationSeconds: integer, videoGrantsPerHour: integer,
 });
 const settings = settingsFields.extend({
+  videoTools: z.enum(["Ready", "NotConfigured", "Missing"]),
   classificationCurrency: currency, dailyClassificationBudget: budget.nullable(), monthlyClassificationBudget: budget.nullable(),
 }) satisfies z.ZodType<HelpdeskSettingsResponse>;
 const settingsUpdate = settingsFields.extend({
