@@ -1,4 +1,4 @@
-/** El adaptador se aporta por ámbito. Durante la transición la aplicación sin transporte sigue sin mostrar el panel. */
+/** El adaptador se aporta por ámbito. Plataforma ya tiene el suyo. Sin transporte, el panel no se muestra. */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link2 } from "lucide-react";
 import { createContext, useContext, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";

@@ -32,6 +32,7 @@ export function platformSettingsCaptureResponses({ conflict = false } = {}) {
   return [
     { method: "GET", path: "/api/platform/settings", status: 200, body: platformSettingsFixture },
     { method: "GET", path: "/api/platform/settings/integrations/jira", status: 200, body: { version: 0, configured: false } },
+    { method: "GET", path: "/api/platform/settings/integrations/openrouter", status: 200, body: { version: 0, configured: false } },
     // La sección «WhatsApp» que el módulo suma a la pantalla (Config-Plat-Base2).
     { method: "GET", path: "/api/platform/whatsapp/settings", status: 200, body: platformWhatsAppSettingsFixture },
     { method: "PUT", path: "/api/platform/settings", status: conflict ? 409 : 200,
