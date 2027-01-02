@@ -6417,6 +6417,11 @@ export const schemaEnums = {
     "personal",
     "operator"
   ],
+  "AuditChannel": [
+    "WhatsApp",
+    "Mcp",
+    null
+  ],
   "BusinessSignupMode": [
     "Open",
     "RequiresApproval",

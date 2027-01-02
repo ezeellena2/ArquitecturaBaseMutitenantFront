@@ -7,6 +7,10 @@ import { toSearch } from "@/shared/api/toSearch";
 export const auditActorKinds = ["System", "PlatformOperator", "Integration"] as const;
 export type AuditActorKind = (typeof auditActorKinds)[number];
 
+/// Por dónde llegó un cambio que no se guardó desde la pantalla. Lo hecho en la app no tiene canal.
+export const auditChannels = ["WhatsApp", "Mcp"] as const;
+export type AuditChannel = (typeof auditChannels)[number];
+
 export interface AuditQuery {
   after?: string;
   limit?: number;
@@ -15,6 +19,7 @@ export interface AuditQuery {
   /** Una persona; el back deja afuera lo que hicieron el sistema y la plataforma. */
   actorId?: string;
   actorKind?: AuditActorKind;
+  channel?: AuditChannel;
   search?: string;
 }
 

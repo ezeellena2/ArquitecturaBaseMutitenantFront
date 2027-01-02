@@ -14,6 +14,7 @@ export const cases = [
   ["organizacion/usuarios", "base-12b", "usuarios-lista"],
   ["organizacion/roles", "base-12", "roles-lista"],
   ["organizacion/usuarios-propuesta", "acciones-del-asistente", "confirmar-propuesta-quitar-a-martin-paz"],
+  ["organizacion/usuarios-propuesta-baja", "acciones-del-asistente", "confirmar-propuesta-quitar-a-martin-paz"],
   ["organizacion/roles-propuesta", "acciones-del-asistente", "confirmar-propuesta-dar-de-baja-el-rol-ventas-mayoristas"],
   ["organizacion/pagina-publica", "base-12", "inicio-org-con-pendientes"],
   ["organizacion/integraciones", "mcp", "mcp-integraciones-org-con-integraciones"],
@@ -40,6 +41,7 @@ export const cases = [
   ["organizacion/empresas", "base-12b", "empresa-miembros"],
   ["organizacion/configuracion", "base-12b", "configuracion-la-zona-horaria-cerrada"],
   ["organizacion/auditoria", "base-12", "inicio-org-con-pendientes"],
+  ["organizacion/auditoria-canal", "base-12", "inicio-org-con-pendientes"],
   ["plataforma/entrar", "9", "ingreso-operador-configurar-el-autenticador"],
   ["plataforma/operadores", "base-12b", "cuentas-invitar-operador"],
   ["plataforma/cuentas", "base-12b", "cuenta-plat-operador-sus-permisos"],
@@ -205,6 +207,28 @@ async function main(args) {
           ] } },
           { method: "GET", path: "/api/organization/audit/actors/paged", status: 200, body: { items: [who(...owner), who(...admin)],
             page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false } },
+        );
+      }
+      if (name === "organizacion/usuarios-propuesta-baja") {
+        const proposal = entry.app.responses.find((response) => response.path.endsWith("/proposals/p-remove")).body;
+        Object.assign(proposal, { action: "users.status.edit", values: [{ field: "isActive", value: false, display: "De baja" }] });
+        entry.app.readyText = "¿Dar de baja a Martín Paz?";
+      }
+      if (name === "organizacion/auditoria-canal") {
+        entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";
+        entry.app.readyTexts = ["Martín Pérez, por WhatsApp", "Integración BI de ventas, por MCP"];
+        const person = (id, actionText, at, displayName, channel) => ({ id, action: "Created", actionText, actorId: displayName, actorKind: "User",
+          actorText: "Persona", actorDisplayName: displayName, occurredAtUtc: at, whereText: "Organización", changes: [], ...channel });
+        entry.app.responses.push(
+          { method: "GET", path: "/api/organization/audit", status: 200, body: { hasMore: false, nextCursor: null, items: [
+            person("a-1", "Invitó a a***@example.test", "2026-12-12T14:05:00Z", "Martín Pérez", { channel: "WhatsApp", channelText: "por WhatsApp" }),
+            { id: "a-2", action: "Created", actionText: "Creó carpeta · Cobranzas", actorId: null, actorKind: "Integration", actorText: "Integración BI de ventas",
+              occurredAtUtc: "2026-12-12T11:20:00Z", whereText: "Organización", changes: [], channel: "Mcp", channelText: "por MCP" },
+            person("a-3", "Creó rol · Cobranzas", "2026-12-11T18:30:00Z", "Lucía Gómez"),
+            person("a-4", "Creó empresa · Delta", "2026-12-10T12:00:00Z", "Martín Pérez"),
+          ] } },
+          { method: "GET", path: "/api/organization/audit/actors/paged", status: 200, body: { items: [], page: 1, pageSize: 10, totalCount: 0,
+            totalPages: 0, hasPrevious: false, hasNext: false } },
         );
       }
       if (name === "organizacion/pagina-publica") {

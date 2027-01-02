@@ -38,6 +38,8 @@ describe("contrato de auditoría de organización entre back y front", () => {
     // «Quién» con «Sistema» y «Plataforma» (decisión 76 del back): sin id, se filtran por su tipo.
     expect(httpQuery).toContain("string? ActorKind = null");
     expect(auditRoute.get.parameters?.map((parameter) => parameter.name)).toContain("ActorKind");
+    expect(auditRoute.get.parameters?.map((parameter) => parameter.name)).toContain("Channel");
+    expect(openApi.components.schemas.OrganizationAuditEntryResponse.properties).toHaveProperty("channelText");
     expect(generated).toContain("ActorKind?: string;");
     expect(client).toContain("actorKind?: AuditActorKind;");
     expect(page).toContain("actorKind");
