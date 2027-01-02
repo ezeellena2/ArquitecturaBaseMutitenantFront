@@ -7112,6 +7112,11 @@ export const schemaEnums = {
     "PendingDeletion",
     "Deleted"
   ],
+  "VideoToolStatus": [
+    "Ready",
+    "NotConfigured",
+    "Missing"
+  ],
   "WhatsAppAttentionMode": [
     "Person",
     "Assistant"

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useContext, useEffect, useMemo } from "react";
+import { useContext, useMemo } from "react";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import {
   fetchFormRecord,
@@ -102,35 +102,4 @@ export function useRecordReading({
       void navigationQuery.refetch();
     },
   };
-}
-
-/**
- * ↑ y ↓ del teclado recorren las respuestas mientras la vista rápida está abierta, salvo donde la flecha ya es de otro: un
- * campo, una lista, un menú, un desplegable o un diálogo encima.
- */
-export function useRecordArrowKeys(
-  enabled: boolean,
-  previousId: string | null,
-  nextId: string | null,
-  onSelect: (recordId: string) => void,
-): void {
-  useEffect(() => {
-    if (!enabled) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-      if (ownsArrowKeys(event.target)) return;
-      const target = event.key === "ArrowUp" ? previousId : event.key === "ArrowDown" ? nextId : null;
-      if (!target) return;
-      event.preventDefault();
-      onSelect(target);
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [enabled, previousId, nextId, onSelect]);
-}
-
-function ownsArrowKeys(target: EventTarget | null): boolean {
-  return target instanceof Element && target.closest(
-    "input, textarea, select, [contenteditable='true'], [role='listbox'], [role='menu'], [role='combobox'], [aria-modal='true'], [data-radix-popper-content-wrapper]",
-  ) !== null;
 }

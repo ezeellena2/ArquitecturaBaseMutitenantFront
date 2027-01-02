@@ -29,7 +29,7 @@ beforeEach(async () => {
   await changeCulture("es-AR");
 });
 
-function open(video: Partial<typeof videos> = videos) {
+function open(video: Partial<typeof videos> & { videoTools?: string } = videos) {
   const current = { ...limits, ...video, dailyIncidentLimit: 23 };
   const put = vi.fn();
   server.use(http.get(path, () => HttpResponse.json(current)), http.put(path, async ({ request }) => {
@@ -105,4 +105,13 @@ it("Videos no inventa valores cuando la versión anterior no los informa", async
   expect(await screen.findByRole("textbox", { name: "Pedidos por hora" })).toBeVisible();
   expect(screen.queryByText("Videos")).toBeNull();
   expect(review()).toBeDisabled();
+});
+
+it.each([
+  ["NotConfigured", /Falta instalar FFmpeg/], ["Missing", /no encuentra FFmpeg y FFprobe/], ["Ready", undefined], [undefined, undefined],
+] as const)("avisa si el servidor no puede recibir videos, estado %s", async (videoTools, notice) => {
+  open({ ...videos, videoTools });
+  await screen.findByRole("textbox", { name: size });
+  if (notice) expect(screen.getByText(notice)).toBeVisible();
+  else expect(screen.queryByText(/FFmpeg/)).toBeNull();
 });

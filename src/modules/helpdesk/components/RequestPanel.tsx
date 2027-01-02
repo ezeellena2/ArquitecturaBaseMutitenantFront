@@ -6,6 +6,7 @@ import { useCurrentUser } from "@/auth/useCurrentUser";
 import { sessionSignal } from "@/auth/sessionScope";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
+import { usePanelArrowKeys } from "@/shared/hooks/usePanelArrowKeys";
 import { usePrivateFile, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Banner } from "@/shared/ui/Banner";
@@ -15,6 +16,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { Page } from "@/shared/ui/Page";
+import { PanelNavButtons } from "@/shared/ui/PanelNavButtons";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Spinner } from "@/shared/ui/Spinner";
 import { requestAccess, deleteOthersAccess, helpdeskAccess, platformHelpdeskAccess, readAllAccess } from "../access";
@@ -31,9 +33,18 @@ function hasDelivery(detail: HelpdeskRequestDetailResponse): detail is PlatformH
   return "organizationName" in detail && "deliveryState" in detail;
 }
 
+/** El pedido anterior y el siguiente de la lista que quedó detrás, con sus filtros y su orden. */
+export interface PanelNeighbors {
+  previous: (() => void) | null;
+  next: (() => void) | null;
+  position: string;
+}
+
 export interface PanelNavigation {
   onClose: () => void;
   backTo: { to: string; state?: unknown; label: string };
+  /** Falta si el pedido no está en la lista, como uno ajeno abierto desde su enlace. */
+  neighbors?: PanelNeighbors;
 }
 
 interface RequestPanelProps extends PanelNavigation {
@@ -42,14 +53,25 @@ interface RequestPanelProps extends PanelNavigation {
   children?: (detail: PlatformHelpdeskRequestDetailResponse) => ReactNode;
 }
 
-export function DetailPanel({ label, backTo, onClose, children }: PanelNavigation & { label: string; children: ReactNode }) {
+export function DetailPanel({ label, backTo, onClose, neighbors, children }: PanelNavigation & { label: string; children: ReactNode }) {
+  const { t } = useTranslation("helpdeskRequests");
   const { phone } = useAppChrome();
-  return phone ? <Page title={label} backTo={backTo}>{children}</Page>
-    : <SidePanel open label={label} title={label} onClose={onClose}>{children}</SidePanel>;
+  usePanelArrowKeys(!phone && !!neighbors, neighbors?.previous, neighbors?.next);
+  const arrows = neighbors && <PanelNavButtons touch={phone}
+    previous={{ label: t("navigation.previous"), tooltip: t(phone ? "navigation.previous" : "navigation.previousTooltip"), onSelect: neighbors.previous }}
+    next={{ label: t("navigation.next"), tooltip: t(phone ? "navigation.next" : "navigation.nextTooltip"), onSelect: neighbors.next }} />;
+  if (!phone) return <SidePanel open label={label} title={label} onClose={onClose} headerActions={arrows}
+    closeTooltip={t("navigation.close")} footer={neighbors?.position}>{children}</SidePanel>;
+  return <Page title={label} backTo={backTo}>
+    {neighbors && <div className="flex items-center gap-2 px-4 pt-3">
+      <span className="mr-auto text-sm text-[var(--t2)] tabular-nums">{neighbors.position}</span>{arrows}
+    </div>}
+    {children}
+  </Page>;
 }
 
 /** Consultar el pedido no cambia su estado. En Plataforma cada apertura de un pedido o captura es auditable. */
-export function RequestPanel({ id, onClose, backTo, platform = false, children }: RequestPanelProps) {
+export function RequestPanel({ id, onClose, backTo, neighbors, platform = false, children }: RequestPanelProps) {
   const { t } = useTranslation(["helpdeskRequests", "common"]);
   const { data: me } = useCurrentUser();
   const access = platform ? "platform" : "organization";
@@ -88,7 +110,7 @@ export function RequestPanel({ id, onClose, backTo, platform = false, children }
     <span>{apiErrorMessage(query.error, t)}</span>
     <Button type="button" variant="outline" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button>
   </>} />;
-  return <DetailPanel label={label} backTo={backTo} onClose={onClose}>{body}</DetailPanel>;
+  return <DetailPanel label={label} backTo={backTo} onClose={onClose} neighbors={neighbors}>{body}</DetailPanel>;
 }
 
 function RequestFacts({ detail, platform }: { detail: HelpdeskRequestDetailResponse; platform: boolean }) {

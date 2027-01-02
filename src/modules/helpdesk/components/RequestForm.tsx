@@ -69,6 +69,7 @@ interface RequestFormProps {
   renderPanel?: (content: ReactNode) => ReactNode;
   page?: {
     setDirty: (dirty: boolean) => void;
+    setSending: (sending: boolean) => void;
     registerCancel: (cancel: (() => void) | null) => void;
     render: (body: ReactNode, actions?: ReactNode) => ReactNode;
   };
@@ -163,7 +164,9 @@ function RequestDraft({ me, limits, placeholder, video, recording, recordingHost
   const dirty = isDirty || files.length > 0 || hasVideo;
   const registerCancel = page?.registerCancel;
   const setDirty = page?.setDirty;
+  const setSending = page?.setSending;
   useEffect(() => { setDirty?.(dirty); }, [setDirty, dirty]);
+  useEffect(() => { setSending?.(busy); }, [setSending, busy]);
   useEffect(() => {
     registerCancel?.(upload.cancel);
     return () => registerCancel?.(null);

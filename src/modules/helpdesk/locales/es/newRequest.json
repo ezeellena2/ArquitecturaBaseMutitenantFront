@@ -2,7 +2,7 @@
   "video": {
     "playbackUnsupported": "Este navegador no admite la reproducción de este video.",
     "choose": "Elegir video",
-    "filename": "Grabación.mp4",
+    "filename": "Grabación",
     "title": "Video del pedido",
     "preview": "Vista previa del video",
     "playback": "Reproducción de {{name}}",
@@ -23,7 +23,15 @@
     "complete": "Video listo para enviar",
     "unsupported": "Este archivo no cumple el formato o el tamaño permitido. Elegí otro video.",
     "invalid": "No se pudo leer el video o supera la duración permitida. Elegí otro video.",
-    "unavailable": "No se puede reproducir el video. Volvé a solicitar acceso."
+    "unavailable": "No se puede reproducir el video. Volvé a solicitar acceso.",
+    "rejected": "Video rechazado",
+    "resend": "Volver a intentar",
+    "rejectedDetail": "No se pudo procesar el video o supera la duración permitida. Volvé a intentarlo o elegí otro.",
+    "noPreview": "Este navegador no puede mostrar este video antes de subirlo. Revisalo en tu dispositivo. La aplicación lo convierte y comprueba sus límites.",
+    "download": "Descargar video",
+    "downloading": "Descargando…",
+    "cancelDownload": "Cancelar descarga",
+    "downloadFailed": "No se pudo descargar el video. Probá de nuevo."
   },
   "similar": {
     "heading": "Pedidos parecidos",
@@ -41,6 +49,12 @@
     "changed": "El pedido cambió. Volvé a abrirlo para revisar si podés sumarte.",
     "back": "Volver al borrador"
   },
+  "leaveSending": {
+    "title": "¿Salir antes de confirmar el envío?",
+    "description": "Detuvimos el envío. El borrador queda guardado en esta pestaña. Para evitar repetirlo, volvé a enviarlo sin cambios.",
+    "leave": "Salir"
+  },
+  "draftSwitch": "Se descartará el borrador del pedido de {{name}}.",
   "heading": "Nuevo pedido",
   "proposal": {
     "pending": "Sin enviar",

@@ -182,11 +182,9 @@ src/modules/forms/components/pdf/PdfDocumentStructure.tsx
 src/modules/forms/components/pdf/PdfPage.tsx
 src/modules/forms/components/personData/PersonDataColumns.tsx
 src/modules/forms/components/questions/QuestionFields.tsx
-src/modules/forms/components/records/ApprovalQueue.tsx
 src/modules/forms/components/records/RecordActivity.tsx
 src/modules/forms/components/records/RecordFiles.tsx
 src/modules/forms/components/records/RecordForm.tsx
-src/modules/forms/components/records/RecordNavigation.tsx
 src/modules/forms/components/records/RecordOrigin.tsx
 src/modules/forms/components/records/RecordValues.tsx
 src/modules/forms/components/records/WorkflowActivity.tsx
@@ -209,7 +207,6 @@ src/modules/forms/components/templates/TemplateUsage.tsx
 src/modules/forms/components/templates/UseTemplateByIdDialog.tsx
 src/modules/forms/documents/api.ts
 src/modules/forms/documents/components/DocumentBadge.tsx
-src/modules/forms/documents/components/DocumentPanel.tsx
 src/modules/forms/documents/components/DocumentPreview.tsx
 src/modules/forms/documents/components/DocumentStatus.tsx
 src/modules/forms/documents/components/ReadingFields.tsx

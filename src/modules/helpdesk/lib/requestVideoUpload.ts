@@ -20,8 +20,8 @@ export interface VideoTransfer {
 }
 
 export type VideoUploadState =
-  | { phase: "idle" | "uploading" | "interrupted" | "expired" | "conflict" | "canceled" | "discarded"; progress: number }
-  | { phase: "complete"; progress: 1; grantId: string };
+  | { phase: "idle" | "uploading" | "interrupted" | "rejected" | "expired" | "conflict" | "canceled" | "discarded"; progress: number }
+  | { phase: "complete"; progress: 1; grantId: string; expiresAtUtc: string };
 
 export function createRequestVideoUpload(file: Blob, blockBytes: number, access: AbortSignal, transfer: VideoTransfer,
   changed: (state: VideoUploadState) => void) {
@@ -64,7 +64,7 @@ export function createRequestVideoUpload(file: Blob, blockBytes: number, access:
   function finish(receipt: VideoGrant) {
     if (!receipt.completed || receipt.grantId !== grant?.grantId) return conflict();
     dispose();
-    changed({ phase: "complete", progress: 1, grantId: receipt.grantId });
+    changed({ phase: "complete", progress: 1, grantId: receipt.grantId, expiresAtUtc: receipt.expiresAtUtc });
   }
 
   async function run() {
@@ -73,6 +73,7 @@ export function createRequestVideoUpload(file: Blob, blockBytes: number, access:
     const active = new AbortController();
     const { signal } = active;
     attempt = active;
+    let finishing = false;
     try {
       if (grant && isPast(grant.expiresAtUtc)) {
         previousGrantId = grant.grantId;
@@ -105,6 +106,7 @@ export function createRequestVideoUpload(file: Blob, blockBytes: number, access:
       }
       signal.throwIfAborted();
       if (isPast(grant.expiresAtUtc)) return changed({ phase: "expired", progress: 1 });
+      finishing = true;
       const receipt = await transfer.complete(grant.grantId, signal);
       signal.throwIfAborted();
       finish(receipt);
@@ -114,6 +116,9 @@ export function createRequestVideoUpload(file: Blob, blockBytes: number, access:
       if (grant && isPast(grant.expiresAtUtc)) return changed({ phase: "expired", progress: offset / file.size });
       if (error instanceof ApiError && error.status === 404) return revoke();
       if (isConcurrencyConflict(error)) return conflict();
+      // Con todas las partes recibidas, el servidor no pudo leerlo, dura demasiado o no es lo que dice ser.
+      if (finishing && error instanceof ApiError && error.code === "Helpdesk.Request.FilesUnavailable")
+        return changed({ phase: "rejected", progress: 1 });
       changed({ phase: "interrupted", progress: offset / file.size });
     } finally {
       if (active === attempt) attempt = undefined;

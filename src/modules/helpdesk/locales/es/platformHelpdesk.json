@@ -182,6 +182,10 @@
       "inactiveRetentionDays": "Los pedidos que llevan más de {{days}} días sin cambios se borran en la próxima limpieza, con sus capturas. No se pueden recuperar."
     },
     "conflict": "Otra persona cambió la configuración de Soporte mientras la editabas. Tus cambios siguen acá.",
-    "reload": "Volver a leer"
+    "reload": "Volver a leer",
+    "videoTools": {
+      "NotConfigured": "Nadie puede adjuntar videos todavía. Falta instalar FFmpeg en el servidor e indicar su carpeta en la configuración de la instalación.",
+      "Missing": "Nadie puede adjuntar videos. El servidor no encuentra FFmpeg y FFprobe en la carpeta configurada. Pedile a quien administra la instalación que la revise."
+    }
   }
 }

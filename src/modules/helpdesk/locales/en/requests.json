@@ -125,5 +125,14 @@
     "switchNotice": "Recording will stop. The video and draft for {{name}} will be discarded.",
     "switchConfirm": "Switch and discard",
     "stop": "Stop"
+  },
+  "navigation": {
+    "previous": "Previous request",
+    "previousTooltip": "Previous (↑)",
+    "next": "Next request",
+    "nextTooltip": "Next (↓)",
+    "close": "Close (Esc)",
+    "position": "{{position}} of {{total}}",
+    "positionCapped": "{{position}} of more than {{total}}"
   }
 }

@@ -69,7 +69,7 @@ describe("Pedidos de soporte", () => {
     } else expect(screen.queryByRole("button", play)).toBeNull();
   });
 
-  it("abre con teclado, vuelve a la fila y conserva la búsqueda y el estado sin pedir página u orden", async () => {
+  it("abre con teclado, vuelve a la fila y conserva la búsqueda, el estado y el orden sin pedir página", async () => {
     const user = userEvent.setup();
     const reads: URL[] = [];
     server.use(
@@ -80,7 +80,7 @@ describe("Pedidos de soporte", () => {
     const open = await screen.findByRole("button", { name: /No puedo guardar el formulario/ });
     expect(reads[0].searchParams.get("search")).toBe("guardar");
     expect(reads[0].searchParams.get("status")).toBe("Open");
-    expect(Object.fromEntries(reads[0].searchParams)).toEqual({ search: "guardar", status: "Open", limit: "10" });
+    expect(Object.fromEntries(reads[0].searchParams)).toEqual({ search: "guardar", status: "Open", sort: "title", limit: "10" });
     expect(screen.queryByRole("button", { name: "De todos" })).toBeNull();
     expect(await axe(container)).toHaveNoViolations();
     open.focus();
@@ -93,6 +93,114 @@ describe("Pedidos de soporte", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: /No puedo guardar el formulario/ })).toHaveFocus());
     expect(router.state.location.pathname).toBe(path);
     expect(router.state.location.search).toBe("?search=guardar&status=Open&sort=title");
+  });
+
+  it.each([["", null], ["?sort=-createdAt", null], ["?sort=inventado", null], ["?sort=-number", "-number"]])(
+    "solo manda un orden conocido y distinto del de siempre %s", async (search, expected) => {
+      const sorts: (string | null)[] = [];
+      server.use(http.get(base + "/own-requests", ({ request }) => { sorts.push(new URL(request.url).searchParams.get("sort")); return page(row); }));
+      render(search);
+      await screen.findByRole("button", { name: /No puedo guardar el formulario/ });
+      expect(sorts).toEqual([expected]);
+    });
+
+  it("ordena desde el encabezado y desde «Ordenar por», y vuelve a la primera tanda", async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    server.use(http.get(base + "/own-requests", ({ request }) => {
+      const params = new URL(request.url).searchParams;
+      calls.push((params.get("sort") ?? "") + "|" + (params.get("after") ?? ""));
+      return HttpResponse.json({ items: params.has("after") ? [old] : [row], hasMore: !params.has("after"),
+        nextCursor: params.has("after") ? null : "otra", totalCount: 2, totalCapped: false, unseen: 0 });
+    }));
+    const { router } = render();
+    await user.click(await screen.findByRole("button", { name: "Ver más" }));
+    await screen.findByRole("button", { name: /Cambio de dirección/ });
+    await user.click(screen.getByRole("button", { name: /^Asunto/ }));
+    await waitFor(() => expect(calls.at(-1)).toBe("title|"));
+    expect(new URLSearchParams(router.state.location.search).get("sort")).toBe("title");
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Cambio de dirección/ })).toBeNull());
+    await user.click(screen.getByRole("button", { name: /Ordenar por/ }));
+    await user.click(screen.getByRole("button", { name: /^Columna/ }));
+    const options = await screen.findByRole("listbox", { name: "Columna" });
+    expect(within(options).getAllByRole("option").map(item => item.textContent)).toEqual(["Asunto", "Estado", "Fecha", "Tipo", "Número"]);
+  });
+
+  const third = { ...row, id: "00000000-0000-4000-8000-000000000003", number: "SOP-3", title: "Tercer pedido" };
+  function threeRequests() {
+    const calls: (string | null)[] = [];
+    server.use(
+      http.get(base + "/own-requests", ({ request }) => {
+        const after = new URL(request.url).searchParams.get("after");
+        calls.push(after);
+        return HttpResponse.json({ items: after ? [third] : [row, old], hasMore: !after, nextCursor: after ? null : "otra",
+          totalCount: 3, totalCapped: false, unseen: 0 });
+      }),
+      ...[row, old, third].map(item => http.get(base + "/requests/" + item.id, () => HttpResponse.json({
+        ...detail, captures: [], request: item, description: "Detalle de " + item.title }))),
+    );
+    return calls;
+  }
+
+  it("recorre los pedidos con las flechas y el teclado, y en el borde trae la tanda siguiente", async () => {
+    const user = userEvent.setup();
+    const calls = threeRequests();
+    const { router } = render("/" + id + "?status=Open");
+    const panel = await screen.findByRole("dialog", { name: "Detalle del pedido" });
+    await screen.findByText("Detalle de " + row.title);
+    expect(await within(panel).findByText("1 de 3")).toBeVisible();
+    const previous = within(panel).getByRole("button", { name: "Pedido anterior" });
+    const next = within(panel).getByRole("button", { name: "Pedido siguiente" });
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    await user.click(next);
+    await screen.findByText("Detalle de " + old.title);
+    expect(screen.queryByText("Detalle de " + row.title)).toBeNull();
+    expect(next).toHaveFocus();
+    expect(calls).toEqual([null]);
+    await user.keyboard("{ArrowDown}");
+    await screen.findByText("Detalle de " + third.title);
+    expect(calls).toEqual([null, "otra"]);
+    expect(router.state.location.pathname).toBe(path + "/" + third.id);
+    expect(router.state.location.search).toBe("?status=Open");
+    expect(within(panel).getByText("3 de 3")).toBeVisible();
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{ArrowUp}");
+    await screen.findByText("Detalle de " + old.title);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: /Cambio de dirección/ })).toHaveFocus());
+  });
+
+  it("una tanda que llega después de cerrar no vuelve a abrir el panel", async () => {
+    const user = userEvent.setup();
+    threeRequests();
+    let release!: () => void;
+    const wait = new Promise<void>(resolve => { release = resolve; });
+    const { router } = render("/" + old.id);
+    await screen.findByText("Detalle de " + old.title);
+    await screen.findByText("2 de 3");
+    server.use(http.get(base + "/own-requests", async () => {
+      await wait;
+      return HttpResponse.json({ items: [third], hasMore: false, nextCursor: null, totalCount: 3, totalCapped: false, unseen: 0 });
+    }));
+    await user.click(screen.getByRole("button", { name: "Pedido siguiente" }));
+    await user.keyboard("{Escape}");
+    await act(async () => { release(); await wait; });
+    await screen.findByRole("button", { name: /Tercer pedido/ });
+    expect(router.state.location.pathname).toBe(path);
+  });
+
+  it("en el celular recorre desde la ficha y no ofrece flechas si el pedido no está en la lista", async () => {
+    const restore = atWidth(390);
+    onTestFinished(restore);
+    threeRequests();
+    server.use(http.get(base + "/requests/" + fileId, () => HttpResponse.json({ ...detail, captures: [], request: { ...row, id: fileId } })));
+    const { router } = render("/" + id);
+    await screen.findByText("1 de 3");
+    await userEvent.click(screen.getByRole("button", { name: "Pedido siguiente" }));
+    await screen.findByText("Detalle de " + old.title);
+    await act(async () => { await router.navigate(path + "/" + fileId); });
+    await screen.findByText(detail.description);
+    expect(screen.queryByRole("button", { name: "Pedido siguiente" })).toBeNull();
   });
 
   it.each([
