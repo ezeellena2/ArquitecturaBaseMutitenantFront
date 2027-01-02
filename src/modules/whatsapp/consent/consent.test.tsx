@@ -60,7 +60,9 @@ describe("permitirlo desde Empresa", () => {
     const allow = await screen.findByRole("button", { name: "Permitir" });
     expect(screen.getByText(`${organization} · El teléfono terminado en 6203`)).toBeVisible();
     expect(allow).toHaveAccessibleDescription(/Tus consultas las procesa un proveedor de IA; no subas datos sensibles\..*Al permitirlo, aceptás este aviso para toda tu cuenta, no solo para WhatsApp\./u);
-    expect(screen.getByText(/Quien tenga ese teléfono desbloqueado puede preguntar en tu nombre/)).toBeVisible();
+    expect(screen.getByText("Lo delicado se sigue confirmando en la app")).toBeVisible();
+    expect(screen.getByText(/si está habilitado, confirmás cambios simples con un botón/)).toBeVisible();
+    expect(screen.getByText(/Quien tenga ese teléfono desbloqueado puede preguntar y confirmar cambios simples en tu nombre/)).toBeVisible();
     expect(api.writes).toEqual([]);
     expect(await axe(container)).toHaveNoViolations();
     await user.click(allow);
