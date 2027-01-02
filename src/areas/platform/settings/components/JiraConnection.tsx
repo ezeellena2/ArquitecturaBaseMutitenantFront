@@ -19,9 +19,10 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import {
-  fetchJiraConnection, jiraFields, jiraQueryKey, jiraSite, type JiraStatus, type JiraTestResult,
+  fetchJiraConnection, jiraFields, jiraQueryKey, jiraSite, type JiraPermissionsResult, type JiraStatus, type JiraTestResult,
 } from "../api/jiraConnection";
 import { useJiraConnectionOperation } from "../lib/jiraConnectionOperation";
+import { JiraPermissions } from "./JiraPermissions";
 
 type Props = { operator: string; onDirty: (dirty: boolean) => void; ref: Ref<() => void> };
 type Step = "status" | "edit" | "editConflict" | "review" | "rejected" | "conflict" | "denied";
@@ -61,6 +62,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
   const [step, setStep] = useState<Step>(currentFailed ? "rejected" : "status");
   const [failure, setFailure] = useState<ApiError>();
   const [keyError, setKeyError] = useState(false);
+  const [permissions, setPermissions] = useState<JiraPermissionsResult | null>();
   const apiKey = useRef<HTMLInputElement>(null);
   const proof = useRef<string | null>(null);
   const testingSaved = useRef(false);
@@ -77,6 +79,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     setStep(next);
     setFailure(undefined);
     setKeyError(false);
+    setPermissions(null);
     if (apiKey.current) apiKey.current.value = "";
     form.clearErrors();
     // Sin valores explícitos, react-hook-form restablece también el formulario general que contiene este bloque.
@@ -107,6 +110,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     // Una prueba de la vigente registra el resultado y puede cambiar la versión aun si falla.
     if (testingSaved.current) {
       publish({ ...status, version: result.version, lastTestSucceeded: result.success, lastTestedAtUtc: result.testedAtUtc });
+      setPermissions(result.permissions);
       return;
     }
     // El comprobante de una candidata solo sirve para la versión que se envió a probar.
@@ -118,6 +122,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
       return;
     }
     proof.current = result.testId;
+    setPermissions(result.permissions);
     setStep("review");
   }
 
@@ -164,6 +169,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     if (blocked) return;
     testingSaved.current = saved;
     setFailure(undefined);
+    setPermissions(null);
     if (saved) { operation.start({ test: { version } }); return; }
     const { site, email } = form.getValues();
     form.clearErrors();
@@ -230,6 +236,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
             {status.changedAtUtc && <p className="wrap-anywhere">{t("jira.updated")} <DateText kind="dateTime" value={status.changedAtUtc} />
               {status.changedBy && <> {t("jira.by", { name: status.changedBy })}</>}</p>}
           </div>
+          <div className="min-w-0 basis-full empty:hidden"><JiraPermissions result={permissions} /></div>
         </> : <>
           <div className="min-w-0 grow"><strong>{t("jira.intro")}</strong>
             <p className="text-[var(--t2)]">{t("jira.introHelp")}</p></div>
@@ -264,6 +271,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
       {step === "review" && <>
         {identity}
         <Banner>{t("jira.success")}</Banner>
+        <JiraPermissions result={permissions} />
         {reason}
         <p>{t("jira.audit")}</p>
         <div className={actions}>

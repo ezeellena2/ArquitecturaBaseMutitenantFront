@@ -19,11 +19,18 @@ const status = z.object({
   lastTestedAtUtc: z.iso.datetime().nullish(), lastTestSucceeded: z.boolean().nullish(),
   changedAtUtc: z.iso.datetime().nullish(), changedBy: z.string().nullish(),
 });
+// Vacío con un servidor anterior o sin un módulo que use Jira. Si no es concluyente, los cuatro permisos llegan vacíos.
+const permissions = z.object({
+  conclusive: z.boolean(), browse: z.boolean().nullish(), create: z.boolean().nullish(),
+  comment: z.boolean().nullish(), transition: z.boolean().nullish(),
+});
 const tested = z.object({
   version: z.uint32(), success: z.boolean(), site: origin, email: z.string(), testedAtUtc: z.iso.datetime(), testId: z.guid().nullish(),
+  permissions: permissions.nullish(),
 });
 export type JiraStatus = z.infer<typeof status>;
 export type JiraTestResult = z.infer<typeof tested>;
+export type JiraPermissionsResult = z.infer<typeof permissions>;
 export type JiraTest = Contract<"TestJiraConnectionHttpRequest", {
   version: number; site?: string; email?: string; apiKey?: string;
 }>;

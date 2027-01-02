@@ -110,6 +110,36 @@ it.each([390, 1440])("alta sin Soporte a %i px, sin proyecto, reexposición ni e
   } finally { restore(); }
 });
 
+const granted = { conclusive: true, browse: true, create: true, comment: true, transition: true };
+it.each([
+  ["los cuatro permitidos", granted, ["Ver pedidos: permitido", "Cambiar el estado: permitido"], /no va a poder|no pudimos comprobar/],
+  ["uno que falta", { ...granted, comment: false }, ["Comentar: falta", "Crear pedidos: permitido", /Soporte no va a poder hacer lo que falta/], /no pudimos comprobar/],
+  ["sin comprobar", { conclusive: false }, [/no pudimos comprobar sus permisos/], /Ver pedidos/],
+] as const)("informa los permisos de la cuenta con %s y deja guardar", async (_, permissions, shown, hidden) => {
+  server.use(http.post(url + "/test", () => HttpResponse.json({ ...ok, permissions })));
+  open();
+  const jira = await prepare();
+  fireEvent.click(await button("Probar conexión"));
+  await jira.findByText("Prueba correcta");
+  for (const text of shown) expect(jira.getByText(text)).toBeVisible();
+  expect(jira.queryByText(hidden)).toBeNull();
+  expect(jira.getByRole("button", { name: "Revisar y guardar" })).toBeEnabled();
+  fireEvent.click(jira.getByRole("button", { name: "Volver a editar" }));
+  for (const text of shown) expect(jira.queryByText(text)).toBeNull();
+});
+
+it("al volver a probar la clave guardada muestra lo que le falta a la cuenta", async () => {
+  server.use(http.get(url, () => HttpResponse.json(connected)),
+    http.post(url + "/test", () => HttpResponse.json({ ...ok, testId: null, version: 4, permissions: { ...granted, create: false } })));
+  open();
+  fireEvent.click(await button("Probar conexión"));
+  expect(await screen.findByText("Crear pedidos: falta")).toBeVisible();
+  expect(screen.getByText("Conectada")).toBeVisible();
+  server.use(http.post(url + "/test", () => HttpResponse.json({ code: "Jira.Unavailable" }, { status: 503 })));
+  fireEvent.click(await button("Probar conexión"));
+  await waitFor(() => expect(screen.queryByText("Crear pedidos: falta")).toBeNull());
+});
+
 it("no ofrece gestión ni pide el estado con permiso de lectura", async () => {
   const get = vi.fn();
   server.use(http.get(url, () => { get(); return HttpResponse.json(connected); }));
