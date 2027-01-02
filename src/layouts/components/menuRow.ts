@@ -10,8 +10,8 @@ export const menuGroupClass = `${rowBase} font-semibold text-[var(--t1)] hover:b
 
 /// Los ítems del lateral tienen el mismo espacio que Administración. La línea se desvanece en los extremos.
 export const menuListClass = "menu-lista flex flex-col";
-export const sidebarItemClass = "relative px-2 py-3.5";
-export const panelItemClass = "px-2.5 py-2";
+export const sidebarItemClass = "relative px-2 py-2.5";
+export const panelItemClass = "px-2.5 py-1";
 
 /// La flecha que cierra un panel abierto junto al menú («Criterio · Menús», decisión 292): blanca y redonda, con
 /// borde gris y sin sombra (173), sobre el borde derecho del panel, junto a la primera opción. Cierra solo el panel; el menú queda como estaba.

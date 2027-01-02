@@ -213,7 +213,7 @@ describe("AuditPage", () => {
     const { container } = renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
 
     expect(await screen.findByText("Cambió los roles de Tomás Acosta")).toBeVisible();
-    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Movimiento", "Fecha y hora"]);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Movimiento", "Dónde", "Quién", "Fecha y hora"]);
     expect(screen.getByText("Lucía")).toBeVisible();
     expect(screen.getByRole("searchbox", { name: "Buscar en la auditoría" })).toBeVisible();
     // Tableros de listas (.pagina, compacto): 14 entre la caja de los filtros y la tabla.
@@ -223,7 +223,7 @@ describe("AuditPage", () => {
     expect(screen.getByRole("button", { name: "Ver el detalle de Cambió los roles de Tomás Acosta" })).toHaveAttribute("aria-haspopup", "dialog");
     expect(await axe(container)).toHaveNoViolations();
     expect(requestUrls[0]?.searchParams.get("period")).toBe("30");
-    expect(requestUrls[0]?.searchParams.get("limit")).toBe("25");
+    expect(requestUrls[0]?.searchParams.get("limit")).toBe("10");
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Ver el detalle de Cambió los roles de Tomás Acosta" }));
     // Detalle: Quién (nombre · correo), Dónde, «antes → después» y «Cerrar»; fecha y hora en ambos anchos.
@@ -240,9 +240,10 @@ describe("AuditPage", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
-  it.each([false, true])("un 429 en la segunda tanda impide adelantarla con Cargar más (teléfono: %s)", async (phone) => {
+  it.each([false, true])("un 429 en la segunda tanda impide adelantarla (teléfono: %s)", async (phone) => {
     const restore = phone ? asPhone() : undefined;
     const user = userEvent.setup();
+    const next = phone ? "Cargar más" : "Página siguiente";
     const cursors: (string | null)[] = [];
     const event = { occurredAtUtc: "2026-10-02T12:00:00Z", actorKind: "System", actorText: "Sistema", changes: [] };
     server.use(http.get("/api/organization/audit", ({ request }) => {
@@ -255,24 +256,24 @@ describe("AuditPage", () => {
     }));
     try {
       renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
-      const more = await screen.findByRole("button", { name: "Cargar más" });
+      const more = await screen.findByRole("button", { name: next });
       const retry = await waitForManualRetry(async () => {
         await user.click(more);
         await screen.findByRole("button", { name: /Reintentá en/ });
-        expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: next })).not.toBeInTheDocument();
       });
       expect(cursors).toEqual([null, "cursor-1"]);
       await user.click(retry);
-      await user.click(await screen.findByRole("button", { name: "Cargar más" }));
+      await user.click(await screen.findByRole("button", { name: next }));
       expect(await screen.findByText("Creó un rol")).toBeVisible();
-      expect(screen.getByText("Modificó un rol")).toBeVisible();
+      expect(screen.queryAllByText("Modificó un rol")).toHaveLength(phone ? 1 : 0);
       expect(cursors).toEqual([null, "cursor-1", null, "cursor-1"]);
     } finally { restore?.(); }
   });
 
-  // Por cursor (paginado-y-listados.md, `useCursorList`): la primera tanda va sin cursor; «Cargar más» pide la siguiente
-  // con el cursor opaco del back y con los mismos filtros, y la suma abajo, sin total ni páginas.
-  it("«Cargar más» pide la tanda siguiente con el cursor y la suma abajo", async () => {
+  // Por cursor (paginado-y-listados.md, `useCursorList`): la primera página va sin cursor; «Siguiente» pide la otra
+  // con el cursor opaco del back y con los mismos filtros, y la muestra en su lugar, sin total.
+  it("«Siguiente» pide la otra página con el cursor y «Anterior» no vuelve a pedir", async () => {
     const user = userEvent.setup();
     const requests: URLSearchParams[] = [];
     const entry = (id: string, actionText: string) => ({
@@ -294,10 +295,10 @@ describe("AuditPage", () => {
 
     expect(await screen.findByText("Habilitó a Tomás Acosta")).toBeVisible();
     expect(requests[0]?.has("after")).toBe(false);
-    await user.click(screen.getByRole("button", { name: "Cargar más" }));
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
 
     expect(await screen.findByText("Deshabilitó a Tomás Acosta")).toBeVisible();
-    expect(screen.getByText("Habilitó a Tomás Acosta")).toBeVisible();
+    expect(screen.queryByText("Habilitó a Tomás Acosta")).not.toBeInTheDocument();
     const trigger = screen.getByRole("button", { name: /Deshabilitó a Tomás Acosta/ });
     await user.click(trigger);
     await screen.findByRole("dialog");
@@ -306,7 +307,10 @@ describe("AuditPage", () => {
     expect(requests).toHaveLength(2);
     expect(requests.at(-1)?.get("after")).toBe("cursor-1");
     expect(requests.at(-1)?.get("period")).toBe("30");
-    expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Página anterior" }));
+    expect(await screen.findByText("Habilitó a Tomás Acosta")).toBeVisible();
+    expect(requests).toHaveLength(2);
   });
 
   // El historial es la consulta principal (`meta.blocksView`, errores.md): un 403 reemplaza la pantalla por «No tenés

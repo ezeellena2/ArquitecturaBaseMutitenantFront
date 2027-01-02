@@ -4,7 +4,8 @@ import type { PlatformAccountMembershipResponse } from "@/shared/api/types";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagination } from "@/shared/hooks/usePagination";
 import { ListCard } from "@/shared/ui/app/ListRow";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -19,7 +20,8 @@ const membershipCircuit: readonly PlatformAccountMembershipResponse["status"][] 
 export function AccountOrganizationsTab({ organizations }: { organizations: readonly PlatformAccountMembershipResponse[] }) {
   const { t } = useTranslation("platformAccounts");
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
-  const { sort, setSort } = usePagination({ prefix: "organizaciones." });
+  const pagination = usePagination({ prefix: "organizaciones." });
+  const { sort, setSort } = pagination;
   const path = (id: string) => `/plataforma/organizaciones/${encodeURIComponent(id)}`;
   const role = (membership: PlatformAccountMembershipResponse) => membership.roleName || <EmptyValue />;
   const state = (membership: PlatformAccountMembershipResponse) => <StatusDot tone={membership.status === "Active" ? "success" : membership.status === "Invited" ? "pending" : "neutral"}
@@ -33,7 +35,7 @@ export function AccountOrganizationsTab({ organizations }: { organizations: read
   return <Surface className="overflow-hidden" phoneFlush>
     {narrow && organizations.length > 0 ? <FilterBar label={t("detail.organizations")} filters={[]} phoneTools="none" onClear={() => setSort("")}
       className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
-    <DataTable preferList={narrow} columns={columns} rows={sortRows(organizations, columns, sort)} rowKey={(row) => row.tenantId} emptyTitle={t("detail.organizationsEmpty")}
+    <PagedTable page={pagination} preferList={narrow} columns={columns} rows={sortRows(organizations, columns, sort)} rowKey={(row) => row.tenantId} emptyTitle={t("detail.organizationsEmpty")}
     sort={sort} onSortChange={setSort}
     // 263: en el teléfono cada organización es una tarjeta con el rol, el estado y desde cuándo, cada dato con el nombre de su
     // columna.

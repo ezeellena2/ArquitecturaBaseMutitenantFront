@@ -76,6 +76,24 @@ describe("Horarios de Plataforma", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: counter })).toHaveFocus());
   });
 
+  it("muestra de a diez los horarios y las funciones, y al filtrar vuelve a la primera página", async () => {
+    const user = userEvent.setup();
+    const [job] = scheduledJobsFixture.jobs;
+    const many = Array.from({ length: 15 }, (_, index) => ({ ...job, id: `job-${index + 1}`, name: `Tarea ${String(index + 1).padStart(2, "0")}` }));
+    server.use(http.get("/api/platform/scheduled-jobs", () => HttpResponse.json({ ...scheduledJobsFixture, jobs: many })));
+    const { router } = renderRouteWithProviders(path, baseline);
+    await screen.findByText("Tarea 01");
+    expect(screen.getByText("1–10 de 15")).toBeVisible();
+    expect(screen.queryByText("Tarea 11")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(await screen.findByText("Tarea 15")).toBeVisible();
+    expect(screen.queryByText("Tarea 01")).toBeNull();
+    expect(router.state.location.search).toContain("page=2");
+    await user.type(screen.getByRole("searchbox"), "01");
+    expect(await screen.findByText("Tarea 01")).toBeVisible();
+    expect(router.state.location.search).not.toContain("page=");
+  });
+
   it("separa las fallas de las ejecuciones parciales, aunque la última haya salido bien", async () => {
     const user = userEvent.setup();
     const job = scheduledJobsFixture.jobs.find(row => row.state === "completed")!;
@@ -211,9 +229,10 @@ describe("Horarios de Plataforma", () => {
   it("distingue las cuentas derivadas, incluso cero, de un traspaso parcial y pagina por trabajo", async () => {
     const user = userEvent.setup();
     renderRouteWithProviders(path + "?trabajo=whatsapp.template-sync", baseline);
-    await user.click(await screen.findByRole("button", { name: "Cargar más" }));
+    await user.click(await screen.findByRole("button", { name: "Página siguiente" }));
     await screen.findByRole("button", { name: "Ejecución 470" });
-    expect(screen.queryByText("Cargar más")).toBeNull();
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Página anterior" }));
     for (const [number, state, note] of [
       ["487", "Omitida", "Las claves de esta copia no coinciden con las que usa el servicio. Pasó 3 cuentas a la cola."],
       ["486", "Omitida", "El proceso de WhatsApp está apagado en esta copia. No había cuentas para pasar a la cola."],

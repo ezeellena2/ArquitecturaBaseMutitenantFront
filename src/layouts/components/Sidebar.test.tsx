@@ -39,7 +39,7 @@ describe("Sidebar", () => {
     const administration = screen.getByRole("button", { name: "Administración" });
     expect(management).toHaveAttribute("aria-expanded", "true");
     expect(management.querySelector(".lucide-chevron-right")).not.toBeNull();
-    expect(administration.parentElement).toHaveClass("menu-pie", "mt-auto", "px-2", "py-3.5");
+    expect(administration.parentElement).toHaveClass("menu-pie", "mt-auto", "px-2", "py-2.5");
     expect(screen.queryByText("WhatsApp")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Contraer el menú" })).toBeVisible();
     await userEvent.click(management);
@@ -120,7 +120,7 @@ describe("Sidebar", () => {
     const items = screen.getAllByRole("listitem");
     expect(items[0].parentElement).toHaveClass("menu-lista", "menu-principal");
     expect(items[0]).not.toHaveClass("before:h-px");
-    expect(items[1]).toHaveClass("px-2", "py-3.5");
+    expect(items[1]).toHaveClass("px-2", "py-2.5");
 
     rerender(<MemoryRouter initialEntries={["/org"]}><Sidebar {...props} navigation={businessNavigation} administrationOpen={false} /></MemoryRouter>);
     const closed = screen.getByRole("button", { name: "Administración" });

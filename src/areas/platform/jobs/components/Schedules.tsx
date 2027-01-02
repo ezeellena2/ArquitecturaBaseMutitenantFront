@@ -14,7 +14,8 @@ import { fetchJob, jobsKey } from "@/shared/platform/jobs";
 import { JobState } from "@/shared/platform/JobState";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { ClockIcon } from "@/shared/ui/icons";
@@ -37,7 +38,8 @@ export function Schedules({ data, scope, refreshing, refresh }: {
   const origin = useListOrigin(!refreshing);
   const { selection, open, close } = useQuickDetail(JSON.stringify([scope, location.search]), refreshing);
   const { values, setFilter, clear } = useFilters(keys);
-  const { search, setSearch, sort, setSort } = usePagination();
+  const pagination = usePagination();
+  const { search, setSearch, sort, setSort } = pagination;
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const selected = values.estado === "attention" || values.estado === "completed" ? values.estado : undefined;
   const phrase = foldText(search?.trim() ?? "");
@@ -75,7 +77,7 @@ export function Schedules({ data, scope, refreshing, refresh }: {
           onChange: value => setFilter("estado", value === "all" ? undefined : value) },
       ]} />
     <Surface phoneFlush className="overflow-hidden">
-      <DataTable preferList={narrow} rows={rows} columns={columns} sort={sort} onSortChange={setSort}
+      <PagedTable page={pagination} preferList={narrow} rows={rows} columns={columns} sort={sort} onSortChange={setSort}
         isFetching={refreshing} rowKey={job => job.id} emptyTitle={restricted ? t("noMatches") : t("noJobs")}
         emptyAction={restricted ? <Button variant="outline" onClick={clear}>{t("clearFilters")}</Button> : undefined}
         mobileRow={job => <CompactPhoneRow identity={identity(job)} summary={<span className="flex flex-col gap-1">
