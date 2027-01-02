@@ -9,11 +9,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import es from "@/modules/assistant/locales/es/assistant.json";
 import type { AssistantMessageResponse } from "@/modules/assistant/api/types";
 import { createQueryClient } from "@/shared/api/queryClient";
+import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { AssistantThread } from "./AssistantThread";
 
 beforeEach(() => { Element.prototype.scrollTo = vi.fn(); });
 
-function ThreadHarness({ messages, onSelectChoice }: {
+function ThreadHarness({ messages, access = "business", onSelectChoice }: {
+  access?: "business" | "platform" | "consumer";
   messages: readonly AssistantMessageResponse[];
   onSelectChoice?: (messageId: string, choiceId: string) => void;
 }) {
@@ -36,7 +38,7 @@ function ThreadHarness({ messages, onSelectChoice }: {
           turn={null}
           turnPending={false}
           messages={messages}
-          links={{ scope: { access: "business", tenantId: "t1", userId: "u1" }, hasPermission: () => true }}
+          links={{ scope: { access, tenantId: access === "platform" ? null : "t1", userId: "u1" }, hasPermission: () => true }}
           pending={false}
           canConfigure={false}
           onDownload={vi.fn()}
@@ -94,5 +96,17 @@ describe("AssistantThread · fuentes Ver… y opciones", () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Delta Norte S.A." }));
     expect(onSelectChoice).toHaveBeenCalledWith("m1", "norte");
+  });
+});
+
+describe("AssistantThread · reporte del mensaje", () => {
+  it.each([["business", true], ["platform", true], ["consumer", false]] as const)("en %s muestra la tarjeta: %s", async (access, shown) => {
+    const message: AssistantMessageResponse = {
+      id: "m1", role: "assistant", text: "Estos son los totales.", status: "Complete", createdAtUtc: "2027-01-02T12:00:00Z", version: 1,
+      attachments: [], links: [], report: { id: "r-1", dataset: "organizations", version: 1, title: "Organizaciones por alta" },
+    };
+    renderWithProviders(<ThreadHarness access={access} messages={[message]} />, { as: access === "platform" ? "platform-operator" : "business-admin" });
+    expect(await screen.findByText("Estos son los totales.")).toBeInTheDocument();
+    expect(screen.queryAllByRole("group", { name: "Reporte: Organizaciones por alta" })).toHaveLength(shown ? 1 : 0);
   });
 });

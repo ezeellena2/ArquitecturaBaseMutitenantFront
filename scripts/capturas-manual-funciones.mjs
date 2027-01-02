@@ -34,6 +34,7 @@ export const cases = [
   ["asistente/acciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-de-usuario"],
   ["asistente/acciones-carpetas", "acciones-del-asistente", "asistente-org-acciones-baja-de-rol"],
   ["asistente/reportes", "catalogo-y-reportes", "asistente-org-reporte-reporte-listo"],
+  ["asistente/reportes-plataforma", "catalogo-y-reportes", "asistente-org-reporte-reporte-listo"],
   ["plataforma/index", "base-12", "organizaciones-lista"],
   ["plataforma/organizaciones", "mcp", "organizacion-mcp-modulos"],
   ["plataforma/organizaciones-propuesta", "mcp", "organizacion-mcp-modulos"],
@@ -232,6 +233,32 @@ async function main(args) {
         entry.app.actions = JSON.parse(JSON.stringify(entry.app.actions).replaceAll("Invitar a Ana López", "Reenviar la invitación a Ana"));
         entry.app.readyText = answered.text;
         entry.app.readySelector = entry.app.readySelector.replace("Invitación de usuario", "Reenvío de invitación");
+      }
+      // El mismo hilo en Plataforma: un operador cuenta las organizaciones por mes de alta.
+      if (name === "asistente/reportes-plataforma") {
+        const title = "Organizaciones por alta";
+        entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-operator&route=" + encodeURIComponent("/plataforma");
+        entry.app.responses = entry.app.responses.filter((response) => response.path !== "/api/home");
+        for (const response of entry.app.responses) response.path = response.path.replace("/api/organization/assistant", "/api/platform/assistant");
+        const body = (suffix) => entry.app.responses.find((response) => response.path.endsWith(suffix)).body;
+        const operator = JSON.parse(await readFile(path.join(root, "scripts/capturas/etapa-base-12b.json"), "utf8"))
+          .cases.find((item) => item.id === "config-plat-sin-cambios").app.responses.find((response) => response.path === "/api/me").body;
+        entry.app.responses.find((response) => response.path === "/api/me").body = { ...operator,
+          moduleCapabilities: [{ key: "assistant", available: true, canConfigure: false, canReadUsage: false }],
+          effectivePermissions: { ...operator.effectivePermissions, platform: [...operator.effectivePermissions.platform, "platform.assistant.use"] } };
+        for (const list of ["tenants", "recoveries"]) entry.app.responses.push({ method: "GET", path: `/api/platform/${list}/paged`, status: 200,
+          body: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false } });
+        const [asked, answered] = body("/conversations/conv-chats").messages.items;
+        asked.text = "¿Cuántas organizaciones se dieron de alta por mes desde septiembre?";
+        answered.text = "Armé el reporte con las altas desde septiembre. Octubre es el mes con más organizaciones nuevas.";
+        Object.assign(answered.report, { dataset: "organizations", title });
+        Object.assign(body("/reports/" + answered.report.id), { dataset: "organizations", title, totalRows: 4,
+          columns: [{ key: "created_at", type: "date", label: "Alta" }, { key: "count", type: "number", label: "Cantidad" }],
+          rows: [["2026-09-01", 4], ["2026-10-01", 9], ["2026-11-01", 6], ["2026-12-01", 7]] });
+        for (const response of entry.app.responses) for (const row of response.body?.items ?? []) if (row.id === "conv-chats") row.title = title;
+        body("/conversations/conv-chats").conversation.title = title;
+        entry.app.actions = [{ type: "click", role: "button", name: title, exact: true }];
+        entry.app.readyTexts = ["Cantidad", "Excel", "CSV"];
       }
       // Lo que le preparó el Asistente a un operador, en su pantalla de siempre y con el motivo vacío.
       const platformProposal = (proposal) => entry.app.responses.push({ method: "GET", path: "/api/platform/assistant/proposals/p-platform", status: 200,
