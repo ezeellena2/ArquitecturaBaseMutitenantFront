@@ -43,9 +43,9 @@ describe("SegmentedControl", () => {
     expect(onAll).not.toHaveBeenCalled();
   });
 
-  // «Criterio · Formularios», «Lo elegido, sin dudas» (142): la elegida, rellena con la marca y la letra blanca; las
-  // otras, blancas sobre una vía con borde. En el teléfono, cada opción mide 44 × 44 (187), y un rótulo largo va entero.
-  it("rellena la elegida con la marca, deja las otras blancas y mide 44 × 44 en el teléfono", () => {
+  // «Criterio · Formularios», «Lo elegido, sin dudas» (142): se ve como una pestaña de una ficha (349): contorno de la
+  // marca sobre su tinte. En el teléfono, cada opción mide 44 × 44 (187), y un rótulo largo va entero.
+  it("marca la elegida como una pestaña, con contorno, y mide 44 × 44 en el teléfono", () => {
     render(
       <SegmentedControl
         aria-label="Bandeja"
@@ -57,14 +57,13 @@ describe("SegmentedControl", () => {
     );
 
     const group = screen.getByRole("group", { name: "Bandeja" });
-    expect(group).toHaveClass("bg-[var(--superficie)]", "shadow-[inset_0_0_0_1px_var(--borde2)]");
-    expect(group).not.toHaveClass("bg-[var(--s3)]");
+    expect(group).not.toHaveClass("bg-[var(--superficie)]");
     const chosen = screen.getByRole("button", { name: "Clientes 5" });
     const other = screen.getByRole("button", { name: "Internos y equipos de la organización 2" });
-    expect(chosen).toHaveClass("bg-[var(--marca)]", "text-[var(--superficie)]", "font-semibold");
+    expect(chosen).toHaveClass("border-[var(--marca)]", "bg-[var(--marca-t)]", "text-[var(--marca-tx)]", "font-semibold");
     expect(other).toHaveClass("text-[var(--t2)]");
-    expect(other).not.toHaveClass("bg-[var(--marca)]");
-    // La cantidad de la elegida va en su letra blanca; la de las otras, en gris claro.
+    expect(other).not.toHaveClass("border-[var(--marca)]");
+    // La cantidad de la elegida va en su mismo color; la de las otras, en gris claro.
     expect(chosen.querySelector("[data-slot='segmented-detail']")).not.toHaveClass("text-[var(--t3)]");
     expect(other.querySelector("[data-slot='segmented-detail']")).toHaveClass("text-[var(--t3)]");
     for (const option of [chosen, other]) {

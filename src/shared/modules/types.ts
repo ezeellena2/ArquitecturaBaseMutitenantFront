@@ -56,6 +56,9 @@ export interface ModuleRouteNavigation {
   panel?: ModuleNavigationPanel;
   /** Grupo dentro del panel propio del módulo (275): una línea sin título separa dos grupos consecutivos visibles. */
   panelGroup?: string;
+  /** El grupo con título de Administración, y el rótulo corto adentro («Soporte» en «Configuración»). */
+  panelHeading?: string;
+  panelLabelKey?: string;
   phone?: boolean;
   /** El rótulo de la barra del teléfono si el tablero la nombra distinto («Consultas» para «WhatsApp»). */
   phoneLabelKey?: string;

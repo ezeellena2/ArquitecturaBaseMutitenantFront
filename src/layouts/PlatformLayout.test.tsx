@@ -21,7 +21,7 @@ describe("PlatformLayout desktop", () => {
     ["/plataforma/recuperaciones", "Gestión", "Recuperaciones"],
     ["/plataforma/auditoria", "Administración", "Auditoría"],
     ["/plataforma/legales/nueva", "Administración", "Documentos legales"],
-    ["/plataforma/configuracion", "Administración", "Configuración"],
+    ["/plataforma/configuracion", "Administración", "General"],
   ])("en %s abre sólo %s y marca %s", async (path, panelName, option) => {
     localStorage.clear();
     const { container } = render(<MemoryRouter initialEntries={[path]}><PlatformLayout><h1>{"Vista de prueba"}</h1></PlatformLayout></MemoryRouter>);

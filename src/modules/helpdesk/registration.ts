@@ -59,6 +59,6 @@ export const helpdeskRegistration: ModuleRegistration = {
       navigation: { placement: "management", labelKey: "helpdesk:title", icon: Headset } },
     { access: "platform", path: platformRequestRoute, guard: platformHelpdeskAccess, Page: Inbox },
     { access: "platform", path: platformHelpdeskSettingsPath, guard: platformSettingsAccess, Page: Settings,
-      navigation: { placement: "administration", labelKey: "helpdesk:settings", icon: SlidersHorizontal } },
+      navigation: { placement: "administration", labelKey: "helpdesk:settings", panelHeading: "navigation.groups.settings", panelLabelKey: "navigation.groups.support", icon: SlidersHorizontal } },
   ],
 };

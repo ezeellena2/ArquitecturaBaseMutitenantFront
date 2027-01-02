@@ -120,7 +120,9 @@ async function main(args) {
           contentHash: "b".repeat(64), canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
           issues: [], changes: [], warnings: [], nextRecordNumber: "PED-000046", reactivates: false, componentCount: 9 } });
       // La galería de la 21 es anterior a las carpetas: acá van las del ejemplo del manual, con una abierta.
-      if (name === "formularios/biblioteca") entry.app.responses.push({ method: "GET",
+      if (name === "plataforma/configuracion") for (const provider of ["jira", "openrouter"]) entry.app.responses.push({ method: "GET",
+        path: "/api/platform/settings/integrations/" + provider, status: 200, body: { version: 0, configured: false } });
+      if (["formularios/biblioteca", "formularios/configuracion"].includes(name)) entry.app.responses.push({ method: "GET",
         path: "/api/organization/forms/folders/menu", status: 200, body: { canManageFolders: false, folders: [] } });
       if (name === "formularios/carpetas") {
         const folder = (id, title, icon) => ({ id, name: title, icon, systemKey: null, version: 1 });

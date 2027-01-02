@@ -207,6 +207,7 @@
     "close": "Cerrar aviso"
   },
   "navigation": {
+    "groups": { "monitoring": "Seguimiento", "settings": "Configuración", "general": "General", "forms": "Formularios", "support": "Soporte" },
     "sections": "Secciones",
     "more": "Más",
     "general": "General",

@@ -64,7 +64,7 @@ Usá `derivePalette` de `src/shared/brand/palette.ts` también para la vista pre
 | `--cabecera-texto` / `--cabecera-tenue` | Solo con barra de color | texto y ayudas |
 | `--cabecera-hover` / `--cabecera-borde` / `--cabecera-acento` | Solo con barra de color | interacción, separación y foco |
 | `--fondo` | `#f6f8fc` | fondo de la pantalla |
-| `--cab` | `#edf2f9` | encabezados gris frío de tablas, cajas y diálogos |
+| `--cab` | `#edf2f9` | encabezados gris frío de tablas, cajas (también las que llevan ícono, 349) y diálogos |
 | `--s2` / `--s3` | `#f6f8fb` / `#e7edf6` | superficies tenues (buscador, el paso del mouse por una opción de un segmentado) |
 | `--borde` / `--borde2` | `#dfe5ed` / `#818ea0` | bordes normal y fuerte |
 | `--borde-cab` | `#dbe3ef` | línea de abajo del encabezado gris frío de un diálogo o de una caja («Criterio · Diálogos», «Criterio · Formularios») |
@@ -110,7 +110,7 @@ El estado es un **punto de 8 px y la palabra, sin fondo** («Criterio · Tablas 
 
 ## Forma
 - **Escritorio con mouse desde 1024 px.** La raíz mide 87,5 % (14 px con la base estándar). La tabla de clases de `index.css` conserva la letra nominal con un mínimo de 12,25 px. Para una clase de letra nueva usá el tamaño nominal dividido por 14 en rem, con cuatro decimales. La misma tabla limita las esquinas de los controles a 5 px. El test de tema verifica la cobertura. El teléfono mantiene su escala y sus blancos táctiles de 44 px.
-- **Medidas efectivas a 1366 × 768.** Menú y panel de 222 y 230 px, letra de 14, fila de 38 en el lateral y 36 en el panel como mínimo. En el lateral quedan 12 px a cada lado del separador, igual que en Administración, y en el panel quedan 7. La línea de 1 px se desvanece en los extremos. La selección lleva una marca corta de 3 × 20 y el foco de teclado queda separado 2 px del fondo activo. La barra superior mide al menos 52. El título mide 22 y la tabla usa letra de 13, cabecera de 36 y fila de 34. Los filtros y los campos comunes miden 34. El contenido largo puede aumentar esos altos. Las demás medidas de los tableros previos se leen como nominales.
+- **Medidas efectivas a 1366 × 768.** Menú y panel de 222 y 230 px, letra de 14, fila de 38 en el lateral y 36 en el panel como mínimo. En el lateral quedan unos 9 px arriba y abajo de cada opción, y en el panel, 3,5 (349). La línea de 1 px se desvanece en los extremos. La selección lleva una marca corta de 3 × 20 y el foco de teclado queda separado 2 px del fondo activo. La barra superior mide al menos 52. El título mide 22 y la tabla usa letra de 13, cabecera de 36 y fila de 34. Los filtros y los campos comunes miden 34. El contenido largo puede aumentar esos altos. Las demás medidas de los tableros previos se leen como nominales.
 - **Sin sombras, salvo en menús, desplegables y tooltips** (173): la profundidad la dan el borde de 1 px y el escalón de luz entre el fondo y la superficie. Queda `--sombra-menu`, en los menús, los desplegables y los tooltips; salieron las de las tarjetas, los botones, los diálogos, el aviso de abajo, la flecha del menú lateral, las hojas, la franja y el «+» del teléfono, la tarjeta de la página pública y la del directorio. Un anillo de foco o un borde dibujado con `box-shadow` (`0 0 0 1px`, `inset`) no es una sombra y queda. `theme-tokens.test.ts` frena otra.
 - Tarjetas (filtros y tablas) con radio de 16 px (7 en la compu), borde `--borde` y sin sombra.
 - **Cajas de un formulario** («Criterio · Formularios», `.caja2`; `Section`): borde `--borde`, radio de 12 px y sin sombra; el encabezado gris frío de 40 lleva la línea `--borde-cab` y el botón chico a 4 del borde.
@@ -140,7 +140,7 @@ El estado es un **punto de 8 px y la palabra, sin fondo** («Criterio · Tablas 
 | --- | --- | --- |
 | Personal | Inicio, Mensajes y Mi cuenta directos. La bandeja pertenece a Mensajes | Inicio, Asistente, Mensajes, Más |
 | Organización | Inicio y paneles de WhatsApp, Gestión de formularios y Administración. Usuarios y Roles dependen de Gestión de usuarios dentro de Administración | Inicio, Asistente, Chats, Contactos, Más |
-| Plataforma | Gestión agrupa Organizaciones, Cuentas y Recuperaciones. WhatsApp abre Consultas. Administración reúne Auditoría, Documentos legales, Configuración y grupos habilitados. Inicio depende del aporte correspondiente | Organizaciones, Asistente, Cuentas, Consultas, Más |
+| Plataforma | Gestión agrupa Organizaciones, Cuentas y Recuperaciones. WhatsApp abre Consultas. Administración agrupa Seguimiento (Auditoría y Trabajos), Configuración (General, Documentos legales, Formularios y Soporte) y Módulos. Inicio depende del aporte correspondiente | Organizaciones, Asistente, Cuentas, Consultas, Más |
 
 Las combinaciones dependen de la navegación autorizada. El operador de Plataforma conserva su cuenta exclusiva. Al cambiar de perfil se descarta el contexto privado anterior. Separá el uso cotidiano de WhatsApp y Asistente de sus ajustes administrativos. En Organización, Datos de las personas depende de Administración. El sitio público conserva su propio marco.
 

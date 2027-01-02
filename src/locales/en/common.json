@@ -207,6 +207,7 @@
     "close": "Close notification"
   },
   "navigation": {
+    "groups": { "monitoring": "Monitoring", "settings": "Settings", "general": "General", "forms": "Forms", "support": "Support" },
     "sections": "Sections",
     "more": "More",
     "general": "General",
