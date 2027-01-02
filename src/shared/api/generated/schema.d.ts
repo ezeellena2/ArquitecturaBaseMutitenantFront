@@ -73628,7 +73628,7 @@ export interface components {
             assistantName?: null | string;
             documentReason?: null | components["schemas"]["WhatsAppDocumentReasonResponse"];
         };
-        /** @description La caja de Mi cuenta. Con `Enabled` en false no se muestra. */
+        /** @description La caja de Mi cuenta. Con `Enabled` en false no se puede permitir y solo trae los teléfonos ya permitidos, para cortarlos. */
         WhatsAppAssistantConsentResponse: {
             enabled: boolean;
             phones: components["schemas"]["WhatsAppAssistantPhoneResponse"][];
