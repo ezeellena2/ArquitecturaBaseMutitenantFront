@@ -1299,7 +1299,7 @@
     "uploadBodyTimeoutSeconds": "Time limit to upload a file (seconds)",
     "reason": "Reason for change",
     "saved": "Operation settings updated",
-    "firstSave": "Nobody has saved this section yet. Until the first save, WhatsApp, document reading and form building keep working as before. From that save on, each task without its own model uses the configured model, which can add cost.",
+    "firstSave": "Tasks without an override use the model configured in B2B or Platform, even before this section is saved. Choose another model only when you need an exception.",
     "keyUnreadable": "We couldn't read the saved key. Replace it to transcribe audio again.",
     "keyNotTested": "Saving doesn't test it with OpenAI: it is first used with the next audio.",
     "speechModelHelp": "If you change it, audio that was already waiting is not transcribed and has to be recorded again.",
