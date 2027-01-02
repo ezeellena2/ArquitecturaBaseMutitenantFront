@@ -12,7 +12,8 @@ import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { FilterBar } from "@/shared/ui/FilterBar";
@@ -53,7 +54,7 @@ function TemplateQuestions({ questions }: { readonly questions: FormLibraryDetai
     { id: "required", header: required, type: "boolean", value: (row) => row.required },
   ];
   return <Section title={t("templateLibrary.questions")} headingIcon={<FileText className="size-4" />}>
-    <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(row) => row.fieldId} emptyTitle={t("formEditor.questions.empty")}
+    <PagedTable preferList={narrow} columns={columns} rows={rows} rowKey={(row) => row.fieldId} emptyTitle={t("formEditor.questions.empty")}
       mobileRow={(row) => <ListCard title={row.label} leading={<span>{format.formatInteger(row.position)}</span>}
         fields={[{ label: typeLabel, value: type(row) }, { label: required, value: format.formatBoolean(row.required) }]} />} />
   </Section>;
@@ -80,7 +81,7 @@ function TemplateCatalogs({ catalogs }: { readonly catalogs: FormLibraryDetail["
   return <Section title={t("templateLibrary.includedCatalogs")} headingIcon={<FileText className="size-4" />}>
     {narrow && catalogs.length > 1 ? <FilterBar label={t("templateLibrary.includedCatalogs")} filters={[]} phoneTools="none" onClear={() => setSort("name")}
       className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
-    <DataTable preferList={narrow} columns={columns} rows={sortRows(catalogs, columns, sort)} rowKey={(row) => row.catalogRef} sort={sort} onSortChange={setSort}
+    <PagedTable preferList={narrow} columns={columns} rows={sortRows(catalogs, columns, sort)} rowKey={(row) => row.catalogRef} sort={sort} onSortChange={setSort}
       emptyTitle={t("templateLibrary.noCatalogs")} mobileRow={(row) => <ListCard title={row.name} fields={[
         { label: sourceLabel, value: source(row) },
         { label: typeLabel, value: valueType(row) ?? <EmptyValue /> },

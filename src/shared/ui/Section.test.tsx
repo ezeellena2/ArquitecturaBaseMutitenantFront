@@ -9,6 +9,11 @@ const phone = { phone: true, parent: null, subtitle: null, hideBottomNav: () => 
 // «Criterio · Formularios» (una caja por tema, con el título en el encabezado arena) y tableros M-Cuenta, M-Usuario y
 // M-Configuracion (en el teléfono, el título gris arriba y una tarjeta blanca, o los campos sueltos).
 describe("Section", () => {
+  it("con ícono, el encabezado lleva el mismo fondo que sin él, para distinguirlo del contenido", () => {
+    render(<Section title="Videos" headingIcon={<span />}>{"Contenido"}</Section>);
+    expect(screen.getByRole("heading", { name: "Videos" }).parentElement).toHaveClass("bg-[var(--cab)]", "border-[var(--borde-cab)]");
+  });
+
   it("en la compu es una caja con el título en el encabezado arena y la acción chica a la derecha", async () => {
     const onClick = vi.fn();
     render(<Section title="Dominio de correo" action={{ label: "Agregar dominio", onClick }}><p>{"delta.ejemplo.com"}</p></Section>);

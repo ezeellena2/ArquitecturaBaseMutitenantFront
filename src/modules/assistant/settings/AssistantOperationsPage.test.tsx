@@ -89,10 +89,10 @@ it("un valor inválido en Ajustes avanzados los abre, lo marca y no guarda", asy
   expect(wait).toBeVisible(); expect(wait).toHaveAttribute("aria-invalid", "true"); expect(calls).toBe(0);
   expect(await axe(app.container)).toHaveNoViolations();
 }, 10_000);
-it("antes del primer guardado dice qué cambia, y una clave ilegible pide reemplazarla", async () => {
+it("antes del primer guardado explica la herencia, y una clave ilegible pide reemplazarla", async () => {
   settingsHandlers(); server.use(http.get(path, () => HttpResponse.json({ ...initial, hasStoredPolicy: false, hasSpeechKey: true, maskedSpeechKeySuffix: "7890", isSpeechKeyUnreadable: true })));
   const app = mountSettings(platformManager, "/plataforma/asistente/configuracion?tab=operations");
-  expect(await screen.findByText(/Todavía nadie guardó esta sección/u)).toBeVisible();
+  expect(await screen.findByText(/Las tareas sin un modelo propio usan el configurado/u)).toBeVisible();
   expect(screen.getByRole("alert")).toHaveTextContent("No pudimos leer la clave guardada.");
   expect(await axe(app.container)).toHaveNoViolations();
   await app.user.click(screen.getByRole("button", { name: /Clave de OpenAI/u }));

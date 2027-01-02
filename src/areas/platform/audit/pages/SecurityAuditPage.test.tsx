@@ -166,18 +166,20 @@ describe("SecurityAuditPage", () => {
     expect(requests.at(-1)?.searchParams.get("pageSize")).toBe("10");
   });
 
-  it("sólo audit.read carga la lista con período 30, dos columnas y filtros sin cantidades", async () => {
+  it("sólo audit.read carga la lista con período 30, un dato por columna y filtros sin cantidades", async () => {
     const urls: URL[] = [];
     server.use(http.get("/api/platform/audit", ({ request }) => { urls.push(new URL(request.url)); return HttpResponse.json(page()); }));
     const { container } = mount();
     expect(await screen.findByRole("button", { name: "Ver el detalle: Suspendió la cuenta" })).toBeVisible();
-    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Evento", "Fecha y hora"]);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Evento", "Sobre", "Quién", "Motivo", "Fecha y hora"]);
+    const cells = within(screen.getAllByRole("row")[1]).getAllByRole("cell").map((cell) => cell.textContent);
+    expect(cells).toEqual(["Suspendió la cuenta", "Ana Gómez", "Laura Díaz", "Denuncia de uso indebido.", "26/09/2026, 17:30"]);
     expect(screen.getByRole("button", { name: "Últimos 30 días" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Tipo: todos" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Organización: todas" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Limpiar" })).not.toBeInTheDocument();
     expect(screen.queryByText("AccountSuspended")).not.toBeInTheDocument();
-    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ period: "30", limit: "25" });
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ period: "30", limit: "10" });
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -196,7 +198,7 @@ describe("SecurityAuditPage", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
-  it("cargar más lleva el cursor opaco y los mismos filtros, con páginas propias de opciones", async () => {
+  it("la página siguiente lleva el cursor opaco y los mismos filtros, con páginas propias de opciones", async () => {
     const user = userEvent.setup();
     const requests: URLSearchParams[] = []; const options: URLSearchParams[] = [];
     server.use(http.get("/api/platform/audit", ({ request }) => {
@@ -204,15 +206,19 @@ describe("SecurityAuditPage", () => {
       return HttpResponse.json(params.has("after") ? page([{ ...event, id: "event-2", summary: "Reactivó la cuenta" }]) : page([event], "AQopaque/+=="));
     }), http.get("/api/platform/audit/organizations/paged", ({ request }) => { options.push(new URL(request.url).searchParams); return HttpResponse.json(pagedOptions([{ id: "org-1", name: "Grupo Delta" }])); }));
     mount("/plataforma/auditoria?period=7&type=accounts&tenantId=org-1&accountId=account-1&search=Ana");
-    await user.click(await screen.findByRole("button", { name: "Cargar más" }));
+    await user.click(await screen.findByRole("button", { name: "Página siguiente" }));
     expect(await screen.findByText("Reactivó la cuenta")).toBeVisible();
-    expect(screen.getByText("Suspendió la cuenta")).toBeVisible();
-    expect(Object.fromEntries(requests.at(-1)!)).toEqual({ period: "7", type: "accounts", tenantId: "org-1", accountId: "account-1", search: "Ana", after: "AQopaque/+==", limit: "25" });
+    expect(screen.queryByText("Suspendió la cuenta")).not.toBeInTheDocument();
+    expect(Object.fromEntries(requests.at(-1)!)).toEqual({ period: "7", type: "accounts", tenantId: "org-1", accountId: "account-1", search: "Ana", after: "AQopaque/+==", limit: "10" });
     expect(options).toEqual([]);
     await openMenu(user, "Organización: todas");
     expect(await screen.findByRole("option", { name: "Grupo Delta" })).toBeVisible();
     expect(Object.fromEntries(options[0])).toEqual({ period: "7", type: "accounts", accountId: "account-1", auditSearch: "Ana", page: "1", pageSize: "10", sort: "name" });
-    expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Página anterior" }));
+    expect(await screen.findByText("Suspendió la cuenta")).toBeVisible();
+    expect(requests).toHaveLength(2);
   });
 
   it("filtra por organización, tipo y Todo; limpiar vuelve al default", async () => {

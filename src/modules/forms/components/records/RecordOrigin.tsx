@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useFormat } from "@/shared/format/useFormat";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import type { FormRecordDetailResponse } from "../../api/types";
@@ -60,7 +61,7 @@ export function RecordOrigin({ detail }: { readonly detail: FormRecordDetailResp
     </SectionFields> : null}
     {chain.length > 0 ? <SectionFields className="grid gap-2">
       <h3 className="text-sm font-semibold">{t("recordDetail.origin.chain")}</h3>
-      <DataTable columns={columns} rows={chain} rowKey={(item) => item.recordId} />
+      <PagedTable columns={columns} rows={chain} rowKey={(item) => item.recordId} />
     </SectionFields> : null}
   </Section>;
 }

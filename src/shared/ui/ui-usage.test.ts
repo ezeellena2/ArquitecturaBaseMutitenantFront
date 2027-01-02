@@ -13,6 +13,26 @@ const rawElementAllowed = new Map([
   ["modules/assistant/components/AssistantMarkdown.tsx", "table"],
 ]);
 
+// paginado-y-listados.md: toda tabla muestra de a diez, con el mismo pie. Estas no lo llevan, cada una con el porqué. Una tabla
+// nueva no se suma acá por comodidad: va `PagedTable`, `CursorTable` o `Pagination`.
+const unpagedAllowed = new Map([
+  ["areas/platform/home/components/PlatformToResolve.tsx", "vista previa por grupo, con su tope del contrato y «Ver todos»"],
+  ["areas/platform/legal/pages/LegalDocumentsPage.tsx", "una fila por tipo de documento, fijos"],
+  ["areas/platform/tenants/tabs/OrganizationPublicPageTab.tsx", "una sola fila"],
+  ["modules/assistant/usage/AssistantUsageRows.tsx", "el pie lo pone AssistantUsagePage, que tiene la respuesta"],
+  ["modules/forms/components/catalog/CatalogFieldsSection.tsx", "su orden es un dato y se edita entero"],
+  ["modules/forms/components/rules/RulesSection.tsx", "su orden es un dato y se edita entero"],
+  ["modules/whatsapp/assistant/components/AgentCaseFields.tsx", "los casos se prueban en orden y se editan enteros; los formularios son opciones remotas"],
+]);
+
+// Las bandejas de Soporte traen el total junto con cada tanda y abren el pedido al lado: siguen con «Cargar más».
+const loadMoreTableAllowed = new Set([
+  "modules/helpdesk/components/PlatformIncidents.tsx",
+  "modules/helpdesk/pages/HelpdeskPage.tsx",
+  "modules/helpdesk/pages/PlatformHelpdeskPage.tsx",
+  "modules/forms/components/records/RecordActivity.tsx",
+]);
+
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(directory, entry.name);
@@ -74,6 +94,22 @@ function violations(relative: string, rawSource: string): string[] {
     found.push("createPortal fuera de shared/ui: lo que se abre encima es `Dialog`, `Sheet` o un menú de shared/ui");
   }
   if (!normalized.endsWith(".tsx")) return found;
+  const tables = source.match(/<DataTable\b/g)?.length ?? 0;
+  if (tables > 0 && !unpagedAllowed.has(normalized)) {
+    if (/<LoadMore\b/.test(source)) {
+      if (!loadMoreTableAllowed.has(normalized)) found.push("tabla con «Cargar más» en la compu: va `CursorTable`, con «Anterior» y «Siguiente»");
+    } else if ((source.match(/<Pagination\b/g)?.length ?? 0) < tables) {
+      found.push("tabla sin paginado: va `PagedTable` si llega entera, `CursorTable` si es un historial o `Pagination` con `usePagedQuery`");
+    }
+  }
+  // Un dato por columna (206 y 263): ni un segundo renglón en la celda ni otro dato escrito al lado del nombre.
+  for (const [cell] of source.matchAll(/\bcell: \(?\w*\)? => <(?:span|div)\b[^>]*>/g)) {
+    if (/\bflex-col\b/.test(cell)) found.push("dos datos en una celda (`flex-col`): cada dato va en su columna");
+  }
+  for (const match of source.matchAll(/<CompactIdentity\b/g)) {
+    const tag = source.slice(match.index, componentTagEnd(source, match.index));
+    if (/\sstatus=\{<span(?![^>]*\bsr-only\b)/.test(tag)) found.push("otro dato al lado del nombre (`CompactIdentity status`): va en su columna; ahí solo un estado que no es el habitual");
+  }
   // paginado-y-listados.md: con `preferList` la tabla pasa a lista y pierde el encabezado que la ordena.
   if (/<DataTable\b[^]*?\bpreferList\b/.test(source) && /\bonSortChange=/.test(source) && !/<FilterBar\b[^]*?\bsort=/.test(source)) {
     found.push("tabla que ordena y pasa a lista (`preferList`) sin «Ordenar por»: va `FilterBar` con `sort`");
@@ -134,28 +170,36 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     expect(violations("areas/business/users/Menu.tsx", "<section role={\"alertdialog\"}>")).not.toEqual([]);
     expect(violations("areas/platform/legal/Page.tsx", '<DialogContent role="alertdialog" size="sm">')).toEqual([]);
     expect(violations("shared/ui/FilterBar.tsx", '<div role="dialog"><table /></div>')).toEqual([]);
-    expect(violations("areas/business/users/DataTable.tsx", "<DataTable columns={columns} /> <Select value={x} />")).toEqual([]);
-    const sortedList = "<DataTable preferList={narrow} columns={columns} sort={sort} onSortChange={setSort} />";
+    expect(violations("areas/business/users/DataTable.tsx", "<DataTable columns={columns} /> <Pagination {...page} /> <Select value={x} />")).toEqual([]);
+    const columns = "const columns = [{ id: \"a\", cell: (row) => ";
+    expect(violations("areas/platform/jobs/New.tsx", "<DataTable columns={columns} rows={rows} />")).toEqual([expect.stringContaining("sin paginado")]);
+    expect(violations("areas/platform/jobs/New.tsx", "<DataTable rows={a} /> <DataTable rows={b} /> <Pagination {...props} />")).toEqual([expect.stringContaining("sin paginado")]);
+    expect(violations("areas/platform/jobs/New.tsx", "<DataTable rows={a} /> <LoadMore hasMore />")).toEqual([expect.stringContaining("CursorTable")]);
+    expect(violations("areas/platform/jobs/New.tsx", "<PagedTable rows={rows} /> <CursorTable list={list} />")).toEqual([]);
+    expect(violations("areas/platform/jobs/New.tsx", `${columns}<span className="flex flex-col">{row.a}{row.b}</span> }]`)).toEqual([expect.stringContaining("dos datos")]);
+    expect(violations("areas/platform/jobs/New.tsx", '<CompactIdentity title={row.a} status={<span className="text-xs">{row.b}</span>} />')).toEqual([expect.stringContaining("al lado del nombre")]);
+    expect(violations("areas/platform/jobs/New.tsx", '<CompactIdentity title={row.a} status={<span className="sr-only">Activo</span>} />')).toEqual([]);
+    const sortedList = "<DataTable preferList={narrow} columns={columns} sort={sort} onSortChange={setSort} /> <Pagination {...page} />";
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", sortedList)).not.toEqual([]);
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", `<FilterBar filters={[]} sort={{ columns }} /> ${sortedList}`)).toEqual([]);
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", `{narrow && !phone ? <FilterBar filters={[]} onClear={() => setSort("")} sort={{ columns }} /> : null} ${sortedList}`)).not.toEqual([]);
     expect(violations("modules/forms/pages/CatalogsPage.tsx", `{emptyList && !phone ? null : <FilterBar filters={[]} sort={{ columns }} />} ${sortedList}`)).toEqual([]);
-    expect(violations("areas/platform/home/ToResolve.tsx", "<DataTable preferList={narrow} columns={columns} />")).toEqual([]);
+    expect(violations("areas/platform/home/ToResolve.tsx", "<DataTable preferList={narrow} columns={columns} /> <Pagination {...page} />")).toEqual([]);
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).not.toEqual([]);
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).toEqual([]);
     expect(violations("shared/ui/Row.tsx", '<a className="after:absolute focus-visible:outline-none focus-visible:after:outline-2" />')).toEqual([]);
   });
 
   it("exige la causa en cada tabla con reintento aunque haya otra correcta al lado", () => {
-    const good = '<DataTable rowKey={(r) => r.id} failure={query.error} onRetry={retry} />';
-    const bad = '<DataTable error={message} onRetry={() => refetch()} />';
+    const good = '<DataTable rowKey={(r) => r.id} failure={query.error} onRetry={retry} /><Pagination {...page} />';
+    const bad = '<DataTable error={message} onRetry={() => refetch()} /><Pagination {...page} />';
     expect(violations("pages/list.tsx", good + bad)).toEqual([expect.stringContaining("429")]);
-    expect(violations("pages/list.tsx", good + '<DataTable rows={local} />')).toEqual([]);
+    expect(violations("pages/list.tsx", good + '<DataTable rows={local} /><Pagination {...page} />')).toEqual([]);
   });
 
   it("exige la causa también en la tabla de Módulos de la organización", () => {
     const tab = "areas/platform/tenants/tabs/OrganizationModulesTab.tsx";
-    const table = "<DataTable rows={visibleRows} onRetry={() => { void query.refetch(); }} />";
+    const table = "<DataTable rows={visibleRows} onRetry={() => { void query.refetch(); }} /><Pagination {...page} />";
     expect(violations(tab, table)).toEqual([expect.stringContaining("429")]);
   });
 

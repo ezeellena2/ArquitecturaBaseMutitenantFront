@@ -1208,7 +1208,7 @@
     "uploadBodyTimeoutSeconds": "Plazo para subir un archivo (segundos)",
     "reason": "Motivo del cambio",
     "saved": "Funcionamiento actualizado",
-    "firstSave": "Todavía nadie guardó esta sección. Hasta el primer guardado, WhatsApp, la lectura de documentos y el armado de formularios siguen como venían. Desde ese guardado, cada tarea sin un modelo propio usa el modelo configurado, y eso puede sumar gasto.",
+    "firstSave": "Las tareas sin un modelo propio usan el configurado en B2B o Plataforma, incluso antes de guardar esta sección. Solo elegí otro modelo si necesitás una excepción.",
     "keyUnreadable": "No pudimos leer la clave guardada. Reemplazala para volver a transcribir audios.",
     "keyNotTested": "Al guardar no se prueba con OpenAI: se usa por primera vez con el próximo audio.",
     "speechModelHelp": "Si lo cambiás, los audios que ya estaban esperando no se transcriben: hay que grabarlos de nuevo.",

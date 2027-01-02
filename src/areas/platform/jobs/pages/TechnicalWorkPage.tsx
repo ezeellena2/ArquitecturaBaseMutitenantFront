@@ -15,7 +15,8 @@ import { useJobAccess } from "@/shared/platform/useJobsOverview";
 import { ListRow } from "@/shared/ui/app/ListRow";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -64,13 +65,13 @@ export function TechnicalWorkPage() {
 
 function ProblemMessages({ messages, refreshing }: { messages: WorkMessageResponse[]; refreshing: boolean }) {
   const { t } = useTranslation("platformJobs");
-  const { sort, setSort } = usePagination();
+  const pagination = usePagination();
+  const { sort, setSort } = pagination;
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const columns: Column<WorkMessageResponse>[] = [
     { id: "contract", header: t("technical.message"), type: "custom", mobile: "primary", sortable: true,
-      sortValue: row => row.contract, cell: row => <span className="flex flex-col gap-0.5 wrap-anywhere">
-        <code>{row.contract}</code><span className="text-[var(--t2)]">{row.functionName}</span>
-      </span> },
+      sortValue: row => row.contract, cell: row => <code className="wrap-anywhere">{row.contract}</code> },
+    { id: "functionName", header: t("stuck.name"), type: "text", sortable: true, value: row => row.functionName },
     { id: "queue", header: t("technical.queue"), type: "text", width: "10.625rem", sortable: true, value: row => row.queue },
     { id: "state", header: t("stuck.state"), type: "custom", width: "9.375rem", sortable: true,
       sortValue: row => t(`states.${row.state}`), cell: row => <JobState state={row.state} /> },
@@ -82,7 +83,7 @@ function ProblemMessages({ messages, refreshing }: { messages: WorkMessageRespon
     {messages.length ? <>
       {narrow && <FilterBar phoneTools="filter" label={t("technical.messages")} screen={t("technical.title")}
         filters={[]} onClear={() => setSort("")} sort={{ columns, value: sort, onChange: setSort }} />}
-      <DataTable preferList={narrow} rows={sortRows(messages, columns, sort)} columns={columns}
+      <PagedTable page={pagination} preferList={narrow} rows={sortRows(messages, columns, sort)} columns={columns}
         sort={sort} onSortChange={setSort} isFetching={refreshing} emptyTitle={t("technical.empty")}
         rowKey={row => JSON.stringify([row.contract, row.queue, row.state])}
         mobileRow={row => <ListRow title={<code>{row.contract}</code>} meta={<JobState state={row.state} />}

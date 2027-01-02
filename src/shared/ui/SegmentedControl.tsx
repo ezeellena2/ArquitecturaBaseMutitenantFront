@@ -15,9 +15,9 @@ export interface SegmentedOption {
 /// Dos o tres vistas de lo mismo, o dos o tres opciones fijas que cambian lo que se pide abajo («Criterio · Menús»,
 /// regla del 2026-10-13, y «Criterio · Formularios», «Lo elegido, sin dudas» (142)): las bandejas «Clientes | Internos»
 /// de Chats, «Para consultas | Del sistema» en las plantillas de Plataforma, «Por día | Por persona» en Uso del asistente,
-/// «Configuración | Recorrido» del bot, «Correo | WhatsApp» del ingreso y de «Agregar método». Es la pieza `.o-seg` de los
-/// tableros: una vía blanca con su borde y las opciones en partes iguales; la elegida, rellena con la marca y la letra
-/// blanca (3:1 contra las otras y 4,5:1 su letra). Mide 30 en la compu y, en el teléfono, cada opción mide 44 × 44 (187).
+/// «Configuración | Recorrido» del bot, «Correo | WhatsApp» del ingreso y de «Agregar método». Se ve
+/// igual que las pestañas de una ficha (349): la elegida, con el contorno y el tinte de la marca. En el teléfono, cada
+/// opción mide 44 × 44 (187).
 /// Un rótulo largo baja de renglón, entero (174).
 ///
 /// Son botones con `aria-pressed` y no un grupo de radios porque cada uno actúa al apretarse, no al enviarse
@@ -43,8 +43,8 @@ export function SegmentedControl({
       aria-label={label}
       data-slot="segmented"
       className={cn(
-        "grid shrink-0 auto-cols-fr grid-flow-col gap-0.75 rounded-[0.625rem] bg-[var(--superficie)] p-0.75 shadow-[inset_0_0_0_1px_var(--borde2)] max-md:w-full max-md:rounded-[0.75rem]",
-        fullWidth ? "w-full" : "w-75 self-start",
+        "flex shrink-0 flex-wrap items-center gap-1.5 max-md:grid max-md:w-full max-md:auto-cols-fr max-md:grid-flow-col max-md:gap-1",
+        fullWidth ? "w-full" : "self-start",
       )}
     >
       {options.map((option) => (
@@ -56,10 +56,10 @@ export function SegmentedControl({
           disabled={disabled}
           onClick={option.onSelect}
           className={cn(
-            "inline-flex min-h-7.5 min-w-0 items-center justify-center gap-1.5 rounded-[0.5rem] px-2 py-1 text-center text-[0.8125rem] leading-[1.25] font-semibold [overflow-wrap:anywhere] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] disabled:cursor-not-allowed max-md:min-h-11 max-md:min-w-11 max-md:rounded-[0.5625rem] max-md:text-[0.90625rem]",
+            "inline-flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-[0.5rem] border border-transparent px-3 py-1 text-center text-[0.875rem] leading-[1.25] font-medium [overflow-wrap:anywhere] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] disabled:cursor-not-allowed max-md:min-h-11 max-md:min-w-11 max-md:text-[0.9375rem] max-md:font-semibold",
             option.pressed
-              ? "bg-[var(--marca)] text-[var(--superficie)]"
-              : "text-[var(--t2)] enabled:hover:bg-[var(--s2)] enabled:hover:text-[var(--t1)] disabled:opacity-50",
+              ? "border-[var(--marca)] bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)]"
+              : "text-[var(--t2)] enabled:hover:bg-[var(--s3)] enabled:hover:text-[var(--t1)] disabled:opacity-50",
           )}
         >
           {option.icon}

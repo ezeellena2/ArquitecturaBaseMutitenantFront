@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { useFormat } from "@/shared/format/useFormat";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
 import { IconButton } from "@/shared/ui/IconButton";
@@ -49,7 +50,7 @@ export function ReadingFields({ fields, questions, onChange, lockAll = false, al
         {(lockAll && row.validations.length > 0 || row.lockedValidations?.length) ? <LockKeyhole aria-label={t("documents.locked")} className="size-4" /> : null}
         {row.validations.length ? validationNames(row.validations) : <EmptyValue />}</span> },
     ];
-    return <DataTable rows={fields} columns={columns} rowKey={(row) => row.fieldId} emptyTitle={t("documents.noReadingFields")}
+    return <PagedTable rows={fields} columns={columns} rowKey={(row) => row.fieldId} emptyTitle={t("documents.noReadingFields")}
       mobileRow={(row) => <ListCard title={dataLabel(row.data)} fields={[
         { label: t("documents.question"), value: byId.get(row.fieldId)?.label ?? <EmptyValue /> },
         { label: t("documents.validationsTitle"), value: row.validations.length ? validationNames(row.validations) : <EmptyValue /> },

@@ -16,7 +16,8 @@ import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { ModuleOrganizationUi } from "@/shared/modules/ModuleRegistry";
 import type { ModuleOrganizationUi as OrganizationUi } from "@/shared/modules/types";
 import { useModuleRegistry } from "@/shared/modules/useModules";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { EnumText } from "@/shared/ui/format/EnumText";
@@ -54,7 +55,8 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
   const { canPlatform } = usePermissions(); const client = useQueryClient(); const format = useFormat();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   // Los módulos llegan enteros: ordenan en el navegador, con el orden en la dirección (264).
-  const { sort, setSort } = usePagination({ prefix: "modulos." });
+  const pagination = usePagination({ prefix: "modulos." });
+  const { sort, setSort } = pagination;
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [dialogOwner, setDialogOwner] = useState<string | null>(null);
   const [contributions, setContributions] = useState<ReadonlyMap<string, OrganizationUi>>(() => new Map());
@@ -158,7 +160,7 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
     <Surface className="overflow-hidden" phoneFlush>
       {narrow && rows.length > 1 ? <FilterBar label={t("platformTenants:modules.title")} filters={[]} phoneTools="none" onClear={() => setSort("")}
         className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
-      <DataTable preferList={narrow} columns={columns} rows={visibleRows} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
+      <PagedTable page={pagination} preferList={narrow} columns={columns} rows={visibleRows} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
       sort={sort} onSortChange={setSort}
       mobileRow={(row) => <CompactPhoneRow identity={identity(row)}
         summary={<span className="flex flex-wrap items-center gap-x-2">{status(row)}{contributions.get(row.key)?.description}</span>} trailing={rowActions(row)} />}

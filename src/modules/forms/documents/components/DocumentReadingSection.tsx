@@ -8,6 +8,7 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { FormError } from "@/shared/ui/FormError";
@@ -118,7 +119,7 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
     {query.data && <p>{t("forms:documents.confirmedRun", { n: format.formatInteger(query.data.confirmedRun) })}</p>}
     {narrow && query.data && query.data.precision.length > 1 ? <FilterBar label={t("forms:documents.performance")} filters={[]} phoneTools="none"
       onClear={() => setSort("-precision")} className="border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /> : null}
-    <DataTable columns={columns} rows={sortRows(query.data?.precision ?? [], columns, sort)} rowKey={(row) => row.fieldId}
+    <PagedTable columns={columns} rows={sortRows(query.data?.precision ?? [], columns, sort)} rowKey={(row) => row.fieldId}
       preferList={narrow} mobileRow={(row) => <ListCard title={row.label} fields={[
         { label: t("forms:documents.readCount"), value: format.formatInteger(row.read) },
         { label: t("forms:documents.confirmed"), value: format.formatInteger(row.confirmed) },
