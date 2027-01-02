@@ -21,7 +21,7 @@ export interface VideoTransfer {
 
 export type VideoUploadState =
   | { phase: "idle" | "uploading" | "interrupted" | "expired" | "conflict" | "canceled" | "discarded"; progress: number }
-  | { phase: "complete"; progress: 1; grantId: string };
+  | { phase: "complete"; progress: 1; grantId: string; expiresAtUtc: string };
 
 export function createRequestVideoUpload(file: Blob, blockBytes: number, access: AbortSignal, transfer: VideoTransfer,
   changed: (state: VideoUploadState) => void) {
@@ -64,7 +64,7 @@ export function createRequestVideoUpload(file: Blob, blockBytes: number, access:
   function finish(receipt: VideoGrant) {
     if (!receipt.completed || receipt.grantId !== grant?.grantId) return conflict();
     dispose();
-    changed({ phase: "complete", progress: 1, grantId: receipt.grantId });
+    changed({ phase: "complete", progress: 1, grantId: receipt.grantId, expiresAtUtc: receipt.expiresAtUtc });
   }
 
   async function run() {

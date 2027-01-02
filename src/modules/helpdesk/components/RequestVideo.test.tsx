@@ -54,7 +54,7 @@ it("interrupción al 64 %, reanudación y retiro conservan el texto", async () =
   expect(await axe(flow.container)).toHaveNoViolations();
   await user.click(await button("Reanudar"));
   expect(await screen.findByText("Video listo para enviar")).toBeVisible();
-  expect(flow.ready).toHaveBeenCalledExactlyOnceWith("carga");
+  expect(flow.ready).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ grantId: "carga" }));
   await user.click(await button("Quitar video"));
   expect(screen.queryByText("prueba.mp4")).toBeNull();
   expect(screen.getByRole("textbox")).toHaveValue("Borrador privado");

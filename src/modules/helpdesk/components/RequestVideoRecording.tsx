@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { recordingLimits } from "../lib/screenRecording";
 import type { RequestRecording } from "./RequestForm";
 import type { RequestVideo } from "./RequestVideo";
-import { RequestVideoLink } from "./RequestVideoLink";
+import { RequestVideoLink, type VideoReceipts } from "./RequestVideoLink";
 
 type Preview = ComponentProps<typeof RequestVideo>;
 type Link = (grantId: string | undefined) => void;
@@ -15,9 +15,10 @@ interface RecordingOptions extends Omit<RequestRecording, "limits" | "renderVide
   transfer: Preview["transfer"];
   canPlay: (mediaType: string) => boolean;
   onGrantChange: Link;
+  receipts?: VideoReceipts;
 }
 
-export function requestVideoRecording({ video, name, access, transfer, canPlay, onGrantChange, ...host }: RecordingOptions):
+export function requestVideoRecording({ video, name, access, transfer, canPlay, onGrantChange, receipts, ...host }: RecordingOptions):
   RequestRecording | undefined {
   if (!video || access.aborted || !Number.isSafeInteger(video.blockBytes) || video.blockBytes <= 0) return;
   const limits = recordingLimits(host.browser, video);
@@ -28,6 +29,6 @@ export function requestVideoRecording({ video, name, access, transfer, canPlay, 
   return {
     ...host, access, canRecord: !!limits, limits: limits ?? { durationMs: 0, maxBytes: video.maxBytes },
     renderVideo: (file, remove) => <RequestVideoLink file={file} name={file instanceof File ? file.name : name} limits={video} access={access}
-      transfer={transfer} onGrantChange={onGrantChange} onRemove={remove} onDiscard={host.onDiscard} />,
+      transfer={transfer} receipts={receipts} onGrantChange={onGrantChange} onRemove={remove} onDiscard={host.onDiscard} />,
   };
 }

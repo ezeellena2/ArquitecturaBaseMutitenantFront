@@ -218,13 +218,21 @@ export interface ModuleSidePanel {
   readonly Content: ComponentType<ModuleSidePanelProps>;
 }
 
+/** La dirección real no sale del navegador. El módulo la cambia por la pantalla registrada antes de mostrarla o enviarla. */
+export interface ModuleOrigin { readonly pathname: string; readonly search: string }
+
 /** Datos que el marco le entrega a la acción de un error sin incluir formularios ni mensajes internos. */
 export interface ModuleErrorProps {
   readonly traceId: string | undefined;
   readonly returnFocus: HTMLElement | null;
   readonly onClose: () => void;
-  /** Una sola superficie de edición entre la página y el panel mientras continúa una tarea en otra ruta. */
-  readonly draft?: { page: boolean; covered?: boolean; retain: (value: boolean) => void };
+  /**
+   * `retain`: una tarea sigue en otra ruta y hay una sola superficie de edición. `keep`: la página conserva su borrador al
+   * navegar, sin impedir reportes. `origin`: la última pantalla antes de entrar al módulo, solo en memoria.
+   */
+  readonly draft?: {
+    page: boolean; covered?: boolean; retain: (value: boolean) => void; keep?: (value: boolean) => void; origin?: ModuleOrigin;
+  };
 }
 
 export interface ModuleRegistration {

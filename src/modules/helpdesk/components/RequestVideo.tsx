@@ -15,6 +15,8 @@ import { Section, SectionFields } from "@/shared/ui/Section";
 import { createRequestVideoUpload, type VideoTransfer, type VideoUploadState } from "../lib/requestVideoUpload";
 import { attachVideoPlayback } from "../lib/videoPlayback";
 
+export type VideoReceipt = Pick<Extract<VideoUploadState, { phase: "complete" }>, "grantId" | "expiresAtUtc">;
+
 interface RequestVideoProps {
   file: Blob;
   name: string;
@@ -24,7 +26,9 @@ interface RequestVideoProps {
   transfer: VideoTransfer;
   onRemove: () => void;
   onDiscard: () => void;
-  onReady: (grantId: string) => void;
+  /** La carga que ya terminó para este mismo archivo, si se volvió al borrador con el permiso vigente. */
+  uploaded?: VideoReceipt;
+  onReady: (receipt: VideoReceipt) => void;
 }
 
 export function RequestVideo(props: RequestVideoProps) {
@@ -52,11 +56,12 @@ const action = {
   idle: "upload", canceled: "resume", expired: "renew", interrupted: "resume", conflict: "review",
 } as const;
 
-function Preview({ file, name, access, limits, transfer, onReady, onDiscard, onRemove }: RequestVideoProps) {
+function Preview({ file, name, access, limits, transfer, uploaded, onReady, onDiscard, onRemove }: RequestVideoProps) {
   const { t } = useTranslation("helpdeskNew");
   const { elementRef } = usePrivateFile<HTMLVideoElement>(file);
   const [duration, setDuration] = useState<number>();
-  const [state, update] = useState<VideoUploadState>({ phase: "idle", progress: 0 });
+  const [state, update] = useState<VideoUploadState>(() => uploaded
+    ? { phase: "complete", progress: 1, ...uploaded } : { phase: "idle", progress: 0 });
   const upload = useRef<ReturnType<typeof createRequestVideoUpload> | null>(null);
   useLayoutEffect(() => () => { upload.current?.dispose(); upload.current = null; }, []);
   const valid = duration !== undefined && Number.isFinite(duration) && duration > 0 && duration <= limits.maxDurationSeconds;
@@ -66,7 +71,7 @@ function Preview({ file, name, access, limits, transfer, onReady, onDiscard, onR
     upload.current ??= createRequestVideoUpload(file, limits.blockBytes, access, transfer, next => {
       if (access.aborted) return;
       update(next);
-      if (next.phase === "complete") onReady(next.grantId);
+      if (next.phase === "complete") onReady({ grantId: next.grantId, expiresAtUtc: next.expiresAtUtc });
       if (next.phase === "discarded") onDiscard();
     });
     void upload.current.run();

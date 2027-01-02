@@ -41,6 +41,12 @@
     "changed": "El pedido cambió. Volvé a abrirlo para revisar si podés sumarte.",
     "back": "Volver al borrador"
   },
+  "leaveSending": {
+    "title": "¿Salir antes de confirmar el envío?",
+    "description": "Detuvimos el envío. El borrador queda guardado en esta pestaña. Para evitar repetirlo, volvé a enviarlo sin cambios.",
+    "leave": "Salir"
+  },
+  "draftSwitch": "Se descartará el borrador del pedido de {{name}}.",
   "heading": "Nuevo pedido",
   "proposal": {
     "pending": "Sin enviar",

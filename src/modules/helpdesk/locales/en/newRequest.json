@@ -41,6 +41,12 @@
     "changed": "This request changed. Reopen it to check whether you can join.",
     "back": "Back to draft"
   },
+  "leaveSending": {
+    "title": "Leave before the request is confirmed?",
+    "description": "We stopped sending it. Your draft stays in this tab. To avoid sending it twice, send it again without changes.",
+    "leave": "Leave"
+  },
+  "draftSwitch": "The draft request for {{name}} will be discarded.",
   "heading": "New request",
   "proposal": {
     "pending": "Not sent",
