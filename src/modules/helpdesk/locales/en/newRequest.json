@@ -2,7 +2,7 @@
   "video": {
     "playbackUnsupported": "This browser cannot play this video.",
     "choose": "Choose video",
-    "filename": "Recording.mp4",
+    "filename": "Recording",
     "title": "Request video",
     "preview": "Video preview",
     "playback": "Playback of {{name}}",
@@ -23,7 +23,15 @@
     "complete": "Video ready to send",
     "unsupported": "This file does not meet the format or size requirements. Choose another video.",
     "invalid": "The video could not be read or exceeds the allowed duration. Choose another video.",
-    "unavailable": "The video cannot be played. Request access again."
+    "unavailable": "The video cannot be played. Request access again.",
+    "rejected": "Video rejected",
+    "resend": "Try again",
+    "rejectedDetail": "The video could not be processed or is longer than allowed. Try again or choose another one.",
+    "noPreview": "This browser cannot show this video before you upload it. Check it on your device. The app converts it and checks its limits.",
+    "download": "Download video",
+    "downloading": "Downloading…",
+    "cancelDownload": "Cancel download",
+    "downloadFailed": "The video could not be downloaded. Try again."
   },
   "similar": {
     "heading": "Similar requests",
