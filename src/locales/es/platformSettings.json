@@ -3,7 +3,7 @@
     "permissions": { "title": "Permisos de la cuenta en el proyecto de Soporte", "browse": "Ver pedidos", "create": "Crear pedidos",
       "comment": "Comentar", "transition": "Cambiar el estado", "allowed": "{{name}}: permitido", "missing": "{{name}}: falta",
       "incomplete": "Podés guardar la conexión, pero Soporte no va a poder hacer lo que falta. Pedile a quien administra Jira que lo habilite y volvé a probar.",
-      "unknown": "La cuenta es correcta, pero no pudimos comprobar sus permisos en el proyecto de Soporte. Volvé a probar antes de usarla." },
+      "unknown": "La cuenta es correcta, pero no pudimos comprobar sus permisos en el proyecto de Soporte. Revisá que tenga acceso al proyecto y que la clave permita leerlo." },
     "section": "Integraciones",
     "title": "Conexión con Jira",
     "empty": "Sin configurar",

@@ -135,6 +135,9 @@ it("al volver a probar la clave guardada muestra lo que le falta a la cuenta", a
   fireEvent.click(await button("Probar conexión"));
   expect(await screen.findByText("Crear pedidos: falta")).toBeVisible();
   expect(screen.getByText("Conectada")).toBeVisible();
+  server.use(http.post(url + "/test", () => HttpResponse.json({ code: "Jira.Unavailable" }, { status: 503 })));
+  fireEvent.click(await button("Probar conexión"));
+  await waitFor(() => expect(screen.queryByText("Crear pedidos: falta")).toBeNull());
 });
 
 it("no ofrece gestión ni pide el estado con permiso de lectura", async () => {
