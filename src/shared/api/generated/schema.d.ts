@@ -17742,7 +17742,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Lista los pedidos propios del período de membresía actual. Open incluye recibidos y en curso. */
+        /** @description Lista los pedidos propios del período de membresía actual. Open incluye recibidos y en curso. sort admite createdAt, title, type, status y number, con un guion adelante para invertirlo. Al cambiarlo se empieza sin after. */
         get: {
             parameters: {
                 query?: {
@@ -17755,6 +17755,7 @@ export interface paths {
                     limit?: number;
                     onlyUnseen?: boolean;
                     statuses?: components["schemas"]["HelpdeskRequestStatus"][];
+                    sort?: string;
                 };
                 header?: never;
                 path?: never;
@@ -17857,7 +17858,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Incluye pedidos privados y cerrados de la organización. Se puede filtrar por solicitante. */
+        /** @description Incluye pedidos privados y cerrados de la organización. Se puede filtrar por solicitante. sort admite createdAt, title, type, status y number, con un guion adelante para invertirlo. Al cambiarlo se empieza sin after. */
         get: {
             parameters: {
                 query?: {
@@ -17870,6 +17871,7 @@ export interface paths {
                     limit?: number;
                     requestedByUserId?: string;
                     statuses?: components["schemas"]["HelpdeskRequestStatus"][];
+                    sort?: string;
                 };
                 header?: never;
                 path?: never;
@@ -68531,6 +68533,8 @@ export interface components {
              * @default 10
              */
             videoGrantsPerHour: number;
+            /** @description Si falta FFmpeg, los topes de video se guardan pero nadie puede adjuntar uno. */
+            videoTools?: components["schemas"]["VideoToolStatus"];
             classificationCurrency?: null | string;
             dailyClassificationBudget?: null | components["schemas"]["Money"];
             monthlyClassificationBudget?: null | components["schemas"]["Money"];
@@ -72687,6 +72691,11 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        /**
+         * @description Si la instalación puede procesar videos. Sin las dos herramientas no se ofrece ninguna carga.
+         * @enum {string}
+         */
+        VideoToolStatus: "Ready" | "NotConfigured" | "Missing";
         WhatsAppAgentDetailResponse: {
             /** Format: uuid */
             id: string;

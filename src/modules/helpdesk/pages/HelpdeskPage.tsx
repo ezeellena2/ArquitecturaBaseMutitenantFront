@@ -41,6 +41,8 @@ import { helpdeskPath, newRequestPath, requestPath } from "../paths";
 const filterKeys = ["type", "status", "from", "to", "requestedByUserId"] as const;
 // K2 cuenta Míos antes de filtrar. El valor siguiente al corte indica que quedan más pedidos.
 const exactUnseenLimit = 1_000;
+const usualSort = "-createdAt";
+const sortableFields = ["createdAt", "title", "type", "status", "number"];
 
 function detailTarget(search: string, incident: boolean) {
   const params = new URLSearchParams(search);
@@ -75,12 +77,16 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   const format = useFormat();
   const update = useQueryUpdate();
   const filters = useFilters(filterKeys);
-  const { search: term = "", setSearch } = usePagination();
+  const { search: term = "", setSearch, sort: requestedSort = usualSort, setSort } = usePagination({ defaultSort: usualSort });
+  // Un orden de un enlace viejo o escrito a mano no rompe la lista.
+  const sort = sortableFields.includes(requestedSort.replace(/^-/, "")) ? requestedSort : usualSort;
   const debounced = useDebouncedValue(term);
   const searching = term !== debounced;
   const query: HelpdeskQuery = {
     ...requestFilters(filters.values),
     search: debounced || undefined,
+    // El de siempre no viaja: así responde igual un servidor que todavía no ordena.
+    sort: sort === usualSort ? undefined : sort,
     requestedByUserId: people ? z.guid().safeParse(filters.values.requestedByUserId).data : undefined,
   };
   const result = useCursorList([...helpdeskQueryRoot, "list", scope, query],
@@ -124,7 +130,7 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
   });
   const filtered = controls.some(control => control.active) || !!term || chips.length > 0;
   // Si dos tandas se solapan, conservá el lugar de la primera aparición y el dato más reciente.
-  const rows = data ? [...new Map(result.items.map(row => [row.id, row])).values()].flatMap((row: RequestRow): RequestRow[] => {
+  const visibleRows = (items: readonly RequestRow[]) => [...new Map(items.map(row => [row.id, row])).values()].flatMap((row): RequestRow[] => {
     if (row.systemFailure == null) return [row];
     if (!all) return [];
     const parsed = failureSummary.safeParse(row.systemFailure);
@@ -133,7 +139,8 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
     return [{ id: row.id, systemFailure: failure, title: t("systemFailure.message"), type: row.type,
       createdAtUtc: failure.occurredAtUtc, statusChangedAtUtc: failure.occurredAtUtc, status: failure.status,
       number: failure.reference, requestedBy: t("systemFailure.source"), isPrivate: false, unseen: false }];
-  }) : [];
+  });
+  const rows = data ? visibleRows(result.items) : [];
   const repeated = repeatedNames(rows, row => row.title);
   function identity(row: RequestRow) {
     const Icon = row.systemFailure ? Monitor : row.isPrivate ? LockKeyhole : MessageCircle;
@@ -148,16 +155,25 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
         {!all && "unseen" in row && row.unseen === true &&
           <span className="text-xs font-semibold text-[var(--marca-tx)]">{t("conversation.unseen")}</span>}
       </>}
-      onOpen={() => void navigate(requestPath(row.id) + detailTarget(search, !!row.systemFailure), { state: origin(row.id), replace: !!id, preventScrollReset: true })} />;
+      onOpen={() => openRow(row)} />;
+  }
+  function openRow(row: RequestRow) {
+    void navigate(requestPath(row.id) + detailTarget(search, !!row.systemFailure), { state: origin(row.id), replace: !!id, preventScrollReset: true });
   }
   const status = (row: RequestRow) => <RequestStatus status={row.status} />;
   const columns: Column<RequestRow>[] = [
-    { id: "title", header: t("subject"), type: "custom", mobile: "primary", cell: identity },
+    { id: "title", header: t("subject"), type: "custom", sortAs: "text", sortable: true, mobile: "primary", cell: identity },
     ...(all ? [
-      { id: "createdAt", header: t("date"), type: "dateTime" as const, value: (row: RequestRow) => row.createdAtUtc },
-      { id: "requestedBy", header: t("requestedBy"), type: "text" as const, value: (row: RequestRow) => row.requestedBy },
+      { id: "createdAt", header: t("date"), type: "dateTime" as const, sortable: true, value: (row: RequestRow) => row.createdAtUtc },
+      { id: "requestedBy", header: t("requestedBy"), type: "text" as const, sortable: false, value: (row: RequestRow) => row.requestedBy },
     ] : []),
-    { id: "status", header: t("state"), type: "custom", cell: status, className: "w-[24%]" },
+    { id: "status", header: t("state"), type: "custom", sortable: true, sortAs: "status", cell: status, className: "w-[24%]" },
+  ];
+  // Lo que no tiene columna a la vista también ordena desde «Ordenar por».
+  const sortColumns = [...columns,
+    ...(all ? [] : [{ id: "createdAt", header: t("date"), type: "dateTime" as const, sortable: true }]),
+    { id: "type", header: t("type"), type: "enum" as const, sortable: true },
+    { id: "number", header: t("number"), type: "custom" as const, sortable: true, sortAs: "code" as const },
   ];
   const back = { to: helpdeskPath + detailTarget(search, false), label: t("back"),
     state: { focusOrigin: { ...origin(id ?? "").listOrigin, path: helpdeskPath } } };
@@ -185,8 +201,9 @@ function Requests({ scope, view, canCreate, canSwitch, people }: {
       <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" screen={title} label={t("filters")}
         searchLabel={t("search")} searchValue={term} onSearchChange={setSearch}
         filters={controls} extraFilters={!phone && dates} phoneFiltersContent={dates} extraChips={chips} hasExtraFilters={chips.length > 0}
-        clearLabel={t("common:filters.clearAll")} onClear={filters.clear} />
-      <DataTable columns={columns} rows={rows} rowKey={row => row.id} openRowKey={id} preferList={narrow}
+        clearLabel={t("common:filters.clearAll")} onClear={filters.clear}
+        sort={{ columns: sortColumns, value: sort, onChange: setSort }} />
+      <DataTable columns={columns} rows={rows} rowKey={row => row.id} openRowKey={id} preferList={narrow} sort={sort} onSortChange={setSort}
         isLoading={!data && !error} isFetching={result.isFetching} failure={error}
         error={error ? apiErrorMessage(error, t) : undefined} onRetry={() => void result.refetch()}
         emptyTitle={t(filtered ? "noMatches" : all ? "emptyAll" : "emptyOwn")}

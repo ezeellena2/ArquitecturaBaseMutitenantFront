@@ -69,7 +69,7 @@ describe("Pedidos de soporte", () => {
     } else expect(screen.queryByRole("button", play)).toBeNull();
   });
 
-  it("abre con teclado, vuelve a la fila y conserva la búsqueda y el estado sin pedir página u orden", async () => {
+  it("abre con teclado, vuelve a la fila y conserva la búsqueda, el estado y el orden sin pedir página", async () => {
     const user = userEvent.setup();
     const reads: URL[] = [];
     server.use(
@@ -80,7 +80,7 @@ describe("Pedidos de soporte", () => {
     const open = await screen.findByRole("button", { name: /No puedo guardar el formulario/ });
     expect(reads[0].searchParams.get("search")).toBe("guardar");
     expect(reads[0].searchParams.get("status")).toBe("Open");
-    expect(Object.fromEntries(reads[0].searchParams)).toEqual({ search: "guardar", status: "Open", limit: "10" });
+    expect(Object.fromEntries(reads[0].searchParams)).toEqual({ search: "guardar", status: "Open", sort: "title", limit: "10" });
     expect(screen.queryByRole("button", { name: "De todos" })).toBeNull();
     expect(await axe(container)).toHaveNoViolations();
     open.focus();
@@ -93,6 +93,37 @@ describe("Pedidos de soporte", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: /No puedo guardar el formulario/ })).toHaveFocus());
     expect(router.state.location.pathname).toBe(path);
     expect(router.state.location.search).toBe("?search=guardar&status=Open&sort=title");
+  });
+
+  it.each([["", null], ["?sort=-createdAt", null], ["?sort=inventado", null], ["?sort=-number", "-number"]])(
+    "solo manda un orden conocido y distinto del de siempre %s", async (search, expected) => {
+      const sorts: (string | null)[] = [];
+      server.use(http.get(base + "/own-requests", ({ request }) => { sorts.push(new URL(request.url).searchParams.get("sort")); return page(row); }));
+      render(search);
+      await screen.findByRole("button", { name: /No puedo guardar el formulario/ });
+      expect(sorts).toEqual([expected]);
+    });
+
+  it("ordena desde el encabezado y desde «Ordenar por», y vuelve a la primera tanda", async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    server.use(http.get(base + "/own-requests", ({ request }) => {
+      const params = new URL(request.url).searchParams;
+      calls.push((params.get("sort") ?? "") + "|" + (params.get("after") ?? ""));
+      return HttpResponse.json({ items: params.has("after") ? [old] : [row], hasMore: !params.has("after"),
+        nextCursor: params.has("after") ? null : "otra", totalCount: 2, totalCapped: false, unseen: 0 });
+    }));
+    const { router } = render();
+    await user.click(await screen.findByRole("button", { name: "Ver más" }));
+    await screen.findByRole("button", { name: /Cambio de dirección/ });
+    await user.click(screen.getByRole("button", { name: /^Asunto/ }));
+    await waitFor(() => expect(calls.at(-1)).toBe("title|"));
+    expect(new URLSearchParams(router.state.location.search).get("sort")).toBe("title");
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Cambio de dirección/ })).toBeNull());
+    await user.click(screen.getByRole("button", { name: /Ordenar por/ }));
+    await user.click(screen.getByRole("button", { name: /^Columna/ }));
+    const options = await screen.findByRole("listbox", { name: "Columna" });
+    expect(within(options).getAllByRole("option").map(item => item.textContent)).toEqual(["Asunto", "Estado", "Fecha", "Tipo", "Número"]);
   });
 
   it.each([
