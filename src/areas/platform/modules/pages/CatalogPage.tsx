@@ -15,7 +15,8 @@ import { ModuleIcon } from "@/shared/modules/ModuleIcon";
 import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Banner } from "@/shared/ui/Banner";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import type { Column } from "@/shared/ui/DataTable";
+import { PagedTable } from "@/shared/ui/PagedTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { GridIcon, type IconComponent } from "@/shared/ui/icons";
 import { Page } from "@/shared/ui/Page";
@@ -120,7 +121,7 @@ export function CatalogPage() {
       summary={rows.length ? [t("catalog.installed", { count: rows.length, total: format.formatInteger(rows.length) }),
         t("catalog.offers", { count: offered, total: format.formatInteger(offered) })].join(" · ") : undefined}>
       <Surface className="overflow-hidden" phoneFlush>
-        <DataTable columns={columns} rows={rows} rowKey={(row) => row.key} openRowKey={selection?.id}
+        <PagedTable columns={columns} rows={rows} rowKey={(row) => row.key} openRowKey={selection?.id}
           mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={usage(row.organizationsOn)} trailing={actions(row)} />}
           isLoading={catalog.isPending} isFetching={catalog.isFetching} failure={catalog.error}
           error={catalog.isError ? t("catalog.error") : undefined} onRetry={() => void catalog.refetch()} emptyTitle={t("catalog.empty")} />

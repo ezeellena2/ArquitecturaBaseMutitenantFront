@@ -113,6 +113,24 @@ describe("useCursorList", () => {
     client.clear();
   });
 
+  it("recorre de a una página, no pide de nuevo la leída y vuelve a la primera al cambiar el filtro", async () => {
+    const fetchPage = vi.fn(async (after: string | null) => after === null
+      ? { items: [{ id: "a" }, { id: "b" }], nextCursor: "2", hasMore: true } : { items: [{ id: "c" }], nextCursor: null, hasMore: false });
+    const { client, Wrapper } = wrapperWithClient();
+    const { result, rerender } = renderHook(({ filter }: { filter: string }) => useCursorList(["historial", filter], fetchPage),
+      { wrapper: Wrapper, initialProps: { filter: "uno" } });
+    await waitFor(() => expect(result.current.cursorPage.items).toHaveLength(2));
+    expect(result.current.cursorPage).toMatchObject({ number: 1, from: 1, hasPrevious: false, hasNext: true });
+    await act(async () => { await result.current.cursorPage.next(); });
+    expect(result.current.cursorPage).toMatchObject({ number: 2, from: 3, items: [{ id: "c" }], hasPrevious: true, hasNext: false });
+    act(() => result.current.cursorPage.previous());
+    await act(async () => { await result.current.cursorPage.next(); });
+    expect(fetchPage).toHaveBeenCalledTimes(2);
+    rerender({ filter: "dos" });
+    await waitFor(() => expect(result.current.cursorPage).toMatchObject({ number: 1, items: [{ id: "a" }, { id: "b" }] }));
+    client.clear();
+  });
+
   it("reinicia el cursor cuando cambia la clave de filtros", async () => {
     const fetchPage = vi.fn(async (_after: string | null) => ({ items: [{ id: "fila" }], nextCursor: null, hasMore: false }));
     const { client, Wrapper } = wrapperWithClient();

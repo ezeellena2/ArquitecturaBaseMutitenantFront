@@ -126,7 +126,7 @@ describe("Más en el teléfono", () => {
     expect(screen.getByText("martin.sosa@arquitecturabase.ejemplo.com")).toBeVisible();
     const administration = screen.getByRole("list", { name: "Administración" });
     expect(within(administration).getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["Auditoría", "/plataforma/auditoria"], ["Trabajos", "/plataforma/trabajos"], ["Documentos legales", "/plataforma/legales"], ["Configuración", "/plataforma/configuracion"],
+      ["Auditoría", "/plataforma/auditoria"], ["Trabajos", "/plataforma/trabajos"], ["Configuración", "/plataforma/configuracion"], ["Documentos legales", "/plataforma/legales"],
       ["Configuración de Formularios", "/plataforma/formularios/configuracion"],
     ]);
     expect(screen.queryByText("Perfiles")).not.toBeInTheDocument();

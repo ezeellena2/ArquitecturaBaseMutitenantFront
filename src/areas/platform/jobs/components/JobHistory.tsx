@@ -12,6 +12,7 @@ import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { fetchJob, fetchRuns, jobsKey } from "@/shared/platform/jobs";
 import { JobState } from "@/shared/platform/JobState";
 import { useJobAccess } from "@/shared/platform/useJobsOverview";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { CursorTable } from "@/shared/ui/CursorTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -63,13 +64,14 @@ export function JobHistory({ id }: { id: string }) {
 function Runs({ id, scope }: { id: string; scope: string }) {
   const { t } = useTranslation("platformJobs");
   const { formatInteger } = useFormat();
+  const { phone } = useAppChrome();
   const history = useCursorList(jobsKey(scope, "history", id), (cursor, signal) => fetchRuns({ jobId: id }, cursor, signal),
     { meta, retainPreviousData: false, explicitRefresh: true });
   const { selection, open, close } = useQuickDetail(JSON.stringify([scope, id]), history.isFetching);
   const number = (run: ScheduledJobRunResponse) => t("run", { number: formatInteger(run.number) });
   const identity = (run: ScheduledJobRunResponse) => <CompactIdentity id={String(run.number)} title={number(run)}
     leading={<ClockIcon aria-hidden className="size-5 text-[var(--marca-tx)]" />}
-    onOpen={trigger => open(String(run.number), trigger, history.items.indexOf(run))} />;
+    onOpen={trigger => open(String(run.number), trigger, (phone ? history.items : history.cursorPage.items).indexOf(run))} />;
   const current = history.items.find(run => String(run.number) === selection?.id);
   return <>
     <CursorTable<ScheduledJobRunResponse> list={history} rowKey={run => String(run.number)} emptyTitle={t("noRuns")}

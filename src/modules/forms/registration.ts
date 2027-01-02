@@ -437,7 +437,7 @@ export const formsRegistration: ModuleRegistration = {
       guard: (me) => me.access === "platform" && me.effectivePermissions.platform.includes("platform.settings.manage")
         ? "allowed" : "forbidden",
       Page: PlatformFormSettingsPage,
-      navigation: { placement: "administration", labelKey: "forms:settings.title", icon: FormsIcon },
+      navigation: { placement: "administration", labelKey: "forms:settings.title", panelHeading: "navigation.groups.settings", panelLabelKey: "navigation.groups.forms", icon: FormsIcon },
     },
     // «Datos de las personas» (E16): en Administración, con su permiso y la feature; los valores de cada persona se cargan en su ficha.
     {

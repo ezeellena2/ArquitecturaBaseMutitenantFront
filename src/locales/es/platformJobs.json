@@ -99,6 +99,7 @@
     "name": "Función",
     "quantity": "Cuántos",
     "since": "Desde",
+    "organizationsColumn": "Organizaciones",
     "organizations_one": "{{n}} organización",
     "organizations_other": "{{n}} organizaciones",
     "people_one": "{{n}} persona",

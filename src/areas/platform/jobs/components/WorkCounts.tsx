@@ -23,12 +23,23 @@ export function OlderWork({ older, limitReached }: { older: number; limitReached
   return <Banner tone="warning">{t("stuck.older", label(older, limitReached))}</Banner>;
 }
 
+/** En la tabla, las organizaciones van en su columna (206). */
+export function OrganizationCount({ row }: { row: WorkFunctionResponse }) {
+  const label = useCountLabel();
+  return row.items && row.organizations != null ? <>{label(row.organizations, row.organizationsLimitReached).n}</> : <EmptyValue />;
+}
+
+export function ItemCount({ row }: { row: WorkFunctionResponse }) {
+  const label = useCountLabel();
+  return row.items ? <>{label(row.items, row.limitReached).n} {row.unit}</> : <EmptyValue />;
+}
+
 export function FunctionCount({ row, detail }: { row: WorkFunctionResponse; detail?: boolean }) {
   const { t } = useTranslation("platformJobs");
   const label = useCountLabel();
   if (!row.items) return <EmptyValue />;
   return <span className="flex flex-col gap-0.5">
-    <span>{label(row.items, row.limitReached).n} {row.unit}</span>
+    <span><ItemCount row={row} /></span>
     {row.organizations != null && <span className="text-[var(--t2)]">
       {t("stuck.organizations", label(row.organizations, row.organizationsLimitReached))}
     </span>}
