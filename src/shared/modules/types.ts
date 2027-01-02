@@ -1,3 +1,4 @@
+import type { QueryKey } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import type { ComponentType, ReactNode } from "react";
 import type { ApiSchemas, MeResponse, NotificationItem, PendingItem, PlatformFeatureResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
@@ -86,6 +87,8 @@ export interface ModulePageAction {
  */
 export interface ModuleUserDetailTabProps {
   memberId: string;
+  /** La ficha es la de quien está mirando. */
+  self: boolean;
   /** Cambió si tiene cambios sin guardar: con cambios, salir de la ficha pregunta antes. */
   onDirtyChange: (dirty: boolean) => void;
 }
@@ -101,6 +104,11 @@ export interface ModuleUserDetailTab {
   guard: ModuleGuard;
   /** React.lazy: se carga al abrir la pestaña. */
   Content: ComponentType<ModuleUserDetailTabProps>;
+  /**
+   * Si la pestaña tiene algo para esa persona: se lee al abrir la ficha y, hasta saber que sí, la pestaña no aparece. Si no se
+   * pudo leer, aparece y su contenido dice el error con «Reintentar». Una que ya se abrió queda, aunque se vacíe. Sin esto, va siempre.
+   */
+  availability?: (memberId: string) => { queryKey: QueryKey; queryFn: (context: { signal: AbortSignal }) => Promise<unknown>; select: (data: unknown) => boolean };
   /**
    * Las acciones del asistente que se confirman en la pestaña (`<id>@<versión>`): con `?proposal=<id>` de una de ellas, la
    * ficha abre la pestaña una vez, y la pestaña carga la propuesta con `useAssistantProposal`.
@@ -251,8 +259,8 @@ export interface ModuleRegistration {
   };
   routes: readonly ModuleRoute[];
   home?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
-  /** Una zona del perfil personal que se muestra debajo de «Cómo entrás». */
-  account?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
+  /** Las zonas que se muestran en Mi cuenta debajo de «Cómo entrás», en Personal o en Empresa según su guarda. */
+  account?: readonly { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> }[];
   /** El nombre del módulo en la ficha de una organización (Plataforma › Módulos), aunque no aporte acciones propias. */
   nameKey?: string;
   /** Ícono para identificar el módulo en el catálogo aun con su función apagada. */

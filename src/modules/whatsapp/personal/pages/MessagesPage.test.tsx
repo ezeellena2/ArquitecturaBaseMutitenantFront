@@ -34,6 +34,7 @@ function messagesHandlers(items = [clementina]) {
   server.use(
     http.get(base, () => HttpResponse.json(paged(items))),
     http.get(`${base}/:id`, () => HttpResponse.json({ conversation: clementina, messages: paged(messages) })),
+    http.get(`${base}/:id/assistant`, () => HttpResponse.json({ code: "WhatsApp.Link.NotFound" }, { status: 404 })),
   );
 }
 
@@ -59,6 +60,21 @@ describe("Mensajes de la persona", () => {
     await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
     expect(screen.getByRole("link", { name: /La Clementina/ })).toBeVisible();
     expect(router.state.location.pathname).toBe("/mensajes");
+  });
+
+  it.each([[true, null], [false, "2026-12-26T15:00:00Z"], [false, null]])("E2: el ⋮ lleva al Asistente por WhatsApp si se ofrece (%s) o ya estaba permitido (%s)", async (enabled, allowedAtUtc) => {
+    messagesHandlers();
+    let reads = 0;
+    server.use(http.get(`${base}/:id/assistant`, () => { reads += 1; return HttpResponse.json({ enabled, organizationName: "La Clementina", linked: true, ending: "6203", allowedAtUtc }); }));
+    const { user, router } = mountWhatsApp(whatsappPerson, "/mensajes/link-clementina");
+    await waitFor(() => expect(reads).toBe(1));
+    (await screen.findByRole("button", { name: "Acciones de La Clementina" })).focus();
+    await user.keyboard("{Enter}");
+    await screen.findByRole("menuitem", { name: "Desvincular" });
+    const option = screen.queryByRole("menuitem", { name: "Tu Asistente por WhatsApp" });
+    if (!enabled && !allowedAtUtc) { expect(option).not.toBeInTheDocument(); return; }
+    await user.click(option!);
+    expect(router.state.location.pathname + router.state.location.search).toBe("/mensajes/asistente?chat=link-clementina");
   });
 
   it("sin conversaciones lo dice", async () => {

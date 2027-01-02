@@ -23,6 +23,7 @@ const messages = [
   message("c-5", "Inbound", "Gracias, paso a las 17.", "13:42"),
 ];
 const withConversations: GalleryApiResponse[] = [
+  api("GET", `${base}/link-clementina/assistant`, { enabled: false, organizationName: "La Clementina", linked: true }),
   // En orden de lectura; la página del contrato trae lo más nuevo primero (CC15).
   api("GET", `${base}/link-clementina`, { conversation: clementina, messages: page([...messages].reverse()) }),
   api("GET", base, page(conversations)),
