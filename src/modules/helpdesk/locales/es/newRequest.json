@@ -42,6 +42,16 @@
     "back": "Volver al borrador"
   },
   "heading": "Nuevo pedido",
+  "proposal": {
+    "pending": "Sin enviar",
+    "applied": "Soporte recibió tu pedido.",
+    "unavailable": "La propuesta ya no está disponible.",
+    "recipient": "Soporte recibe el pedido con tu nombre y tu correo. Una vez enviado, no podés editarlo.",
+    "attach": "Agregá las capturas en la pantalla del pedido.",
+    "change": "Cambiar algo",
+    "open": "Abrir en la pantalla",
+    "check": "Envío sin confirmar. Revisá tus pedidos en Soporte."
+  },
   "back": "Volver a Soporte",
   "request": "El pedido",
   "type": "Tipo",
@@ -59,6 +69,8 @@
   "privateAudience": "Solo vos, soporte y quienes pueden ver los pedidos de todos ven el pedido y sus archivos.",
   "sharedAudience": "Tus compañeros con el enlace pueden ver el pedido y sus archivos mientras esté abierto. Soporte y quienes pueden ver los pedidos de todos también pueden verlos después.",
   "recipient": "Lo que recibe soporte",
+  "sortedBy": "Lo ordena",
+  "appAi": "La IA de la app",
   "includes": "Soporte recibe el pedido, los archivos adjuntos y estos datos. La aplicación agrega su versión al enviar.",
   "organization": "Organización",
   "requester": "Lo pidió",

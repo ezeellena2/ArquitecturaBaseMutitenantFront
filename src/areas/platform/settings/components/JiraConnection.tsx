@@ -169,6 +169,7 @@ function ConnectionEditor({ read, readError, retry, operator, onDirty, ref, relo
     if (blocked) return;
     testingSaved.current = saved;
     setFailure(undefined);
+    setPermissions(null);
     if (saved) { operation.start({ test: { version } }); return; }
     const { site, email } = form.getValues();
     form.clearErrors();

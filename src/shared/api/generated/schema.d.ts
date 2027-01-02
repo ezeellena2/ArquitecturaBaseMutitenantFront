@@ -68382,6 +68382,7 @@ export interface components {
             captureTypes: string[];
             storageAvailable: boolean;
             video?: null | components["schemas"]["HelpdeskVideoLimitsResponse"];
+            classifies?: boolean;
         };
         /** @description La página solo acredita novedades que se alcanzaron sin huecos. */
         HelpdeskMessagePageResponse: {

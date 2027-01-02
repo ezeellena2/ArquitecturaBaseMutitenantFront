@@ -42,6 +42,16 @@
     "back": "Back to draft"
   },
   "heading": "New request",
+  "proposal": {
+    "pending": "Not sent",
+    "applied": "Support received your request.",
+    "unavailable": "This proposal is no longer available.",
+    "recipient": "Support receives the request with your name and email address. You can’t edit it once sent.",
+    "attach": "Add screenshots on the request page.",
+    "change": "Make changes",
+    "open": "Open on the request page",
+    "check": "Delivery unconfirmed. Check your requests in Support."
+  },
   "back": "Back to Support",
   "request": "Request",
   "type": "Type",
@@ -59,6 +69,8 @@
   "privateAudience": "Only you, support and people who can see everyone’s requests can see the request and its files.",
   "sharedAudience": "Coworkers with the link can see the request and its files while it’s open. Support and people who can see everyone’s requests can also see them after it closes.",
   "recipient": "What support receives",
+  "sortedBy": "Sorted by",
+  "appAi": "The app’s AI",
   "includes": "Support receives your request, attached files and these details. The app adds its version when you send it.",
   "organization": "Organization",
   "requester": "Requested by",
