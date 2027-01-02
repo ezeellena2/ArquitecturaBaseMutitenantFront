@@ -579,7 +579,9 @@ it("retira una prueba en vuelo al cambiar de operador y no recupera su comproban
     act(() => { queryClient.setQueryData(currentUserQueryKey, { ...manage, id: "otra" }); });
     await waitFor(() => expect(signal?.aborted).toBe(true));
   } finally { release(); }
-  expect(await button("Configurar conexión")).toBeVisible();
+  // OpenRouter ofrece un botón con el mismo nombre en su propio bloque.
+  const jira = within(await screen.findByRole("region", { name: "Conexión con Jira" }));
+  expect(await jira.findByRole("button", { name: "Configurar conexión" })).toBeVisible();
   expect(screen.queryByText("Prueba correcta")).toBeNull();
   expect(screen.queryByDisplayValue(secret)).toBeNull();
 });

@@ -1,7 +1,8 @@
 import { Building2, Mail, MailOpen, Settings2, ShieldCheck } from "lucide-react";
 import { SettingsNavigation } from "../components/SettingsNavigation";
 import { JiraConnection } from "../components/JiraConnection";
-import { OpenRouterConnection } from "@/shared/openrouter/OpenRouterConnection";
+import { OpenRouterConnection, OpenRouterConnectionProvider } from "@/shared/openrouter/OpenRouterConnection";
+import { platformOpenRouter } from "../api/openRouterConnection";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -360,8 +361,10 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         {canManage && operator && <div {...section("integrations")} className="grid min-w-0 gap-4" onKeyDown={event => {
           if (event.key === "Enter" && event.target instanceof HTMLInputElement) event.preventDefault();
         }}>
-          <OpenRouterConnection key={connectionKey} scope="platform" sessionKey={connectionKey}
-            onDirty={setConnectionDirty} ref={retireConnection} />
+          <OpenRouterConnectionProvider value={platformOpenRouter}>
+            <OpenRouterConnection key={connectionKey} scope="platform" sessionKey={connectionKey}
+              onDirty={setConnectionDirty} ref={retireConnection} />
+          </OpenRouterConnectionProvider>
           <JiraConnection key={operator.id} ref={retireJira} operator={operator.id} onDirty={setJiraDirty} />
         </div>}
         {partsAt("section")}

@@ -1067,6 +1067,34 @@
         }
       },
       "users": {
+        "invitation": {
+          "resend": {
+            "name": "Reenvío de invitación",
+            "open": "Revisar y reenviar",
+            "applied": "Invitación reenviada",
+            "appliedLink": "Ver en Usuarios",
+            "reviewLink": "Revisar en Usuarios",
+            "target": "Invitación",
+            "targetDetail": "Correo",
+            "noPermission": "Ya no tenés el permiso «Invitar usuarios».",
+            "noTarget": "Esa invitación ya no está pendiente."
+          }
+        },
+        "status": {
+          "edit": {
+            "name": "Cambio de estado",
+            "open": "Revisar en la ficha",
+            "applied": "Estado cambiado",
+            "appliedLink": "Ver la ficha",
+            "target": "Persona",
+            "targetDetail": "Correo",
+            "noPermission": "Ya no tenés el permiso «Administrar usuarios».",
+            "noTarget": "La persona ya no está en la organización o ya cambió de estado.",
+            "fields": {
+              "isActive": "Estado"
+            }
+          }
+        },
         "invite": {
           "name": "Invitación de usuario",
           "open": "Revisar e invitar",

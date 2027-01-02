@@ -1270,6 +1270,25 @@ export const assistantActions: readonly AssistantActionContract[] = [
     ]
   },
   {
+    "id": "users.invitation.resend",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "users.invite"
+    },
+    "saveRoute": "POST api/users/invitations/{invitationId}/resend",
+    "confirmation": "dialog",
+    "confirmIn": "chat",
+    "screen": "business.users",
+    "effect": "sendsMessage",
+    "target": {
+      "readRoute": "GET api/users/{memberId}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
     "id": "users.invite",
     "version": 1,
     "kind": "create",
@@ -1326,6 +1345,31 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "fieldsFromTarget": false,
     "fields": []
+  },
+  {
+    "id": "users.status.edit",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "users.manage"
+    },
+    "saveRoute": "PUT api/users/{memberId}/status",
+    "confirmation": "page",
+    "confirmIn": "screen",
+    "screen": "business.users.detail",
+    "effect": "sendsMessage",
+    "target": {
+      "readRoute": "GET api/users/{memberId}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "isActive",
+        "type": "boolean",
+        "required": true
+      }
+    ]
   },
   {
     "id": "whatsappattention.edit",
@@ -1446,8 +1490,10 @@ export const assistantActionKeys = [
   "roles.remove@1",
   "unansweredtopics.dismiss@1",
   "users.edit@1",
+  "users.invitation.resend@1",
   "users.invite@1",
   "users.remove@1",
+  "users.status.edit@1",
   "whatsappattention.edit@1",
   "whatsappteams.assistant.edit@1"
 ] as const;

@@ -4805,6 +4805,11 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "SaveOpenRouterConnectionHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "SaveWhatsAppAgentHttpRequest": {
     "cases": {
       "maxItems": 51
@@ -4933,6 +4938,11 @@ export const validationConstraints = {
     "email": {
       "maxLength": 254
     },
+    "apiKey": {
+      "maxLength": 4096
+    }
+  },
+  "TestOpenRouterConnectionHttpRequest": {
     "apiKey": {
       "maxLength": 4096
     }
@@ -6436,6 +6446,11 @@ export const schemaEnums = {
     "day",
     "personal",
     "operator"
+  ],
+  "AuditChannel": [
+    "WhatsApp",
+    "Mcp",
+    null
   ],
   "BusinessSignupMode": [
     "Open",

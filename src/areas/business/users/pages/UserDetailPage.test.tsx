@@ -1239,6 +1239,31 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     await waitFor(() => expect(writes.applied).toEqual([{}]));
   });
 
+  it.each([[false, "Active", "¿Dar de baja a Lucía Fernández?", "Dar de baja"], [true, "Inactive", "¿Reactivar a Lucía Fernández?", "Reactivar"]] as const)(
+    "el cambio de estado propuesto (%s) se confirma en la ficha, con la versión de la propuesta", async (active, state, title, button) => {
+      const user = userEvent.setup();
+      const proposal = { id: "p-1", conversationId: "c-1", kind: "action", action: "users.status.edit", version: 1, state: "new",
+        values: [{ field: "isActive", value: active, label: active ? "Activo" : "De baja" }], effect: "Vuelve a entrar con sus roles.",
+        target: { id: "member-1", label: "Lucía Fernández", version: 2 }, baseVersion: 2 };
+      const writes = proposalApi(proposal);
+      const sent: unknown[] = [];
+      server.use(
+        http.get("/api/users/member-1", () => HttpResponse.json({ ...withSupport, state })),
+        http.put("/api/users/member-1/status", async ({ request }) => { sent.push(await request.json()); return HttpResponse.json({ version: 3 }); }),
+      );
+      renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+      const confirm = await screen.findByRole("dialog", { name: title });
+      expect(within(confirm).getByText("Propuesta del asistente")).toBeInTheDocument();
+      expect(sent).toEqual([]);
+      await user.click(within(confirm).getByRole("button", { name: button }));
+
+      await waitFor(() => expect(writes.applied).toEqual([{ version: 3 }]));
+      expect(sent).toEqual([{ isActive: active, version: 2 }]);
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    },
+  );
+
   const removeProposal = { id: "p-1", conversationId: "c-1", kind: "action", action: "users.remove", version: 1, state: "new", values: [],
     target: { id: "member-1", label: "Lucía Fernández", version: 2 }, baseVersion: 2 };
 

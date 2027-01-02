@@ -17,6 +17,7 @@
     "actions": "Actions"
   },
   "actorKinds": { "System": "System", "PlatformOperator": "Platform", "Integration": "Integration" },
+  "channels": { "WhatsApp": "WhatsApp", "Mcp": "MCP" },
   "filters": {
     "label": "Audit filters",
     "search": "Search the audit log",
@@ -27,7 +28,10 @@
     "actor": "Who: all",
     "actorMenu": "Filter by person",
     "allCategories": "All",
-    "allActors": "Everyone"
+    "allActors": "Everyone",
+    "channel": "Channel: all",
+    "channelMenu": "Filter by channel",
+    "allChannels": "All"
   },
   "period": {
     "today": "Today",
